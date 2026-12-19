@@ -35,6 +35,7 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 - 18/12/2026 · Prefissi di classe CSS unici per componente (collisioni già successe: .cmp, .rln; il 19/12 .dsh e .gt-sh). · RECAP §7; questo thread, 19/12
 - 18/12/2026 · Di ogni link si verifica la destinazione, non solo che si apra: Maps con coordinate, place_id o nome + comune + provincia. · DECISIONI 18/12 («Forca di Presta» apriva Zurigo)
 - 18/12/2026 · Nessun indirizzo email nella pagina pubblica: le email partono con il destinatario vuoto. · DECISIONI 18/12
+- 19/12/2026 · Eccezione: le email pubbliche di prenotazione delle strutture (FonteAntica e Gaia, nella sezione regalo) restano, perché sono contatti pubblici delle strutture. La regola vale per gli indirizzi privati. · Claudio, 19/12 («sono mail pubbliche, sono una struttura pubblica, lascia»)
 - 18/12/2026 · I file .claude e .env non si committano mai con dentro segreti. · CLAUDE.md
 - 19/12/2026 · Una sola mano sul file da pubblicare: quando un thread pubblica, gli altri gli passano i pacchetti e non toccano anteprima/index.html. · questo thread e il thread «Pubblicare il sito», 19/12
 - 19/12/2026 · Il pacchetto grafico si applica per ultimo, sopra tutto il resto, e si ricollauda sul file che ne esce. · thread della grafica, LEGGIMI del pacchetto
