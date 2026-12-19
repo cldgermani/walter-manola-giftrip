@@ -50,7 +50,7 @@ In ordine, tutto pubblicato e collaudato:
   - bussola 🧭 su ogni bottone e link viola che parla con il copilota; ciò che non parla con lui non è più viola (verde);
   - bordi del copilota viola a 3 px; le cose segnate da gialle a viola.
   - Collaudo: sezione 8 di tools/collaudo_schede.js controlla bottone per bottone la bussola, i nomi, le stagioni, i collegati e i bordi.
-  - Due miglioramenti «di mio» (A tavola senza buchi sul PC, voti che non vanno a capo) restano su una copia (`dimio/`, non pubblicata) in attesa del sì di Claudio.
+  - Due miglioramenti «di mio», approvati da Claudio e pubblicati: sul PC le schede di A tavola e dei Luoghi senza buchi bianchi (i bottoni seguono il testo), e in «Dove mangerete» il voto non va a capo da solo. Stile `<style id="di-mio">`. Nella sezione «Dove prenotare» i bottoni restano allineati in fondo: lì i buchi sono piccoli (al massimo 150 px) e l'allineamento in griglia è voluto.
 
 Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le proposte), f7753e2 (bussola). Backup della versione pubblicata: commit f7753e2 su main e copia completa in `/mnt/project-files/pubblicazione_19dic/versione_pubblicata_f7753e2/`. Il tag `pub-20261219-bussola` esiste solo in locale: la creazione del tag su GitHub è stata bloccata e va approvata.
 

@@ -3959,5 +3959,11 @@ a.rnm.rnt,a.rnm.rnt b{color:light-dark(#1d6b3a,#bfe3c9)!important}
 /* bottoni delle proposte: con la bussola davanti stanno su due righe al massimo anche nelle colonne strette */
 .pgact .pgy,.pgact .pgc{padding:9px 12px!important;font-size:calc(15px*var(--fz,1))!important;line-height:1.25!important;gap:6px}
 </style>
+<style id="di-mio">
+/* DI MIO 1 (sì di Claudio, 19/12) · schede di A tavola e dei Luoghi sul PC: i bottoni seguono il testo, niente buchi bianchi in mezzo alla scheda */
+@media (min-width:761px){.tv2 .chs,.tvb .chs,.pb .row{margin-top:12px!important}}
+/* DI MIO 2 (sì di Claudio, 19/12) · «Dove mangerete» nelle proposte: nome e voto sulla stessa riga, il voto non va a capo da solo */
+.pge a span{white-space:nowrap}.pge a{display:inline-flex;align-items:baseline;gap:4px;flex-wrap:nowrap}
+</style>
 </body>
 </html>
