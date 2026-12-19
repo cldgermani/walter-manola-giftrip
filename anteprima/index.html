@@ -1381,6 +1381,18 @@ section#quando>.w>h2::after,section#programma>.w>h2::after,section#mangiare>.w>h
 .peekr .rhf{margin:0 0 12px;position:relative;border-radius:16px 16px 0 0;overflow:hidden}.peekr .rhf img{display:block;width:100%;height:200px;object-fit:cover}
 .peekr .rhf figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .peekr .rhb{height:90px;display:grid;place-items:center;font-size:44px;border-radius:16px 16px 0 0;margin:0 0 12px;background:repeating-linear-gradient(135deg,light-dark(#fff3e6,#2a2015) 0 18px,light-dark(#fbe9d4,#31251a) 18px 36px)}
+
+.rr.rrp{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:12px;align-items:start}
+.rr.rrp>.chs{grid-column:1/-1}
+.rrim{margin:0;grid-row:1}.rrim img{display:block;width:92px;height:92px;object-fit:cover;border-radius:10px}
+.rrim figcaption{font-size:10.5px;line-height:1.25;color:var(--mut);margin-top:3px;}
+.rrim figcaption b{display:inline;font-size:inherit;font-weight:700}
+.rrim:empty{display:none}.rr.rrp:has(>.rrim:empty){display:block}
+.peekr .rr.rrp{display:block}.peekr .rrim{display:none}
+@media(max-width:420px){.rr.rrp{grid-template-columns:76px minmax(0,1fr);column-gap:10px}.rrim img{width:76px;height:76px}}
+.gt-alc{margin:8px 0 2px;font-size:13px;line-height:1.4}.gt-alc .gt-alh{font-size:13.5px}.gt-alc p{margin:4px 0 0;font-size:13px}
+#gt-v .gt-vd>summary:has(>.gt-vdi){grid-template-columns:auto minmax(0,1fr) auto}
+.pgdb small.gt-pgr{display:block;margin-top:3px;font-weight:700;color:light-dark(#9a2a00,#ffb38a)}
 </style>
 </head>
 <body>
@@ -1840,7 +1852,14 @@ dev:[
 bk:["guaita","granaro","ida","castoro","filanda"]}];
 
 const chip=(h,t,c)=>`<a class="ch${c?' '+c:''}" href="${h}">${t}</a>`;
-const rbox=(k,nav)=>{const r=R[k];return `<div class="rr"><b>${r.n}</b>${r.cu?`<span class="rcu">${r.cu}</span>`:''}<span class="rvt">${r.g?`<span>★ ${r.g} su Google</span>`:''}${r.t?`<span>★ ${r.t} su TripAdvisor</span>`:''}</span><small>${r.x}</small><div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${r.web?chip(r.web,'Prenota online','o2'):''}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Recensioni Google','')}${r.ta?chip(r.ta,'TripAdvisor','ta'):''}${nav?chip(goR(r),'Portami lì','g'):''}</div></div>`};
+const RIMG=k=>{const r=R[k];if(!r)return'';const fd=r.a&&document.querySelector(r.a+' img');
+ if(fd){const fc=fd.closest('figure,.card').querySelector('figcaption');return `<figure class="rrim" data-rk="${k}"><img src="${fd.getAttribute('src')}" alt="" loading="lazy"><figcaption>${fc?fc.textContent:''}</figcaption></figure>`}
+ const PLX={sienti:'norcia',branca:'norcia',granaro:'norcia',taverna:'castelluccio',ida:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra',guaita:'eutizio',castoro:'eutizio'};
+ if(k==='tavernetta')return `<figure class="rrim" data-rk="${k}"><img src="mappa_giro4.jpg" alt="" loading="lazy"><figcaption><b>Montemonaco</b>, sul giro in moto n. 4</figcaption></figure>`;
+ const pl=PLX[k]&&document.getElementById('pl-'+PLX[k]);const im=pl&&pl.querySelector('img'),n=pl&&pl.querySelector('h3');
+ if(!im)return `<figure class="rrim" data-rk="${k}"></figure>`; /* la scheda del paese non c'è ancora: si completa a pagina caricata */
+ return `<figure class="rrim" data-rk="${k}"><img src="${im.getAttribute('src')}" alt="" loading="lazy"><figcaption><b>Lì vicino:</b> ${n?n.textContent.replace(/^[^A-Za-zÀ-ú]+/,''):''}</figcaption></figure>`},
+rbox=(k,nav)=>{window.__RIMG=RIMG;const r=R[k],RI=RIMG(k);return `<div class="rr${RI?' rrp':''}">${RI}<div class="rrt"><b>${r.n}</b>${r.cu?`<span class="rcu">${r.cu}</span>`:''}<span class="rvt">${r.g?`<span>★ ${r.g} su Google</span>`:''}${r.t?`<span>★ ${r.t} su TripAdvisor</span>`:''}</span><small>${r.x}</small></div><div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${r.web?chip(r.web,'Prenota online','o2'):''}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Recensioni Google','')}${r.ta?chip(r.ta,'TripAdvisor','ta'):''}${nav?chip(goR(r),'Portami lì','g'):''}</div></div>`};
 const acts=a=>{if(a[0]==='p'){const p=PT[a[1]];return chip(go(p),'Portami lì','g')}
 if(a[0]==='r'){return rbox(a[1],true)}
 return chip(a[1],a[2],'')};
@@ -2411,7 +2430,7 @@ const vcard=(h,nav)=>{const c=document.querySelector(h);if(!c)return'';const img
  const seen=new Set(),tel=!/^#gift-/.test(h)?'':[...c.querySelectorAll('a[href^="tel:"]')].filter(a=>!seen.has(a.getAttribute('href'))&&seen.add(a.getAttribute('href'))).map(a=>`<a class="ch o" href="${esc(a.getAttribute('href'))}">☎ ${esc(a.textContent.replace(/^☎\s*/,''))}</a>`).join('');
  const ln=[...c.querySelectorAll('.row a.btn')].filter(a=>/mappa|gpx/i.test(a.textContent)).map(a=>`<a class="ch${/gpx/i.test(a.textContent)?' o':''}" href="${esc(a.getAttribute('href'))}">${esc(a.textContent)}</a>`).join('');
  const ic=/^#gift-rafting/.test(h)?'🛶':/^#gift-/.test(h)?'🏡':AIC(h.slice(1));
- return `<div class="gt-va lks">${img?`<img src="${esc(img.getAttribute('src'))}" alt="" loading="lazy">`:''}<div class="gt-vab"><b>${ic} ${esc(t?t.textContent:h)}</b>${su?`<span class="gt-vsu">${esc(su.textContent)}</span>`:''}${f?`<div class="gt-vaf">${[...f.children].map(x=>`<span>${esc(x.textContent)}</span>`).join('')}</div>`:''}${ok?`<span class="gt-vok">${esc(ok.textContent)}</span>`:''}<div class="chs">${nav}${tel}${ln}</div><a class="lk gt-vmore" href="${esc(h)}">Scheda completa ›</a></div></div>`};
+ return `<div class="gt-va lks">${img?`<img src="${esc(img.getAttribute('src'))}" alt="" loading="lazy">`:''}<div class="gt-vab"><b>${ic} ${esc(t?t.textContent:h)}</b>${su?`<span class="gt-vsu">${esc(su.textContent)}</span>`:''}${f?`<div class="gt-vaf">${[...f.children].map(x=>`<span>${esc(x.textContent)}</span>`).join('')}</div>`:''}${ok?`<span class="gt-vok">${esc(ok.textContent)}</span>`:''}${[...c.querySelectorAll('.gt-al:not(.gt-al2),.gt-al.gt-l1')].map(x=>{const y=x.cloneNode(true);y.classList.add('gt-alc');y.querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'));return y.outerHTML}).join('')}<div class="chs">${nav}${tel}${ln}</div><a class="lk gt-vmore" href="${esc(h)}">Scheda completa ›</a></div></div>`};
 /* il punto d'arrivo di un momento ha la sua scheda: casa → FonteAntica, ritrovo → Gaia, borghi → la scheda del luogo */
 const P2C=k=>k==='casa'?'#gift-fonte':k==='gaia'?'#gift-rafting':PT2PL[k]?'#pl-'+PT2PL[k]:null;
 const vacts=(e,shown=new Set())=>{let A=e[3]||[];const out=[],used=new Set(),free=[],again=[];
@@ -2798,20 +2817,88 @@ addEventListener('hashchange',()=>{if(/^#gift-/.test(location.hash))open()});})(
 #componi .cms,#componi .cmo{scroll-margin-top:140px}
 @media(min-width:1101px){#componi .cms,#componi .cmo{scroll-margin-top:80px}}
 
-#cpm{position:sticky;top:8px;z-index:30;height:52px;margin:0 0 -52px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s}
-@media(max-width:1100px){#cpm{top:64px}}
-#cpm.on{opacity:1;pointer-events:auto;transform:none}
-.cpmB{all:unset;cursor:pointer;box-sizing:border-box;width:100%;height:52px;display:flex;align-items:center;gap:10px;padding:0 12px 0 6px;border-radius:99px;background:light-dark(#fffdf8,#1d2a24);border:2.5px solid #7a4b9e;box-shadow:0 8px 20px rgba(40,20,60,.22)}
-#cpm.cp-warn .cpmB,#cpm.cp-err .cpmB{border-color:#e25c00}#cpm.cp-ok .cpmB{border-color:#2e8b57}
-.cpmB .cpA{width:38px;height:38px;font-size:20px;box-shadow:none}.cpmB b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
-.cpmD{display:flex;gap:4px;flex:none}.cpmD i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px dashed #bbb;color:#888}
-.cpmD i.s-ok{background:#2e8b57;border:0;color:#fff}.cpmD i.s-warn,.cpmD i.s-err{background:#e25c00;border:0;color:#fff}.cpmD i.s-info{background:#1f7fb0;border:0;color:#fff}.cpmD i.s-next{border:2px solid #7a4b9e;color:#7a4b9e}
-.cpmB u{text-decoration:none;font-weight:700;font-size:13px;color:#7a4b9e;flex:none}
-.cpmB:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
-@media(max-width:600px){.cpmB u{display:none}.cpmB b{font-size:13.5px}.cpmD i{width:22px;height:22px}}
-@media print{#cpm{display:none!important}}
 .cpGo{background:#2e8b57}
-</style><script>(()=>{const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* il copilota che vi segue per tutto il sito: lo stesso pannello, intero */
+#cpd{position:fixed;z-index:60;right:16px;bottom:calc(16px + var(--cpdb,0px));width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+ border-radius:20px;padding:12px 14px 12px;background:light-dark(#fffdf8,#1d2a24);border:2.5px solid #7a4b9e;box-shadow:0 14px 34px rgba(40,20,60,.32)}
+#cpd[hidden]{display:none}
+#cpd.cp-warn{border-color:#e25c00}#cpd.cp-err{border-color:#b3201f}#cpd.cp-ok{border-color:#2e8b57}
+#cpd.cp-ok .cpA{background:linear-gradient(135deg,#2e8b57,#4fb07a);box-shadow:0 3px 0 #1d5c38}#cpd.cp-warn .cpA,#cpd.cp-err .cpA{background:linear-gradient(135deg,#e25c00,#f0893a);box-shadow:0 3px 0 #8a3a00}
+#cpd .cpH{padding-right:64px}#cpd .cpA{width:38px;height:38px;font-size:21px}
+#cpd .cpM b{font-size:14.5px}
+#cpd .cpT{position:absolute;left:auto;right:12px;top:52px;display:none}
+#cpd .cpB{display:block;max-height:none}
+#cpd .cpDays{gap:6px;margin-top:8px}
+#cpd .cpDay{justify-content:center;padding:4px 2px;border-radius:10px;flex-direction:column;gap:2px}
+#cpd .cpDay img,#cpd .cpQ{width:30px;height:30px;border-radius:7px}
+#cpd .cpDay>span{display:none}#cpd .cpN{display:block;font-size:12px;font-weight:800}
+#cpd .cpDay i{width:20px;height:20px;font-size:11px;top:-7px;right:-5px}
+#cpd .cpS{font-size:13.5px;padding:8px 11px}#cpd .cpAuto{font-size:13.5px;padding:8px 11px}
+#cpd .cpG{display:none}
+.cpdCtl{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.cpdCtl button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:15px;font-weight:700;color:light-dark(#4b3a5c,#e6d6f3);background:light-dark(#f3ecfa,#2b2236)}
+.cpdBack{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;text-align:center;font-weight:700;font-size:13.5px;color:light-dark(#5a2f80,#d7b6f2);border:1.5px solid #7a4b9e;background:light-dark(#fff,#2b2236)}
+.cpdCtl button:focus-visible,.cpdBack:focus-visible,.cpdOpen:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
+/* la reazione a ciò che segnate */
+.cpR{margin-top:10px;padding:9px 12px;border-radius:12px;background:light-dark(#fff6d8,#3a3220);border:1.5px solid #e0b000;font-size:14px;line-height:1.4}
+.cpR b{color:light-dark(#6b4a00,#ffd27a)}.cpR .cpS{background:light-dark(#fff,#2b2236)}
+#cpd.cpd-pop .cpR{animation:cpdpop .6s ease-out}@keyframes cpdpop{30%{transform:scale(1.04)}}
+#cpd .cpR:has(.cpS)~.cpP>.cpS{display:none}
+.cpFol{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px 12px;border-radius:12px;text-align:center;font-weight:700;font-size:13.5px;color:#fff;background:#7a4b9e}
+/* ridotto: un bottone tondo, che vi avvisa quando segnate qualcosa */
+#cpd.cpd-min{width:auto;max-height:none;overflow:visible;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.cpdOpen{all:unset;cursor:pointer;position:relative;display:block;width:60px;height:60px;border-radius:50%;box-shadow:0 8px 20px rgba(40,20,60,.35)}
+.cpdOpen .cpA{width:60px;height:60px;font-size:30px;box-shadow:0 3px 0 #4e2c6b}
+.cpdOpen i{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#e25c00;color:#fff;font:800 12px/22px Outfit,sans-serif;text-align:center;font-style:normal}
+.cpdSay{position:absolute;right:70px;bottom:6px;width:max-content;max-width:min(300px,calc(100vw - 110px));padding:9px 12px;border-radius:14px 14px 4px 14px;background:light-dark(#fff6d8,#3a3220);border:1.5px solid #e0b000;font-size:13.5px;line-height:1.35;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+body.cpd-open>.mktoast{display:none!important}
+@media(max-width:760px){
+ #cpd{left:8px;right:8px;width:auto;bottom:calc(8px + var(--cpdb,0px));max-height:min(46vh,400px);padding:9px 10px 10px;border-radius:16px}
+ #cpd .cpA{width:32px;height:32px;font-size:18px}#cpd .cpH{gap:8px;padding-right:62px}#cpd .cpM b{font-size:13.5px}#cpd .cpM small{font-size:10.5px}
+ .cpdCtl{top:7px;right:7px}.cpdCtl button{width:30px;height:30px}
+ #cpd.cpd-min{left:auto;right:12px}
+ .cpdOpen,.cpdOpen .cpA{width:54px;height:54px;font-size:27px}
+}
+@media(max-width:760px){
+ #cpd .cpDay{padding:3px 2px;flex-direction:row;gap:4px}#cpd .cpDay img,#cpd .cpQ{width:24px;height:24px;border-radius:6px}#cpd .cpQ{display:none}
+ #cpd .cpDays{margin-top:6px}#cpd .cpS,#cpd .cpAuto,#cpd .cpdBack,#cpd .cpFol{font-size:13px;padding:7px 10px;margin-top:6px}#cpd .cpR{font-size:13px;padding:7px 10px;margin-top:7px}
+}
+#cpd .cpdOpen .cpA{width:100%;height:100%;font-size:28px}
+@media(prefers-reduced-motion:reduce){#cpd.cpd-pop .cpR{animation:none}}
+@media print{#cpd{display:none!important}}
+</style><script>(()=>{const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}
+ const d=document.createElement('aside');d.id='cpd';d.setAttribute('aria-label','Il vostro copilota');d.hidden=true;document.body.appendChild(d);
+ let bubT=0,lastMini='';const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const inCmp=()=>{const c=document.getElementById('componi');if(!c)return false;const r=c.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
+ const cpVis=()=>{const c=document.getElementById('cp');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>90&&r.top<innerHeight-90};
+ const ready=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.offsetParent!==null&&getComputedStyle(gs).display!=='none')return false;
+  const pv=document.getElementById('pov');if(pv&&!pv.hidden)return false;
+  const rg=document.getElementById('regalo');return !rg||rg.getBoundingClientRect().bottom<innerHeight*.5};
+ const place=()=>{const pcs=document.querySelector('.gt-pcs');const h=pcs&&pcs.getClientRects().length&&getComputedStyle(pcs).display!=='none'&&!pcs.hidden?pcs.getBoundingClientRect().height:0;d.style.setProperty('--cpdb',h+'px')};
+ const vis=()=>{const on=st!=='off'&&ready()&&!cpVis();if(d.hidden===on){d.hidden=!on}document.body.classList.toggle('cpd-open',on);if(on)place()};
+ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);
+ const backY=()=>window.__cpBack;
+ d.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!d.contains(t))return;const C=window.__CMP;
+  if(t.classList.contains('cpdMin')){set('min');return}
+  if(t.classList.contains('cpdX')){set('off');return}
+  if(t.classList.contains('cpdOpen')){set('on');return}
+  if(t.classList.contains('cpdBack')){const y=backY();window.__cpBack=null;const cp=document.getElementById('cp');const to=y!=null?y:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16);scrollTo({top:to,behavior:reduce?'auto':'smooth'});return}
+  let m=null;if(t.classList.contains('cpS'))m=document.querySelector(`#cp .cpS[data-i="${t.dataset.i}"][data-k="${t.dataset.k}"]`);
+  else if(t.classList.contains('cpGo'))m=document.querySelector('#cp .cpGo');else if(t.classList.contains('cpAuto'))m=document.querySelector('#cp .cpAuto:not(.cpGo)');else if(t.classList.contains('cpT'))m=document.querySelector('#cp .cpT');
+  if(m){e.preventDefault();m.click()}});
+ function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
+ function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;
+  d.className=cp.className.replace(/\bcp-in\b/,'').trim()+(st==='min'?' cpd-min':'');
+  if(st==='min'){const b=cp.querySelector('.cpM b');const badge=(cp.querySelector('.cpT i')||{}).textContent||'';
+   d.innerHTML=`<button type="button" class="cpdOpen" aria-label="Apri il copilota"><span class="cpA" aria-hidden="true">🧭</span>${badge?`<i>${esc(badge)}</i>`:''}</button>${fresh?`<div class="cpdSay">${cp.querySelector('.cpR').innerHTML.replace(/<button[\s\S]*$/,'')}</div>`:''}`;
+   if(fresh){clearTimeout(bubT);bubT=setTimeout(()=>{const s=d.querySelector('.cpdSay');s&&s.remove()},4500)}}
+  else{d.innerHTML=`<div class="cpdCtl"><button type="button" class="cpdMin" aria-label="Riduci il copilota" title="Riduci">▾</button><button type="button" class="cpdX" aria-label="Chiudi il copilota" title="Chiudi">✕</button></div>${cp.innerHTML}<button type="button" class="cpdBack">${backY()!=null?'↩ Torna al viaggio, dove eravate':'🧩 Andate al vostro viaggio'}</button>`;
+   d.querySelectorAll('.cpM b[data-short]').forEach(b=>b.textContent=b.dataset.short);d.querySelectorAll('.cpFol').forEach(x=>x.remove());
+   if(fresh&&!reduce){d.classList.add('cpd-pop');setTimeout(()=>d.classList.remove('cpd-pop'),700)}}
+  vis()}
+ return {state:()=>st,set,sync,on:()=>st!=='off',vis}})();
+const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RANK={err:3,warn:2,info:1},SLOT=['a','m','m','p'],key=g=>g[0]+'|'+g[1],isMiss=g=>/Scegliete una giornata/.test(g[1]);
 const MK=()=>{try{const m=JSON.parse(localStorage.getItem('wm_segnati')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
 const NAME=a=>{const e=document.getElementById(a);const h=e&&e.querySelector('h3,h4');return h?h.textContent.replace(/^[^A-Za-zÀ-ú]+/,'').trim():''};
@@ -2825,16 +2912,32 @@ function best(i,must){const C=window.__CMP,sel=C.sel();let bestK=null,bs=1e9;
   [i-1,i+1].forEach(j=>{const x=sel[j]&&C.byK(sel[j]);if(x&&TYP(x)===TYP(o))sc+=2});if(o.k.startsWith('extra:'))sc+=.5;const cov=new Set(sel.flatMap((x,j)=>j!==i&&x?mkIn(x):[]));mkIn(o.k).filter(a=>!cov.has(a)).forEach(a=>{sc-=/^(tk|giro)-/.test(a)?8:3});
   if(sc<bs){bs=sc;bestK=o.k}});return bestK}
 const sug=(i,k,why)=>{const m=mkIn(k).map(NAME).filter(Boolean);return `<button type="button" class="cpS" data-i="${i}" data-k="${k}">👉 ${why} <b>${esc(window.__CMP.byK(k).l)}</b>${m.length?` <em>⭐ c'è ${esc(m.join(', '))}, che avete segnato</em>`:''} <span>Mettila nel giorno ${i+1}</span></button>`};
-let USER=null,OPEN=false,SEEN=false;
+let USER=null,OPEN=false,SEEN=false,PREVMK=null,PREVSEL=null,REACT=null,RTIME=0;
+const NM=a=>{let n=NAME(a);if(n)return n;const b=document.querySelector(`.mkb[data-a="${a}"]`),c=b&&b.closest('.card,article,.tv,.tv2,li,.rr');const h=c&&c.querySelector('h3,h4,b');return h?h.textContent.replace(/^[^A-Za-zÀ-ú]+/,'').trim():''};
+function react(a,on){const C=window.__CMP,sel=C.sel(),n=NM(a)||'questa cosa';
+ if(!on)return `<b>Tolto dai segnati:</b> ${esc(n)}.`;
+ const inSel=sel.map((k,i)=>k&&C.oacts(k).includes(a)?i:-1).filter(i=>i>=0);
+ if(inSel.length)return `<b>⭐ Segnato: ${esc(n)}.</b> C'è già nel vostro viaggio, giorno ${inSel[0]+1} ✓`;
+ const opts=C.OPT.filter(o=>C.oacts(o.k).includes(a));
+ if(!opts.length)return `<b>⭐ Segnato: ${esc(n)}.</b> Non è dentro una giornata già pronta: lo ritrovate in «Le cose che avete segnato», sopra le giornate.`;
+ const ds=[...new Set(opts.flatMap(o=>o.slot==='a'?[1]:o.slot==='m'?[2,3]:[4]))].sort();
+ const where=ds.length===4?'in tutti e quattro i giorni':ds.length===1?`nel giorno ${ds[0]}`:`nei giorni ${ds.slice(0,-1).join(', ')} e ${ds[ds.length-1]}`;
+ let s=`<b>⭐ Segnato: ${esc(n)}.</b> C'è in ${opts.length===1?'una giornata':opts.length+' giornate'}, ${where}.`;
+ let bi=-1,bk=null,bs=1e9;[0,1,2,3].filter(i=>!sel[i]).forEach(i=>opts.filter(o=>o.slot===SLOT[i]&&!sel.includes(o.k)&&!(o.raft&&sel.some(x=>x&&C.byK(x).raft))).forEach(o=>{const sc=score(C.tryK(i,o.k))+i*.1;if(sc<bs){bs=sc;bi=i;bk=o.k}}));
+ return bk?s+sug(bi,bk,'Ve la metto qui:'):s+' Tutti i giorni sono già scelti: se lo volete, cambiate un giorno qui sotto.'}
 window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));let bar=document.getElementById('cp');
- if(!bar){bar=document.createElement('section');bar.id='cp';bar.setAttribute('aria-live','polite');const l=document.querySelector('#componi .cmpl');l.parentNode.insertBefore(bar,l);const mini=document.createElement('div');mini.id='cpm';bar.after(mini);new IntersectionObserver(e=>mini.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0),{threshold:0}).observe(bar);
+ if(!bar){bar=document.createElement('section');bar.id='cp';bar.setAttribute('aria-live','polite');const l=document.querySelector('#componi .cmpl');l.parentNode.insertBefore(bar,l);
   new IntersectionObserver(e=>{if(e[0].isIntersecting&&!SEEN){SEEN=true;bar.classList.add('cp-in')}},{threshold:.01}).observe(document.getElementById('componi'))}
+ {const mk=MK(),sk=sel.join(',');if(PREVMK){const add=mk.filter(a=>!PREVMK.includes(a)),del=PREVMK.filter(a=>!mk.includes(a));
+  if(add.length){REACT=react(add[add.length-1],true);RTIME=Date.now()}else if(del.length){REACT=react(del[del.length-1],false);RTIME=Date.now()}else if(sk!==PREVSEL)REACT=null}
+  PREVMK=mk;PREVSEL=sk}
  const next=sel.findIndex(x=>!x),bad=G.filter(g=>g[0]!=='info'),inf=G.filter(g=>g[0]==='info');
- let msg,mood,body='',prim='';
+ let msg,mood,body='',prim='',SHORT=null;
  if(next<0){if(!bad.length){prim='<button type="button" class="cpAuto cpGo">📱 Aprite la vostra pagina per il viaggio</button>';mood='ok';msg=inf.length?`Fatto! Il viaggio torna. Vi lascio ${inf.length===1?'una cosa':inf.length+' cose'} da sapere, poi aprite la vostra pagina.`:'Fatto! Il viaggio torna, tutto a posto. Ora aprite la vostra pagina per il viaggio.'}
   else{mood=bad.some(g=>g[0]==='err')?'err':'warn';msg=bad.length>1?`Quasi! Ci sono ${bad.length} cose da sistemare:`:'Quasi! Una cosa da sistemare:'}}
  else{mood='go';const n=sel.filter(Boolean).length;
   const nm=MK().length;
+  if(!n)SHORT=nm?`Avete segnato ${nm===1?'una cosa':nm+' cose'}: vi propongo le giornate che le contengono.`:'Ciao! Sono il vostro copilota e vi seguo per tutto il sito. Toccate «☆ Segna per il viaggio» su quello che vi piace: poi ve lo metto nei giorni giusti.';
   if(!n)msg=nm?`Ciao Walter e Manola! Sono il vostro copilota. Avete segnato ${nm===1?'una cosa':nm+' cose'}: partiamo da lì. Vi propongo le giornate che le contengono, un giorno alla volta.`:'Ciao Walter e Manola! Sono il vostro copilota. Un consiglio prima di iniziare: girate il sito e toccate «☆ Segna per il viaggio» su sentieri, giri in moto, ristoranti e luoghi che vi piacciono. Poi tornate qui: vi propongo le giornate che li contengono. Oppure partiamo subito dal giorno 1.';
   else{const raftDone=sel.some(x=>x&&C.byK(x).raft),prev=next>0&&sel[next-1]&&C.byK(sel[next-1]);
    msg=`Bene! Ora il giorno ${next+1}${next===3?', l\'ultimo: mezza giornata e poi casa':''}.`;
@@ -2848,14 +2951,14 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
   return `<div class="mnote ${g[0]}">${g[2].map(d=>`<span class="cpD">G${d}</span>`).join('')}${IC[g[0]]} ${esc(g[1])}${s}</div>`}).join('');
  const nb=bad.length+inf.length;OPEN=USER!==null?USER:(matchMedia('(min-width:761px)').matches||bad.length>0);if(!nb&&!body)OPEN=OPEN;
  bar.className=(bar.classList.contains('cp-in')?'cp-in ':'')+'cp-'+mood+(OPEN?' cp-open':'');
- bar.innerHTML=`<div class="cpH"><span class="cpA" aria-hidden="true">🧭</span><div class="cpM"><small>Il vostro copilota</small><b>${esc(msg)}</b></div>${nb?`<button type="button" class="cpT" aria-expanded="${OPEN}">${OPEN?'Riduci':`Avvisi <i>${nb}</i>`}</button>`:''}</div>
+ bar.innerHTML=`<div class="cpH"><span class="cpA" aria-hidden="true">🧭</span><div class="cpM"><small>Il vostro copilota</small><b data-short="${esc(SHORT||msg)}">${esc(msg)}</b></div>${nb?`<button type="button" class="cpT" aria-expanded="${OPEN}">${OPEN?'Riduci':`Avvisi <i>${nb}</i>`}</button>`:''}</div>
  <div class="cpDays">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');const o=k&&C.byK(k);
   return `<a class="cpDay ${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}" href="#cms-${i}">${k?`<img src="${esc(C.dimg(k))}" alt="">`:'<span class="cpQ">?</span>'}<em class="cpN">G${i+1}</em><span><small>Giorno ${i+1}</small>${k?esc(o.l):'da scegliere'}</span><i>${!k?(i===next?'👆':'○'):w==='err'?'✋':w==='warn'?'⚠️':w==='info'?'💡':'✓'}</i></a>`}).join('')}</div>
- ${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
- const mini=document.getElementById('cpm');const shortM=next<0?(bad.length?`${bad.length===1?'Una cosa':bad.length+' cose'} da sistemare`:'Il viaggio torna ✓'):(sel.some(Boolean)?`Ora il giorno ${next+1}`:'Iniziamo dal giorno 1');
- mini.className=(mini.classList.contains('on')?'on ':'')+'cp-'+mood;
- mini.innerHTML=`<button type="button" class="cpmB"><span class="cpA" aria-hidden="true">🧭</span><b>${esc(shortM)}</b><span class="cpmD">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');return `<i class="${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}">${i+1}</i>`}).join('')}</span><u>Copilota ›</u></button>`;
- mini.querySelector('.cpmB').addEventListener('click',()=>{USER=true;window.__GUIDA(C.check());const cp=document.getElementById('cp');window.scrollTo({top:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ ${REACT?`<div class="cpR">${REACT}</div>`:''}${DOCK.state()==='off'?'<button type="button" class="cpFol">📌 Seguitemi per tutto il sito</button>':''}${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
+ const shortM=next<0?(bad.length?`${bad.length===1?'Una cosa':bad.length+' cose'} da sistemare`:'Il viaggio torna ✓'):(sel.some(Boolean)?`Ora il giorno ${next+1}`:'Iniziamo dal giorno 1');
+ const miniHTML=`<button type="button" class="cpmB"><span class="cpA" aria-hidden="true">🧭</span><b>${esc(shortM)}</b><span class="cpmD">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');return `<i class="${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}">${i+1}</i>`}).join('')}</span><u>Copilota ›</u></button>`;
+ const fo=bar.querySelector('.cpFol');fo&&fo.addEventListener('click',()=>{DOCK.set('on');window.__GUIDA(C.check())});
+ bar.querySelectorAll('.cpR .cpS').forEach(b=>b.addEventListener('click',()=>{REACT=null}));
  const tg=bar.querySelector('.cpT');tg&&tg.addEventListener('click',()=>{USER=!OPEN;window.__GUIDA(C.check())});
  bar.querySelectorAll('.cpS').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,s=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);if(s){s.click()}else{const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();const s2=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);s2&&s2.click()}}));
  const pick=(i,k)=>{let s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`);if(!s){const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`)}s&&s.click()};
@@ -2872,8 +2975,9 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
    else if(nf.length)h=`<div class="gC info"><b>💡 Da sapere:</b> ${esc(nf[0][1])}</div>`;
   }
   else if(ok)h=G.filter(g=>g[2].includes(i+1)).map(g=>`<div class="gC ${g[0]}"><b>${IC[g[0]]}</b> ${esc(g[1])}</div>`).join('');
-  if(h)card.querySelector('.cmoa').insertAdjacentHTML('beforebegin',h)}))};
-window.__CP={best,score,key,isMiss,mkIn};
+  if(h)card.querySelector('.cmoa').insertAdjacentHTML('beforebegin',h)}));
+ DOCK.sync(miniHTML,!!REACT&&Date.now()-RTIME<1500)};
+window.__CP={best,score,key,isMiss,mkIn,DOCK};
 window.__CMP&&window.__CMP.draw();
 })()</script>
 <style>dialog .dlx.gxback{left:10px;right:auto;width:auto;padding:0 14px 0 10px;border-radius:99px;gap:6px;font:700 14.5px Outfit,sans-serif;display:flex;align-items:center;background:rgba(22,65,47,.92);color:#fff;height:40px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -2939,7 +3043,11 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||a.closest('dialog')||bar.contains(a))return;
  const h=a.getAttribute('href');if(h.length<2||CARD.test(h)||/^#(apri-|ricomincia)/.test(h))return;const t=document.getElementById(h.slice(1));if(!t)return;
  const fromCmp=!!a.closest('#componi');if(fromCmp&&t.closest('#componi'))return;
- const y=scrollY;setTimeout(()=>{if(fromCmp||Math.abs(scrollY-y)>innerHeight*.8){if(back===null||fromCmp)back=y;cop=cop||fromCmp;show()}},650)});
+ const y=scrollY;const dock=window.__CP&&window.__CP.DOCK;
+ if(fromCmp&&dock&&dock.on()){window.__cpBack=y;hide();setTimeout(()=>{window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())},650);return} /* il copilota vi segue e sa riportarvi indietro: niente seconda barra */
+ setTimeout(()=>{if(fromCmp||Math.abs(scrollY-y)>innerHeight*.8){if(back===null||fromCmp)back=y;cop=cop||fromCmp;show()}},650)});
+/* tornati nel compositore, il «Torna al viaggio» del copilota non serve più */
+addEventListener('scroll',()=>{if(window.__cpBack==null)return;const c=document.getElementById('componi');const r=c&&c.getBoundingClientRect();if(r&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5){window.__cpBack=null;window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}},{passive:true});
 /* tornati al viaggio (o al punto di partenza), la barra si toglie da sola */
 addEventListener('scroll',()=>{if(bar.hidden||back===null)return;
  if(cop){const c=document.getElementById('componi');const r=c&&c.getBoundingClientRect();if(r&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5)hide()}
@@ -2948,5 +3056,7 @@ addEventListener('scroll',()=>{if(bar.hidden||back===null)return;
 new MutationObserver(()=>{if(!bar.hidden&&cop)show()}).observe(document.body,{childList:true,subtree:false});
 })();
 </script>
+<script>addEventListener('load',()=>{document.querySelectorAll('.rrim:empty').forEach(f=>{const t=document.createElement('div');t.innerHTML=window.__RIMG?window.__RIMG(f.dataset.rk):'';const n=t.firstElementChild;if(n&&n.innerHTML)f.replaceWith(n)})});
+addEventListener('load',()=>{const C=window.__CMP;if(!C||!window.__risk)return;document.querySelectorAll('.card.pg').forEach(c=>{const id=c.id.slice(4);c.querySelectorAll('.pgd li').forEach((li,j)=>{let r=[];try{const {p,d}=C.src(id+':'+j);r=window.__risk(p,d)}catch(e){}const b=li.querySelector('.pgdb');if(r.length&&b&&!b.querySelector('.gt-pgr'))b.querySelector('small').insertAdjacentHTML('afterend',`<small class="gt-pgr">🚧 ${r[0][1]}</small>`)})})});</script>
 </body>
 </html>
