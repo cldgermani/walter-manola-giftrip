@@ -1540,7 +1540,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 .cuB .cu-p1,.cuB .cu-p2,.cuB .cu-p3{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.cuB .cu-p3>i{background:#2e8b57}
 .cuB b{font-size:18px}.cuB p{margin:3px 0 6px;font-size:16px;line-height:1.5}
 .cu-tk .cu-v{border:2px dashed light-dark(#e2b96b,#8a6a33);background:light-dark(#fffaf0,#262019)}
-</style></head>
+</style><style id="mk-css">.cmo.mk{border-color:light-dark(#e9b949,#8a6a33);box-shadow:none}.cmo.mk.on{box-shadow:inset 0 0 0 1.5px #7a4b9e}.cmk{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:light-dark(#fff3d6,#3a3020);color:light-dark(#8a6200,#f0cf6e)}.gCday{margin:0 0 10px}.cft.mkf:disabled{display:none}</style></head>
 <body>
 <script>(()=>{let G;const K='gx-open';const unlock=()=>{document.documentElement.classList.remove('gs-lock');if(G&&G.parentNode)G.parentNode.removeChild(G)};
 try{
@@ -1706,7 +1706,7 @@ try{
 <div class="prgwrap"><aside class="dps" id="dove-prenotare"></aside><div class="prgs" id="prg"></div></div>
 <div class="cmpz" id="componi">
 <h3>Componete il vostro viaggio</h3>
-<p class="cmpi">Sono le stesse giornate delle quattro proposte qui sopra, già verificate, più sei giornate in più, così ci sono tutti e quattro i giri in moto e tutti e sette i sentieri: prendete quelle che vi piacciono. Toccate «Vedi la giornata» per leggerla per intero, con orari, ristoranti e prenotazioni, poi «Scegli»; per cambiare idea toccate la ✕ su «✓ Scelta». Le giornate già usate si spengono da sole, e il riepilogo vi avvisa se qualcosa non torna. Sopra ogni giorno trovate i filtri: se un giorno andate in moto, il giorno dopo potete spegnere 🏍️ e vedere solo il resto. E le cose che segnate con «☆ Segna per il viaggio» girando per il sito le ritrovate qui, con le giornate che le contengono illuminate di giallo. Tutto resta salvato su questo telefono.</p>
+<p class="cmpi">Per ogni giorno scegliete una giornata: «Vedi la giornata» la apre per intero, «Scegli» la mette nel viaggio, la ✕ la toglie. Sono le giornate delle quattro proposte, già verificate, più sei in più. Il copilota vi dice se il viaggio torna; quello che segnate con ☆ in giro per il sito lo ritrovate qui con un piccolo ★. Resta tutto salvato, anche se chiudete.</p>
 <p class="cleg">🏍️ in moto · 🛶 rafting · 🥾 a piedi · 🏛️ borghi e visite con calma</p>
 <div class="cmpl">
 <aside class="cmpsum" id="cmpsum">
@@ -2045,7 +2045,7 @@ document.getElementById('prg').innerHTML=PRG.map((p,i)=>`<article class="card pg
 <ol class="pgd">${p.days.map((d,j)=>`<li><button class="pgdb" onclick="openP(${i},${j+1})"><span>Giorno ${j+1}</span><b>${(DIC[p.id]||[])[j]||""} ${d[0]}</b><small>${d[1]}</small><i aria-hidden="true">›</i></button></li>`).join('')}</ol>
 <div class="pge"><b>Dove mangerete</b>${p.bk.map(k=>{const r=R[k];return `<a href="${r.ta||'https://www.google.com/maps/place/?q=place_id:'+r.pid}">${r.n.replace(/^Ristorante /,'')}${r.g?` <span>★ ${r.g.split(' ')[0]}</span>`:r.t?` <span>★ ${r.t.split(' ')[0]} TA</span>`:''}</a>`}).join('')}<small>Voti Google (TA = TripAdvisor, dove Google manca).</small></div>
 <div class="pgact"><button class="pgy" type="button" data-pu="${i}" data-m="go" style="--c:${p.col}">✓ Facciamo questo viaggio</button><small>Mettiamo questi 4 giorni nel vostro viaggio, così com'è: è pronto, con il promemoria giorno per giorno.</small>
-<button class="pgc" type="button" data-pu="${i}" data-m="edit" style="--c:${p.col}">✏ Partiamo da questo e lo cambiamo</button><small>Vi carichiamo questi 4 giorni e segniamo ⭐ tutte le loro attività. Poi cambiate quello che volete: il copilota vi aiuta.</small>
+<button class="pgc" type="button" data-pu="${i}" data-m="edit" style="--c:${p.col}">✏ Partiamo da questo e lo cambiamo</button><small>Vi carichiamo questi 4 giorni come punto di partenza. Poi cambiate le giornate che volete: il copilota vi aiuta.</small>
 <button class="pgr" type="button" onclick="openP(${i},1)">📖 Prima leggetelo, ora per ora</button><div class="pgok" role="status" aria-live="polite"></div></div>
 </div></article>`).join('');
 
@@ -2234,12 +2234,12 @@ const detail=k=>{const {p,d}=src(k);return `<ul class="cmdt">${p.dev[d].map(e=>`
 function drawMk(){const b=document.getElementById('cmpmk');if(!b)return;
  if(!MARK.length){b.innerHTML=`<p class="mkh">⭐ Le cose che avete segnato</p><p class="mke">Mentre girate il sito, su sentieri, giri in moto, ristoranti e luoghi trovate il pulsante <b>☆ Segna per il viaggio</b>. Quello che segnate lo ritrovate qui, e le giornate che lo contengono si illuminano.</p>`;return}
  b.innerHTML=`<p class="mkh">⭐ Le cose che avete segnato <small>(${MARK.length})</small></p><ul class="mkl">${MARK.map(a=>{const ks=OPT.filter(o=>oacts(o.k).includes(a));const inSel=SEL.map((k,i)=>k&&oacts(k).includes(a)?i+1:0).filter(Boolean);
-  return `<li><span class="mki">${AIC(a)}</span><span class="mkn"><b>${ANAME(a)}</b><small>${inSel.length?`✓ È nel vostro giorno ${inSel.join(' e ')}`:ks.length?`In ${ks.length===1?'una giornata':ks.length+' giornate'}: ${[...new Set(ks.map(o=>o.slot))].map(x=>({a:'giorno 1',m:'giorno 2 o 3',p:'giorno 4'})[x]).join(', ')}, evidenziate qui sotto`:'Non c\'è in nessuna giornata già pronta'}</small></span><button type="button" class="mkx" data-a="${a}" aria-label="Togli">✕</button></li>`}).join('')}</ul>`}
+  return `<li><span class="mki">${AIC(a)}</span><span class="mkn"><b>${ANAME(a)}</b><small>${inSel.length?`✓ È nel vostro giorno ${inSel.join(' e ')}`:ks.length?`In ${ks.length===1?'una giornata':ks.length+' giornate'}: ${[...new Set(ks.map(o=>o.slot))].map(x=>({a:'giorno 1',m:'giorno 2 o 3',p:'giorno 4'})[x]).join(', ')}, con la ★ qui sotto`:'Non c\'è in nessuna giornata già pronta'}</small></span><button type="button" class="mkx" data-a="${a}" aria-label="Togli">✕</button></li>`}).join('')}</ul>`}
 function draw(){const g=document.getElementById('cmpg');
  g.innerHTML='<div class="cmpmk" id="cmpmk"></div>'+SL.map(([sl,t],i)=>{const all=OPT.filter(o=>o.slot===sl);const pres=TY.filter(y=>all.some(o=>tys(o).includes(y[0])));
   const vis=all.filter(o=>SEL[i]===o.k||(tys(o).some(x=>!FIL[i].includes(x))&&(!ONLYMK[i]||oacts(o.k).some(a=>MARK.includes(a)))));const hid=all.length-vis.length;
   return `<fieldset class="cms" id="cms-${i}"><legend>${t}${DATE?' · '+lbl(i):''}</legend><div class="cfl"><span>Mostra:</span>${pres.map(y=>`<button type="button" class="cft${FIL[i].includes(y[0])?'':' on'}" data-s="${i}" data-t="${y[0]}" aria-pressed="${!FIL[i].includes(y[0])}">${y[1]} ${y[2]}</button>`).join('')}${(()=>{const nm=all.filter(o=>oacts(o.k).some(a=>MARK.includes(a))).length;return `<button type="button" class="cft mkf${ONLYMK[i]?' on':''}" data-s="${i}" data-m="1" aria-pressed="${!!ONLYMK[i]}"${nm||ONLYMK[i]?'':` disabled title="${MARK.length?'Nessuna giornata di questo giorno contiene le cose che avete segnato':'Toccate «☆ Segna per il viaggio» su quello che vi piace: qui comparirà il conto'}"`}>⭐ Solo le segnate <b class="mkn">${nm}</b></button>`})()}</div>${hid?`<p class="cfh">${hid===1?'Una giornata nascosta':hid+' giornate nascoste'} dai filtri · <button type="button" class="cfa" data-s="${i}">mostrale tutte</button></p>`:''}<div class="cmos">${vis.map(o=>{const {p,i:pi,d}=src(o.k);const on=SEL[i]===o.k,w=on?'':why(i,o.k),op=OPEN===i+'|'+o.k;const mk=oacts(o.k).filter(a=>MARK.includes(a));
-  return `<div class="cmo${on?' on':''}${w?' off':''}${mk.length?' mk':''}"><div class="cmoh"><img class="cmi" src="${dimg(o.k)}" alt="" loading="lazy"><span class="cic" aria-hidden="true">${o.ic}</span><b>${o.l}</b>${o.raft?'<span class="rf">🛶 rafting</span>':''}</div>${mk.length?`<span class="cmk">⭐ Avete segnato: ${mk.map(ANAME).join(', ')}</span>`:''}<small>${p.days[d][1]}</small><em>${pi<0?'Giornata in più, non è in nessuna proposta':'dalla Proposta '+(pi+1)+' · '+p.tag+((n=>n.length?' · uguale nell'+(n.length>1?'e Proposte '+n.join(' e '):'a Proposta '+n[0]):'')(Object.entries(ALIAS).filter(([a,b])=>b===o.k).map(([a])=>PRG.findIndex(x=>x.id===a.split(':')[0])+1)))}</em>
+  return `<div class="cmo${on?' on':''}${w?' off':''}${mk.length?' mk':''}"><div class="cmoh"><img class="cmi" src="${dimg(o.k)}" alt="" loading="lazy"><span class="cic" aria-hidden="true">${o.ic}</span><b>${o.l}</b>${o.raft?'<span class="rf">🛶 rafting</span>':''}</div>${mk.length?`<span class="cmk" title="Avete segnato: ${mk.map(ANAME).join(', ').replace(/"/g,'')}">★ ${mk.length} ${mk.length===1?'cosa segnata':'cose segnate'}</span>`:''}<small>${p.days[d][1]}</small><em>${pi<0?'Giornata in più, non è in nessuna proposta':'dalla Proposta '+(pi+1)+' · '+p.tag+((n=>n.length?' · uguale nell'+(n.length>1?'e Proposte '+n.join(' e '):'a Proposta '+n[0]):'')(Object.entries(ALIAS).filter(([a,b])=>b===o.k).map(([a])=>PRG.findIndex(x=>x.id===a.split(':')[0])+1)))}</em>
   <div class="cmoa"><button type="button" class="cdet" data-s="${i}" data-k="${o.k}">Vedi la giornata ›</button>${on?`<button type="button" class="cok" data-s="${i}" title="Togli questa scelta">✓ Scelta ✕</button>`:w?`<span class="cwhy">${w}</span>`:`<button type="button" class="csel" data-s="${i}" data-k="${o.k}">Scegli</button>`}</div></div>`}).join('')}</div></fieldset>`}).join('');drawMk();
  g.querySelectorAll('.cft').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(b.dataset.m)ONLYMK[i]=ONLYMK[i]?0:1;else{const t=b.dataset.t;FIL[i]=FIL[i].includes(t)?FIL[i].filter(x=>x!==t):[...FIL[i],t]}save();draw()});
  g.querySelectorAll('.cfa').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;FIL[i]=[];ONLYMK[i]=0;save();draw()});
@@ -2384,7 +2384,7 @@ document.querySelectorAll('#cibo2 .card.tv2').forEach((c,i)=>{const box=document
 const sync=a=>document.querySelectorAll('.mkb').forEach(b=>{if(b.dataset.a!==a)return;const on=MARK.includes(a);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=lab(on)});
 const closeAll=()=>{['peek','pldlg','cmpdlg'].forEach(id=>{const d=document.getElementById(id);if(d&&d.open)d.close()});closeP()};
 const tt=document.createElement('div');tt.className='mktoast';tt.setAttribute('role','status');let th;
-const toast=a=>{(document.querySelector('dialog[open]')||document.body).appendChild(tt);tt.innerHTML=`<span>⭐ <b>${ANAME(a)}</b>: segnato. Lo ritrovate evidenziato in «Componete il vostro viaggio».</span><button type="button" class="goc">Vai ›</button>`;tt.classList.add('on');clearTimeout(th);th=setTimeout(()=>tt.classList.remove('on'),4500)};
+const toast=a=>{(document.querySelector('dialog[open]')||document.body).appendChild(tt);tt.innerHTML=`<span>⭐ <b>${ANAME(a)}</b>: segnato. Lo ritrovate con una ★ in «Componete il vostro viaggio».</span><button type="button" class="goc">Vai ›</button>`;tt.classList.add('on');clearTimeout(th);th=setTimeout(()=>tt.classList.remove('on'),4500)};
 document.addEventListener('click',e=>{
  const m=e.target.closest('.mkb');if(m){const a=m.dataset.a,on=!MARK.includes(a),t0=m.getBoundingClientRect().top;MARK=on?[...MARK,a]:MARK.filter(x=>x!==a);saveMark();sync(a);CMP.draw();if(!m.closest('dialog')){const d=m.getBoundingClientRect().top-t0;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}if(on)toast(a);else tt.classList.remove('on');return}
  const x=e.target.closest('.mkx');if(x){const a=x.dataset.a,t0=document.getElementById('cmpmk').getBoundingClientRect().top;MARK=MARK.filter(y=>y!==a);saveMark();sync(a);CMP.draw();const d=document.getElementById('cmpmk').getBoundingClientRect().top-t0;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'});return}
@@ -2643,11 +2643,11 @@ const showRecap=()=>{const sel=CMP.sel();if(!sel.every(Boolean))return;const d=(
 window.__showRecap=showRecap;
 const pDone=(i,mode,n)=>{const box=document.querySelector(`#prg-${PRG[i].id} .pgok`);document.querySelectorAll('.pgok').forEach(b=>{if(b!==box)b.innerHTML=''});if(!box)return;
  box.innerHTML=mode==='go'?`<p><b>✓ Fatto: la proposta ${i+1} è il vostro viaggio.</b> I 4 giorni sono nel compositore e nel copilota. Il promemoria giorno per giorno è pronto.</p><div class="pgok-b"><button type="button" data-pr="1">📋 Il promemoria</button><button type="button" data-pg="1">🧩 Vai al vostro viaggio</button><button type="button" data-prs="1">↺ Ripartite da zero</button></div><p class="pgok-n">Volete un'altra proposta? Toccate i suoi bottoni: vi chiediamo prima di sostituire.</p>`
- :`<p><b>✓ Fatto: 4 giorni caricati${n?` e ${n===1?'una cosa segnata':n+' cose segnate'} ⭐`:''}.</b> Adesso cambiate quello che volete in «Componete il vostro viaggio»: le cose segnate sono evidenziate, il copilota vi dice dove stanno.</p><div class="pgok-b"><button type="button" data-pg="1">🧩 Vai a cambiarlo</button><button type="button" data-prs="1">↺ Ripartite da zero</button></div><p class="pgok-n">Volete un'altra proposta? Toccate i suoi bottoni: vi chiediamo prima di sostituire.</p>`};
+ :`<p><b>✓ Fatto: 4 giorni caricati.</b> Adesso cambiate le giornate che volete in «Componete il vostro viaggio»: il copilota vi dice se il viaggio torna.</p><div class="pgok-b"><button type="button" data-pg="1">🧩 Vai a cambiarlo</button><button type="button" data-prs="1">↺ Ripartite da zero</button></div><p class="pgok-n">Volete un'altra proposta? Toccate i suoi bottoni: vi chiediamo prima di sostituire.</p>`};
 const pUse=(i,mode)=>{const p=PRG[i];if(!p)return;const AL=CMP.ALIAS||{},ks=p.days.map((_,j)=>{const k=p.id+':'+j;return AL[k]||k});const cur=CMP.sel();const same=cur.join('|')===ks.join('|');
- const go=()=>{const add=mode==='edit'?ks.flatMap(k=>CMP.oacts(k)).filter(a=>!MARK.includes(a)):[];const mk=[...MARK,...new Set(add)];
-  apply({s:ks,d:(document.getElementById('cmpdate')||{}).value||'',mk});pDone(i,mode,new Set(add).size)};
- if(cur.some(Boolean)&&!same){PDLG.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-x="no" aria-label="Chiudi">✕</button><h3>Avete già un viaggio</h3><p>Al suo posto mettiamo la proposta ${i+1}, «${esc(p.tag)}»? Le cose che avete segnato restano segnate.</p><div class="rsa"><button type="button" class="rsk" data-x="ok">Sì, mettete la proposta ${i+1}</button><button type="button" class="rsx" data-x="no">No, tengo il mio viaggio</button></div></div>`;
+ const go=()=>{apply({s:ks,d:(document.getElementById('cmpdate')||{}).value||'',mk:[...MARK]});pDone(i,mode,0)};
+ if(cur.some(Boolean)&&!same){if(typeof hDlg==='function'){hDlg('open',()=>go(),{t:`Mettete la proposta ${i+1}?`,v:'metti la proposta',p:`Al posto del viaggio che avete adesso mettiamo la proposta ${i+1}, «${p.tag}». Le cose segnate restano segnate.`});return}
+  PDLG.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-x="no" aria-label="Chiudi">✕</button><h3>Avete già un viaggio</h3><p>Al suo posto mettiamo la proposta ${i+1}, «${esc(p.tag)}»? Le cose che avete segnato restano segnate.</p><div class="rsa"><button type="button" class="rsk" data-x="ok">Sì, mettete la proposta ${i+1}</button><button type="button" class="rsx" data-x="no">No, tengo il mio viaggio</button></div></div>`;
   PDLG.showModal();PDLG.querySelector('[data-x="ok"]').onclick=()=>{pClose();go()}}else go()};
 window.__pUse=pUse;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pu]');if(b){pUse(+b.dataset.pu,b.dataset.m);return}
@@ -2707,12 +2707,12 @@ const hHTML=()=>{const a=hGet(),cur=hKey(hCur());const st=hSaved();
   return `<li class="hs-i${on?' on':''}"><div class="hs-t"><b>${esc(x.n)}</b><small>${x.f?'Completo':'Da finire'}${x.d?' · arrivo '+esc(x.d.split('-').reverse().join('/')):''} · salvato il ${hDate(x.t)}</small></div><ol class="hs-d">${ds}</ol><div class="hs-a">${on?'<span class="hs-cur">● È quello aperto</span>':`<button type="button" data-hs="open" data-id="${esc(x.id)}">Riaprite questo</button>`}<button type="button" class="hs-x" data-hs="del" data-id="${esc(x.id)}" aria-label="Eliminate ${esc(x.n)}">🗑️ Elimina</button></div></li>`}).join('')}</ul></details>`;
  return h+'</div>'};
 /* finestra: salvare prima? */
-const hDlg=(mode,after)=>{let d=document.getElementById('hsdlg');if(!d){d=document.createElement('dialog');d.id='hsdlg';d.className='pldlg rstdlg';document.body.appendChild(d)}
+const hDlg=(mode,after,O)=>{O=O||{};let d=document.getElementById('hsdlg');if(!d){d=document.createElement('dialog');d.id='hsdlg';d.className='pldlg rstdlg';document.body.appendChild(d)}
  const n=MARK.length,need=!hSaved(),nw=mode==='new';
- d.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-hq="no" aria-label="Chiudi">✕</button><h3>${nw?'✨ Nuovo viaggio':'🗂️ Riaprite un viaggio salvato'}</h3>`+
+ d.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-hq="no" aria-label="Chiudi">✕</button><h3>${esc(O.t||(nw?'✨ Nuovo viaggio':'🗂️ Riaprite un viaggio salvato'))}</h3>${O.p?`<p>${esc(O.p)}</p>`:''}`+
   (need?`<p>Volete salvare il viaggio che avete adesso? Lo ritrovate in «I vostri viaggi» e lo riaprite quando volete.</p><p class="hs-now"><b>${esc(hName(hCur()))}</b></p>`:`<p>${hCur().s.some(Boolean)?'Il viaggio che avete adesso è già tra «I vostri viaggi».':'Si parte da un viaggio vuoto.'}</p>`)+
   (nw&&n?`<label class="hs-mk"><input type="checkbox" data-hq="mk"> Togliete anche le cose segnate ⭐ (${n})</label>`:'')+
-  `<div class="rsa">${need?`<button type="button" class="rsk" data-hq="save">💾 Salva e ${nw?'ricomincia':'apri'}</button><button type="button" class="rsc" data-hq="drop">Scarta e ${nw?'ricomincia':'apri'}</button>`:`<button type="button" class="rsk" data-hq="go">${nw?'✨ Ricomincia':'Aprite'}</button>`}<button type="button" class="rsx" data-hq="no">Annulla</button></div></div>`;
+  `<div class="rsa">${need?`<button type="button" class="rsk" data-hq="save">💾 Salva e ${O.v||(nw?'ricomincia':'apri')}</button><button type="button" class="rsc" data-hq="drop">Scarta e ${O.v||(nw?'ricomincia':'apri')}</button>`:`<button type="button" class="rsk" data-hq="go">${nw?'✨ Ricomincia':O.v?'Sì, '+O.v:'Aprite'}</button>`}<button type="button" class="rsx" data-hq="no">Annulla</button></div></div>`;
  d.onclick=e=>{const b=e.target.closest('[data-hq]');if(!b){if(e.target===d)d.close();return}const q=b.dataset.hq;if(q==='mk')return;if(q==='no'){d.close();return}
   const clr=!!(d.querySelector('[data-hq="mk"]')||{}).checked;if(q==='save')hSave();d.close();after(clr)};
  d.showModal()};
@@ -3178,6 +3178,9 @@ body.cpd-open>.mktoast{display:none!important}
  #cpd:not(.cpd-min){max-height:min(42vh,340px)}
 }
 #cpd .cpB:not(:has(*)){display:none}
+#cmpg .cms:not(.show-off) .cmo.off{display:none}
+.gOffT{all:unset;cursor:pointer;display:block;margin:10px 0 0;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:700;color:light-dark(#5a2f80,#d7b6f2);border:1.5px dashed light-dark(#b9a0cf,#6a5a7a)}
+.gOffT:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
 </style><script>(()=>{const CPV=(()=>{document.body.classList.add('cpv-B');return 'B'})();
 const PCW=()=>matchMedia('(min-width:1101px)').matches;
 const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}if(st==='off')st='min'; /* non si chiude più: al massimo si riduce a icona */
@@ -3214,6 +3217,7 @@ const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}ca
  const vis=()=>{home();const ok=can();if(d.hidden===ok)d.hidden=!ok;document.body.classList.toggle('cpd-open',ok);if(!ok)return;place();
   const cm=document.getElementById('componi');if(cm){const r=cm.getBoundingClientRect();const now=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;if(now&&!inC&&st==='min'){inC=now;set('on');return}if(now!==inC){inC=now;eff=''}}
   const e=st==='min'||!(usr||roomy())?'min':'on';document.body.classList.toggle('cpd-full',e==='on');if(e!==eff){eff=e;draw(false)}};
+ document.addEventListener('click',e=>{const b=e.target.closest('.gOffT');if(!b)return;const fs=b.closest('.cms');if(!fs)return;const y=b.getBoundingClientRect().top;fs.classList.toggle('show-off');const n=fs.querySelectorAll('.cmo.off').length;b.textContent=fs.classList.contains('show-off')?'Nascondete le giornate già usate':`Mostrate anche ${n===1?'la giornata già usata':'le '+n+' giornate già usate'} in altri giorni`;if(!fs.classList.contains('show-off')){const d2=b.getBoundingClientRect().top-y;if(Math.abs(d2)>2)scrollBy(0,d2)}});
  document.addEventListener('wm-storia',()=>{if(!d.classList.contains('cpd-min'))draw(false)});
  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);setInterval(()=>{if(!document.hidden)vis()},800); /* per esempio, appena scartato il regalo */
  const toCp=()=>{let cp=document.getElementById('cp');if(cp&&!cp.getClientRects().length)cp=document.getElementById('componi');if(cp)scrollTo({top:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16),behavior:reduce?'auto':'smooth'})};
@@ -3298,7 +3302,7 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
  const au=bar.querySelector('.cpAuto:not(.cpGo)');au&&au.addEventListener('click',()=>{for(let i=0;i<4;i++){if(C.sel()[i])continue;const k=best(i);if(k)pick(i,k)}const t=document.getElementById('cp');t&&t.scrollIntoView({block:'nearest'})});
  /* sulle schede: cosa succede se la scegliete */
  const now=new Set(c.G.map(key));
- document.querySelectorAll('#cmpg .cms').forEach((fs,i)=>fs.querySelectorAll('.cmo').forEach(card=>{const b=card.querySelector('.csel'),ok=card.querySelector('.cok');let h='';
+ document.querySelectorAll('#cmpg .cms').forEach((fs,i)=>fs.querySelectorAll('.cmo').forEach(card=>{card.querySelectorAll('.gC').forEach(x=>x.remove());const b=card.querySelector('.csel'),ok=card.querySelector('.cok');let h='';
   if(b){const r=C.tryK(i,b.dataset.k),nx=new Set(r.G.map(key));
    const add=r.G.filter(g=>!now.has(key(g))&&!isMiss(g)),gone=c.G.filter(g=>!nx.has(key(g))&&g[0]!=='info'&&!isMiss(g));
    const bd=add.filter(g=>g[0]!=='info'),nf=add.filter(g=>g[0]==='info');
@@ -3306,8 +3310,14 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
    else if(gone.length)h=`<div class="gC ok"><b>✓ Questa sistema:</b> ${esc(gone[0][1])}</div>`;
    else if(nf.length)h=`<div class="gC info"><b>💡 Da sapere:</b> ${esc(nf[0][1])}</div>`;
   }
-  else if(ok)h=G.filter(g=>g[2].includes(i+1)).map(g=>`<div class="gC ${g[0]}"><b>${IC[g[0]]}</b> ${esc(g[1])}</div>`).join('');
+  else if(ok){const PR={err:0,warn:1,info:2};const g=G.filter(g=>g[2].includes(i+1)).sort((x,y)=>(PR[x[0]]??3)-(PR[y[0]]??3))[0];if(g)h=`<div class="gC ${g[0]}"><b>${IC[g[0]]}</b> ${esc(g[1])}</div>`}
   if(h)card.querySelector('.cmoa').insertAdjacentHTML('beforebegin',h)}));
+ /* le giornate già usate in altri giorni: nascoste, con un bottone per vederle */
+ document.querySelectorAll('#cmpg .cms').forEach(fs=>{fs.querySelectorAll('.gOffT').forEach(x=>x.remove());const n=fs.querySelectorAll('.cmo.off').length;if(!n)return;const os=fs.querySelector('.cmos');if(!os)return;
+  os.insertAdjacentHTML('afterend',`<button type="button" class="gOffT">${fs.classList.contains('show-off')?'Nascondete le giornate già usate':`Mostrate anche ${n===1?'la giornata già usata':'le '+n+' giornate già usate'} in altri giorni`}</button>`)});
+ /* lo stesso avviso su tante schede dello stesso giorno: una volta sola, in cima al giorno */
+ document.querySelectorAll('#cmpg .cms').forEach(fs=>{fs.querySelectorAll('.gCday').forEach(x=>x.remove());const by=new Map();fs.querySelectorAll('.cmo:not(.on) .gC').forEach(x=>{const t=x.textContent.replace(/^\S+ Se la scegliete:\s*/,'').replace(/^💡 Da sapere:\s*/,'').replace(/^✓ Questa sistema:\s*/,'').trim();if(!by.has(t))by.set(t,[]);by.get(t).push(x)});
+  const tot=fs.querySelectorAll('.cmo:not(.on):not(.off)').length;by.forEach((xs,t)=>{if(xs.length<3||xs.length<tot*.6)return;const c=(xs[0].className.match(/\b(err|warn|info|ok)\b/)||['','info'])[1];xs.forEach(x=>x.remove());const os=fs.querySelector('.cmos');os&&os.insertAdjacentHTML('beforebegin',`<div class="gC gCday ${c}"><b>${c==='ok'?'✓':(IC[c]||'💡')} ${{info:'Da sapere, vale per quasi tutte le giornate qui sotto:',ok:'Quasi tutte le giornate qui sotto risolvono questo avviso:'}[c]||'Vale per quasi tutte le giornate qui sotto, se le scegliete:'}</b> ${esc(t)}</div>`)})});
  DOCK.sync(miniHTML,!!REACT&&Date.now()-RTIME<1500)};
 window.__CP={best,score,key,isMiss,mkIn,DOCK};
 window.__CMP&&window.__CMP.draw();
