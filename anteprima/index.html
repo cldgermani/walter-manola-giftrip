@@ -1540,7 +1540,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 .cuB .cu-p1,.cuB .cu-p2,.cuB .cu-p3{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.cuB .cu-p3>i{background:#2e8b57}
 .cuB b{font-size:18px}.cuB p{margin:3px 0 6px;font-size:16px;line-height:1.5}
 .cu-tk .cu-v{border:2px dashed light-dark(#e2b96b,#8a6a33);background:light-dark(#fffaf0,#262019)}
-</style><style id="mk-css">.cmo.mk{border-color:light-dark(#e9b949,#8a6a33);box-shadow:none}.cmo.mk.on{box-shadow:inset 0 0 0 1.5px #7a4b9e}.cmk{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:light-dark(#fff3d6,#3a3020);color:light-dark(#8a6200,#f0cf6e)}.gCday{margin:0 0 10px}.cft.mkf:disabled{display:none}</style></head>
+</style><style id="mk-css">.cmo.mk{border-color:light-dark(#e9b949,#8a6a33);box-shadow:none}.cmo.mk.on{box-shadow:inset 0 0 0 1.5px #7a4b9e}.cmk{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:light-dark(#fff3d6,#3a3020);color:light-dark(#8a6200,#f0cf6e)}.gCday{margin:0 0 10px}.cft.mkf:disabled{display:none}</style><script>window.FOTO_R={
+branca:['food_branca.jpg',1,'I salumi coi cartellini di Brancaleone da Norcia','Zyance, CC BY-SA 2.5'],
+sienti:['food_sienti.jpg',0,'Pasta alla norcina, col tartufo','Andreone93, CC0'],
+taverna:['food_taverna.jpg',0,'Tortellini','Lasagnolo9, CC BY-SA 4.0'],
+casette:['food_casette.jpg',0,'Tagliatelle ai funghi','Ezio D\'Onghia, CC BY-SA 3.0'],
+tipico:['food_tipico.jpg',0,'Tagliata al rosmarino','Pug Girl, CC BY 2.0'],
+filanda:['food_filanda.jpg',0,'Pappardelle al cinghiale','I-Food, CC BY-SA 4.0'],
+laghetto:['food_laghetto.jpg',0,'Pinsa con le verdure','Elmschrat, CC0'],
+tavernetta:['food_tavernetta.jpg',0,'Tagliatelle ai porcini','Gius.arena, CC BY-SA 4.0']};
+window.FOTO_RC=k=>{const f=FOTO_R[k];return f?`${f[2]}${f[1]?'':' (esempio, non del locale)'} · foto ${f[3]}`:''};</script>
+<style id="foto-rist">.fdx{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}.fdx p{margin:0;font-size:14.5px;line-height:1.45}.fdx b{color:var(--orng);margin-right:4px}.fdx .fdn{color:var(--mut);font-size:13.5px}.fdx .fdn b{color:var(--mut)}</style></head>
 <body>
 <script>(()=>{let G;const K='gx-open';const unlock=()=>{document.documentElement.classList.remove('gs-lock');if(G&&G.parentNode)G.parentNode.removeChild(G)};
 try{
@@ -1887,7 +1897,7 @@ granaro:{n:"Granaro del Monte",pid:"ChIJ7aUaD-ZrLhMRV-So3xJNZLc",tel:"+390743816
 sienti:{n:"Osteria Sienti'n può",pid:"ChIJA0rO7uVrLhMRbG3oAsmHb-Y",tel:"+390743816335",a:"#fd-sientinpuo",x:"Norcia, sul corso. Chiusa il mercoledì."},
 ida:{n:"Da Mamma Ida",pid:"ChIJ076p8hwTLhMRyH7i6XYyaw4",tel:"+393891609589",a:"#fd-mammaida",x:"Castelluccio. Solo a pranzo, chiuso il mercoledì."},
 taverna:{n:"Taverna Castelluccio",pid:"ChIJX2-OwBwTLhMRQTPBS3X4gj8",tel:"+390743821158",a:"#fd-taverna",x:"Castelluccio. Fuori stagione apre solo nel weekend: chiamate prima."},
-branca:{n:"Brancaleone da Norcia",pid:"ChIJA8GMvuhrLhMRuAGQUllNLN4",tel:"+390743817534",a:"#fd-granaro",x:"Norcineria sul corso, aperta tutti i giorni 8–19.30."},
+branca:{n:"Brancaleone da Norcia",pid:"ChIJA8GMvuhrLhMRuAGQUllNLN4",tel:"+390743817534",x:"Norcineria sul corso, aperta tutti i giorni 8–19.30."},
 casette:{n:"Agriturismo Le Casette",pid:"ChIJT0oqEnnfLRMReQi55dlYMa8",tel:"+39073752360",x:"A Campobonomo, a circa 3 km dalla diga del Lago di Fiastra. Chi ci è stato parla di cibo dell'azienda agricola e servizio velocissimo. Se il numero non risponde, provate lo 0737 52571, quello che danno altri elenchi."},
 tipico:{n:"Ristorante Tipico",pid:"ChIJsUI0ZOpCLhMR8vjHjpM9PlM",tel:"+393387007729",x:"Cascia, in centro. Chiuso il mercoledì."},
 filanda:{n:"Ristorante La Filanda",pid:"ChIJxQEZtdZzLhMRPDkfOsHUV8s",tel:"+39073795235",x:"Appena fuori Visso. Da provare: pappardelle al cinghiale e trota alla griglia. Chiuso il lunedì."},
@@ -2001,7 +2011,7 @@ dev:[
 bk:["guaita","granaro","ida","castoro","filanda"]}];
 
 const chip=(h,t,c)=>`<a class="ch${c?' '+c:''}" href="${h}">${t}</a>`;
-const RIMG=k=>{const r=R[k];if(!r)return'';const fd=r.a&&document.querySelector(r.a+' img');
+const RIMG=k=>{const r=R[k];if(!r)return'';if(window.FOTO_R&&FOTO_R[k])return `<figure class="rrim" data-rk="${k}"><img src="${FOTO_R[k][0]}" alt="" loading="lazy"><figcaption>${FOTO_RC(k)}</figcaption></figure>`;const fd=r.a&&document.querySelector(r.a+' img');
  if(fd){const fc=fd.closest('figure,.card').querySelector('figcaption');return `<figure class="rrim" data-rk="${k}"><img src="${fd.getAttribute('src')}" alt="" loading="lazy"><figcaption>${fc?fc.textContent:''}</figcaption></figure>`}
  const PLX={sienti:'norcia',branca:'norcia',granaro:'norcia',taverna:'castelluccio',ida:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra',guaita:'eutizio',castoro:'eutizio'};
  if(k==='tavernetta')return `<figure class="rrim" data-rk="${k}"><img src="mappa_giro4.jpg" alt="" loading="lazy"><figcaption><b>Montemonaco</b>, sul giro in moto n. 4</figcaption></figure>`;
@@ -2053,7 +2063,7 @@ document.getElementById('prg').innerHTML=PRG.map((p,i)=>`<article class="card pg
 const ks=Object.keys(use).sort((a,b)=>use[b].size-use[a].size);
 const tag=i=>`<span class="zbt" style="--c:${PRG[i].col}" title="Proposta ${i+1} · ${PRG[i].tag}">${i+1}</span>`;
 const ZIM={castoro:'food_tartufo.jpg',guaita:'food_strangozzi.jpg',granaro:'food_prosciutto.jpg',ida:'food_lenticchie.jpg'},ZPL={sienti:'norcia',branca:'norcia',taverna:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra'};
-const zim=k=>ZIM[k]||((PL.find(x=>x.id===ZPL[k])||{}).img)||'';
+const zim=k=>ZIM[k]||(window.FOTO_R&&FOTO_R[k]&&FOTO_R[k][0])||((PL.find(x=>x.id===ZPL[k])||{}).img)||'';
 const ent=k=>{const r=R[k];return `<div class="zbe"><div class="zbh"><span class="zbn">${zim(k)?`<img class="zbim" src="${zim(k)}" alt="" loading="lazy">`:''}<b>${r.n}</b></span><span>${[...use[k]].sort().map(tag).join('')}</span></div>${r.cu?`<span class="rcu">${r.cu}</span>`:''}<span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span><small>${r.x}</small><div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${r.ta?chip(r.ta,'TripAdvisor','ta'):''}${r.web?chip(r.web,'Prenota online','o2'):''}${r.site?chip(r.site,'Sito web',''):''}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Mappa e recensioni','')}</div></div>`};
 document.getElementById('dove-prenotare').innerHTML=`<h3>📋 Dove prenotare</h3><p class="zbi">Tutti i contatti delle quattro proposte in un posto solo.</p><div class="zbleg"><b>I pallini = in quale proposta compare</b>${PRG.map((p,i)=>`<span>${tag(i)} ${p.tag}</span>`).join('')}</div>
 <div class="bkgrp"><h4>1 · Prima le date</h4><div class="zbe"><div class="zbh"><span class="zbn"><img class="zbim" src="borgo.jpg" alt="" loading="lazy"><b>FonteAntica</b></span></div><small>Tre notti. Chiedete di Paolo e dite che avete il voucher.</small><div class="chs">${chip('tel:+393275679456','☎ 327 567 9456','o')}${chip('https://wa.me/393275679456','WhatsApp','')}${chip('tel:+390743828523','☎ 0743 828523','')}</div></div>
@@ -2062,19 +2072,19 @@ document.getElementById('dove-prenotare').innerHTML=`<h3>📋 Dove prenotare</h3
 
 window.__TVIMG={castoro:'food_tartufo.jpg',guaita:'food_strangozzi.jpg',granaro:'food_prosciutto.jpg',ida:'food_lenticchie.jpg'};
 const TV=[
-{ty:"🍄 Il tartufo",k:"castoro",a:"fd-castoro",img:"food_tartufo.jpg",cr:"foto Sl-Ziga, pubblico dominio",dist:"Preci, 7 km da FonteAntica",
+{ty:"🍄 Il tartufo",k:"castoro",a:"fd-castoro",img:"food_tartufo.jpg",cr:"Esempio, non del locale · foto Sl-Ziga, pubblico dominio",dist:"Preci, 7 km da FonteAntica",
 rv:[["TripAdvisor, settembre 2026","Un viaggiatore scrive che la tagliata con porcini e tartufo nero è il piatto più buono mangiato in quarant'anni di viaggi in Italia."],["TripAdvisor","In tanti tornano per la frittata al tartufo, che qui è la specialità della casa."]],
 ord:"frittata al tartufo, tagliata con porcini e tartufo, semifreddo al tartufo con noci",
 alt:["granaro","per le tagliatelle con il tartufo grattato al tavolo"]},
-{ty:"🍝 La cucina di casa",k:"guaita",a:"fd-guaita",img:"food_strangozzi.jpg",cr:"foto Cantalamessa, pubblico dominio",dist:"Sant'Eutizio, 5 km da FonteAntica",
+{ty:"🍝 La cucina di casa",k:"guaita",a:"fd-guaita",img:"food_strangozzi.jpg",cr:"Esempio, non del locale · foto Cantalamessa, pubblico dominio",dist:"Sant'Eutizio, 5 km da FonteAntica",
 rv:[["TripAdvisor","Pasta e pane fatti in casa, tartufo messo senza risparmio e prezzi giusti: è quello che scrive chi ci torna."],["TripAdvisor","Lo portano avanti Anita e Domenico, marito e moglie, in un locale piccolo accanto all'abbazia."]],
 ord:"strangozzi, frittata al tartufo, zuppa di roveja",
 alt:["sienti","a Norcia, per le fregnacce alla norcina (recensione di ottobre 2026)"]},
-{ty:"🥩 Norcia: salumi e brace",k:"granaro",a:"fd-granaro",img:"food_prosciutto.jpg",cr:"foto Emanuele Persiani, CC BY-SA 2.0",dist:"Norcia, 19 min da FonteAntica",
+{ty:"🥩 Norcia: salumi e brace",k:"granaro",a:"fd-granaro",img:"food_prosciutto.jpg",cr:"Prosciutto di Norcia (esempio, non del locale) · foto Emanuele Persiani, CC BY-SA 2.0",dist:"Norcia, 19 min da FonteAntica",
 rv:[["TripAdvisor, gennaio 2026","Elegante, appena rinnovato, con più sale: piatti curati, tartufo grattato abbondante e prezzi onesti."],["Guida Michelin (Bib Gourmand: buon rapporto qualità-prezzo)","Salumi tradizionali con un prosciutto di 24 mesi e le tagliatelle con ricotta e salsiccia."]],
 ord:"tagliere di salumi, tagliatelle ricotta e salsiccia, carne dalla griglia a vista",
 alt:["branca","per il tagliere al banco a pranzo"]},
-{ty:"⛰️ Pranzo in quota",k:"ida",a:"fd-mammaida",img:"food_lenticchie.jpg",cr:"foto Umbria Lovers, CC BY-SA 2.0",dist:"Castelluccio, 52 min da FonteAntica",
+{ty:"⛰️ Pranzo in quota",k:"ida",a:"fd-mammaida",img:"food_lenticchie.jpg",cr:"Esempio, non del locale · foto Umbria Lovers, CC BY-SA 2.0",dist:"Castelluccio, 52 min da FonteAntica",
 rv:[["Google, gennaio 2026","Chi ci è stato a gennaio, con la neve fuori, racconta di bruschetta al tartufo, gnocchi e carne, e vuole tornarci."],["TripAdvisor","Piatti tipici di Castelluccio con materie prime a km zero e porzioni abbondanti."]],
 ord:"lenticchie di Castelluccio, antipasto della casa, grigliata mista",
 alt:["taverna","se è chiuso: zuppe e frittata con ricotta e tartufo"]}];
@@ -2101,7 +2111,7 @@ ord:"le zuppe, frittata ricotta e tartufo, tagliere",nb:"Fuori stagione apre sop
 {ty:"Osteria",k:"sienti",dist:"Norcia, sul corso principale",
 rv:["TripAdvisor, ottobre 2026","Le fregnacce alla norcina, secondo un cliente, da sole valgono la sosta; e più di uno loda la signora in sala."],
 ord:"fregnacce alla norcina, salumi, carne alla brace",nb:"Spesso c'è il menù fisso, uguale per tutto il tavolo. Chiusa il mercoledì."}];
-document.getElementById('cibo2').innerHTML=TV2.map(c=>{const r=R[c.k];const pl=PL.find(x=>x.id===({casette:'fiastra',tipico:'roccaporena',taverna:'castelluccio',sienti:'norcia'})[c.k]);return `<article class="card tv2">${pl?`<figure class="tv2f"><img src="${pl.img}" alt="${pl.cap}" loading="lazy"><figcaption><b>Lì vicino:</b> ${pl.cap} · ${pl.cr}</figcaption></figure>`:''}<span class="tv2t">${c.ty}</span>
+document.getElementById('cibo2').innerHTML=TV2.map(c=>{const r=R[c.k];const pl=PL.find(x=>x.id===({casette:'fiastra',tipico:'roccaporena',taverna:'castelluccio',sienti:'norcia'})[c.k]);const FF=window.FOTO_R&&FOTO_R[c.k];return `<article class="card tv2">${FF?`<figure class="tv2f"><img src="${FF[0]}" alt="${FF[2]}" loading="lazy"><figcaption>${FOTO_RC(c.k)}</figcaption></figure>`:pl?`<figure class="tv2f"><img src="${pl.img}" alt="${pl.cap}" loading="lazy"><figcaption><b>Lì vicino:</b> ${pl.cap} · ${pl.cr}</figcaption></figure>`:''}<span class="tv2t">${c.ty}</span>
 <h4><a href="${r.ta}">${r.n}</a></h4><span class="tvd">${c.dist}</span>
 <span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span>
 <blockquote><p>${c.rv[1]}</p><cite>${c.rv[0]}</cite></blockquote>
@@ -2324,7 +2334,8 @@ document.querySelectorAll('#trk .card.tk').forEach(c=>{const n=c.id.slice(3),l=T
 
 /* la scheda di un ristorante aperta sopra la pagina ha sempre un'immagine vera: il piatto, se c'è, altrimenti il paese dove si trova (stesse foto e crediti delle schede) */
 const RPLX={sienti:'norcia',branca:'norcia',granaro:'norcia',taverna:'castelluccio',ida:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra',guaita:'eutizio',castoro:'eutizio'};
-const RHEAD=k=>{const f=document.querySelector('#fd-'+k+' img');if(f){const fc=f.closest('figure,.card').querySelector('figcaption');return `<figure class="rhf"><img src="${f.getAttribute('src')}" alt="" loading="lazy">${fc?`<figcaption>${fc.textContent}</figcaption>`:''}</figure>`}
+const FDX=k=>{let f=null;try{FD.forEach(g=>g[1].forEach(d=>{if(d.n===R[k].n)f=d}))}catch(e){}if(!f)return '';return `<div class="fdx">${f.o?`<p class="tvo"><b>Da ordinare</b> ${f.o}</p>`:''}${f.y?`<p class="fdy"><b>Perché piace</b> ${f.y}</p>`:''}${f.n2?`<p class="fdn"><b>La critica</b> ${f.n2}</p>`:''}</div>`};
+const RHEAD=k=>{if(window.FOTO_R&&FOTO_R[k])return `<figure class="rhf"><img src="${FOTO_R[k][0]}" alt="" loading="lazy"><figcaption>${FOTO_RC(k)}</figcaption></figure>`;const f=document.querySelector('#fd-'+k+' img');if(f){const fc=f.closest('figure,.card').querySelector('figcaption');return `<figure class="rhf"><img src="${f.getAttribute('src')}" alt="" loading="lazy">${fc?`<figcaption>${fc.textContent}</figcaption>`:''}</figure>`}
  const pl=RPLX[k]&&document.getElementById('pl-'+RPLX[k]);if(pl){const im=pl.querySelector('img'),fc=pl.querySelector('figcaption'),n=pl.querySelector('h3');return `<figure class="rhf"><img src="${im.getAttribute('src')}" alt="" loading="lazy"><figcaption><b>Lì vicino:</b> ${fc?fc.textContent:(n?n.textContent:'')}</figcaption></figure>`}
  return `<div class="rhb" aria-hidden="true">🍝</div>`};
 {const pk=document.getElementById('peek'),pb=pk.querySelector('.dlb');
@@ -2332,7 +2343,7 @@ const OK=/^#(tk-|giro-|pl-|fd-|gift-|prg-|r-)/;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
  const inside=a.closest('#pov,#cmpdlg,#pldlg,#peek,#pl,.lks,.todo');if(!inside)return;
  const h=a.getAttribute('href');if(!OK.test(h))return;
- if(h.startsWith('#r-')){const k=h.slice(3);if(!R[k])return;e.preventDefault();e.stopPropagation();const d=document.createElement('div');d.className='card peekr';d.innerHTML=RHEAD(k)+rbox(k,true)+(window.__inpHTML?window.__inpHTML('r-'+k):'')+(window.__relHTML?window.__relHTML('r-'+k):'');pb.replaceChildren(d);if(!pk.open)pk.showModal();pb.scrollTop=0;return;}
+ if(h.startsWith('#r-')){const k=h.slice(3);if(!R[k])return;e.preventDefault();e.stopPropagation();const d=document.createElement('div');d.className='card peekr';d.innerHTML=RHEAD(k)+rbox(k,true)+FDX(k)+(window.__inpHTML?window.__inpHTML('r-'+k):'')+(window.__relHTML?window.__relHTML('r-'+k):'');pb.replaceChildren(d);if(!pk.open)pk.showModal();pb.scrollTop=0;return;}
  const t=document.querySelector(h);if(!t)return;
  e.preventDefault();e.stopPropagation();
  const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
