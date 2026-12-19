@@ -42,6 +42,15 @@ In ordine, tutto pubblicato e collaudato:
 - **Copilota viola**: il viola è il colore del copilota e di tutto ciò che parla con lui. La riga del copilota sta in ogni scheda, finestra di proposta, giornata del compositore e della pagina del viaggio, con consigli concreti presi solo dai dati del sito; se non ha niente da dire, «mi annoio un po' 😄». Collegamenti nei due sensi.
 - **Bussola del copilota**: più grande nel copilota (62 px sul PC, 68 ridotto a icona) e la stessa bussola viola in alto a sinistra di ogni pannello del copilota, su PC e telefono.
 - **Registro delle regole** (docs/REGOLE.md) e **collaudo unico** (tools/collaudo.sh) che blocca la pubblicazione.
+- **Giro completo (sera del 19/12)**: tutte le sezioni e schede guardate su PC 1440 e 1920 e sul telefono (Pixel 7), corretto tutto in una sola pubblicazione:
+  - nomi delle proposte uguali ovunque, «Proposta N · nome» (chip «Lo trovate in», conferme, schede);
+  - liste di «Quando andare» con lo stesso nome delle schede; «Sentieri alti» e «Giri in moto in quota» portano alla sezione, non a una scheda sola;
+  - «Il periodo giusto / Meglio di no» uguali per schede dello stesso tipo (tabella unica delle stagioni, presa dai testi del sito: giri e luoghi in quota no da novembre ad aprile; sentieri da giugno a settembre); prima il giro 3 non aveva periodo e Pilato diceva «agosto»;
+  - niente «Altri 1 collegati»;
+  - bussola 🧭 su ogni bottone e link viola che parla con il copilota; ciò che non parla con lui non è più viola (verde);
+  - bordi del copilota viola a 3 px; le cose segnate da gialle a viola.
+  - Collaudo: sezione 8 di tools/collaudo_schede.js controlla bottone per bottone la bussola, i nomi, le stagioni, i collegati e i bordi.
+  - Due miglioramenti «di mio» (A tavola senza buchi sul PC, voti che non vanno a capo) restano su una copia (`dimio/`, non pubblicata) in attesa del sì di Claudio.
 
 Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le proposte), f7753e2 (bussola). Backup della versione pubblicata: commit f7753e2 su main e copia completa in `/mnt/project-files/pubblicazione_19dic/versione_pubblicata_f7753e2/`. Il tag `pub-20261219-bussola` esiste solo in locale: la creazione del tag su GitHub è stata bloccata e va approvata.
 

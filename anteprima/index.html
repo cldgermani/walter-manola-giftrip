@@ -1995,7 +1995,7 @@ pid:"ChIJp_VhuBRuLhMRLU4N2BYcMgc",q:"Abbazia di Sant'Eutizio"},
 d:"Roccaporena è il borgo dove è nata Santa Rita, intorno al 1381: poche case in fondo a una gola di roccia. Sopra il paese c'è lo Scoglio, uno sperone alto circa 120 metri: si sale a piedi per una scalinata (circa 350 gradini) fino alla cappellina in cima, con la vista su tutta la valle. Poco prima, a Cascia, la basilica dove riposa la santa.",
 st:"Perché Santa Rita si festeggia con le rose? Racconta la tradizione che, ormai malata a Cascia, in pieno inverno chiese a una cugina di portarle una rosa e due fichi dall'orto di casa, a Roccaporena. La cugina pensò che delirasse, ci andò lo stesso e nella neve li trovò davvero. Da allora la rosa è il suo simbolo.",
 w:"Lo Scoglio è aperto tutti i giorni dalle 6 alle 21; la basilica di Cascia dalle 6:45 alle 18:30.",
-lk:[["#prg-moto","Proposta «In sella», giorno 4"],["#r-tipico","Pranzo al Ristorante Tipico"]],
+lk:[["#prg-moto","Proposta 3 · In sella, giorno 4"],["#r-tipico","Pranzo al Ristorante Tipico"]],
 pid:"ChIJf7MJixhdLhMRURq_SYsivHY",q:"Scoglio di Santa Rita Roccaporena",pid2:"ChIJswN_gupCLhMRMbdPzewbR9s"},
 {id:"visso",n:"Visso",dr:"16 km · 23 min",sub:"Il borgo che custodisce L'Infinito di Leopardi",img:"pl_visso.jpg",cap:"Visso, la Collegiata di Santa Maria",cr:"Hans Peter Schaefer, CC BY-SA 3.0",cu:"https://commons.wikimedia.org/wiki/File:Sibillinische_berge_visso_1.jpg",
 d:"Il borgo dove il Nera incontra l'Ussita, con palazzi in pietra e la Collegiata di Santa Maria. Il terremoto del 2016 si vede ancora e la ricostruzione è in corso. È il passaggio naturale verso Ussita, Frontignano e il Lago di Fiastra.",
@@ -2167,7 +2167,7 @@ document.getElementById('prg').innerHTML=PRG.map((p,i)=>`<article class="card pg
 <ol class="pgd">${p.days.map((d,j)=>`<li><button class="pgdb" onclick="openP(${i},${j+1})"><span>Giorno ${j+1}</span><b>${(DIC[p.id]||[])[j]||""} ${d[0]}</b><small>${d[1]}</small><i aria-hidden="true">›</i></button></li>`).join('')}</ol>
 <div class="pge"><b>Dove mangerete</b>${p.bk.map(k=>{const r=R[k];return `<a href="#r-${k}">${r.n.replace(/^Ristorante /,'')}${r.g?` <span>★ ${r.g.split(' ')[0]}</span>`:r.t?` <span>★ ${r.t.split(' ')[0]} TA</span>`:''}</a>`}).join('')}<small>Voti Google (TA = TripAdvisor, dove Google manca).</small></div>
 <div class="pgact"><button class="pgy" type="button" data-pu="${i}" data-m="go" style="--c:${p.col}">✓ Facciamo questo viaggio</button><small>Mettiamo questi 4 giorni nel vostro viaggio, così com'è: è pronto, con il promemoria giorno per giorno.</small>
-<button class="pgc" type="button" data-pu="${i}" data-m="edit" style="--c:${p.col}">✏ Partiamo da questo e lo cambiamo</button><small>Vi carichiamo questi 4 giorni come punto di partenza. Poi cambiate le giornate che volete: il copilota vi aiuta.</small>
+<button class="pgc" type="button" data-pu="${i}" data-m="edit" style="--c:${p.col}">Partiamo da questo e lo cambiamo</button><small>Vi carichiamo questi 4 giorni come punto di partenza. Poi cambiate le giornate che volete: il copilota vi aiuta.</small>
 <button class="pgr" type="button" onclick="openP(${i},1)">📖 Prima leggetelo, ora per ora</button><div class="pgok" role="status" aria-live="polite"></div></div>
 </div></article>`).join('');
 
@@ -2518,7 +2518,7 @@ PRG.forEach((p,i)=>p.dev.forEach((_,d)=>dayActs(p,d).forEach(a=>(PI[a]=PI[a]||[]
 CMP.OPT.forEach(o=>CMP.oacts(o.k).forEach(a=>(CI[a]=CI[a]||[]).push(o.k)));
 const lab=on=>on?'★ Segnato per il viaggio ✕':'☆ Segna per il viaggio';
 const inpHTML=a=>{const pr=PI[a]||[],co=CI[a]||[],on=MARK.includes(a),ex=co.some(k=>k.startsWith('extra:'));
- return `<div class="inp" data-a="${a}">${co.length?`<button type="button" class="mkb${on?' on':''}" data-a="${a}" aria-pressed="${on}">${lab(on)}</button>`:''}${pr.length?`<p class="inpl">Lo trovate in: ${Object.entries(pr.reduce((g,[i,d])=>((g[i]=g[i]||[]).includes(d)||g[i].push(d),g),{})).map(([i,ds])=>`<button type="button" class="prgb gt-inl" data-p="${i}" data-d="${ds[0]}">${PRG[i].tag}, ${ds.length>1?'giorni '+ds.slice(0,-1).map(d=>d+1).join(', ')+' e '+(ds[ds.length-1]+1):'giorno '+(ds[0]+1)}</button>`).join('')}</p>`:`<p class="inpl">${ex?'Non è nelle quattro proposte: lo trovate tra le giornate in più, in «Componete il vostro viaggio».':'Non è in nessuna delle quattro proposte.'}</p>`}</div>`};
+ return `<div class="inp" data-a="${a}">${co.length?`<button type="button" class="mkb${on?' on':''}" data-a="${a}" aria-pressed="${on}">${lab(on)}</button>`:''}${pr.length?`<p class="inpl">Lo trovate in: ${Object.entries(pr.reduce((g,[i,d])=>((g[i]=g[i]||[]).includes(d)||g[i].push(d),g),{})).map(([i,ds])=>`<button type="button" class="prgb gt-inl" data-p="${i}" data-d="${ds[0]}">Proposta ${+i+1} · ${PRG[i].tag}, ${ds.length>1?'giorni '+ds.slice(0,-1).map(d=>d+1).join(', ')+' e '+(ds[ds.length-1]+1):'giorno '+(ds[0]+1)}</button>`).join('')}</p>`:`<p class="inpl">${ex?'Non è nelle quattro proposte: lo trovate tra le giornate in più, in «Componete il vostro viaggio».':'Non è in nessuna delle quattro proposte.'}</p>`}</div>`};
 window.__inpHTML=inpHTML;
 const put=(c,a,sel)=>{const box=document.createElement('div');box.innerHTML=inpHTML(a);const t=[...c.querySelectorAll(sel)].pop();t?t.before(box.firstChild):c.appendChild(box.firstChild)};
 document.querySelectorAll('#trk .card.tk').forEach(c=>put(c,c.id,'.row'));
@@ -2811,8 +2811,8 @@ const pDone=(i,mode,n)=>{const box=document.querySelector(`#prg-${PRG[i].id} .pg
  :`<p><b>✓ Fatto: 4 giorni caricati.</b> Adesso cambiate le giornate che volete in «Componete il vostro viaggio»: il copilota vi dice se il viaggio torna.</p><div class="pgok-b"><button type="button" data-pg="1">🧩 Vai a cambiarlo</button><button type="button" data-prs="1">↺ Ripartite da zero</button></div><p class="pgok-n">Volete un'altra proposta? Toccate i suoi bottoni: vi chiediamo prima di sostituire.</p>`};
 const pUse=(i,mode)=>{const p=PRG[i];if(!p)return;const AL=CMP.ALIAS||{},ks=p.days.map((_,j)=>{const k=p.id+':'+j;return AL[k]||k});const cur=CMP.sel();const same=cur.join('|')===ks.join('|');
  const go=()=>{apply({s:ks,d:(document.getElementById('cmpdate')||{}).value||'',mk:[...MARK]});pDone(i,mode,0)};
- if(cur.some(Boolean)&&!same){if(typeof hDlg==='function'){hDlg('open',()=>go(),{t:`Mettete la proposta ${i+1}?`,v:'metti la proposta',p:`Al posto del viaggio che avete adesso mettiamo la proposta ${i+1}, «${p.tag}». Le cose segnate restano segnate.`});return}
-  PDLG.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-x="no" aria-label="Chiudi">✕</button><h3>Avete già un viaggio</h3><p>Al suo posto mettiamo la proposta ${i+1}, «${esc(p.tag)}»? Le cose che avete segnato restano segnate.</p><div class="rsa"><button type="button" class="rsk" data-x="ok">Sì, mettete la proposta ${i+1}</button><button type="button" class="rsx" data-x="no">No, tengo il mio viaggio</button></div></div>`;
+ if(cur.some(Boolean)&&!same){if(typeof hDlg==='function'){hDlg('open',()=>go(),{t:`Mettete la proposta ${i+1}?`,v:'metti la proposta',p:`Al posto del viaggio che avete adesso mettiamo la Proposta ${i+1} · ${p.tag}. Le cose segnate restano segnate.`});return}
+  PDLG.innerHTML=`<div class="rsb"><button type="button" class="dlx" data-x="no" aria-label="Chiudi">✕</button><h3>Avete già un viaggio</h3><p>Al suo posto mettiamo la Proposta ${i+1} · ${esc(p.tag)}? Le cose che avete segnato restano segnate.</p><div class="rsa"><button type="button" class="rsk" data-x="ok">Sì, mettete la proposta ${i+1}</button><button type="button" class="rsx" data-x="no">No, tengo il mio viaggio</button></div></div>`;
   PDLG.showModal();PDLG.querySelector('[data-x="ok"]').onclick=()=>{pClose();go()}}else go()};
 window.__pUse=pUse;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pu]');if(b){pUse(+b.dataset.pu,b.dataset.m);return}
@@ -2970,32 +2970,32 @@ if(window.top===window){const dl=()=>document.querySelectorAll('a[href$=".gpx"]'
   ap:'Il rafting riapre ad aprile. In moto le strade di valle vanno benissimo; per quelle in quota e per i sentieri alti chiedete prima a FonteAntica.',
   ev:[['f','🎉','Festa di Santa Rita, Cascia','21 e 22 maggio, con la novena dal 12. Rose benedette, processioni, Roccaporena in festa. Le date sono quelle di ogni anno, gli orari cambiano: guardate il programma.','rita'],
       ['a','🛶','Rafting sul Corno','Gaia riparte ad aprile: partenze alle 10, alle 13 e alle 16, su prenotazione.','raft']],
-  ok:[['#gift-rafting','🛶 Rafting'],['#pl-norcia','🏛️ Norcia'],['#pl-roccaporena','🏛️ Cascia e Roccaporena'],['#pl-visso','🏛️ Visso']],no:[['#tk-2','🥾 Monte Vettore'],['#tk-1','🥾 Laghi di Pilato'],'se in alto c\'è ancora neve'],pro:'Prati verdi, borghi tranquilli, ristoranti senza attese.',con:'Tempo ballerino e cime ancora bianche: Vettore e Pilato potrebbero restare un sogno.'},
+  ok:[['#gift-rafting','🛶 Rafting'],['#pl-norcia','🏛️ Norcia'],['#pl-roccaporena','🏛️ Cascia e Roccaporena'],['#pl-visso','🏛️ Visso']],no:[['#tk-2','🥾 Monte Vettore'],['#tk-1','🥾 Lago di Pilato e anello di cresta'],'se in alto c\'è ancora neve'],pro:'Prati verdi, borghi tranquilli, ristoranti senza attese.',con:'Tempo ballerino e cime ancora bianche: Vettore e Pilato potrebbero restare un sogno.'},
  {id:'fioritura',sym:'🌸 La fioritura di Castelluccio · giugno e luglio',m:'Giugno e luglio',t:'La fioritura: il momento migliore',img:'trek_fioritura.jpg',cr:'La fioritura del Pian Grande · Stefano Avolio, CC BY-SA 2.0',v:3,best:1,
   cl:'Estate di montagna: caldo nelle valli, aria fresca sui Piani e in quota. Le giornate sono le più lunghe dell\'anno.',
   ap:'È aperto tutto: rafting, giri in moto, sentieri alti fino al Vettore e ai Laghi di Pilato.',
   ev:[['n','🌸','La fioritura di Castelluccio','Il Pian Grande si colora di papaveri, fiordalisi e lenticchie in fiore tra l\'inizio di giugno e la fine di luglio. Il picco cambia ogni anno con il meteo: di solito tra fine giugno e inizio luglio.','fior'],
       ['f','🎉','San Benedetto, Norcia','L\'11 luglio Norcia festeggia il suo santo, patrono d\'Europa: è uno dei due momenti delle Celebrazioni Benedettine.','bened'],
       ['a','🛶','Rafting sul Corno','Alta stagione: prenotate con qualche giorno di anticipo.','raft']],
-  ok:[['#tk-B','🥾 A piedi sulla Piana di Castelluccio'],['#giro-1','🏍️ Giro n. 1, anello dei Piani'],['#tk-2','🥾 Monte Vettore'],['#gift-rafting','🛶 Rafting']],pro:'Lo spettacolo per cui la gente arriva da tutto il mondo, e tutto aperto.',con:'Nei fine settimana di punta Castelluccio è affollata e possono esserci limiti al traffico: se potete, andateci in settimana e controllate gli avvisi del Comune di Norcia.'},
+  ok:[['#tk-B','🥾 Anello del Pian Grande'],['#giro-1','🏍️ Giro in moto n. 1: Il grande anello dei Piani'],['#tk-2','🥾 Monte Vettore'],['#gift-rafting','🛶 Rafting']],pro:'Lo spettacolo per cui la gente arriva da tutto il mondo, e tutto aperto.',con:'Nei fine settimana di punta Castelluccio è affollata e possono esserci limiti al traffico: se potete, andateci in settimana e controllate gli avvisi del Comune di Norcia.'},
  {id:'agosto',sym:'🌾 La raccolta della lenticchia · agosto',m:'Agosto',t:'Piena estate: tutto aperto, tanta compagnia',img:'trek_pilato.jpg',cr:'Il Lago di Pilato · Marcosibillini97, CC BY-SA 4.0',v:2,
   cl:'Il mese più caldo nelle valli. In quota si respira, ed è il mese più sicuro per le cime.',
   ap:'Tutto aperto. Il Pian Grande cambia colore: dopo i fiori arriva la raccolta.',
   ev:[['s','🌾','La raccolta della lenticchia','Il clima dei Piani fa maturare le piante in fretta: a Castelluccio la lenticchia IGP si raccoglie già ad agosto.','lent'],
       ['a','🛶','Rafting sul Corno','Acqua fresca nelle giornate calde: si scende tutti i giorni, su prenotazione.','raft']],
-  ok:[['#tk-1','🥾 Laghi di Pilato'],['#tk-4','🥾 Cima del Lago'],['#gift-rafting','🛶 Rafting'],['#pl-fiastra','🏛️ Lago di Fiastra']],pro:'Giornate lunghe, sentieri alti asciutti, rafting nella stagione migliore.',con:'Ferie di tutti: più gente nei borghi e nei ristoranti. Prenotate prima.'},
+  ok:[['#tk-1','🥾 Lago di Pilato e anello di cresta'],['#tk-4','🥾 Cima del Lago'],['#gift-rafting','🛶 Rafting'],['#pl-fiastra','🏛️ Lago di Fiastra']],pro:'Giornate lunghe, sentieri alti asciutti, rafting nella stagione migliore.',con:'Ferie di tutti: più gente nei borghi e nei ristoranti. Prenotate prima.'},
  {id:'autunno',sym:'🍂 Il foliage nei boschi · in autunno',m:'Settembre e ottobre',t:'Autunno: colori e silenzio',img:'pl_visso.jpg',cr:'Visso · Hans Peter Schaefer, CC BY-SA 3.0',v:2,
   cl:'Giornate più corte e fresche, mattine fredde in quota. I boschi di faggi, castagni e aceri cambiano colore.',
   ap:'Il rafting va avanti fino a ottobre. In moto si gira bene, ma portate una giacca pesante per i valichi.',
   ev:[['n','🍂','Il foliage nei boschi','In autunno i boschi dei Sibillini si accendono: il giallo dei castagni, l\'arancio dei faggi, il rosso degli aceri.',''],
       ['a','🛶','Rafting sul Corno','Ultimo mese utile: ottobre.','raft']],
-  ok:[['#giro-2','🏍️ Giro n. 2, Fiastra e Sassotetto'],['#giro-4','🏍️ Giro n. 4, versante marchigiano'],['#pl-visso','🏛️ Visso'],['#gift-rafting','🛶 Rafting, fino a ottobre']],pro:'Meno gente, colori bellissimi, ritmi più calmi.',con:'A fine stagione alcuni locali riducono i giorni di apertura: chiamate prima.'},
+  ok:[['#giro-2','🏍️ Giro in moto n. 2: Fiastra, Sassotetto e Sarnano'],['#giro-4','🏍️ Giro in moto n. 4: Il versante marchigiano: Montegallo, Montemonaco e Amandola'],['#pl-visso','🏛️ Visso'],['#gift-rafting','🛶 Rafting, fino a ottobre']],pro:'Meno gente, colori bellissimi, ritmi più calmi.',con:'A fine stagione alcuni locali riducono i giorni di apertura: chiamate prima.'},
  {id:'inverno',sym:'🍄 Nero Norcia, il tartufo · fine febbraio',m:'Da novembre a marzo',t:'Inverno: tartufo e neve, ma niente rafting',img:'food_tartufo.jpg',cr:'Tartufo nero · Sl-Ziga, pubblico dominio',v:1,
   cl:'Freddo vero e neve in quota. Le strade di montagna possono chiudersi.',
   ap:'Il rafting è fermo (riparte ad aprile). Sentieri alti solo per esperti attrezzati. Per il vostro regalo non è la stagione giusta.',
   ev:[['s','🍄','Nero Norcia','La mostra mercato del tartufo nero, nel centro di Norcia. Nel 2026 si è tenuta dal 20 al 22 febbraio e dal 27 febbraio al 1° marzo: di solito cade tra fine febbraio e inizio marzo.','nero'],
       ['f','🎉','Celebrazioni Benedettine, Norcia','Il 21 marzo, con il corteo storico e la fiaccola di San Benedetto.','bened']],
-  ok:[['#pl-norcia','🏛️ Norcia'],['#pl-roccaporena','🏛️ Cascia e Roccaporena']],no:[['#gift-rafting','🛶 Rafting'],['#tk-2','🥾 Sentieri alti'],['#giro-1','🏍️ Giri in moto in quota'],'neve e rafting fermo'],pro:'Il tartufo nella sua stagione e i borghi tutti per voi.',con:'Niente rafting, poca luce, strade e sentieri in quota a rischio neve.'}];
+  ok:[['#pl-norcia','🏛️ Norcia'],['#pl-roccaporena','🏛️ Cascia e Roccaporena']],no:[['#gift-rafting','🛶 Rafting'],['#trekking','🥾 Sentieri alti'],['#moto','🏍️ Giri in moto in quota'],'neve e rafting fermo'],pro:'Il tartufo nella sua stagione e i borghi tutti per voi.',con:'Niente rafting, poca luce, strade e sentieri in quota a rischio neve.'}];
  const YR=[['Gen','inverno'],['Feb','inverno','🍄'],['Mar','inverno','🎉'],['Apr','primavera','🛶'],['Mag','primavera','🌹'],['Giu','fioritura','🌸'],['Lug','fioritura','🎉'],['Ago','agosto','🌾'],['Set','autunno'],['Ott','autunno','🍂'],['Nov','inverno'],['Dic','inverno','🎄']];
  const TY={n:'🌸 Natura',f:'🎉 Feste',s:'🍽️ Sagre e mercati',a:'🛶 Attività'};
  const sl=k=>k&&SRC[k]?`<a class="gt-qsrc" href="${SRC[k][0]}" target="_blank" rel="noopener">Fonte: ${SRC[k][1]} ›</a>`:'';
@@ -3018,7 +3018,7 @@ if(window.top===window){const dl=()=>document.querySelectorAll('a[href$=".gpx"]'
   lent:{dove:['cast'],dr:'40 km · 52 min',lk:[['#pl-castelluccio','🏛️ Castelluccio e il Pian Grande'],['#tk-B','🥾 A piedi: anello del Pian Grande'],['#giro-1','🏍️ Giro n. 1, che attraversa il Pian Grande'],['#r-ida','🍝 Le lenticchie da Mamma Ida']]},
   bened:{dove:['norcia'],dr:'12 km · 19 min',lk:[['#pl-norcia','🏛️ Norcia: la basilica rinata'],['#r-granaro','🍝 Cena al Granaro del Monte'],['#r-branca','🍝 Tagliere da Brancaleone']]},
   nero:{dove:['norcia'],dr:'12 km · 19 min',lk:[['#pl-norcia','🏛️ Norcia'],['#r-castoro','🍄 Il tartufo tutto l\'anno: Il Castoro, a Preci']]},
-  fol:{dove:[],lk:[['#giro-2','🏍️ Giro n. 2, Fiastra e Sassotetto'],['#giro-4','🏍️ Giro n. 4, versante marchigiano'],['#pl-visso','🏛️ Visso']]}};
+  fol:{dove:[],lk:[['#giro-2','🏍️ Giro in moto n. 2: Fiastra, Sassotetto e Sarnano'],['#giro-4','🏍️ Giro in moto n. 4: Il versante marchigiano: Montegallo, Montemonaco e Amandola'],['#pl-visso','🏛️ Visso']]}};
  const evGo=q=>q.c?`https://www.google.com/maps/dir/?api=1&destination=${q.c}&travelmode=driving`:`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q.q||q.n)}${q.pid?'&destination_place_id='+q.pid:''}&travelmode=driving`;
  const evChip=(h,t)=>`<a class="ch g" href="${h}" target="_blank" rel="noopener">${t}</a>`;
  const EVK={fior:['n',0],rita:['f',0],bened:['f',1],lent:['s',0],nero:['s',0],raft:['a',0],fol:['n',0]};
@@ -3067,11 +3067,19 @@ if(window.top===window){const dl=()=>document.querySelectorAll('a[href$=".gpx"]'
   /* perché, dal punto di vista di chi riceve: completo le voci vuote */
   const WHY=(a,b)=>{const w=G[a].get(b);if(w)return w;if(/^ev-/.test(b))return EVHINT[b.slice(3)]||'';if(/^r-/.test(b)&&/^pl-/.test(a))return 'A tavola, qui';if(/^pl-/.test(b)&&/^r-/.test(a))return 'Il paese';if(/^tk-/.test(b)&&/^r-/.test(a))return 'Dopo il sentiero';if(/^giro-/.test(b)&&/^r-/.test(a))return 'Sosta pranzo del giro';if(/^pl-/.test(b))return 'Lungo la strada';return ''};
   /* 5. quando: i periodi che consigliano o sconsigliano questa cosa */
-  const WHEN=a=>{const ok=P.filter(p=>(p.ok||[]).some(x=>x[0]==='#'+a)).map(p=>p.m),no=P.filter(p=>(p.no||[]).some(x=>Array.isArray(x)&&x[0]==='#'+a)).map(p=>p.m);
+  /* stagioni per tipo di scheda (19/12 sera): i giri usano la frase dell'introduzione «In moto» (neve da novembre ad aprile), i sentieri quella dei «Nostri consigli»
+     (periodo migliore da giugno a settembre; in primavera i sentieri alti, in inverno tutti). Per luoghi ed eventi restano le schede di «Quando andare». */
+  const PM=id=>(P.find(p=>p.id===id)||{}).m;const TKH=['tk-1','tk-2','tk-3','tk-4'],TKL=['tk-A','tk-B','tk-C'];
+  const SEA={'giro-1':{ok:['fioritura']},'giro-2':{ok:['autunno']},'giro-3':{ok:['fioritura']},'giro-4':{ok:['fioritura','autunno']},'pl-castelluccio':{ok:['fioritura']}};
+  ['giro-1','giro-2','giro-3','giro-4','pl-presta','pl-castelluccio'].forEach(k=>{SEA[k]=SEA[k]||{};SEA[k].noT='da novembre ad aprile, per la neve sulle strade in quota'});
+  TKH.concat(TKL).forEach(k=>{SEA[k]={okT:'da giugno a settembre',no:TKH.includes(k)?['primavera','inverno']:['inverno']}});
+  window.__SEA=SEA;
+  const WHEN=a=>{const S=SEA[a];let ok=P.filter(p=>(p.ok||[]).some(x=>x[0]==='#'+a)).map(p=>p.m),no=P.filter(p=>(p.no||[]).some(x=>Array.isArray(x)&&x[0]==='#'+a)).map(p=>p.m);
+   if(S){if(S.ok)ok=P.map(p=>p.m).filter(m=>ok.includes(m)||S.ok.map(PM).includes(m));if(S.okT)ok=[S.okT];if(S.no)no=S.no.map(PM);if(S.noT)no=[S.noT]}
    return ok.length||no.length?`<p class="gt-relw">${ok.length?`<span>👌 <b>Il periodo giusto:</b> ${ok.join(' · ').toLowerCase()}</span>`:''}${no.length?`<span>✋ <b>Meglio di no:</b> ${no.join(' · ').toLowerCase()}</span>`:''}</p>`:''};
   const ORD=a=>/^ev-/.test(a)?0:/^pl-/.test(a)?1:/^tk-/.test(a)?2:/^giro-/.test(a)?3:/^gift-/.test(a)?4:5;
   const relHTML=a=>{const m=G[a];const w=WHEN(a);if((!m||!m.size)&&!w)return '';const ks=m?[...m.keys()].sort((x,y)=>ORD(x)-ORD(y)):[];
-   return `<div class="gt-relb"><p class="gt-relh">🔗 Collegati, nel sito</p>${w}${ks.length?`<div class="lks gt-rel">${ks.map((b,j)=>j<4?relRow(b,WHY(a,b)):relRow(b,WHY(a,b)).replace('<a class="gt-rr','<a hidden class="gt-rr gt-rmore')).join('')}${ks.length>4?`<button type="button" class="gt-rall">Altri ${ks.length-4} collegati</button>`:''}</div>`:''}</div>`};
+   return `<div class="gt-relb"><p class="gt-relh">🔗 Collegati, nel sito</p>${w}${ks.length?`<div class="lks gt-rel">${ks.map((b,j)=>j<4||ks.length===5?relRow(b,WHY(a,b)):relRow(b,WHY(a,b)).replace('<a class="gt-rr','<a hidden class="gt-rr gt-rmore')).join('')}${ks.length>5?`<button type="button" class="gt-rall">Altri ${ks.length-4} collegati</button>`:''}</div>`:''}</div>`};
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gt-rall');if(!b)return;b.parentElement.querySelectorAll('.gt-rmore').forEach(x=>x.hidden=false);b.remove()});
   window.__relHTML=relHTML;window.__REL=G;
   const put=c=>{const a=c.id||c.dataset.rel;if(!a||c.querySelector(':scope .gt-relb'))return;const h=relHTML(a);if(!h)return;const w=document.createElement('div');w.innerHTML=h;const inp=c.querySelector('.inp');inp?inp.after(w.firstChild):c.appendChild(w.firstChild)};
@@ -3781,11 +3789,11 @@ html.pp3 #cpd[hidden]:not(.cpd-min):not(.cp-warn):not(.cp-err),html #cpd[hidden]
 /* i bottoni che parlano con il copilota */
 html.pp4 .pgy,.pgy{background:#7a4b9e!important;color:#fff!important}
 html.pp4 .pgc,.pgc{color:#5a2f80!important;border-color:#7a4b9e!important}
-html.pp4 .mkb:not(.on),.mkb:not(.on){background:#fff!important;color:#5a2f80!important;border:1.5px solid #7a4b9e!important}
+html.pp4 .mkb:not(.on),.mkb:not(.on){background:#fff!important;color:#5a2f80!important;border:3px solid #7a4b9e!important}
 .gt-mnav [data-m="#componi"],.gt-mnav [data-m="trip"],.gt-mnav [data-m="mk"]{background:#7a4b9e!important;border-color:#a46cc9!important;color:#fff!important}
 .gt-side .gt-b.gt-pr{background:#7a4b9e!important;border-color:#7a4b9e!important;color:#fff!important}
 /* la riga del copilota, uguale ovunque: in fondo alle finestre, in cima alle giornate */
-.cpr{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;background:#f7f1fb;border:2px solid #7a4b9e;border-radius:14px;color:#2b2236;font:500 calc(14px*var(--fz,1))/1.4 Outfit,system-ui,sans-serif;text-align:left}
+.cpr{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;background:#f7f1fb;border:3px solid #7a4b9e;border-radius:14px;color:#2b2236;font:500 calc(14px*var(--fz,1))/1.4 Outfit,system-ui,sans-serif;text-align:left}
 .cprA{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,#7a4b9e,#a46cc9);box-shadow:0 2px 0 #4e2c6b}
 .cprB{flex:1;min-width:0}.cprH{display:block;font:700 calc(11.5px*var(--fz,1))/1.3 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5a2f80;margin-bottom:2px}
 .cpr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}.cpr li{display:flex;gap:6px}.cpr li>span:first-child{flex:none}
@@ -3868,7 +3876,7 @@ const cardTips=(a,inV)=>{const L=[],ds=daysOf(a),nm=NM(a);
  return L};
 const uniq=L=>{const s=new Set();return L.filter(([i,t])=>{const k=t.trim();if(!k||s.has(k))return false;s.add(k);return true})};
 const html=(L,act)=>{L=uniq(L);const more=L.length>2;
- return `<div class="cprA" aria-hidden="true">🧭</div><div class="cprB"><b class="cprH">Il vostro copilota</b>${L.length?`<ul>${L.map(([i,t],j)=>`<li${j>3?' class="cprM cprM4"':j>1?' class="cprM"':''}>${i?`<span aria-hidden="true">${i}</span>`:''}<span>${E(t)}</span></li>`).join('')}</ul>${more?`<button type="button" class="cprMore${L.length>4?'':' cprTel'}">Altro ▾</button>`:''}`:`<p>${IDLE[(Date.now()/60000|0)%IDLE.length]}</p>`}</div>${act?`<button type="button" class="cprGo" data-cpr="${act}">${act==='open'?'🧭 Apri il copilota':'✓ Facciamo questo viaggio'}</button>`:''}`};
+ return `<div class="cprA" aria-hidden="true">🧭</div><div class="cprB"><b class="cprH">Il vostro copilota</b>${L.length?`<ul>${L.map(([i,t],j)=>`<li${j>3?' class="cprM cprM4"':j>1?' class="cprM"':''}>${i?`<span aria-hidden="true">${i}</span>`:''}<span>${E(t)}</span></li>`).join('')}</ul>${more?`<button type="button" class="cprMore${L.length>4?'':' cprTel'}">Altro ▾</button>`:''}`:`<p>${IDLE[(Date.now()/60000|0)%IDLE.length]}</p>`}</div>${act?`<button type="button" class="cprGo" data-cpr="${act}">${act==='open'?'Apri il copilota':'✓ Facciamo questo viaggio'}</button>`:''}`};
 const put=(host,where,L,act,id)=>{if(!host)return;let x=host.querySelector(':scope>.cpr');if(!x){x=document.createElement('div');x.className='cpr';x.setAttribute('role','note');x.setAttribute('aria-label','Il vostro copilota');
   if(where==='first')host.prepend(x);else if(where&&where.nodeType)where.after(x);else host.append(x)}
  const h=html(L,act);if(x.dataset.h!==h){x.innerHTML=h;x.dataset.h=h}if(id)x.dataset.ctx=id};
@@ -3923,5 +3931,33 @@ window.__cpr={dayTips,cardTips,run};
  let qk=0;new MutationObserver(()=>{if(!qk)qk=requestAnimationFrame(()=>{qk=0;try{doK()}catch(e){console.error('bussola',e)}})}).observe(document.body,{childList:true,subtree:true});
  doK();addEventListener('load',doK);}
 </script>
+<style id="stile-giro-completo-19dic">
+/* ===== GIRO COMPLETO (19/12/2026 sera): la bussola su ogni bottone che parla con il copilota; il viola solo per il copilota ===== */
+.pgy::before,.pgc::before,.mkb::before,.csel::before,.cok::before,.cdet::before,.cft::before,.cmpsw::before,.cpGo::before,.cpdBack::before,.cpdRc::before,.cpdSh::before,.cprGo::before,.gOffT::before,
+.gt-b.gt-pr::before,.hs-sv::before,.hs-nw::before,.pgok-b button::before,#cmpls a::before,#cpx a::before,.gt-ix a[href="#programma"]::before,
+.gt-mnav [data-m="#componi"]::before,.gt-mnav [data-m="trip"]::before,.gt-mnav [data-m="mk"]::before,.gt-bar [data-g="mk"]::before,.gt-bar [data-g="trip"]::before,#cmpbg::before,.rsk::before{
+ content:'🧭';display:inline-block;margin-right:.35em;font-size:.95em;line-height:1;text-decoration:none;vertical-align:-.05em}
+@media print{.pgy::before,.pgc::before,.mkb::before,.csel::before,.cok::before,.cdet::before,.cft::before,.cmpsw::before,.cprGo::before{content:none}}
+/* i nomi dei ristoranti e i link del regalo non parlano con il copilota: niente viola */
+a.rnm.rnt,a.rnm.rnt b{color:light-dark(#1d6b3a,#bfe3c9)!important}
+.cu-more{color:light-dark(#1d6b3a,#bfe3c9)!important}
+/* ===== BORDI DEL COPILOTA (19/12/2026 sera, Claudio): viola e spessi 3 px, uguali ovunque; le cose segnate sono del copilota, quindi viola e non giallo ===== */
+.gOffT,.pgc,.cft,.mkb,.cok,.cpS,.cpdBack,.cpdRc,.cpdSh,.hs-sv,.hs-nw,.pgok-b button,.cmo.on,.cmo.mk,.cpR,.cpr,.cmpsum,.pgok:not(:empty),#cpd.cp-ok,#cpd.cp-go,#cp.cp-ok{border-width:3px!important;border-style:solid!important}
+.cft,.cmo.mk,.cpR,.hs-nw,.cmpsum,.cpS{border-color:#7a4b9e!important}
+.hs{border-top:3px dashed light-dark(#cdb4e2,#4a3a5c)!important}
+.cmk{background:light-dark(#f3eafa,#2a2236)!important;color:light-dark(#5a2f80,#e4d2f5)!important;border:0}
+.cmo.mk{box-shadow:0 0 0 1px rgba(122,75,158,.15)}
+.cpR{background:light-dark(#f7f1fb,#2a2236)!important;color:inherit}
+.cft.mkf{border-color:#7a4b9e!important;color:light-dark(#5a2f80,#e4d2f5)!important}
+.cft.mkf.on{background:#7a4b9e!important;color:#fff!important}
+.cft.mkf[disabled]{opacity:.55}
+.hs-nw{color:light-dark(#5a2f80,#e4d2f5)!important;background:light-dark(#fff,#1d2a24)!important}
+.cft.mkf::before,.cpAuto::before{content:'🧭';display:inline-block;margin-right:.35em;font-size:.95em;line-height:1}
+.gt-mnav [data-m="#componi"],.gt-mnav [data-m="trip"],.gt-mnav [data-m="mk"]{border-width:3px!important;border-style:solid!important}
+/* «Le cose che avete segnato» nel compositore: è del copilota */
+#cmpmk{border:3px solid #7a4b9e!important;background:light-dark(#f7f1fb,#2a2236)!important}
+/* bottoni delle proposte: con la bussola davanti stanno su due righe al massimo anche nelle colonne strette */
+.pgact .pgy,.pgact .pgc{padding:9px 12px!important;font-size:calc(15px*var(--fz,1))!important;line-height:1.25!important;gap:6px}
+</style>
 </body>
 </html>

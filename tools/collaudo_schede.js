@@ -96,6 +96,39 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
    const c=document.querySelector('#peek>.cpr');if(!c)return 'nella scheda manca la riga del copilota';const A=c.firstElementChild;if(!A||!A.classList.contains('cprA'))return 'la riga del copilota non comincia con la bussola';
    const r=c.getBoundingClientRect(),q=A.getBoundingClientRect();document.getElementById('peek').close();return q.top-r.top<=24&&q.left-r.left<=24?'':'la bussola della riga non è in alto a sinistra ('+Math.round(q.top-r.top)+','+Math.round(q.left-r.left)+')'});
   if(pos)F(dev,'bussola:',pos)}
+ /* 8. giro completo (19/12 sera): bussola su ogni comando viola, nomi delle proposte, stagioni uguali tra schede dello stesso tipo, nomi uguali tra «Quando andare» e le schede */
+ {const VIOLA=()=>{const isP=c=>{const m=c&&c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);if(!m)return false;if(m[4]!==undefined&&+m[4]<.5)return false;const [r,g,b]=[+m[1]/255,+m[2]/255,+m[3]/255];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.15)return false;let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;return h>=255&&h<=310};
+   const SKIP='.cprMore,.cpdMin,.pp3o,.dlx,.ovx';const out=[];document.querySelectorAll('button,a,summary,[role=button]').forEach(e=>{if(!e.getClientRects().length||e.matches(SKIP))return;const cs=getComputedStyle(e);
+    if(!(isP(cs.backgroundColor)||(parseFloat(cs.borderTopWidth)>=1&&isP(cs.borderTopColor))||isP(cs.color)))return;if((getComputedStyle(e,'::before').content||'').includes('🧭')||e.textContent.trim().startsWith('🧭'))return;
+    out.push((e.className||e.tagName)+' «'+e.textContent.trim().slice(0,30)+'»')});return [...new Set(out)]};
+  const vio=async lab=>{(await p.evaluate(VIOLA)).forEach(x=>F(dev,'bussola: comando viola senza bussola ('+lab+'):',x))};
+  await p.evaluate(()=>{location.hash='#collaudo';window.__CMP._set([null,null,null,null]);document.querySelector('.pgy[data-pu="0"]').click()});await p.waitForTimeout(500);
+  await p.evaluate(()=>{['hsdlg','pdlg','rstdlg'].forEach(x=>{const d=document.getElementById(x);d&&d.open&&d.close()})});
+  await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.waitForTimeout(300);await vio('pagina');
+  await p.evaluate(()=>{const b=document.querySelector('.pgy[data-pu="1"]');b&&b.click()});await p.waitForTimeout(400);await vio('conferma «Avete già un viaggio»');
+  await p.evaluate(()=>{['hsdlg','pdlg','rstdlg'].forEach(x=>{const d=document.getElementById(x);d&&d.open&&d.close()})});
+  await p.evaluate(()=>openP(0,1));await p.waitForTimeout(400);await vio('finestra della proposta');await p.evaluate(()=>closeP());
+  await p.evaluate(()=>{const b=[...document.querySelectorAll('.cdet')].find(x=>x.getClientRects().length);b&&b.click()});await p.waitForTimeout(400);await vio('giornata del compositore');await p.evaluate(()=>{const d=document.getElementById('cmpdlg');d&&d.open&&d.close()});
+  await p.evaluate(()=>{const a=[...document.querySelectorAll('a[href="#r-ida"]')].find(a=>a.getClientRects().length&&!a.closest('dialog'));a&&a.click()});await p.waitForTimeout(400);await vio('scheda');await p.evaluate(()=>document.getElementById('peek').close());
+  const r=await p.evaluate(()=>{const bad=[];const PR=[];document.querySelectorAll('.pgt').forEach(e=>{const m=e.textContent.trim().match(/^Proposta (\d) · (.+)$/);if(m)PR[m[1]-1]={tag:m[2]}});if(PR.length!==4)bad.push('non trovo i nomi delle 4 proposte');
+   document.querySelectorAll('.prgb').forEach(b=>{const m=b.textContent.trim().match(/^Proposta (\d) · (.+?), giorn/);if(!m||!PR[m[1]-1]||PR[m[1]-1].tag!==m[2])bad.push('nome di proposta scritto male: «'+b.textContent.trim()+'»')});
+   const T=document.body.innerText;if(/Proposta «/.test(T))bad.push('«Proposta «…»» invece di «Proposta N · nome»');
+   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,.zbleg'))continue;const t=n.textContent;PR.forEach((p,i)=>{if(p.tag==='Con calma')return;let k=t.indexOf(p.tag);while(k>=0){if(!t.slice(0,k).endsWith('Proposta '+(i+1)+' · '))bad.push('«'+p.tag+'» senza «Proposta '+(i+1)+' ·»: «'+t.trim().slice(0,60)+'»');k=t.indexOf(p.tag,k+1)}})}
+   document.querySelectorAll('[id^="giro-"]:not(style):not(script)').forEach(c=>{const x=c.querySelector('.gt-relw');if(!x||!/Meglio di no: da novembre ad aprile/.test(x.textContent))bad.push(c.id+': manca «Meglio di no: da novembre ad aprile»')});
+   document.querySelectorAll('[id^="tk-"]:not(style):not(script)').forEach(c=>{const x=c.querySelector('.gt-relw'),f=c.querySelector('.gt-tc small');if(!x||!/Il periodo giusto: da giugno a settembre/.test(x.textContent))bad.push(c.id+': «Il periodo giusto» diverso da «da giugno a settembre»');if(f&&!/da giugno a settembre/.test(f.textContent))bad.push(c.id+': i consigli dicono un altro periodo');if(!x||!/Meglio di no: .*da novembre a marzo/.test(x.textContent))bad.push(c.id+': manca «Meglio di no: da novembre a marzo»')});
+   if(/Altri 1 collegati/.test(T))bad.push('«Altri 1 collegati»');
+   document.querySelectorAll('.gt-qa a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const c=document.getElementById(id);if(!c||!/^(tk|giro|pl)-/.test(id))return;const h=(c.querySelector('h3')||{}).textContent||'';const t=a.textContent.replace(/^[^A-Za-zÀ-ú]+/,'');if(!t.includes(h.trim()))bad.push('«Quando andare» chiama «'+t+'» la scheda «'+h.trim()+'»')});
+   return [...new Set(bad)]});
+  r.forEach(x=>F(dev,'giro:',x));
+  /* bordi del copilota: viola e spessi 3 px ovunque; le cose segnate hanno il bordo del copilota */
+  const bd=await p.evaluate(async()=>{const isP=c=>{const m=c&&c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);if(!m)return false;if(m[4]!==undefined&&+m[4]<.5)return false;const [r,g,b]=[+m[1]/255,+m[2]/255,+m[3]/255];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.15)return false;let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;return h>=255&&h<=310};
+   [...document.querySelectorAll('.mkb:not(.on)')].filter(b=>b.getClientRects().length).slice(0,2).forEach(b=>b.click());await new Promise(r=>setTimeout(r,400));
+   const bad=[];document.querySelectorAll('body *').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);['Top','Right','Bottom','Left'].forEach(sd=>{const w=parseFloat(cs['border'+sd+'Width']);if(w>0&&cs['border'+sd+'Style']!=='none'&&isP(cs['border'+sd+'Color'])&&w<2.5)bad.push('bordo viola sottile ('+w+' px): '+(e.id||e.className||e.tagName))})});
+   const mk=[...document.querySelectorAll('.cmo.mk')].filter(e=>e.getClientRects().length);if(!mk.length)bad.push('nessuna giornata con cose segnate da controllare');
+   mk.forEach(e=>{const cs=getComputedStyle(e);if(!isP(cs.borderTopColor)||parseFloat(cs.borderTopWidth)<2.5)bad.push('giornata con cose segnate senza bordo viola del copilota')});
+   document.querySelectorAll('.cmk,.cpR,.mkf').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);if(/rgb\((2[0-5]\d), (1[5-9]\d|2[0-4]\d), (\d{1,2}|1[0-4]\d)\)/.test(cs.backgroundColor+cs.borderTopColor)&&!isP(cs.borderTopColor)&&!isP(cs.color))bad.push('segnate ancora in giallo: '+e.className)});
+   return [...new Set(bad)]});
+  bd.forEach(x=>F(dev,'bordi:',x))}
  /* 5. il passaggio dal telefono al PC non si perde: voce nel menu, riquadro «Mandatevi il link», riquadro nella pagina del viaggio */
  if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.gt-pc [data-pc="mail"]')&&!!document.querySelector('.gt-pc [data-pc="copy"]')}));
   if(!pc.menu)F(dev,'manca «💻 Al PC» nel menu');if(!pc.box)F(dev,'manca il riquadro «Mandatevi il link» (email e copia)');
