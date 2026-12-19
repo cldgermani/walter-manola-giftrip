@@ -1550,7 +1550,23 @@ filanda:['food_filanda.jpg',0,'Pappardelle al cinghiale','I-Food, CC BY-SA 4.0']
 laghetto:['food_laghetto.jpg',0,'Pinsa con le verdure','Elmschrat, CC0'],
 tavernetta:['food_tavernetta.jpg',0,'Tagliatelle ai porcini','Gius.arena, CC BY-SA 4.0']};
 window.FOTO_RC=k=>{const f=FOTO_R[k];return f?`${f[2]}${f[1]?'':' (esempio, non del locale)'} · foto ${f[3]}`:''};</script>
-<style id="foto-rist">.fdx{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}.fdx p{margin:0;font-size:14.5px;line-height:1.45}.fdx b{color:var(--orng);margin-right:4px}.fdx .fdn{color:var(--mut);font-size:13.5px}.fdx .fdn b{color:var(--mut)}</style></head>
+<style id="foto-rist">.fdx{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}.fdx p{margin:0;font-size:14.5px;line-height:1.45}.fdx b{color:var(--orng);margin-right:4px}.fdx .fdn{color:var(--mut);font-size:13.5px}.fdx .fdn b{color:var(--mut)}</style><script>(()=>{
+const I={strangozzi:['food_strangozzi.jpg','Cantalamessa, pubblico dominio'],frittata:['d_frittata.jpg','Mr. Mystery, CC BY 2.0'],tagliata:['food_tipico.jpg','Pug Girl, CC BY 2.0'],
+tagliere:['d_tagliere.jpg','Albarubescens, CC BY-SA 4.0'],griglia:['d_griglia.jpg','Tobias Spitaler, CC BY 3.0'],lenticchie:['food_lenticchie.jpg','Umbria Lovers, CC BY-SA 2.0'],
+roveja:['d_roveja.jpg','Spinoziano, CC BY-SA 3.0'],funghi:['food_casette.jpg','Ezio D\'Onghia, CC BY-SA 3.0'],porcini:['food_tavernetta.jpg','Gius.arena, CC BY-SA 4.0'],
+norcina:['food_sienti.jpg','Andreone93, CC0'],cinghiale:['food_filanda.jpg','I-Food, CC BY-SA 4.0'],trota:['d_trota.jpg','Bdx, CC0'],agnello:['d_agnello.jpg','domdomegg, CC BY 4.0'],
+pecorino:['d_pecorino.jpg','Marco Varisco, CC BY-SA 2.0'],prosciutto:['food_prosciutto.jpg','Emanuele Persiani, CC BY-SA 2.0'],tortellini:['food_taverna.jpg','Lasagnolo9, CC BY-SA 4.0'],
+pinsa:['food_laghetto.jpg','Elmschrat, CC0'],branca:['food_branca.jpg','Zyance, CC BY-SA 2.5',1]};
+const P={castoro:[['frittata al tartufo','frittata'],['tagliata','tagliata']],guaita:[['strangozzi','strangozzi'],['frittata al tartufo','frittata'],['zuppa di roveja','roveja']],
+granaro:[['tagliere di salumi','tagliere'],['carne alla griglia','griglia']],ida:[['lenticchie','lenticchie'],['grigliata mista','griglia']],
+casette:[['tagliatelle ai funghi','funghi']],tipico:[['tagliata','tagliata']],taverna:[['le zuppe','lenticchie'],['frittata al tartufo','frittata'],['tagliere','tagliere']],
+sienti:[['fregnacce alla norcina','norcina'],['salumi','tagliere'],['carne alla brace','griglia']],branca:[['i salumi','branca'],['prosciutto','prosciutto'],['pecorini','pecorino']],
+filanda:[['pappardelle al cinghiale','cinghiale'],['trota alla griglia','trota']],tavernetta:[['tagliatelle ai porcini','porcini'],['agnello alla griglia','agnello']],
+laghetto:[['pinsa','pinsa'],['zuppa di lenticchie','lenticchie']]};
+window.DSH=(k,lab)=>{const L=P[k];if(!L)return '';const cr=[...new Set(L.map(x=>I[x[1]]).filter(i=>!i[2]).map(i=>i[1]))],re=L.map(x=>I[x[1]]).find(i=>i[2]);
+return `${lab?`<p class="tvo dshl"><b>${lab}</b></p>`:''}<ul class="dsh">${L.map(x=>`<li><img src="${I[x[1]][0]}" alt="" loading="lazy"><span>${x[0]}</span></li>`).join('')}</ul><p class="dshc">${re?`Salumi: foto del locale, ${re[1]}. `:''}${cr.length?`Foto di esempio, non dei locali: ${cr.join(' · ')}.`:''}</p>`};
+})()</script>
+<style id="piatti">.dsh{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dsh li{width:72px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.dsh img{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}.dsh span{font:500 11.5px/1.2 Outfit,system-ui,sans-serif;color:var(--ink)}.dshc{margin:4px 0 0;font-size:10.5px;line-height:1.3;color:var(--mut)}.dshl{margin:0}.fdx p.dshc{font-size:10.5px;line-height:1.3;color:var(--mut)}@media print{.dsh,.dshc{display:none}}</style></head>
 <body>
 <script>(()=>{let G;const K='gx-open';const unlock=()=>{document.documentElement.classList.remove('gs-lock');if(G&&G.parentNode)G.parentNode.removeChild(G)};
 try{
@@ -2094,7 +2110,7 @@ document.getElementById('cibo').innerHTML=TV.map(c=>{const r=R[c.k],a=R[c.alt[0]
 <span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span>
 <p class="tvc">${r.cu}</p>
 <div class="tvr">${c.rv.map(x=>`<blockquote><p>${x[1]}</p><cite>${x[0]}</cite></blockquote>`).join('')}</div>
-<p class="tvo"><b>Da ordinare</b> ${c.ord}</p>
+<p class="tvo"><b>Da ordinare</b> ${c.ord}</p>${window.DSH?DSH(c.k):''}
 <div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${chip(r.ta,'Recensioni TripAdvisor','ta')}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Recensioni Google','')}${chip(goR(r),'Portami lì','g')}</div>
 <p class="tva"><b>In alternativa</b> <a href="${a.ta}">${a.n}</a>, ${c.alt[1]}.</p></div></article>`}).join('');
 
@@ -2115,7 +2131,7 @@ document.getElementById('cibo2').innerHTML=TV2.map(c=>{const r=R[c.k];const pl=P
 <h4><a href="${r.ta}">${r.n}</a></h4><span class="tvd">${c.dist}</span>
 <span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span>
 <blockquote><p>${c.rv[1]}</p><cite>${c.rv[0]}</cite></blockquote>
-<p class="tvo"><b>Da ordinare</b> ${c.ord}</p><p class="tv2n">${c.nb}</p>
+<p class="tvo"><b>Da ordinare</b> ${c.ord}</p>${window.DSH?DSH(c.k):''}<p class="tv2n">${c.nb}</p>
 <div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${chip(r.ta,'TripAdvisor','ta')}${chip(goR(r),'Portami lì','g')}</div></article>`}).join('');
 
 const PT2PL={norcia:'norcia',cast:'castelluccio',presta:'presta',eutizio:'eutizio',scoglio:'roccaporena',cascia:'roccaporena',visso:'visso',fiastra:'fiastra'};
@@ -2334,7 +2350,7 @@ document.querySelectorAll('#trk .card.tk').forEach(c=>{const n=c.id.slice(3),l=T
 
 /* la scheda di un ristorante aperta sopra la pagina ha sempre un'immagine vera: il piatto, se c'è, altrimenti il paese dove si trova (stesse foto e crediti delle schede) */
 const RPLX={sienti:'norcia',branca:'norcia',granaro:'norcia',taverna:'castelluccio',ida:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra',guaita:'eutizio',castoro:'eutizio'};
-const FDX=k=>{let f=null;try{FD.forEach(g=>g[1].forEach(d=>{if(d.n===R[k].n)f=d}))}catch(e){}if(!f)return '';return `<div class="fdx">${f.o?`<p class="tvo"><b>Da ordinare</b> ${f.o}</p>`:''}${f.y?`<p class="fdy"><b>Perché piace</b> ${f.y}</p>`:''}${f.n2?`<p class="fdn"><b>La critica</b> ${f.n2}</p>`:''}</div>`};
+const FDX=k=>{let f=null;try{FD.forEach(g=>g[1].forEach(d=>{if(d.n===R[k].n)f=d}))}catch(e){}if(!f)return (window.DSH&&DSH(k))?`<div class="fdx">${DSH(k,'Da provare')}</div>`:'';return `<div class="fdx">${f.o?`<p class="tvo"><b>Da ordinare</b> ${f.o}</p>${window.DSH?DSH(k):''}`:''}${f.y?`<p class="fdy"><b>Perché piace</b> ${f.y}</p>`:''}${f.n2?`<p class="fdn"><b>La critica</b> ${f.n2}</p>`:''}</div>`};
 const RHEAD=k=>{if(window.FOTO_R&&FOTO_R[k])return `<figure class="rhf"><img src="${FOTO_R[k][0]}" alt="" loading="lazy"><figcaption>${FOTO_RC(k)}</figcaption></figure>`;const f=document.querySelector('#fd-'+k+' img');if(f){const fc=f.closest('figure,.card').querySelector('figcaption');return `<figure class="rhf"><img src="${f.getAttribute('src')}" alt="" loading="lazy">${fc?`<figcaption>${fc.textContent}</figcaption>`:''}</figure>`}
  const pl=RPLX[k]&&document.getElementById('pl-'+RPLX[k]);if(pl){const im=pl.querySelector('img'),fc=pl.querySelector('figcaption'),n=pl.querySelector('h3');return `<figure class="rhf"><img src="${im.getAttribute('src')}" alt="" loading="lazy"><figcaption><b>Lì vicino:</b> ${fc?fc.textContent:(n?n.textContent:'')}</figcaption></figure>`}
  return `<div class="rhb" aria-hidden="true">🍝</div>`};
