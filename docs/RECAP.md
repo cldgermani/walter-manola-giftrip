@@ -43,7 +43,7 @@ In ordine, tutto pubblicato e collaudato:
 - **Bussola del copilota**: più grande nel copilota (62 px sul PC, 68 ridotto a icona) e la stessa bussola viola in alto a sinistra di ogni pannello del copilota, su PC e telefono.
 - **Registro delle regole** (docs/REGOLE.md) e **collaudo unico** (tools/collaudo.sh) che blocca la pubblicazione.
 
-Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le proposte), f7753e2 (bussola). Tag: `pub-20261219-bussola`.
+Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le proposte), f7753e2 (bussola). Backup della versione pubblicata: commit f7753e2 su main e copia completa in `/mnt/project-files/pubblicazione_19dic/versione_pubblicata_f7753e2/`. Il tag `pub-20261219-bussola` esiste solo in locale: la creazione del tag su GitHub è stata bloccata e va approvata.
 
 ## 4. Errori da non ripetere (dettaglio tecnico; l'elenco breve è in REGOLE.md §6)
 
