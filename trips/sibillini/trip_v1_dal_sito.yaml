@@ -1,0 +1,5343 @@
+# Base dati del viaggio di Walter e Manola nei Sibillini.
+# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.
+# Il sito si genera da qui: tools/dati/genera.py. Non modificare i dati nell'HTML.
+schema:
+  versione: 1
+  modello: 'Giftrip: il modello logico, pagina «Entità e campi» (19/12/2026)'
+  creato_il: '2026-12-19'
+  nota: 'Prima estrazione dei dati dal sito pubblicato. Ogni dato ha una sola casa: i testi del sito che ripetono un numero lo leggono da qui con un segnaposto {{…}}.'
+fonti:
+  curatore:
+    nome: Claudio (curatore) e Claude, dai dati del sito pubblicato
+    tipo: curatore
+    dominio: ''
+  google-maps:
+    nome: Google Maps, misura a mano
+    tipo: dati_di_terzi
+    dominio: google.com/maps
+    nota: Tempi e distanze misurati a mano; il modello prevede di rifarli su OpenStreetMap (requisiti, sez. 18)
+  google:
+    nome: Google, schede dei luoghi
+    tipo: dati_di_terzi
+    dominio: google.com
+  tripadvisor:
+    nome: TripAdvisor
+    tipo: dati_di_terzi
+    dominio: tripadvisor.it
+  komoot:
+    nome: Komoot
+    tipo: dati_di_terzi
+    dominio: komoot.com
+  commons:
+    nome: Wikimedia Commons
+    tipo: dati_aperti
+    dominio: commons.wikimedia.org
+    licenza: 'per foto: quella indicata nella foto'
+  insella:
+    nome: InSella
+    tipo: testata
+    dominio: insella.it
+  lavoce:
+    nome: LaVoce
+    tipo: testata
+    dominio: lavoce.it
+  michelin:
+    nome: Guida Michelin
+    tipo: guida
+    dominio: guide.michelin.com
+  gestore:
+    nome: Il gestore, al telefono o dal suo sito
+    tipo: gestore
+    dominio: ''
+  openstreetmap:
+    nome: OpenStreetMap
+    tipo: dati_aperti
+    dominio: openstreetmap.org
+    licenza: ODbL, «© OpenStreetMap»
+zone:
+  sibillini:
+    nome:
+      it: Monti Sibillini
+    periodi:
+    - primavera
+    - fioritura
+    - agosto
+    - autunno
+    - inverno
+    curatore:
+    - p-claudio
+periodi:
+  primavera:
+    nome:
+      it: 'Primavera: verde e poca gente'
+    mesi_scritti: Aprile e maggio
+    simbolo: 🌹 Festa di Santa Rita · 21 e 22 maggio
+    voto: 2
+    clima:
+      it: 'Giornate miti nelle valli, fresche sui Piani. In alto può esserci ancora neve: i sentieri delle cime non sono sempre percorribili.'
+    cosa_fare:
+      it: Il rafting riapre ad aprile. In moto le strade di valle vanno benissimo; per quelle in quota e per i sentieri alti chiedete prima a FonteAntica.
+    pro:
+      it: Prati verdi, borghi tranquilli, ristoranti senza attese.
+    contro:
+      it: 'Tempo ballerino e cime ancora bianche: Vettore e Pilato potrebbero restare un sogno.'
+    eventi:
+    - tipo: f
+      icona: 🎉
+      nome:
+        it: Festa di Santa Rita, Cascia
+      testo:
+        it: '21 e 22 maggio, con la novena dal 12. Rose benedette, processioni, Roccaporena in festa. Le date sono quelle di ogni anno, gli orari cambiano: guardate il programma.'
+      codice: rita
+    - tipo: a
+      icona: 🛶
+      nome:
+        it: Rafting sul Corno
+      testo:
+        it: 'Gaia riparte ad aprile: partenze alle 10, alle 13 e alle 16, su prenotazione.'
+      codice: raft
+    adatti:
+    - a: '#gift-rafting'
+      testo: 🛶 Rafting
+    - a: '#pl-norcia'
+      testo: 🏛️ Norcia
+    - a: '#pl-roccaporena'
+      testo: 🏛️ Cascia e Roccaporena
+    - a: '#pl-visso'
+      testo: 🏛️ Visso
+    meglio_di_no:
+    - - '#tk-2'
+      - 🥾 Monte Vettore
+    - - '#tk-1'
+      - 🥾 Lago di Pilato e anello di cresta
+    - se in alto c'è ancora neve
+    migliore: null
+    foto:
+      file: pl_roccaporena.jpg
+      autore_licenza: Roccaporena · Mentnafunangann, CC BY-SA 3.0
+    campi:
+    - id
+    - sym
+    - m
+    - t
+    - img
+    - cr
+    - v
+    - cl
+    - ap
+    - ev
+    - ok
+    - 'no'
+    - pro
+    - con
+  fioritura:
+    nome:
+      it: 'La fioritura: il momento migliore'
+    mesi_scritti: Giugno e luglio
+    simbolo: 🌸 La fioritura di Castelluccio · giugno e luglio
+    voto: 3
+    clima:
+      it: 'Estate di montagna: caldo nelle valli, aria fresca sui Piani e in quota. Le giornate sono le più lunghe dell''anno.'
+    cosa_fare:
+      it: 'È aperto tutto: rafting, giri in moto, sentieri alti fino al Vettore e ai Laghi di Pilato.'
+    pro:
+      it: Lo spettacolo per cui la gente arriva da tutto il mondo, e tutto aperto.
+    contro:
+      it: 'Nei fine settimana di punta Castelluccio è affollata e possono esserci limiti al traffico: se potete, andateci in settimana e controllate gli avvisi del Comune di Norcia.'
+    eventi:
+    - tipo: n
+      icona: 🌸
+      nome:
+        it: La fioritura di Castelluccio
+      testo:
+        it: 'Il Pian Grande si colora di papaveri, fiordalisi e lenticchie in fiore tra l''inizio di giugno e la fine di luglio. Il picco cambia ogni anno con il meteo: di solito tra fine giugno e inizio
+          luglio.'
+      codice: fior
+    - tipo: f
+      icona: 🎉
+      nome:
+        it: San Benedetto, Norcia
+      testo:
+        it: 'L''11 luglio Norcia festeggia il suo santo, patrono d''Europa: è uno dei due momenti delle Celebrazioni Benedettine.'
+      codice: bened
+    - tipo: a
+      icona: 🛶
+      nome:
+        it: Rafting sul Corno
+      testo:
+        it: 'Alta stagione: prenotate con qualche giorno di anticipo.'
+      codice: raft
+    adatti:
+    - a: '#tk-B'
+      testo: 🥾 Anello del Pian Grande
+    - a: '#giro-1'
+      testo: '🏍️ Giro in moto n. 1: Il grande anello dei Piani'
+    - a: '#tk-2'
+      testo: 🥾 Monte Vettore
+    - a: '#gift-rafting'
+      testo: 🛶 Rafting
+    meglio_di_no: null
+    migliore: 1
+    foto:
+      file: trek_fioritura.jpg
+      autore_licenza: La fioritura del Pian Grande · Stefano Avolio, CC BY-SA 2.0
+    campi:
+    - id
+    - sym
+    - m
+    - t
+    - img
+    - cr
+    - v
+    - best
+    - cl
+    - ap
+    - ev
+    - ok
+    - pro
+    - con
+  agosto:
+    nome:
+      it: 'Piena estate: tutto aperto, tanta compagnia'
+    mesi_scritti: Agosto
+    simbolo: 🌾 La raccolta della lenticchia · agosto
+    voto: 2
+    clima:
+      it: Il mese più caldo nelle valli. In quota si respira, ed è il mese più sicuro per le cime.
+    cosa_fare:
+      it: 'Tutto aperto. Il Pian Grande cambia colore: dopo i fiori arriva la raccolta.'
+    pro:
+      it: Giornate lunghe, sentieri alti asciutti, rafting nella stagione migliore.
+    contro:
+      it: 'Ferie di tutti: più gente nei borghi e nei ristoranti. Prenotate prima.'
+    eventi:
+    - tipo: s
+      icona: 🌾
+      nome:
+        it: La raccolta della lenticchia
+      testo:
+        it: 'Il clima dei Piani fa maturare le piante in fretta: a Castelluccio la lenticchia IGP si raccoglie già ad agosto.'
+      codice: lent
+    - tipo: a
+      icona: 🛶
+      nome:
+        it: Rafting sul Corno
+      testo:
+        it: 'Acqua fresca nelle giornate calde: si scende tutti i giorni, su prenotazione.'
+      codice: raft
+    adatti:
+    - a: '#tk-1'
+      testo: 🥾 Lago di Pilato e anello di cresta
+    - a: '#tk-4'
+      testo: 🥾 Cima del Lago
+    - a: '#gift-rafting'
+      testo: 🛶 Rafting
+    - a: '#pl-fiastra'
+      testo: 🏛️ Lago di Fiastra
+    meglio_di_no: null
+    migliore: null
+    foto:
+      file: trek_pilato.jpg
+      autore_licenza: Il Lago di Pilato · Marcosibillini97, CC BY-SA 4.0
+    campi:
+    - id
+    - sym
+    - m
+    - t
+    - img
+    - cr
+    - v
+    - cl
+    - ap
+    - ev
+    - ok
+    - pro
+    - con
+  autunno:
+    nome:
+      it: 'Autunno: colori e silenzio'
+    mesi_scritti: Settembre e ottobre
+    simbolo: 🍂 Il foliage nei boschi · in autunno
+    voto: 2
+    clima:
+      it: Giornate più corte e fresche, mattine fredde in quota. I boschi di faggi, castagni e aceri cambiano colore.
+    cosa_fare:
+      it: Il rafting va avanti fino a ottobre. In moto si gira bene, ma portate una giacca pesante per i valichi.
+    pro:
+      it: Meno gente, colori bellissimi, ritmi più calmi.
+    contro:
+      it: 'A fine stagione alcuni locali riducono i giorni di apertura: chiamate prima.'
+    eventi:
+    - tipo: n
+      icona: 🍂
+      nome:
+        it: Il foliage nei boschi
+      testo:
+        it: 'In autunno i boschi dei Sibillini si accendono: il giallo dei castagni, l''arancio dei faggi, il rosso degli aceri.'
+      codice: ''
+    - tipo: a
+      icona: 🛶
+      nome:
+        it: Rafting sul Corno
+      testo:
+        it: 'Ultimo mese utile: ottobre.'
+      codice: raft
+    adatti:
+    - a: '#giro-2'
+      testo: '🏍️ Giro in moto n. 2: Fiastra, Sassotetto e Sarnano'
+    - a: '#giro-4'
+      testo: '🏍️ Giro in moto n. 4: Il versante marchigiano: Montegallo, Montemonaco e Amandola'
+    - a: '#pl-visso'
+      testo: 🏛️ Visso
+    - a: '#gift-rafting'
+      testo: 🛶 Rafting, fino a ottobre
+    meglio_di_no: null
+    migliore: null
+    foto:
+      file: pl_visso.jpg
+      autore_licenza: Visso · Hans Peter Schaefer, CC BY-SA 3.0
+    campi:
+    - id
+    - sym
+    - m
+    - t
+    - img
+    - cr
+    - v
+    - cl
+    - ap
+    - ev
+    - ok
+    - pro
+    - con
+  inverno:
+    nome:
+      it: 'Inverno: tartufo e neve, ma niente rafting'
+    mesi_scritti: Da novembre a marzo
+    simbolo: 🍄 Nero Norcia, il tartufo · fine febbraio
+    voto: 1
+    clima:
+      it: Freddo vero e neve in quota. Le strade di montagna possono chiudersi.
+    cosa_fare:
+      it: Il rafting è fermo (riparte ad aprile). Sentieri alti solo per esperti attrezzati. Per il vostro regalo non è la stagione giusta.
+    pro:
+      it: Il tartufo nella sua stagione e i borghi tutti per voi.
+    contro:
+      it: Niente rafting, poca luce, strade e sentieri in quota a rischio neve.
+    eventi:
+    - tipo: s
+      icona: 🍄
+      nome:
+        it: Nero Norcia
+      testo:
+        it: 'La mostra mercato del tartufo nero, nel centro di Norcia. Nel 2026 si è tenuta dal 20 al 22 febbraio e dal 27 febbraio al 1° marzo: di solito cade tra fine febbraio e inizio marzo.'
+      codice: nero
+    - tipo: f
+      icona: 🎉
+      nome:
+        it: Celebrazioni Benedettine, Norcia
+      testo:
+        it: Il 21 marzo, con il corteo storico e la fiaccola di San Benedetto.
+      codice: bened
+    adatti:
+    - a: '#pl-norcia'
+      testo: 🏛️ Norcia
+    - a: '#pl-roccaporena'
+      testo: 🏛️ Cascia e Roccaporena
+    meglio_di_no:
+    - - '#gift-rafting'
+      - 🛶 Rafting
+    - - '#trekking'
+      - 🥾 Sentieri alti
+    - - '#moto'
+      - 🏍️ Giri in moto in quota
+    - neve e rafting fermo
+    migliore: null
+    foto:
+      file: food_tartufo.jpg
+      autore_licenza: Tartufo nero · Sl-Ziga, pubblico dominio
+    campi:
+    - id
+    - sym
+    - m
+    - t
+    - img
+    - cr
+    - v
+    - cl
+    - ap
+    - ev
+    - ok
+    - 'no'
+    - pro
+    - con
+schede:
+  gift-fonte:
+    tipo: alloggio
+    nome:
+      it: FonteAntica
+    posizioni:
+    - pos-casa
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+  gift-rafting:
+    tipo: attività
+    nome:
+      it: Gaia Rafting
+    posizioni:
+    - pos-gaia
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+  r-guaita:
+    tipo: ristorante
+    nome:
+      it: Ristorante Guaita
+    sintesi:
+      it: 'Cucina umbra di casa: pasta fatta a mano, zuppe, tartufo'
+    posizioni:
+    - pos-r-guaita
+    contatti:
+      telefono: '+393319462803'
+      telefono_scritto: +39 331 946 2803
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,7
+        recensioni: '404'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: 4,7 (404)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,4 (290)
+        link: https://www.tripadvisor.it/Restaurant_Review-g1438738-d3446143-Reviews-Ristorante_Guaita_S_Eutizio-Preci_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Sant'Eutizio, {{km0:r-guaita}} da casa. Aperto tutti i giorni.
+    racconto:
+      cosa_ordinare_breve:
+        it: Zuppe, pasta fatta in casa e piatti al tartufo, con porzioni generose e tanti vini locali.
+      perche_piace:
+        it: Un cliente scrive che è stato il pasto migliore di tutta la vacanza; un altro, dopo averne provati diversi, lo mette tra i migliori della zona. È anche locanda, accanto all'abbazia di Sant'Eutizio.
+      la_critica:
+        it: Non ho trovato critiche nelle recensioni lette.
+      recensioni:
+      - fonte: TripAdvisor
+        testo:
+          it: 'Pasta e pane fatti in casa, tartufo messo senza risparmio e prezzi giusti: è quello che scrive chi ci torna.'
+      - fonte: TripAdvisor
+        testo:
+          it: Lo portano avanti Anita e Domenico, marito e moglie, in un locale piccolo accanto all'abbazia.
+      recensioni_forma: lista
+    orari_scritti:
+      it: Aperto tutti i giorni, pranzo e cena
+    presentazione:
+      ancora_fd: fd-guaita
+      gruppo_fd: Cene vicino all'agriturismo
+      ancora_scheda: '#fd-guaita'
+      a_tavola: TV
+      a_tavola_ordine: 1
+      ancora_tv: fd-guaita
+      foto_a_tavola:
+        file: food_strangozzi.jpg
+        credito: Esempio, non del locale · foto Cantalamessa, pubblico dominio
+      con_preposizione: da Guaita
+      cena_titolo_testo:
+      - Cena da Guaita
+      - Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      miniatura: food_strangozzi.jpg
+    parte_del_tipo:
+      etichetta: 🍝 La cucina di casa
+      cosa_ordinare: strangozzi, frittata al tartufo, zuppa di roveja
+      piatti:
+      - nome:
+          it: strangozzi
+        foto: strangozzi
+      - nome:
+          it: frittata al tartufo
+        foto: frittata
+      - nome:
+          it: zuppa di roveja
+        foto: roveja
+    distanza_scritta:
+      it: Sant'Eutizio, {{km0:r-guaita}} da FonteAntica
+    vicino_a: pl-eutizio
+  r-castoro:
+    tipo: ristorante
+    nome:
+      it: Ristorante Il Castoro
+    sintesi:
+      it: 'Trattoria del tartufo: famosa la frittata, carni alla griglia'
+    posizioni:
+    - pos-r-castoro
+    contatti:
+      telefono: '+390743939248'
+      telefono_scritto: +39 0743 939248
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,6
+        recensioni: '3.056'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: 4,6 (3.056)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,4 (1.346)
+        link: https://www.tripadvisor.it/Restaurant_Review-g1438738-d1151611-Reviews-Il_Castoro-Preci_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: 'Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno andate da Guaita.'
+    racconto:
+      cosa_ordinare_breve:
+        it: La frittata al tartufo (citata in quasi cento recensioni), gli antipasti umbri, le carni alla griglia, la pizza a legna.
+      perche_piace:
+        it: Grande sala tutta in legno, veranda nel verde, prezzi bassi. Oltre 3.000 recensioni, con una media di 4,6.
+      la_critica:
+        it: Un cliente si è lamentato che il tartufo, fuori stagione, era quasi tutto salsa in barattolo.
+      recensioni:
+      - fonte: TripAdvisor, settembre 2026
+        testo:
+          it: Un viaggiatore scrive che la tagliata con porcini e tartufo nero è il piatto più buono mangiato in quarant'anni di viaggi in Italia.
+      - fonte: TripAdvisor
+        testo:
+          it: In tanti tornano per la frittata al tartufo, che qui è la specialità della casa.
+      recensioni_forma: lista
+    orari_scritti:
+      it: Chiuso il {{chiuso:r-castoro}}
+    presentazione:
+      ancora_fd: fd-castoro
+      gruppo_fd: Cene vicino all'agriturismo
+      ancora_scheda: '#fd-castoro'
+      a_tavola: TV
+      a_tavola_ordine: 0
+      ancora_tv: fd-castoro
+      foto_a_tavola:
+        file: food_tartufo.jpg
+        credito: Esempio, non del locale · foto Sl-Ziga, pubblico dominio
+      con_preposizione: al Castoro
+      cena_titolo_testo:
+      - Cena al Castoro
+      - 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      miniatura: food_tartufo.jpg
+    parte_del_tipo:
+      etichetta: 🍄 Il tartufo
+      cosa_ordinare: frittata al tartufo, tagliata con porcini e tartufo, semifreddo al tartufo con noci
+      piatti:
+      - nome:
+          it: frittata al tartufo
+        foto: frittata
+      - nome:
+          it: tagliata
+        foto: tagliata
+    distanza_scritta:
+      it: Preci, {{km0:r-castoro}} da FonteAntica
+    vicino_a: pl-eutizio
+  r-granaro:
+    tipo: ristorante
+    nome:
+      it: Granaro del Monte
+    sintesi:
+      it: 'Cucina regionale, salumi di Norcia e griglia a vista. Premiato dalla Guida Michelin come «Bib Gourmand»: si mangia bene e si spende il giusto'
+    posizioni:
+    - pos-r-granaro
+    contatti:
+      telefono: '+390743816513'
+      telefono_scritto: +39 0743 816513
+      prenota_online: https://guide.michelin.com/it/it/umbria/norcia/ristorante/granaro-del-monte
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,5
+        recensioni: '1.929'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: 4,5 (1.929)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: ''
+        link: https://www.tripadvisor.it/Restaurant_Review-g194835-d2042630-Reviews-Granaro_del_Monte-Norcia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Norcia, {{min:r-granaro}} da casa. Si prenota anche online, dalla pagina della Guida Michelin.
+    racconto:
+      cosa_ordinare_breve:
+        it: I piatti al tartufo, i salumi, i risotti; buona carta dei vini.
+      perche_piace:
+        it: 'Quasi 2.000 recensioni: è il più recensito tra quelli di Norcia che vi propongo. Il consiglio di un cliente: chiedete un tavolo nelle sale interne antiche, che sembrano quelle di un castello.'
+      la_critica:
+        it: L'ingresso moderno fa poca atmosfera; un cliente ha ricevuto il maiale poco cotto e l'ha fatto ripassare.
+      recensioni:
+      - fonte: TripAdvisor, gennaio 2026
+        testo:
+          it: 'Elegante, appena rinnovato, con più sale: piatti curati, tartufo grattato abbondante e prezzi onesti.'
+      - fonte: 'Guida Michelin (Bib Gourmand: buon rapporto qualità-prezzo)'
+        testo:
+          it: Salumi tradizionali con un prosciutto di 24 mesi e le tagliatelle con ricotta e salsiccia.
+      recensioni_forma: lista
+    orari_scritti:
+      it: Aperto tutti i giorni
+    presentazione:
+      ancora_fd: fd-granaro
+      gruppo_fd: Norcia
+      ancora_scheda: '#fd-granaro'
+      a_tavola: TV
+      a_tavola_ordine: 2
+      ancora_tv: fd-granaro
+      foto_a_tavola:
+        file: food_prosciutto.jpg
+        credito: Prosciutto di Norcia (esempio, non del locale) · foto Emanuele Persiani, CC BY-SA 2.0
+      con_preposizione: al Granaro del Monte
+      cena_titolo_testo:
+      - Cena al Granaro del Monte
+      - In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      miniatura: food_prosciutto.jpg
+    parte_del_tipo:
+      etichetta: '🥩 Norcia: salumi e brace'
+      cosa_ordinare: tagliere di salumi, tagliatelle ricotta e salsiccia, carne dalla griglia a vista
+      piatti:
+      - nome:
+          it: tagliere di salumi
+        foto: tagliere
+      - nome:
+          it: carne alla griglia
+        foto: griglia
+    distanza_scritta:
+      it: Norcia, {{min:r-granaro}} da FonteAntica
+    vicino_a: pl-norcia
+  r-sienti:
+    tipo: ristorante
+    nome:
+      it: Osteria Sienti'n può
+    sintesi:
+      it: 'Osteria nursina: salumi, pasta alla norcina, carne alla brace'
+    posizioni:
+    - pos-r-sienti
+    contatti:
+      telefono: '+390743816335'
+      telefono_scritto: +39 0743 816335
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,6
+        recensioni: '1.288'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: ''
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,3 (643)
+        link: https://www.tripadvisor.it/Restaurant_Review-g194835-d4697399-Reviews-Sienti_n_Puo-Norcia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Norcia, sul corso. Chiusa il {{chiuso:r-sienti}}.
+    racconto:
+      cosa_ordinare_breve:
+        it: Fregnacce alla norcina con tartufo, salsiccia di Norcia.
+      perche_piace:
+        it: 'Osteria di casa, cucina locale, personale gentile e buon rapporto qualità-prezzo: a detta dei clienti è un punto di riferimento per il paese.'
+      la_critica:
+        it: Un cliente ha trovato la pasta deludente e il locale vuoto a pranzo.
+      recensioni:
+      - fonte: TripAdvisor, ottobre 2026
+        testo:
+          it: Le fregnacce alla norcina, secondo un cliente, da sole valgono la sosta; e più di uno loda la signora in sala.
+      recensioni_forma: una
+    orari_scritti:
+      it: Chiuso il {{chiuso:r-sienti}}
+    presentazione:
+      ancora_fd: fd-sientinpuo
+      gruppo_fd: Norcia
+      ancora_scheda: '#fd-sientinpuo'
+      a_tavola: TV2
+      a_tavola_ordine: 3
+      ancora_tv: null
+      con_preposizione: all'Osteria Sienti'n può
+    parte_del_tipo:
+      etichetta: Osteria
+      cosa_ordinare: fregnacce alla norcina, salumi, carne alla brace
+      nota:
+        it: Spesso c'è il menù fisso, uguale per tutto il tavolo. Chiusa il mercoledì.
+      piatti:
+      - nome:
+          it: fregnacce alla norcina
+        foto: norcina
+      - nome:
+          it: salumi
+        foto: tagliere
+      - nome:
+          it: carne alla brace
+        foto: griglia
+    distanza_scritta:
+      it: Norcia, sul corso principale
+    foto:
+    - file: food_sienti.jpg
+      didascalia:
+        it: Pasta alla norcina, col tartufo
+      autore_licenza: Andreone93, CC0
+      cosa_ritrae: piatto_tipico_dichiarato
+    vicino_a: pl-norcia
+  r-ida:
+    tipo: ristorante
+    nome:
+      it: Da Mamma Ida
+    sintesi:
+      it: 'Cucina di Castelluccio a km zero: lenticchie, antipasti, grigliata'
+    posizioni:
+    - pos-r-ida
+    contatti:
+      telefono: '+393891609589'
+      telefono_scritto: +39 389 160 9589
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,7
+        recensioni: '533'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: 4,7 (533)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,8 (149)
+        link: https://www.tripadvisor.it/Restaurant_Review-g1219451-d23733701-Reviews-Ristorante_Da_Mamma_Ida-Castelluccio_di_Norcia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Castelluccio. Solo a pranzo, chiuso il {{chiuso:r-ida}}.
+    racconto:
+      cosa_ordinare_breve:
+        it: Zuppa di lenticchie (la citano in 34 recensioni), grigliata mista e arrosticini, formaggi; per chiudere ricotta freschissima con mele e noci.
+      perche_piace:
+        it: Si mangia guardando il Vettore, prezzi modesti, servizio gentile e veloce. Un cliente che va a Castelluccio da anni scrive che un posto così non l'aveva mai trovato.
+      la_critica:
+        it: Una cliente nota che a Castelluccio, dopo il terremoto, c'è ancora poco da vedere.
+      recensioni:
+      - fonte: Google, gennaio 2026
+        testo:
+          it: Chi ci è stato a gennaio, con la neve fuori, racconta di bruschetta al tartufo, gnocchi e carne, e vuole tornarci.
+      - fonte: TripAdvisor
+        testo:
+          it: Piatti tipici di Castelluccio con materie prime a km zero e porzioni abbondanti.
+      recensioni_forma: lista
+    orari_scritti:
+      it: Solo a pranzo, chiuso il {{chiuso:r-ida}}
+    presentazione:
+      ancora_fd: fd-mammaida
+      gruppo_fd: Castelluccio, dopo il trekking
+      ancora_scheda: '#fd-mammaida'
+      a_tavola: TV
+      a_tavola_ordine: 3
+      ancora_tv: fd-mammaida
+      foto_a_tavola:
+        file: food_lenticchie.jpg
+        credito: Esempio, non del locale · foto Umbria Lovers, CC BY-SA 2.0
+      con_preposizione: da Mamma Ida
+      miniatura: food_lenticchie.jpg
+    parte_del_tipo:
+      etichetta: ⛰️ Pranzo in quota
+      cosa_ordinare: lenticchie di Castelluccio, antipasto della casa, grigliata mista
+      piatti:
+      - nome:
+          it: lenticchie
+        foto: lenticchie
+      - nome:
+          it: grigliata mista
+        foto: griglia
+    distanza_scritta:
+      it: Castelluccio, {{min:r-ida}} da FonteAntica
+    vicino_a: pl-castelluccio
+  r-taverna:
+    tipo: ristorante
+    nome:
+      it: Taverna Castelluccio
+    sintesi:
+      it: 'Cucina di montagna: zuppe, taglieri, frittata con ricotta e tartufo'
+    posizioni:
+    - pos-r-taverna
+    contatti:
+      telefono: '+390743821158'
+      telefono_scritto: +39 0743 821158
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,6
+        recensioni: '972'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: 4,6 (972)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,4 (512)
+        link: https://www.tripadvisor.it/Restaurant_Review-g1219451-d2216846-Reviews-Taverna_Castelluccio-Castelluccio_di_Norcia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: 'Castelluccio. Fuori stagione apre solo nel weekend: chiamate prima.'
+    racconto:
+      cosa_ordinare_breve:
+        it: I tortellini, «da non perdere».
+      perche_piace:
+        it: Terrazza e sala a vetri affacciate sulla valle e sulle montagne, porzioni generose. Un cliente in Italia da settimane la mette sopra tutti i ristoranti provati.
+      la_critica:
+        it: Un motociclista racconta che ha faticato a trovare posto per la moto.
+      recensioni:
+      - fonte: TripAdvisor
+        testo:
+          it: Chi ci ha pranzato racconta di una frittata con ricotta e tartufo e di un tagliere di salumi del posto, a prezzi onesti.
+      recensioni_forma: una
+    orari_scritti:
+      it: 'Ora, a dicembre, solo sabato e domenica a pranzo (orari confermati dal locale): in stagione chiamate prima'
+    presentazione:
+      ancora_fd: fd-taverna
+      gruppo_fd: Castelluccio, dopo il trekking
+      ancora_scheda: '#fd-taverna'
+      a_tavola: TV2
+      a_tavola_ordine: 2
+      ancora_tv: null
+      con_preposizione: alla Taverna Castelluccio
+    parte_del_tipo:
+      etichetta: Cucina di montagna
+      cosa_ordinare: le zuppe, frittata ricotta e tartufo, tagliere
+      nota:
+        it: 'Fuori stagione apre soprattutto nel weekend: chiamate prima.'
+      piatti:
+      - nome:
+          it: le zuppe
+        foto: lenticchie
+      - nome:
+          it: frittata al tartufo
+        foto: frittata
+      - nome:
+          it: tagliere
+        foto: tagliere
+    distanza_scritta:
+      it: Castelluccio, {{min:r-taverna}} da FonteAntica
+    foto:
+    - file: food_taverna.jpg
+      didascalia:
+        it: Tortellini
+      autore_licenza: Lasagnolo9, CC BY-SA 4.0
+      cosa_ritrae: piatto_tipico_dichiarato
+    vicino_a: pl-castelluccio
+  r-branca:
+    tipo: ristorante
+    nome:
+      it: Brancaleone da Norcia
+    sintesi:
+      it: 'Norcineria storica, non un ristorante: taglieri e assaggi al banco'
+    posizioni:
+    - pos-r-branca
+    contatti:
+      telefono: '+390743817534'
+      telefono_scritto: +39 0743 817534
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,8
+        recensioni: '522'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      - sito: google
+        valore_mostrato: ''
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,6 (411)
+        link: https://www.tripadvisor.it/Attraction_Review-g194835-d3157714-Reviews-Brancaleone_da_Norcia-Norcia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Norcineria sul corso, aperta tutti i giorni 8–19.30.
+    racconto:
+      cosa_ordinare_breve:
+        it: Degustazione di salumi, prosciutto tagliato a mano dall'osso, pecorini.
+      perche_piace:
+        it: Jonathan e Alessandro fanno assaggiare tutto senza insistere per vendere. Un cliente è venuto dall'Australia apposta.
+      la_critica:
+        it: Nessuna critica nelle recensioni lette; uscire a mani vuote, dicono, è impossibile.
+    orari_scritti:
+      it: Aperto tutti i giorni, 8–19.30
+    presentazione:
+      ancora_fd: fd-brancaleone
+      gruppo_fd: 'Norcinerie: assaggiare e portare a casa'
+      con_preposizione: da Brancaleone
+    foto:
+    - file: food_branca.jpg
+      didascalia:
+        it: I salumi coi cartellini di Brancaleone da Norcia
+      autore_licenza: Zyance, CC BY-SA 2.5
+      cosa_ritrae: il_locale_o_un_suo_piatto
+    parte_del_tipo:
+      piatti:
+      - nome:
+          it: i salumi
+        foto: branca
+      - nome:
+          it: prosciutto
+        foto: prosciutto
+      - nome:
+          it: pecorini
+        foto: pecorino
+    vicino_a: pl-norcia
+  r-casette:
+    tipo: ristorante
+    nome:
+      it: Agriturismo Le Casette
+    sintesi:
+      it: 'Agriturismo: salumi, formaggi e carni dell''azienda, menù a voce'
+    posizioni:
+    - pos-r-casette
+    contatti:
+      telefono: '+39073752360'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,6 (2.224)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,4 (687)
+        link: https://www.tripadvisor.it/Restaurant_Review-g1405415-d2270843-Reviews-Agriturismo_Le_Casette-Fiastra_Province_of_Macerata_Marche.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: A Campobonomo, a circa {{km0:pos-fiastra>pos-r-casette}} dalla diga del Lago di Fiastra. Chi ci è stato parla di cibo dell'azienda agricola e servizio velocissimo. Se il numero non risponde, provate
+        lo 0737 52571, quello che danno altri elenchi.
+    parte_del_tipo:
+      etichetta: Agriturismo
+      cosa_ordinare: antipasto della casa, tagliatelle ai funghi, ricotta e ciambelline al vino
+      nota:
+        it: 'Il menù è a voce: chiedete i prezzi prima di ordinare.'
+      piatti:
+      - nome:
+          it: tagliatelle ai funghi
+        foto: funghi
+    distanza_scritta:
+      it: Fiastra, sul giro in moto n. 2
+    racconto:
+      recensioni:
+      - fonte: TripAdvisor
+        testo:
+          it: Salumi, formaggi e carne a km zero, porzioni abbondanti; il cinghiale e l'agnello arrivano in terrine che li tengono caldi.
+      recensioni_forma: una
+    presentazione:
+      a_tavola: TV2
+      a_tavola_ordine: 0
+      ancora_tv: null
+    foto:
+    - file: food_casette.jpg
+      didascalia:
+        it: Tagliatelle ai funghi
+      autore_licenza: Ezio D'Onghia, CC BY-SA 3.0
+      cosa_ritrae: piatto_tipico_dichiarato
+    vicino_a: pl-fiastra
+  r-tipico:
+    tipo: ristorante
+    nome:
+      it: Ristorante Tipico
+    sintesi:
+      it: Cucina tradizionale umbra, a due passi dal santuario
+    posizioni:
+    - pos-r-tipico
+    contatti:
+      telefono: '+393387007729'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,6 (1.276)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,7 (1.579)
+        link: https://www.tripadvisor.it/Restaurant_Review-g664986-d10512218-Reviews-Ristorante_Tipico-Cascia_Province_of_Perugia_Umbria.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Cascia, in centro. Chiuso il {{chiuso:r-tipico}}.
+    parte_del_tipo:
+      etichetta: Cucina umbra
+      cosa_ordinare: bruschette al tartufo, tagliata con rucola e grana
+      nota:
+        it: Chiuso il mercoledì.
+      piatti:
+      - nome:
+          it: tagliata
+        foto: tagliata
+    distanza_scritta:
+      it: Cascia, a due passi dal santuario
+    racconto:
+      recensioni:
+      - fonte: TripAdvisor
+        testo:
+          it: 'Tra i più votati su TripAdvisor di quelli che vi propongo: piatti tipici, porzioni generose e prezzi convenienti, ideale prima di salire da Santa Rita.'
+      recensioni_forma: una
+    presentazione:
+      a_tavola: TV2
+      a_tavola_ordine: 1
+      ancora_tv: null
+    foto:
+    - file: food_tipico.jpg
+      didascalia:
+        it: Tagliata al rosmarino
+      autore_licenza: Pug Girl, CC BY 2.0
+      cosa_ritrae: piatto_tipico_dichiarato
+    vicino_a: pl-roccaporena
+  r-filanda:
+    tipo: ristorante
+    nome:
+      it: Ristorante La Filanda
+    sintesi:
+      it: 'Trattoria dal 1983: pappardelle al cinghiale, trota di fiume; solo pranzo'
+    posizioni:
+    - pos-r-filanda
+    contatti:
+      telefono: '+39073795235'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,6 (756)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,1 (232)
+        link: https://www.tripadvisor.it/Restaurant_Review-g2032927-d3265963-Reviews-Ristorante_La_Filanda-Visso_Province_of_Macerata_Marche.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: 'Appena fuori Visso. Da provare: pappardelle al cinghiale e trota alla griglia. Chiuso il {{chiuso:r-filanda}}.'
+    foto:
+    - file: food_filanda.jpg
+      didascalia:
+        it: Pappardelle al cinghiale
+      autore_licenza: I-Food, CC BY-SA 4.0
+      cosa_ritrae: piatto_tipico_dichiarato
+    parte_del_tipo:
+      piatti:
+      - nome:
+          it: pappardelle al cinghiale
+        foto: cinghiale
+      - nome:
+          it: trota alla griglia
+        foto: trota
+    vicino_a: pl-visso
+  r-tavernetta:
+    tipo: ristorante
+    nome:
+      it: Ristorante La Tavernetta
+    sintesi:
+      it: Cucina di casa marchigiana, con qualche piatto sardo
+    posizioni:
+    - pos-r-tavernetta
+    contatti:
+      telefono: '+390736855035'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,6 (587)
+        letta_il: null
+        dove: schede dei ristoranti
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: 'Montemonaco, in paese. Chi ci è stato cita antipasti, tagliatelle ai porcini e agnello alla griglia, porzioni generose e personale gentile. Google non riporta gli orari: chiamate prima.'
+    foto:
+    - file: food_tavernetta.jpg
+      didascalia:
+        it: Tagliatelle ai porcini
+      autore_licenza: Gius.arena, CC BY-SA 4.0
+      cosa_ritrae: piatto_tipico_dichiarato
+    parte_del_tipo:
+      piatti:
+      - nome:
+          it: tagliatelle ai porcini
+        foto: porcini
+      - nome:
+          it: agnello alla griglia
+        foto: agnello
+  r-laghetto:
+    tipo: ristorante
+    nome:
+      it: Il Laghetto
+    sintesi:
+      it: 'Pizzeria e bar sul laghetto: pinsa, zuppa di lenticchie, tavoli all''aperto'
+    posizioni:
+    - pos-r-laghetto
+    contatti:
+      telefono: '+393501539420'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,6 (574)
+        letta_il: null
+        dove: schede dei ristoranti
+      - sito: tripadvisor
+        valore_mostrato: 4,5 (50)
+        link: https://www.tripadvisor.it/Restaurant_Review-g2032927-d23730217-Reviews-Il_Laghetto_Di_Visso-Visso_Province_of_Macerata_Marche.html
+        letta_il: null
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    dove_e_quando:
+      it: Visso, ai giardini del lago. Aperto dalle 11 fino a tardi; il giorno di chiusura cambia con la stagione, chiamate prima.
+    foto:
+    - file: food_laghetto.jpg
+      didascalia:
+        it: Pinsa con le verdure
+      autore_licenza: Elmschrat, CC0
+      cosa_ritrae: piatto_tipico_dichiarato
+    parte_del_tipo:
+      piatti:
+      - nome:
+          it: pinsa
+        foto: pinsa
+      - nome:
+          it: zuppa di lenticchie
+        foto: lenticchie
+    vicino_a: pl-visso
+  r-massari:
+    tipo: ristorante
+    nome:
+      it: Taverna de' Massari
+    posizioni:
+    - pos-r-massari
+    contatti:
+      telefono: '+393920663242'
+      telefono_scritto: +39 392 066 3242
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,6
+        recensioni: '645'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    racconto:
+      cosa_ordinare_breve:
+        it: 'La carne: costata di vitello e filetto con funghi e tartufo.'
+      perche_piace:
+        it: Una famiglia che dopo il terremoto ha dovuto spostare il locale due volte e non ha mollato. Ci mangia molta gente del posto, prezzi onesti.
+      la_critica:
+        it: È fuori dal centro (in moto non è un problema); un cliente trova le porzioni un po' piccole.
+    orari_scritti:
+      it: Aperto tutti i giorni
+    presentazione:
+      ancora_fd: fd-massari
+      gruppo_fd: Norcia
+  r-mastropeppe:
+    tipo: ristorante
+    nome:
+      it: Norcineria Ansuini «Mastro Peppe»
+    posizioni:
+    - pos-r-mastropeppe
+    contatti:
+      telefono: '+390743816643'
+      telefono_scritto: +39 0743 816643
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        voto: 4,6
+        recensioni: '1.425'
+        letta_il: null
+        dove: blocco FD (sezione «Dove mangiare»)
+      nota: il sito di Walter e Manola mostra i voti di Google e TripAdvisor così come letti
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    racconto:
+      cosa_ordinare_breve:
+        it: Salsiccia sul pane, porchetta, zuppa di lenticchie, con un Sagrantino.
+      perche_piace:
+        it: 'Bottega e tavoli insieme: si mangia semplice e benissimo, in mezzo a salsicce e salumi.'
+      la_critica:
+        it: Non è la più economica; il servizio va al ritmo umbro.
+    orari_scritti:
+      it: Aperto tutti i giorni
+    presentazione:
+      ancora_fd: fd-mastropeppe
+      gruppo_fd: 'Norcinerie: assaggiare e portare a casa'
+  pl-norcia:
+    tipo: luogo
+    nome:
+      it: Norcia
+    sintesi:
+      it: La città di San Benedetto, rinata
+    posizioni:
+    - pos-pl-norcia
+    racconto:
+      descrizione:
+        it: Una città piccola, tutta chiusa dentro le mura medievali, che si gira a piedi in un'ora. Il cuore è Piazza San Benedetto, con la basilica e il palazzo comunale; intorno, le norcinerie con i
+          prosciutti appesi fuori dalla porta. La parola «norcino», chi lavora il maiale, viene proprio da qui.
+      storia:
+        it: 'Il 30 ottobre 2016 il terremoto fece crollare la basilica: restò in piedi solo la facciata, e quella foto fece il giro del mondo. Il cantiere è partito a dicembre 2021 e il 31 ottobre 2025,
+          nove anni dopo, la chiesa è stata riaperta e riconsacrata. Ad aprile 2026 è tornato aperto anche il municipio medievale con la sua torre. Entrare oggi in quella piazza vuol dire vedere un paese
+          che ce l''ha fatta.'
+    foto:
+    - file: pl_norcia.jpg
+      didascalia:
+        it: Norcia dall'alto, dentro le sue mura
+      autore_licenza: Hagai Agmon-Snir, CC BY-SA 4.0
+      link: https://commons.wikimedia.org/wiki/File:NorciaMar292024_02.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#r-branca'
+      testo:
+        it: Brancaleone, taglieri al banco
+    - a: '#r-sienti'
+      testo:
+        it: Osteria Sienti'n può
+    - a: '#r-granaro'
+      testo:
+        it: Cena al Granaro del Monte
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    distanza_scritta:
+      it: '{{km0:pl-norcia}} · {{min:pl-norcia}}'
+    presentazione:
+      ordine: 0
+      campi:
+      - id
+      - n
+      - dr
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - lk
+      - q
+  pl-castelluccio:
+    tipo: luogo
+    nome:
+      it: Castelluccio e il Pian Grande
+    sintesi:
+      it: Il paese sopra l'altopiano, sotto il Vettore
+    posizioni:
+    - pos-pl-castelluccio
+    racconto:
+      descrizione:
+        it: 'Un paese a circa 1.450 metri, appoggiato su una collina in mezzo a un altopiano enorme e vuoto. C''è chi lo chiama «il piccolo Tibet». Tra giugno e luglio i campi di lenticchia fioriscono con
+          papaveri e fiordalisi; il resto dell''anno restano cavalli al pascolo, silenzio e cielo. Il terremoto del 2016 ha colpito duro: oggi ristoranti e negozi sono in un edificio nuovo sotto il paese,
+          a due passi dal parcheggio.'
+      storia:
+        it: 'Guardate le pendici del Poggio di Croce, sul Pian Grande: c''è un bosco a forma d''Italia. Nel 1961, per i cento anni dell''Unità, alla Festa della Montagna sul Pian Grande piantarono conifere
+          disegnando il profilo del Paese. Da lontano si vede tutto, isole comprese.'
+    foto:
+    - file: pl_castelluccio.jpg
+      didascalia:
+        it: Castelluccio nella nebbia, con il Vettore dietro
+      autore_licenza: Peter Forster, CC BY-SA 2.0
+      link: https://commons.wikimedia.org/wiki/File:Castelluccio,_Monte_Vettore.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#tk-B'
+      testo:
+        it: Trekking Pian Grande
+    - a: '#tk-C'
+      testo:
+        it: Trekking Abuzzago
+    - a: '#r-ida'
+      testo:
+        it: Pranzo da Mamma Ida
+    - a: '#r-taverna'
+      testo:
+        it: Taverna Castelluccio
+    - a: '#giro-1'
+      testo:
+        it: Giro in moto n. 1
+    - a: '#giro-4'
+      testo:
+        it: Giro in moto n. 4
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,9 · 367 recensioni (Piani)
+        letta_il: null
+    distanza_scritta:
+      it: '{{km0:pl-castelluccio}} · {{min:pl-castelluccio}}'
+    presentazione:
+      ordine: 1
+      campi:
+      - id
+      - n
+      - dr
+      - rt
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - lk
+      - q
+    periodi:
+      adatti:
+      - fioritura
+  pl-presta:
+    tipo: luogo
+    nome:
+      it: Forca di Presta
+    sintesi:
+      it: Il valico ai piedi del Vettore
+    posizioni:
+    - pos-pl-presta
+    racconto:
+      descrizione:
+        it: 'Il passo a 1.550 metri dove l''Umbria diventa Marche. Da qui partono i sentieri per il Vettore, il Rifugio Zilioli e il Lago di Pilato. Anche solo in moto vale il viaggio: si sale dalla piana
+          di Castelluccio e si arriva davanti alla montagna più alta dei Sibillini.'
+      storia:
+        it: 'Chi ci è passato in moto lo dice chiaro nelle recensioni: se attraversate questo valico in sella, fermarsi è d''obbligo. Fatela, la foto con la KTM e il Vettore dietro.'
+      da_sapere:
+        it: Il parcheggio sul valico nei weekend d'estate si riempie presto.
+    foto:
+    - file: pl_presta.jpg
+      didascalia:
+        it: Il Vettore da Forca di Presta
+      autore_licenza: Fra105, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Forca1.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#tk-2'
+      testo:
+        it: Trekking Vettore
+    - a: '#tk-1'
+      testo:
+        it: Trekking Lago di Pilato
+    - a: '#tk-4'
+      testo:
+        it: Trekking Cima del Lago
+    - a: '#tk-A'
+      testo:
+        it: Trekking Macchialta e Belvedere
+    - a: '#giro-3'
+      testo:
+        it: Giro in moto n. 3
+    - a: '#giro-4'
+      testo:
+        it: Giro in moto n. 4
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,8 · 451 recensioni
+        letta_il: null
+    distanza_scritta:
+      it: '{{km0:pl-presta}} · {{min:pl-presta}}'
+    presentazione:
+      ordine: 2
+      campi:
+      - id
+      - n
+      - dr
+      - rt
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - w
+      - lk
+      - pid
+      - q
+  pl-eutizio:
+    tipo: luogo
+    nome:
+      it: Preci e Sant'Eutizio
+    sintesi:
+      it: L'abbazia dove è nata la chirurgia di Preci
+    posizioni:
+    - pos-pl-eutizio
+    - pos-preci
+    racconto:
+      descrizione:
+        it: A otto minuti da FonteAntica, nella stessa valle. L'abbazia è stata fondata alla fine del V secolo da monaci venuti dalla Siria, ed è appoggiata a uno sperone di roccia con il campanile in cima.
+          Poco più su c'è Preci, il borgo legato alla sua storia più curiosa.
+      storia:
+        it: Nella biblioteca dell'abbazia i monaci conservavano testi di medicina greci e latini. Da lì è nata, per secoli, la scuola dei chirurghi di Preci, famosi in tutta Europa per operare la cataratta,
+          le ernie e i calcoli. Uno di loro, Durante Scacchi, in un libro del 1596 racconta di essere stato chiamato con il fratello dalla regina d'Inghilterra. Qui dicono che fosse Elisabetta I, per un'operazione
+          agli occhi; le fonti inglesi non lo confermano, ma la storia è troppo bella per non raccontarla.
+      da_sapere:
+        it: 🚧 L'abbazia è in restauro dopo il terremoto del 2016. A febbraio 2026 i progettisti contavano di finire la chiesa entro l'anno e il monastero circa un anno dopo; per la rupe con il campanile
+          ci vorranno circa tre anni (<a href='https://www.lavoce.it/procede-il-recupero-del-complesso-abbaziale-di-santeutizio-a-preci/' target='_blank' rel='noopener'>LaVoce, 20 febbraio 2026</a>). Prima
+          di andare chiedete a FonteAntica a che punto sono i lavori. Se è ancora chiusa, la vedete da fuori e la cena da Guaita è lì accanto.
+    foto:
+    - file: pl_eutizio.jpg
+      didascalia:
+        it: L'abbazia di Sant'Eutizio, con il campanile sulla roccia
+      autore_licenza: Giulia Sampi, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Eutizio1.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#r-guaita'
+      testo:
+        it: Cena da Guaita, accanto all'abbazia
+    - a: '#r-castoro'
+      testo:
+        it: Il Castoro, a Preci
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,4 · 71 recensioni
+        letta_il: null
+    distanza_scritta:
+      it: Sant'Eutizio {{km0:pl-eutizio}} · {{min:pl-eutizio}} · Preci {{km1:pos-preci}} · {{min:pos-preci}}
+    presentazione:
+      ordine: 3
+      campi:
+      - id
+      - n
+      - dr
+      - rt
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - w
+      - lk
+      - pid
+      - q
+  pl-roccaporena:
+    tipo: luogo
+    nome:
+      it: Cascia e Roccaporena
+    sintesi:
+      it: Il paese di Santa Rita, chiuso in una gola
+    posizioni:
+    - pos-pl-roccaporena
+    racconto:
+      descrizione:
+        it: 'Roccaporena è il borgo dove è nata Santa Rita, intorno al 1381: poche case in fondo a una gola di roccia. Sopra il paese c''è lo Scoglio, uno sperone alto circa 120 metri: si sale a piedi per
+          una scalinata (circa 350 gradini) fino alla cappellina in cima, con la vista su tutta la valle. Poco prima, a Cascia, la basilica dove riposa la santa.'
+      storia:
+        it: Perché Santa Rita si festeggia con le rose? Racconta la tradizione che, ormai malata a Cascia, in pieno inverno chiese a una cugina di portarle una rosa e due fichi dall'orto di casa, a Roccaporena.
+          La cugina pensò che delirasse, ci andò lo stesso e nella neve li trovò davvero. Da allora la rosa è il suo simbolo.
+      da_sapere:
+        it: Lo Scoglio è aperto tutti i giorni dalle 6 alle 21; la basilica di Cascia dalle 6:45 alle 18:30.
+    foto:
+    - file: pl_roccaporena.jpg
+      didascalia:
+        it: Roccaporena vista dall'alto
+      autore_licenza: Mentnafunangann, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Roccaporena12.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#prg-moto'
+      testo:
+        it: Proposta 3 · In sella, giorno 4
+    - a: '#r-tipico'
+      testo:
+        it: Pranzo al Ristorante Tipico
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,8 · 632 recensioni (Scoglio)
+        letta_il: null
+    distanza_scritta:
+      it: '{{km0:pl-roccaporena}} · {{min:pl-roccaporena}}'
+    presentazione:
+      ordine: 4
+      campi:
+      - id
+      - n
+      - dr
+      - rt
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - w
+      - lk
+      - pid
+      - q
+      - pid2
+  pl-visso:
+    tipo: luogo
+    nome:
+      it: Visso
+    sintesi:
+      it: Il borgo che custodisce L'Infinito di Leopardi
+    posizioni:
+    - pos-pl-visso
+    racconto:
+      descrizione:
+        it: Il borgo dove il Nera incontra l'Ussita, con palazzi in pietra e la Collegiata di Santa Maria. Il terremoto del 2016 si vede ancora e la ricostruzione è in corso. È il passaggio naturale verso
+          Ussita, Frontignano e il Lago di Fiastra.
+      storia:
+        it: Visso possiede 27 manoscritti autografi di Giacomo Leopardi, e tra questi una delle due sole copie scritte a mano da lui de «L'infinito» (l'altra è a Napoli). Li comprò il sindaco nel 1868,
+          per 400 lire, da un collezionista bolognese in difficoltà. Dopo il terremoto sono stati messi al sicuro; oggi il Comune li custodisce in un museo leopardiano provvisorio, in attesa che rinasca
+          la loro sede storica.
+      da_sapere:
+        it: 'Gli orari del museo cambiano: chiedete in Comune o a FonteAntica prima di andare.'
+    foto:
+    - file: pl_visso.jpg
+      didascalia:
+        it: Visso, la Collegiata di Santa Maria
+      autore_licenza: Hans Peter Schaefer, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Sibillinische_berge_visso_1.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#giro-1'
+      testo:
+        it: Giro in moto n. 1
+    - a: '#giro-2'
+      testo:
+        it: Giro in moto n. 2
+    - a: '#tk-3'
+      testo:
+        it: Trekking Monte Bove
+    - a: '#r-filanda'
+      testo:
+        it: Pranzo alla Filanda
+    - a: '#r-laghetto'
+      testo:
+        it: Il Laghetto
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    distanza_scritta:
+      it: '{{km0:pl-visso}} · {{min:pl-visso}}'
+    presentazione:
+      ordine: 5
+      campi:
+      - id
+      - n
+      - dr
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - w
+      - lk
+      - q
+  pl-fiastra:
+    tipo: luogo
+    nome:
+      it: Lago di Fiastra
+    sintesi:
+      it: Il lago verde, e un paese sott'acqua
+    posizioni:
+    - pos-pl-fiastra
+    racconto:
+      descrizione:
+        it: 'Un lago lungo circa 4 chilometri, color smeraldo, tra boschi e montagne. D''estate ci si fa il bagno. Dalla diga parte il sentiero per le Lame Rosse: pinnacoli di roccia rossa scolpiti dall''erosione,
+          circa 6 chilometri andata e ritorno, 3 ore con calma.'
+      storia:
+        it: Il lago non c'era. Tra il 1949 e il 1954 costruirono la diga sul Fiastrone per l'energia elettrica, e l'acqua coprì il borgo di San Lorenzo al Fiume. Quando per lavori il livello si abbassa,
+          dal fondo riaffiora ancora il vecchio ponte del paese.
+    foto:
+    - file: pl_fiastra.jpg
+      didascalia:
+        it: Il Lago di Fiastra
+      autore_licenza: Lorenzo Ferrucci, CC BY-SA 2.5
+      link: https://commons.wikimedia.org/wiki/File:Lago_di_Fiastra_Macerata.jpg
+      cosa_ritrae: la_cosa_stessa
+    collegamenti_scritti:
+    - a: '#giro-2'
+      testo:
+        it: Giro in moto n. 2
+    - a: '#r-casette'
+      testo:
+        it: Pranzo alle Casette
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: google
+        valore_mostrato: 4,7 · 2.222 recensioni
+        letta_il: null
+    distanza_scritta:
+      it: '{{km0:pl-fiastra}} · {{h:pl-fiastra}}'
+    presentazione:
+      ordine: 6
+      campi:
+      - id
+      - n
+      - dr
+      - rt
+      - sub
+      - img
+      - cap
+      - cr
+      - cu
+      - d
+      - st
+      - lk
+      - pid
+      - q
+  tk-1:
+    tipo: sentiero
+    nome:
+      it: Lago di Pilato e anello di cresta
+    sintesi:
+      it: 'Il giro più bello dei Sibillini, con il voto più alto: 4,9. Si sale al Rifugio Zilioli e si scende in una valle glaciale chiusa tra pareti di roccia, fino al Lago di Pilato. Poi si risale in
+        cresta fino alla Cima del Redentore (2.448 m, la vetta più alta dell''Umbria) e alla Cima del Lago.'
+    posizioni:
+    - pos-tk-1-partenza
+    per_chi:
+      km: 17,6 km
+      ore: 7 h 55
+      dislivello: +1.320 m
+      difficolta: Difficile
+    racconto:
+      chicca:
+        it: Nel lago vive il chirocefalo del Marchesoni, un minuscolo crostaceo rosso che esiste solo qui. Per proteggerlo il bagno è vietato. Nelle estati secche il lago si divide in due e, visto dall'alto,
+          sembra un paio di occhiali.
+      pro:
+      - it: Il voto più alto di tutta la zona
+      - it: Lago, cresta e due cime oltre i 2.400 m in un giorno
+      - it: 'Alta montagna vera: è il giro da raccontare'
+      contro:
+      - it: 'Quasi 8 ore, tutte al sole: acqua per l''intera giornata'
+      - it: Komoot segnala tre tratti pericolosi, tra cui le Roccette
+      - it: Solo con meteo stabile e senza vento forte
+      recensioni_positive:
+      - chi: Erik
+        testo:
+          it: Un percorso fantastico nel cuore dei Sibillini; i panorami lungo tutta la cresta ripagano la fatica.
+      recensioni_negative:
+      - chi: Pierino
+        testo:
+          it: 'Non è per tutti: sempre al sole e senza fontane. Scendendo alle «Roccette» verso il lago ci sono tratti esposti, serve passo fermo.'
+      - chi: Davide
+        testo:
+          it: 'Al Rifugio Zilioli: molto ventoso, freddo, ripido e scivoloso.'
+      attenzione:
+        it: 'Il Parco non segnala sentieri ufficiali fino al lago, per proteggerlo. Con neve la discesa alle «Roccette» sotto il Rifugio Zilioli è fortemente sconsigliata: tratto esposto, rischio di scivolare.
+          Al lago: vietato toccare l''acqua, avvicinarsi alla riva oltre il limite segnato, uscire dal sentiero, portare cani (anche al guinzaglio) e far volare droni. Partite all''alba, con acqua e scarponi.'
+      parcheggio:
+        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
+      giornata:
+        it: 'Quasi 8 ore di cammino più le soste: partite col buio che finisce, tornate col sole ancora alto.'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,9
+        voti: 26 voti
+        escursionisti: 149 escursionisti
+        foto: 460 foto
+        link: https://www.komoot.com/it-it/smarttour/e1289683789
+        letta_il: null
+    foto:
+    - file: trek_pilato.jpg
+      didascalia:
+        it: Il Lago di Pilato sotto il Pizzo del Diavolo
+      autore_licenza: Marcosibillini97, CC BY-SA 4.0
+      link: https://commons.wikimedia.org/wiki/File:Lago_di_Pilato_e_Pizzo_del_Diavolo.jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Forca di Presta
+      orari:
+        partenza_da_casa: '6:30'
+        arrivo_al_parcheggio: '7:30'
+        ritorno_alla_moto: '16:45'
+      tempo_in_moto_scritto: 1 h
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 0
+      ordine: 0
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+    pranzo:
+      forma: sacco
+      testo:
+        it: 'Obbligatorio portarsi da mangiare: sul percorso non c''è niente. Il Rifugio Zilioli è un bivacco non gestito, senza cibo né acqua, e non ci sono fontane. Per quasi 8 ore di cammino: panini
+          per due soste, frutta secca o barrette e due litri d''acqua a testa. Compratelo la sera prima da Brancaleone, a Norcia, aperto fino alle 19:30. Mangiate al lago o in cresta, al riparo dal vento.'
+      dove_comprare:
+      - r-branca
+      dopo:
+        it: 'Tornate alla moto verso le 16:45, quando le cucine di Castelluccio hanno già chiuso il pranzo: la sera, cena vicino a casa.'
+  tk-2:
+    tipo: sentiero
+    nome:
+      it: Monte Vettore
+    sintesi:
+      it: La salita classica alla vetta più alta dei Sibillini, 2.476 m. Si sale per il Vettoretto e la croce in memoria di Tito Zilioli, poi il rifugio e la cima. Nelle giornate limpide si vedono l'Adriatico,
+        i Monti della Laga e il Gran Sasso.
+    posizioni:
+    - pos-tk-2-partenza
+    per_chi:
+      km: 10,2 km
+      ore: 4 h 20
+      dislivello: +900 m
+      difficolta: Difficile
+    racconto:
+      chicca:
+        it: Sul Vettore crescono le stelle alpine, cosa rara sull'Appennino. Un escursionista ha scritto che quest'anno, per vederle, è dovuto venire in Italia.
+      pro:
+      - it: 'Il più votato in assoluto: 289 voti'
+      - it: La cima più alta, con il mare all'orizzonte
+      - it: Sentiero evidente, nessun passaggio tecnico
+      contro:
+      - it: Salita continua e senza ombra
+      - it: Un breve tratto pericoloso segnalato verso la cima
+      - it: In discesa tornate dal sentiero dell'andata
+      recensioni_positive:
+      - chi: Linda
+        testo:
+          it: Un giro in vetta fantastico con grandi panorami. Tecnicamente facile, su sentieri larghi, e sopra il bosco si vede il mare per tutto il tempo.
+      - chi: Gianfranco
+        testo:
+          it: Giornata fantastica, con sole e vento, e il gruppo in vetta a 2.476 m.
+      recensioni_negative:
+      - chi: Linda
+        testo:
+          it: Si sale sempre, senza tregua, e a tratti è piuttosto ripido.
+      - chi: Lorenzo
+        testo:
+          it: 'Al ritorno non seguite la traccia GPS: sono finito in un canalone.'
+      - chi: Alessia
+        testo:
+          it: La partenza è ripida e sassosa, e l'ultimo pezzo fino al rifugio è impegnativo.
+      attenzione:
+        it: 'Il Rifugio Zilioli è un bivacco d''emergenza, non gestito: niente cibo né acqua. Lungo tutta la salita non ci sono fontane.'
+      parcheggio:
+        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
+      giornata:
+        it: 'Al ritorno Castelluccio è sulla strada: pranzo da Mamma Ida (chiuso il mercoledì).'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,7
+        voti: 289 voti
+        escursionisti: 1.584 escursionisti
+        foto: 247 foto
+        link: https://www.komoot.com/it-it/smarttour/e1042699759
+        letta_il: null
+    foto:
+    - file: trek_vettore.jpg
+      didascalia:
+        it: Il massiccio del Vettore
+      autore_licenza: Interminatispazi, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Monte_Vettore_-_versante_arquatano_2.jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Forca di Presta
+      orari:
+        partenza_da_casa: '7:00'
+        arrivo_al_parcheggio: '8:00'
+        ritorno_alla_moto: '13:20'
+      tempo_in_moto_scritto: 1 h
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 0
+      ordine: 1
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'In salita non c''è niente: il Rifugio Zilioli non è gestito. Portate uno spuntino per la cima (panino, frutta secca) e acqua. Il pranzo vero è dopo: verso le 13:20 siete alla moto e Castelluccio
+          è a {{minuti:pos-presta>pos-cast}}.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  tk-3:
+    tipo: sentiero
+    nome:
+      it: Monte Bove, anello da Frontignano
+    sintesi:
+      it: Un anello vero, senza mai ripassare dallo stesso sentiero. Si sale in cresta alla Croce del Bove (1.905 m), si passa sopra la Val di Bove, una valle glaciale dove pascolano liberi mucche e cavalli,
+        e si arriva al Bove Sud (2.169 m).
+    posizioni:
+    - pos-tk-3-partenza
+    per_chi:
+      km: 12,6 km
+      ore: 5 h 50
+      dislivello: +910 m
+      difficolta: Difficile
+    racconto:
+      chicca:
+        it: 'Dal Bove Sud si vede ancora la frana staccata dal terremoto del 2016. E i camosci: chi l''ha fatto dice che si incontrano quasi sempre.'
+      pro:
+      - it: 'Il più vicino dei quattro: 42 minuti'
+      - it: Camosci quasi sicuri
+      - it: Acqua potabile in discesa
+      contro:
+      - it: 'Prima salita dura: 776 m in 3,7 km, al 21% di media'
+      - it: Quasi 1 km su terreno alpino
+      - it: A Frontignano il terremoto si vede ancora
+      recensioni_positive:
+      - chi: Roberto
+        testo:
+          it: Un percorso bellissimo, con la certezza quasi matematica di incontrare i camosci. Lo consiglio a chiunque non ci sia mai stato.
+      - chi: Augusto
+        testo:
+          it: 'Scendendo dalla Croce del Bove c''è una fontana ai Trocchi: acqua potabile e fresca.'
+      recensioni_negative:
+      - chi: Roberto
+        testo:
+          it: 'A nove anni dal terremoto sembra che il tempo non sia passato: è tutto ancora da sistemare.'
+      - chi: Augusto
+        testo:
+          it: C'è tutta una salita iniziale fino alla cresta. Se fa caldo portate acqua.
+      attenzione:
+        it: 'Nel luglio 2025 il Comune di Ussita ha vietato il passaggio, anche ai pedoni, nell''area del cantiere della nuova cabinovia Frontignano–Cornaccione (Bove Sud, Cornaccione, Bicco), fino al 31
+          gennaio 2026. Non ho trovato conferme di proroghe né della fine dei lavori: chiedete a FonteAntica o al Comune di Ussita. Se la zona è chiusa, il piano B è il Monte Vettore, da Forca di Presta;
+          se il Vettore l''avete già salito in questo viaggio, la Cima del Lago.'
+      parcheggio:
+        it: È la partenza indicata dal CAI per l'anello della Val di Bove.
+      giornata:
+        it: ''
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,8
+        voti: 63 voti
+        escursionisti: 335 escursionisti
+        foto: 218 foto
+        link: https://www.komoot.com/it-it/smarttour/e1290378019
+        letta_il: null
+    foto:
+    - file: trek_bove.jpg
+      didascalia:
+        it: Le pareti del Monte Bove
+      autore_licenza: Alessandro Paglialunga, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Monte_Bove_Sud.jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Frontignano di Ussita
+      orari:
+        partenza_da_casa: '7:15'
+        arrivo_al_parcheggio: '8:00'
+        ritorno_alla_moto: '14:50'
+      tempo_in_moto_scritto: '{{min:tk-3}}'
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 0
+      ordine: 2
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+    pranzo:
+      forma: sacco
+      testo:
+        it: 'Portatevi da mangiare: lungo il giro non ho trovato rifugi aperti da poter confermare, c''è solo una fontana ai Trocchi, in discesa. Panini, frutta secca e acqua per quasi 6 ore. Alla fine,
+          verso le 14:50, Visso è a {{minuti:pos-front>pos-visso}}: Il Laghetto è aperto dalle 11 fino a tardi, per un pranzo tardivo o una merenda.'
+      dove_comprare:
+      - r-laghetto
+      dopo:
+        it: 'Il giorno di chiusura del Laghetto cambia con la stagione: chiamate prima.'
+  tk-4:
+    tipo: sentiero
+    nome:
+      it: Cima del Lago
+    sintesi:
+      it: 'Il Lago di Pilato visto dall''alto, senza la lunga discesa del giro completo. Si sale per il Vettoretto e il Rifugio Zilioli fino ai 2.422 m della Cima del Lago: da una parte i laghi, dall''altra
+        il Pian Grande.'
+    posizioni:
+    - pos-tk-4-partenza
+    per_chi:
+      km: 9,4 km
+      ore: 4 h 15
+      dislivello: +830 m
+      difficolta: Difficile
+    racconto:
+      chicca:
+        it: 'La vetta resta nascosta dal sentiero fino all''ultimo tratto: la vista sul lago arriva tutta insieme.'
+      pro:
+      - it: Il colpo d'occhio sul lago in poco più di 4 ore
+      - it: Ben segnalato
+      - it: 97 voti, media 4,7
+      contro:
+      - it: Komoot segnala 1,8 km di terreno alpino verso la cima
+      - it: Niente acqua lungo il percorso
+      - it: 'Stessa partenza del Vettore: in un viaggio sceglietene uno'
+      recensioni_positive:
+      - chi: Stefano
+        testo:
+          it: Vista stupenda dalla cima, con i laghi da un lato e la piana fiorita dall'altro, e la piana davanti per tutto il percorso. Sentiero visibile e ben segnalato.
+      recensioni_negative:
+      - chi: Stefano
+        testo:
+          it: Pendenza costante, con alcuni tratti davvero impegnativi. Niente acqua, tutto al sole.
+      - chi: Marco
+        testo:
+          it: Sentiero a tratti un po' scivoloso, vento forte in quota.
+      attenzione:
+        it: 'Il Rifugio Zilioli è un bivacco d''emergenza, non gestito. Dalla cima si guarda il lago dall''alto: per scendere fino alla riva vale lo stesso avviso del giro n. 1.'
+      parcheggio:
+        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
+      giornata:
+        it: ''
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,7
+        voti: 97 voti
+        escursionisti: 783 escursionisti
+        foto: 220 foto
+        link: https://www.komoot.com/it-it/smarttour/e1022312858
+        letta_il: null
+    foto:
+    - file: trek_cimalago.jpg
+      didascalia:
+        it: Il Lago di Pilato visto dalla Cima del Lago
+      autore_licenza: Marcosibillini97, CC BY-SA 4.0
+      link: https://commons.wikimedia.org/wiki/File:Lago_di_Pilato_visto_da_Cima_del_Lago..jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Forca di Presta
+      orari:
+        partenza_da_casa: '7:00'
+        arrivo_al_parcheggio: '8:00'
+        ritorno_alla_moto: '13:15'
+      tempo_in_moto_scritto: 1 h
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 0
+      ordine: 3
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'In salita non c''è niente: il Rifugio Zilioli non è gestito. Portate uno spuntino e acqua. Verso le 13:15 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}: pranzo lì.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  tk-A:
+    tipo: sentiero
+    nome:
+      it: Monte Macchialta e il Belvedere
+    sintesi:
+      it: Un tratto del Grande Anello dei Sibillini quasi in piano. Da Forca di Presta si arriva al rifugio Belvedere, dove una passerella di legno porta a una piattaforma panoramica che va dal Vettore
+        ai Monti della Laga. Il ritorno passa per il Fosso dell'Inferno, proprio sul confine tra Umbria e Marche.
+    posizioni:
+    - pos-tk-A-partenza
+    per_chi:
+      km: 10,7 km
+      ore: 3 h
+      dislivello: +230 m
+      difficolta: Media
+    racconto:
+      chicca:
+        it: 'Con 230 metri di dislivello in 3 ore è il giro giusto per il giorno dopo il Vettore: stessi panorami, gambe a riposo.'
+      pro:
+      - it: Pochissima salita
+      - it: Piattaforma panoramica
+      - it: 76 voti, media 4,5
+      contro:
+      - it: Un'ora di moto per tre ore di cammino
+      - it: Poche recensioni scritte
+      recensioni_positive:
+      - chi: Marika
+        testo:
+          it: 'Da Forca di Presta lo sguardo spazia su tutte le montagne intorno: un panorama mozzafiato.'
+      recensioni_negative:
+      - chi: Loretta
+        testo:
+          it: Il dislivello indicato non le tornava.
+      parcheggio:
+        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
+      giornata:
+        it: 'Il giro più rilassato: niente sveglia all''alba.'
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,5
+        voti: 76 voti
+        escursionisti: 219 escursionisti
+        foto: 182 foto
+        link: https://www.komoot.com/it-it/smarttour/e1046440999
+        letta_il: null
+    foto:
+    - file: trek_belvedere.jpg
+      didascalia:
+        it: Il belvedere di Forca di Presta
+      autore_licenza: Infinitispazi, CC BY 2.5
+      link: https://commons.wikimedia.org/wiki/File:Panorama_dx_belvedere_Forca_di_P._(AP).jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Forca di Presta
+      orari:
+        partenza_da_casa: '8:30'
+        arrivo_al_parcheggio: '9:30'
+        ritorno_alla_moto: '13:15'
+      tempo_in_moto_scritto: 1 h
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 1
+      ordine: 0
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'Il rifugio Belvedere è sul percorso, ma non ho trovato conferme che faccia da mangiare: portate uno spuntino e acqua. Verso le 13:15 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}:
+          pranzo lì.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  tk-B:
+    tipo: sentiero
+    nome:
+      it: Anello del Pian Grande
+    sintesi:
+      it: Un giro sui bordi del Pian Grande, con due belvedere affacciati su Castelluccio. È il paesaggio simbolo dei Sibillini, quello delle cartoline.
+    posizioni:
+    - pos-tk-B-partenza
+    per_chi:
+      km: 11,3 km
+      ore: 3 h 30
+      dislivello: +430 m
+      difficolta: Media
+    racconto:
+      chicca:
+        it: 'Tra giugno e luglio i campi di lenticchia di Castelluccio si riempiono di papaveri e fiordalisi: la piana diventa a strisce rosse, blu e gialle.'
+      pro:
+      - it: Il paesaggio più famoso dei Sibillini
+      - it: Due salite dolci, intorno all'8%
+      - it: Si abbina ai giri in moto n. 1 e n. 3
+      contro:
+      - it: Molto sterrato e brecciato, circa 1,6 km d'asfalto
+      - it: Affollato nei giorni della fioritura
+      - it: Nessuna recensione scritta, solo i consigli lungo il percorso
+      recensioni_positive:
+      - chi: Michele
+        testo:
+          it: 'Ottimo punto di vista dall''anello del Pian Grande sul paese. Castelluccio, detto anche il piccolo Tibet: quassù l''atmosfera è magica.'
+      recensioni_negative: []
+      parcheggio:
+        it: Gratuito, sotto il paese, con fontanelle.
+      giornata:
+        it: Finite in paese, giusto per pranzo.
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,5
+        voti: 45 voti
+        escursionisti: 185 escursionisti
+        foto: 262 foto
+        link: https://www.komoot.com/it-it/smarttour/e1289763368
+        letta_il: null
+    foto:
+    - file: trek_fioritura.jpg
+      didascalia:
+        it: La fioritura del Pian Grande
+      autore_licenza: Stefano Avolio, CC BY-SA 2.0
+      link: https://commons.wikimedia.org/wiki/File:%22Castelluccio_Classic%22_-_Fioritura_di_Castelluccio_di_Norcia_-_Flowering_at_Castelluccio_of_Norcia_(PG,_Italy_-_Italia).jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Castelluccio
+      orari:
+        partenza_da_casa: '8:30'
+        arrivo_al_parcheggio: '9:25'
+        ritorno_alla_moto: '13:40'
+      tempo_in_moto_scritto: '{{min:tk-B}}'
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 1
+      ordine: 1
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'Il giro parte e finisce a Castelluccio: verso le 13:40 siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  tk-C:
+    tipo: sentiero
+    nome:
+      it: Monte Abuzzago
+    sintesi:
+      it: 'Un anello corto da Castelluccio: un passaggio stretto tra due pareti di roccia, poi la cima dell''Abuzzago (1.624 m) con vista su Pian Grande, Pian Piccolo e Vettore.'
+    posizioni:
+    - pos-tk-C-partenza
+    per_chi:
+      km: 8,1 km
+      ore: 2 h 35
+      dislivello: +260 m
+      difficolta: Media
+    racconto:
+      chicca:
+        it: 'È il giro perfetto per l''ultima mattina: due ore e mezza, poi pranzo a Castelluccio e strada di casa.'
+      pro:
+      - it: Corto, si fa in mezza giornata
+      - it: Vista a 360 gradi sui Piani
+      - it: 49 voti, media 4,4
+      contro:
+      - it: 'Da solo non vale il viaggio: abbinatelo a Castelluccio'
+      - it: Circa 1,7 km su terreno roccioso
+      - it: Nessuna recensione scritta, solo i consigli lungo il percorso
+      recensioni_positive:
+      - chi: Giuseppe
+        testo:
+          it: Il passaggio tra le rocce è molto suggestivo.
+      recensioni_negative: []
+      parcheggio:
+        it: Gratuito, sotto il paese, con fontanelle.
+      giornata:
+        it: Poi pranzo a Castelluccio e strada di casa.
+    giudizio:
+      base: media_delle_fonti_lette
+      fonti_lette:
+      - sito: komoot
+        voto: 4,4
+        voti: 49 voti
+        escursionisti: 165 escursionisti
+        foto: 135 foto
+        link: https://www.komoot.com/it-it/smarttour/e1022313807
+        letta_il: null
+    foto:
+    - file: trek_castelluccio.jpg
+      didascalia:
+        it: Castelluccio e il Pian Grande
+      autore_licenza: Interminatispazi, CC BY-SA 4.0
+      link: https://commons.wikimedia.org/wiki/File:Castelluccio_di_Norcia_(PG)_panorama056.jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Castelluccio
+      orari:
+        partenza_da_casa: '8:30'
+        arrivo_al_parcheggio: '9:25'
+        ritorno_alla_moto: '12:30'
+      tempo_in_moto_scritto: '{{min:tk-C}}'
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    presentazione:
+      gruppo: 1
+      ordine: 2
+      campi:
+      - n
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - v
+      - nv
+      - esc
+      - ph
+      - u
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'Il giro parte e finisce a Castelluccio: verso le 12:30 siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  giro-1:
+    tipo: giro_in_moto
+    nome:
+      it: Il grande anello dei Piani
+    racconto:
+      descrizione:
+        it: 'Il giro da fare per primo. Si risale la Valnerina fino a Visso, poi da Castelsantangelo cominciano i tornanti verso Forca di Gualdo: il bosco lascia spazio ai pascoli e, superato il valico,
+          davanti alla moto si spalanca il Pian Grande. Sosta a Castelluccio, poi Forca di Presta sotto il Vettore e la discesa su Norcia.'
+      consigliato_da:
+        it: Consigliato da <a href="https://www.insella.it/da-sapere/strade-percorsi/valnerina-moto-250-km-borghi-di-marche-umbria-77487">InSella, «Valnerina in moto» (agosto 2026)</a>, che descrive proprio
+          la salita da Visso a Forca di Gualdo e l'arrivo sui Piani.
+    parte_del_tipo:
+      numero: 1
+      percorso: FonteAntica → Visso → Castelsantangelo sul Nera → Forca di Gualdo → Pian Grande → Castelluccio → Forca di Presta → Norcia → FonteAntica
+      km_scritti: '{{kmgiro:giro-1}}'
+      guida_scritta: ≈ {{guida:giro-1}} di guida
+      soste:
+      - nome: Piani di Castelluccio
+        voto_google: 4,9
+        recensioni: '367'
+      - nome: Forca di Presta
+        voto_google: 4,8
+        recensioni: '451'
+      link_mappa: https://www.google.com/maps/dir/42.854526,13.098045/Visso/Castelsantangelo+sul+Nera/Castelluccio+di+Norcia/42.7905,13.2655/Norcia/42.854526,13.098045/
+      gpx: Giro1_Grande_anello_dei_Piani.gpx
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    per_chi:
+      km: 101.0
+      minuti_di_guida: 135
+    presentazione:
+      ordine: 0
+      campi:
+      - n
+      - t
+      - route
+      - km
+      - h
+      - d
+      - stops
+      - src
+      - m
+      - g
+    periodi:
+      adatti:
+      - fioritura
+    sosta_pranzo:
+      testo:
+        it: 'A metà giro siete a Castelluccio, dopo Forca di Gualdo e il Pian Grande: è il posto giusto per fermarsi. Nei programmi questo giro è di pomeriggio; la sosta pranzo vale se lo fate partendo
+          la mattina.'
+      opzioni:
+      - r-ida
+      - r-taverna
+      nota:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+  giro-2:
+    tipo: giro_in_moto
+    nome:
+      it: Fiastra, Sassotetto e Sarnano
+    racconto:
+      descrizione:
+        it: Giornata intera nei Sibillini marchigiani. Dopo Visso si sale al Lago di Fiastra, acqua verde smeraldo tra i boschi, poi Bolognola e la strada di Sassotetto fino ai Piani di Ragnolo, con la
+          vista che arriva fino all'Adriatico. Si scende sulle curve verso Sarnano e si rientra per Caldarola e la Valnerina.
+      consigliato_da:
+        it: Consigliato dai motociclisti di Best Biking Roads, dove il tratto Sarnano–Sassotetto (13 km, famoso per la cronoscalata) ha il voto massimo, 5 su 5.
+    parte_del_tipo:
+      numero: 2
+      percorso: FonteAntica → Visso → Lago di Fiastra → Bolognola → Sassotetto → Sarnano → Caldarola → Pieve Torina → Visso → FonteAntica
+      km_scritti: ≈ {{kmgiro:giro-2}}
+      guida_scritta: ≈ {{guida:giro-2}} di guida
+      soste:
+      - nome: Piani di Ragnolo
+        voto_google: 4,8
+        recensioni: '166'
+      - nome: Cascatelle di Sarnano
+        voto_google: 4,4
+        recensioni: '1.269'
+      link_mappa: https://www.google.com/maps/dir/42.854526,13.098045/Visso/Diga+Lago+di+Fiastra/Bolognola/Sassotetto/Sarnano/42.854526,13.098045/
+      gpx: Giro2_Fiastra_Sassotetto.gpx
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    per_chi:
+      km: 150.0
+      minuti_di_guida: 190
+    presentazione:
+      ordine: 1
+      campi:
+      - n
+      - t
+      - route
+      - km
+      - h
+      - d
+      - stops
+      - src
+      - m
+      - g
+    periodi:
+      adatti:
+      - autunno
+    sosta_pranzo:
+      testo:
+        it: Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta del programma «Più curve, meno scarponi».
+      opzioni:
+      - r-casette
+      nota:
+        it: 'Nel weekend si riempie: prenotate.'
+  giro-3:
+    tipo: giro_in_moto
+    nome:
+      it: Forca Canapine, Arquata e Forca di Presta
+    racconto:
+      descrizione:
+        it: 'Il giro dei due valichi. Da Norcia si sale a Forca Canapine, si scende nelle Marche fino ad Arquata del Tronto e da Pretare si risale a Forca di Presta dal versante marchigiano, con il Vettore
+          davanti per tutta la salita. In cima si apre il Pian Grande: Castelluccio e poi il rientro.'
+      consigliato_da:
+        it: Consigliato dai motociclisti di Best Biking Roads, che segnalano sia la Cascia–Norcia–Acquasanta Terme, per Forca Canapine e Arquata, sia la «Grande Via del Parco» tra Visso, Castelluccio e
+          Acquasanta.
+    parte_del_tipo:
+      numero: 3
+      percorso: FonteAntica → Norcia → Forca Canapine → Arquata del Tronto → Pretare → Forca di Presta → Castelluccio → FonteAntica
+      km_scritti: '{{kmgiro:giro-3}}'
+      guida_scritta: ≈ {{guida:giro-3}} di guida
+      soste:
+      - nome: Forca di Presta
+        voto_google: 4,8
+        recensioni: '451'
+      - nome: Monte Vettore
+        voto_google: 4,8
+        recensioni: '306'
+      - nome: Piani di Castelluccio
+        voto_google: 4,9
+        recensioni: '367'
+      link_mappa: https://www.google.com/maps/dir/42.854526,13.098045/Norcia/Forca+Canapine/Arquata+del+Tronto/Pretare/42.7905,13.2655/Castelluccio+di+Norcia/42.854526,13.098045/
+      gpx: Giro3_Forca_Canapine_Arquata.gpx
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    per_chi:
+      km: 121.0
+      minuti_di_guida: 165
+    presentazione:
+      ordine: 2
+      campi:
+      - n
+      - t
+      - route
+      - km
+      - h
+      - d
+      - stops
+      - src
+      - m
+      - g
+    periodi:
+      adatti:
+      - fioritura
+    sosta_pranzo:
+      testo:
+        it: Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nel programma «Più curve», mangiate prima a Norcia.
+      opzioni:
+      - r-ida
+      - r-sienti
+      nota:
+        it: 'Mamma Ida è aperta solo a pranzo; tutti e due chiudono il {{chiuso:r-ida}}: quel giorno, a Norcia, il tagliere da Brancaleone.'
+  giro-4:
+    tipo: giro_in_moto
+    nome:
+      it: 'Il versante marchigiano: Montegallo, Montemonaco e Amandola'
+    racconto:
+      descrizione:
+        it: 'Il giro dall''altra parte del Vettore. Si sale a Castelluccio e a Forca di Presta, poi si scende nelle Marche verso Montegallo e si prende il tratto della Grande Via del Parco che attraversa,
+          uno dopo l''altro, Montemonaco, Montefortino e Amandola: borghi in collina con il Monte Sibilla e il Vettore davanti. Pranzo a Montemonaco, poi Sarnano e il rientro per la Val di Chienti e Visso.
+          È il giro più lungo: giornata intera, partenza verso le 9:30. I cartelli marroni del Parco sono pensati nel senso opposto: seguite il GPX.'
+      consigliato_da:
+        it: Il tratto da Montegallo ad Amandola è una tappa della <a href="https://www.sibillini.net/chiedi_sibilla/gvp/percorsiV.php?codice=V1c">Grande Via del Parco</a>, l'itinerario ufficiale del Parco
+          dei Sibillini per auto, moto e camper (tappa Amandola–Arquata, 36,2 km, segnata «percorribile»). Il collegamento con FonteAntica l'ho aggiunto io; chilometri e tempi sono di Google Maps.
+    parte_del_tipo:
+      numero: 4
+      percorso: FonteAntica → Castelluccio → Forca di Presta → Montegallo → Montemonaco → Montefortino → Amandola → Sarnano → Visso → FonteAntica
+      km_scritti: '{{kmgiro:giro-4}}'
+      guida_scritta: ≈ {{guida:giro-4}} di guida
+      soste:
+      - nome: Montemonaco
+        voto_google: ''
+        recensioni: ''
+      - nome: Montefortino
+        voto_google: ''
+        recensioni: ''
+      - nome: Amandola
+        voto_google: ''
+        recensioni: ''
+      link_mappa: https://www.google.com/maps/dir/42.854526,13.098045/Castelluccio+di+Norcia/42.7905,13.2655/42.8413,13.3326/42.8987,13.3307/42.9432,13.3451/42.9800,13.3559/43.0357,13.2984/Visso/42.854526,13.098045/
+      gpx: Giro4_Versante_marchigiano.gpx
+    verifica:
+      livello: 1
+      stato: da_riverificare
+      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+    per_chi:
+      km: 175.0
+      minuti_di_guida: 225
+    presentazione:
+      ordine: 3
+      campi:
+      - n
+      - t
+      - route
+      - km
+      - h
+      - d
+      - stops
+      - src
+      - m
+      - g
+    periodi:
+      adatti:
+      - fioritura
+      - autunno
+    sosta_pranzo:
+      testo:
+        it: 'A metà giro, a Montemonaco, dopo Forca di Presta e Montegallo: da FonteAntica ci arrivate in circa due ore, giusto per pranzo.'
+      opzioni:
+      - r-tavernetta
+      nota:
+        it: 'Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare.'
+posizioni:
+  pos-casa:
+    scheda: gift-fonte
+    ruolo: ingresso
+    coordinate: 42.854526,13.098045
+    nome:
+      it: FonteAntica
+  pos-gaia:
+    scheda: gift-rafting
+    ruolo: ritrovo
+    cerca: Gaia Rafting Stazione di Serravalle di Norcia
+    nome:
+      it: Gaia Rafting, ex stazione di Serravalle di Norcia
+  pos-norcia:
+    scheda: pl-norcia
+    ruolo: punto
+    nome:
+      it: Piazza San Benedetto, Norcia
+    cerca: Piazza San Benedetto Norcia
+  pos-presta:
+    scheda: pl-presta
+    ruolo: punto
+    nome:
+      it: Parcheggio di Forca di Presta
+    coordinate: 42.7900608,13.2607834
+  pos-front:
+    scheda: null
+    ruolo: punto
+    nome:
+      it: Frontignano, piazzale Selvapiana
+    coordinate: 42.9196169,13.1658548
+  pos-cast:
+    scheda: pl-castelluccio
+    ruolo: punto
+    nome:
+      it: Parcheggio di Castelluccio
+    coordinate: 42.8285408,13.2147416
+  pos-eutizio:
+    scheda: pl-eutizio
+    ruolo: punto
+    nome:
+      it: Abbazia di Sant'Eutizio
+    google_place_id: ChIJp_VhuBRuLhMRLU4N2BYcMgc
+    cerca: Abbazia di Sant'Eutizio
+  pos-fiastra:
+    scheda: pl-fiastra
+    ruolo: punto
+    nome:
+      it: Lago di Fiastra
+    google_place_id: ChIJ73I1-t_fLRMRXXZmIejPt9k
+    cerca: Lago di Fiastra
+  pos-scoglio:
+    scheda: pl-roccaporena
+    ruolo: punto
+    nome:
+      it: Scoglio di Santa Rita, Roccaporena
+    google_place_id: ChIJf7MJixhdLhMRURq_SYsivHY
+    cerca: Scoglio di Santa Rita
+  pos-cascia:
+    scheda: pl-roccaporena
+    ruolo: punto
+    nome:
+      it: Basilica di Santa Rita, Cascia
+    google_place_id: ChIJswN_gupCLhMRMbdPzewbR9s
+    cerca: Basilica di Santa Rita Cascia
+  pos-visso:
+    scheda: pl-visso
+    ruolo: punto
+    nome:
+      it: Visso, piazza Maria Cappa
+    cerca: Piazza Maria Cappa Visso
+  pos-r-guaita:
+    scheda: r-guaita
+    ruolo: ingresso
+    google_place_id: ChIJ4-pTDRNuLhMRB6fyrPy27f4
+    luogo:
+      it: Sant'Eutizio
+  pos-r-castoro:
+    scheda: r-castoro
+    ruolo: ingresso
+    google_place_id: ChIJb4XvDDJuLhMR2EIHhF5hCK0
+    luogo:
+      it: Preci
+  pos-r-granaro:
+    scheda: r-granaro
+    ruolo: ingresso
+    google_place_id: ChIJ7aUaD-ZrLhMRV-So3xJNZLc
+    luogo:
+      it: Norcia, centro
+  pos-r-sienti:
+    scheda: r-sienti
+    ruolo: ingresso
+    google_place_id: ChIJA0rO7uVrLhMRbG3oAsmHb-Y
+    luogo:
+      it: Norcia, Corso Sertorio
+  pos-r-ida:
+    scheda: r-ida
+    ruolo: ingresso
+    google_place_id: ChIJ076p8hwTLhMRyH7i6XYyaw4
+    luogo:
+      it: Castelluccio
+  pos-r-taverna:
+    scheda: r-taverna
+    ruolo: ingresso
+    google_place_id: ChIJX2-OwBwTLhMRQTPBS3X4gj8
+    luogo:
+      it: Castelluccio
+  pos-r-branca:
+    scheda: r-branca
+    ruolo: ingresso
+    google_place_id: ChIJA8GMvuhrLhMRuAGQUllNLN4
+    luogo:
+      it: Norcia, Corso Sertorio
+  pos-r-casette:
+    scheda: r-casette
+    ruolo: ingresso
+    google_place_id: ChIJT0oqEnnfLRMReQi55dlYMa8
+  pos-r-tipico:
+    scheda: r-tipico
+    ruolo: ingresso
+    google_place_id: ChIJsUI0ZOpCLhMR8vjHjpM9PlM
+  pos-r-filanda:
+    scheda: r-filanda
+    ruolo: ingresso
+    google_place_id: ChIJxQEZtdZzLhMRPDkfOsHUV8s
+  pos-r-tavernetta:
+    scheda: r-tavernetta
+    ruolo: ingresso
+    google_place_id: ChIJUyFSnAsPLhMRm3f2Ab8ftmc
+  pos-r-laghetto:
+    scheda: r-laghetto
+    ruolo: ingresso
+    google_place_id: ChIJM4f_wtZzLhMROW12hfURIq0
+  pos-r-massari:
+    scheda: r-massari
+    ruolo: ingresso
+    google_place_id: ChIJmZCcvOhrLhMRFWHoegH6kko
+    luogo:
+      it: Norcia, fuori dalle mura
+  pos-r-mastropeppe:
+    scheda: r-mastropeppe
+    ruolo: ingresso
+    google_place_id: ChIJ8-r-pOhrLhMRdXopwyg4674
+    luogo:
+      it: Norcia, Via Anicia
+  pos-pl-norcia:
+    scheda: pl-norcia
+    ruolo: centro
+    cerca: Piazza San Benedetto Norcia
+    uguale_a: pos-norcia
+  pos-pl-castelluccio:
+    scheda: pl-castelluccio
+    ruolo: centro
+    cerca: Piani di Castelluccio
+    uguale_a: pos-cast
+  pos-pl-presta:
+    scheda: pl-presta
+    ruolo: centro
+    google_place_id: ChIJ2xEE9PIRLhMRjYNAJum2EaM
+    cerca: Forca di Presta
+    uguale_a: pos-presta
+  pos-pl-eutizio:
+    scheda: pl-eutizio
+    ruolo: centro
+    google_place_id: ChIJp_VhuBRuLhMRLU4N2BYcMgc
+    cerca: Abbazia di Sant'Eutizio
+    uguale_a: pos-eutizio
+  pos-preci:
+    scheda: pl-eutizio
+    ruolo: paese
+    nome:
+      it: Preci
+  pos-pl-roccaporena:
+    scheda: pl-roccaporena
+    ruolo: centro
+    google_place_id: ChIJf7MJixhdLhMRURq_SYsivHY
+    google_place_id_2: ChIJswN_gupCLhMRMbdPzewbR9s
+    cerca: Scoglio di Santa Rita Roccaporena
+  pos-pl-visso:
+    scheda: pl-visso
+    ruolo: centro
+    cerca: Visso
+    uguale_a: pos-visso
+  pos-pl-fiastra:
+    scheda: pl-fiastra
+    ruolo: centro
+    google_place_id: ChIJ73I1-t_fLRMRXXZmIejPt9k
+    cerca: Diga del Lago di Fiastra
+    uguale_a: pos-fiastra
+  pos-tk-1-partenza:
+    scheda: tk-1
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Forca di Presta
+    uguale_a: pos-presta
+  pos-tk-2-partenza:
+    scheda: tk-2
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Forca di Presta
+    uguale_a: pos-presta
+  pos-tk-3-partenza:
+    scheda: tk-3
+    ruolo: partenza
+    nome:
+      it: Frontignano, piazzale Selvapiana (ex Hotel Felycita)
+    uguale_a: pos-front
+  pos-tk-4-partenza:
+    scheda: tk-4
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Forca di Presta
+    uguale_a: pos-presta
+  pos-tk-A-partenza:
+    scheda: tk-A
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Forca di Presta
+    uguale_a: pos-presta
+  pos-tk-B-partenza:
+    scheda: tk-B
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Castelluccio, sulla SP477
+    uguale_a: pos-cast
+  pos-tk-C-partenza:
+    scheda: tk-C
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Castelluccio, sulla SP477
+    uguale_a: pos-cast
+tratte:
+- da: pos-casa
+  a: pos-r-guaita
+  mezzo: moto
+  km: 5.0
+  minuti: 8
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-castoro
+  mezzo: moto
+  km: 7.0
+  minuti: 11
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-granaro
+  mezzo: moto
+  km: 12.4
+  minuti: 19
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-sienti
+  mezzo: moto
+  km: 12.2
+  minuti: 19
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-ida
+  mezzo: moto
+  km: 40.4
+  minuti: 52
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-taverna
+  mezzo: moto
+  km: 40.4
+  minuti: 52
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-branca
+  mezzo: moto
+  km: 12.3
+  minuti: 19
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-massari
+  mezzo: moto
+  km: 13.4
+  minuti: 20
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-r-mastropeppe
+  mezzo: moto
+  km: 12.3
+  minuti: 19
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: FD
+- da: pos-casa
+  a: pos-norcia
+  mezzo: moto
+  km: 12.0
+  minuti: 19
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-cast
+  mezzo: moto
+  km: 40.2
+  minuti: 52
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-presta
+  mezzo: moto
+  km: 45.4
+  minuti: 59
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-eutizio
+  mezzo: moto
+  km: 5.0
+  minuti: 8
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-preci
+  mezzo: moto
+  km: 6.8
+  minuti: 10
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-pl-roccaporena
+  mezzo: moto
+  km: 34.0
+  minuti: 45
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-visso
+  mezzo: moto
+  km: 16.0
+  minuti: 23
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-fiastra
+  mezzo: moto
+  km: 46.0
+  minuti: 63
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: PL
+- da: pos-casa
+  a: pos-front
+  mezzo: moto
+  km: 31.2
+  minuti: 42
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: TG
+- da: pos-presta
+  a: pos-cast
+  mezzo: moto
+  km: 7.0
+  minuti: 9
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: giornate (Forca di Presta → Castelluccio)
+- da: pos-front
+  a: pos-visso
+  mezzo: moto
+  km: null
+  minuti: 15
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: giornate (Frontignano → Visso)
+- da: pos-fiastra
+  a: pos-r-casette
+  mezzo: moto
+  km: 3.0
+  minuti: null
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: r-casette e moto:2 («a circa 3 km dalla diga»)
+  approssimato: true
+- da: pos-casa
+  a: pos-gaia
+  mezzo: moto
+  km: 18.0
+  minuti: 25
+  verifica:
+    fonte: google-maps
+    letto_il: null
+    stato: da_confermare
+    nota: misura a mano su Google Maps (dicembre 2026), data esatta da ricostruire
+  dove: EVX raft
+fatti_nel_tempo:
+- di: r-castoro
+  forma: ricorrenza_settimanale
+  valore:
+    chiuso:
+    - giovedì
+  certezza: confermato
+  verifica: &id001
+    fonte: curatore
+    letto_il: null
+    stato: dal_sito_pubblicato
+    nota: dato già pubblicato nel sito del 19/12/2026; fonte originale da ricostruire
+- di: r-sienti
+  forma: ricorrenza_settimanale
+  valore:
+    chiuso:
+    - mercoledì
+  certezza: confermato
+  verifica: *id001
+- di: r-ida
+  forma: ricorrenza_settimanale
+  valore:
+    chiuso:
+    - mercoledì
+  certezza: confermato
+  verifica: *id001
+- di: r-tipico
+  forma: ricorrenza_settimanale
+  valore:
+    chiuso:
+    - mercoledì
+  certezza: confermato
+  verifica: *id001
+- di: r-filanda
+  forma: ricorrenza_settimanale
+  valore:
+    chiuso:
+    - lunedì
+  certezza: confermato
+  verifica: *id001
+tipi_di_legame:
+  alternativa_di:
+    nome:
+      it: alternativa di
+    inverso:
+      it: alternativa di
+    simmetrico: false
+    prova_richiesta:
+      it: giorni di chiusura diversi
+legami:
+- da: r-guaita
+  a: r-sienti
+  tipo: alternativa_di
+  perche:
+    it: a Norcia, per le fregnacce alla norcina (recensione di ottobre 2026)
+  origine: dichiarato_dal_curatore
+  dove: a_tavola
+- da: r-guaita
+  a: r-castoro
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-guaita
+  a: r-granaro
+  tipo: alternativa_di
+  ordine: 2
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-castoro
+  a: r-granaro
+  tipo: alternativa_di
+  perche:
+    it: per le tagliatelle con il tartufo grattato al tavolo
+  origine: dichiarato_dal_curatore
+  dove: a_tavola
+- da: r-castoro
+  a: r-guaita
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-castoro
+  a: r-granaro
+  tipo: alternativa_di
+  ordine: 2
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-granaro
+  a: r-branca
+  tipo: alternativa_di
+  perche:
+    it: per il tagliere al banco a pranzo
+  origine: dichiarato_dal_curatore
+  dove: a_tavola
+- da: r-sienti
+  a: r-branca
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-ida
+  a: r-taverna
+  tipo: alternativa_di
+  perche:
+    it: 'se è chiuso: zuppe e frittata con ricotta e tartufo'
+  origine: dichiarato_dal_curatore
+  dove: a_tavola
+- da: r-ida
+  a: r-taverna
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-taverna
+  a: r-ida
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+- da: r-branca
+  a: r-sienti
+  tipo: alternativa_di
+  ordine: 1
+  origine: dichiarato_dal_curatore
+  dove: giornate
+giornate:
+  classico:0:
+    titolo:
+      it: Arrivo e anello dei Piani
+    sottotitolo:
+      it: Giro in moto n. 1, cena da Guaita
+    momenti:
+    - orario: Entro le 14
+      titolo:
+        it: Arrivo a FonteAntica
+      testo:
+        it: Bagagli in camera. L'orario del check-in chiedetelo quando prenotate.
+      cosa:
+      - posizione: pos-casa
+    - orario: '14:30'
+      titolo:
+        it: 'In moto: giro n. 1, anello dei Piani'
+      testo:
+        it: 'Da FonteAntica e ritorno: {{kmgiro:giro-1}}, circa {{guida:giro-1}} di guida, con le soste 3 ore e mezza. Rientro verso le 18. Caricate il GPX prima di partire.'
+      cosa:
+      - link: '#giro-1'
+        testo: Giro e GPX
+    - orario: '18:00'
+      titolo:
+        it: 'Di nuovo a FonteAntica: sauna e vasca calda'
+      testo:
+        it: 'A sciogliere le gambe. La sauna si paga a parte: chiedete prezzo e orari quando prenotate.'
+      cosa: []
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 0
+      forma: arrivo
+      etichetta:
+        it: Giro in moto n. 1, sauna e cena da Guaita
+      icona: 🏍️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    dove_comprare:
+      it: 'Il giro n. 1 scende da Forca di Presta a Norcia prima di tornare a casa: fermatevi lì.'
+  classico:1:
+    titolo:
+      it: Rafting e Norcia
+    sottotitolo:
+      it: Fiume, tagliere da Brancaleone, cena al Granaro
+    momenti:
+    - orario: Da concordare
+      titolo:
+        it: Rafting con Gaia
+      testo:
+        it: 'Tratta lunga, circa due ore in acqua. Partenze alle 10, alle 13 e alle 16, al ritrovo mezz''ora prima. Costume, calze di ricambio, asciugamano. Meglio quella delle 10, così pranzo e Norcia
+          vengono dopo; se c''è posto solo alle 16, invertite: Norcia la mattina, rafting dopo pranzo.'
+      cosa:
+      - posizione: pos-gaia
+      - link: '#gift-rafting'
+        testo: Voucher
+    - orario: Pranzo
+      titolo:
+        it: Tagliere da Brancaleone
+      testo:
+        it: 'A Norcia, al banco: prosciutto tagliato a mano e pecorini. Dal ritrovo del rafting sono pochi minuti.'
+      cosa:
+      - scheda: r-branca
+    - orario: Pomeriggio
+      titolo:
+        it: Norcia a piedi
+      testo:
+        it: Piazza San Benedetto, la basilica riaperta nel 2025, il giro delle mura.
+      cosa:
+      - posizione: pos-norcia
+      - link: '#pl-norcia'
+        testo: La storia
+    - orario: '19:30'
+      titolo:
+        it: Cena al Granaro del Monte
+      testo:
+        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      cosa:
+      - scheda: r-granaro
+    compositore:
+      ordine: 3
+      forma: piena
+      etichetta:
+        it: Rafting, tagliere da Brancaleone e Norcia a piedi
+      icona: 🛶 🏛️
+      raft: 1
+      campi:
+      - k
+      - slot
+      - raft
+      - ic
+      - l
+    per_domani:
+      n: rafting
+      r: 1
+    dove_comprare:
+      it: Oggi pomeriggio siete a Norcia.
+  classico:2:
+    titolo:
+      it: Monte Vettore, 2.476 m
+    sottotitolo:
+      it: Uscita alle 7, pranzo da Mamma Ida
+    momenti:
+    - orario: '7:00'
+      titolo:
+        it: In moto verso Forca di Presta
+      testo:
+        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione presto: chiedetela la sera prima.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '8:00'
+      titolo:
+        it: 'A piedi: Monte Vettore'
+      testo:
+        it: 'Si parte dal parcheggio di Forca di Presta. {{ore:tk-2}} di cammino, più circa un''ora di soste. Un litro e mezzo d''acqua a testa: sul sentiero non ci sono fontane.'
+      cosa:
+      - link: '#tk-2'
+        testo: Il trekking
+    - orario: '13:20'
+      titolo:
+        it: Fine del cammino, di nuovo in moto
+      testo:
+        it: Siete tornati al parcheggio. Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
+      cosa:
+      - posizione: pos-cast
+    - orario: '13:45'
+      titolo:
+        it: Pranzo da Mamma Ida
+      testo:
+        it: 'A Castelluccio, sulla strada del ritorno. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '20:00'
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci: la frittata al tartufo. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 6
+      forma: piena
+      etichetta:
+        it: Monte Vettore, 2.476 m
+      icona: 🥾
+      quota: 1
+      heavy: 1
+      campi:
+      - k
+      - slot
+      - heavy
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Monte Vettore
+      f: spunt
+      t: '7:00'
+      h: Uno spuntino e un litro e mezzo d'acqua a testa.
+      txt: Sul sentiero non ci sono fontane; il pranzo è dopo, a Castelluccio.
+  classico:3:
+    titolo:
+      it: Monte Abuzzago e casa
+    sottotitolo:
+      it: Due ore e mezza sui Piani, pranzo a Castelluccio
+    momenti:
+    - orario: '8:00'
+      titolo:
+        it: Lasciate la camera
+      testo:
+        it: Bagagli sulla moto. L'orario del check-out chiedetelo a FonteAntica.
+      cosa: []
+    - orario: '8:30'
+      titolo:
+        it: In moto verso Castelluccio
+      testo:
+        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
+      cosa:
+      - posizione: pos-cast
+    - orario: '9:25'
+      titolo:
+        it: 'A piedi: Monte Abuzzago'
+      testo:
+        it: 'Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-C}} di cammino, più mezz''ora di soste: vista su tutti i Piani.'
+      cosa:
+      - link: '#tk-C'
+        testo: Il trekking
+    - orario: '12:30'
+      titolo:
+        it: Pranzo e strada di casa
+      testo:
+        it: 'Siete di nuovo a Castelluccio, dove avete lasciato la moto: pranzo da Mamma Ida o alla Taverna. Se è mercoledì Mamma Ida è chiusa: andate alla Taverna, e fuori stagione chiamatela prima.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    compositore:
+      ordine: 15
+      forma: partenza
+      etichetta:
+        it: Monte Abuzzago, pranzo a Castelluccio e casa
+      icona: 🥾
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Monte Abuzzago
+      f: spunt
+      h: Acqua e uno spuntino.
+      txt: Il pranzo è dopo, a Castelluccio.
+  cime:0:
+    titolo:
+      it: Arrivo e anello dei Piani
+    sottotitolo:
+      it: Giro in moto n. 1, cena da Guaita
+    momenti:
+    - orario: Entro le 14
+      titolo:
+        it: Arrivo a FonteAntica
+      testo:
+        it: Bagagli in camera. L'orario del check-in chiedetelo quando prenotate.
+      cosa:
+      - posizione: pos-casa
+    - orario: '14:30'
+      titolo:
+        it: 'In moto: giro n. 1, anello dei Piani'
+      testo:
+        it: 'Da FonteAntica e ritorno: {{kmgiro:giro-1}}, circa {{guida:giro-1}} di guida, con le soste 3 ore e mezza. Rientro verso le 18. Caricate il GPX prima di partire.'
+      cosa:
+      - link: '#giro-1'
+        testo: Giro e GPX
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      cosa:
+      - scheda: r-guaita
+  cime:1:
+    titolo:
+      it: Rafting e Norcia
+    sottotitolo:
+      it: Pranzo in osteria, Norcia a piedi
+    momenti:
+    - orario: '10:00'
+      titolo:
+        it: Rafting con Gaia
+      testo:
+        it: 'Tratta lunga, circa due ore in acqua. Chiedete la partenza delle 10, al ritrovo alle 9:30: alle 13 si pranza a Norcia, a pochi minuti dal ritrovo. Le altre partenze sono alle 13 e alle 16.'
+      cosa:
+      - posizione: pos-gaia
+      - link: '#gift-rafting'
+        testo: Voucher
+    - orario: '13:00'
+      titolo:
+        it: Pranzo a Norcia
+      testo:
+        it: 'Osteria Sienti''n può: fregnacce alla norcina. Chiusa il {{chiuso:r-sienti}}: quel giorno, tagliere da Brancaleone.'
+      cosa:
+      - scheda: r-sienti
+    - orario: Pomeriggio
+      titolo:
+        it: Norcia a piedi
+      testo:
+        it: Piazza San Benedetto, la basilica riaperta nel 2025, il giro delle mura.
+      cosa:
+      - posizione: pos-norcia
+      - link: '#pl-norcia'
+        testo: La storia
+    - orario: '19:30'
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 4
+      forma: piena
+      etichetta:
+        it: Rafting, osteria e Norcia a piedi
+      icona: 🛶 🏛️
+      raft: 1
+      campi:
+      - k
+      - slot
+      - raft
+      - ic
+      - l
+    per_domani:
+      n: rafting
+      r: 1
+    dove_comprare:
+      it: Oggi pomeriggio siete a Norcia.
+  cime:2:
+    titolo:
+      it: Lago di Pilato e la cresta
+    sottotitolo:
+      it: Uscita alle 6:30, quasi 8 ore di cammino
+    momenti:
+    - orario: '6:30'
+      titolo:
+        it: In moto verso Forca di Presta
+      testo:
+        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione chiesta la sera prima.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '7:30'
+      titolo:
+        it: 'A piedi: Lago di Pilato e cresta'
+      testo:
+        it: Si parte dal parcheggio di Forca di Presta. {{ore:tk-1}} di cammino, più circa un'ora e venti di soste. Due litri d'acqua a testa, panini, giacca antivento.
+      cosa:
+      - link: '#tk-1'
+        testo: Il trekking
+    - orario: Attenzione
+      titolo:
+        it: Le Roccette e il lago
+      testo:
+        it: Con neve non scendete alle Roccette. Al lago non si tocca l'acqua e non si esce dal sentiero.
+      cosa: []
+    - orario: '16:45'
+      titolo:
+        it: Fine del cammino, di nuovo in moto
+      testo:
+        it: 'Siete tornati al parcheggio: un''ora di strada fino a FonteAntica.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: 'A {{km0:r-guaita}} da casa, {{minuti:r-guaita}}: stasera niente strada.'
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 7
+      forma: piena
+      etichetta:
+        it: Lago di Pilato e la cresta
+      icona: 🥾
+      quota: 1
+      heavy: 1
+      campi:
+      - k
+      - slot
+      - heavy
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Lago di Pilato
+      f: sacco
+      t: '6:30'
+      h: Pranzo al sacco, obbligatorio.
+      txt: 'Lassù non c''è niente, né rifugi aperti né fontane: panini per due soste, frutta secca e due litri d''acqua a testa.'
+  cime:3:
+    titolo:
+      it: Monte Bove e casa
+    sottotitolo:
+      it: Camosci, poi merenda a Visso
+    momenti:
+    - orario: La sera prima
+      titolo:
+        it: 'Prima di partire: il cantiere del Bove'
+      testo:
+        it: 'Chiedete a FonteAntica se la zona della cabinovia è riaperta. Se non lo è, al posto del Bove fate il Monte Vettore: partenza da FonteAntica alle 7, a piedi alle 8 da Forca di Presta, di nuovo
+          alla moto verso le 13:20, pranzo a Castelluccio e poi casa. Se il Vettore l''avete già salito in questo viaggio, fate la Cima del Lago, stessa partenza; se ieri avete fatto il Lago di Pilato,
+          meglio il Vettore: la Cima del Lago l''avete già vista.'
+      cosa:
+      - link: '#tk-3'
+        testo: Avviso
+      - link: '#tk-2'
+        testo: Piano B
+    - orario: '7:15'
+      titolo:
+        it: In moto verso Frontignano, con i bagagli
+      testo:
+        it: '{{km0:pos-front}}, {{minuti:pos-front}} da FonteAntica.'
+      cosa:
+      - posizione: pos-front
+    - orario: '8:00'
+      titolo:
+        it: 'A piedi: anello del Monte Bove'
+      testo:
+        it: 'Dal piazzale di Frontignano, e si torna lì. {{ore:tk-3}} di cammino, più circa un''ora di soste: camosci quasi garantiti. In discesa c''è una fontana, ai Trocchi.'
+      cosa:
+      - link: '#tk-3'
+        testo: Il trekking
+    - orario: '15:00'
+      titolo:
+        it: 'Di nuovo in moto: merenda a Visso'
+      testo:
+        it: 'Fine del cammino verso le 14:50. Visso è a {{minuti:pos-front>pos-visso}}: merenda al Laghetto, poi la strada di casa.'
+      cosa:
+      - scheda: r-laghetto
+    compositore:
+      ordine: 16
+      forma: partenza
+      etichetta:
+        it: Monte Bove, merenda a Visso e casa
+      icona: 🥾
+      quota: 1
+      heavy: 1
+      campi:
+      - k
+      - slot
+      - heavy
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Monte Bove
+      f: sacco
+      t: '7:15'
+      h: Pranzo al sacco.
+      txt: 'Lungo il giro c''è solo una fontana, ai Trocchi: panini e frutta secca per quasi 6 ore di cammino.'
+      x:
+      - '🚧 Chiedete stasera a FonteAntica se la zona del cantiere della cabinovia è riaperta: se non lo è, domani fate il piano B, il Monte Vettore.'
+  moto:0:
+    titolo:
+      it: Arrivo e anello dei Piani
+    sottotitolo:
+      it: Giro in moto n. 1, cena da Guaita
+    momenti:
+    - orario: Entro le 14
+      titolo:
+        it: Arrivo a FonteAntica
+      testo:
+        it: Bagagli in camera. L'orario del check-in chiedetelo quando prenotate.
+      cosa:
+      - posizione: pos-casa
+    - orario: '14:30'
+      titolo:
+        it: 'In moto: giro n. 1, anello dei Piani'
+      testo:
+        it: 'Da FonteAntica e ritorno: {{kmgiro:giro-1}}, circa {{guida:giro-1}} di guida, con le soste 3 ore e mezza. Rientro verso le 18. Caricate il GPX prima di partire.'
+      cosa:
+      - link: '#giro-1'
+        testo: Giro e GPX
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      cosa:
+      - scheda: r-guaita
+  moto:1:
+    titolo:
+      it: Rafting e Forca Canapine
+    sottotitolo:
+      it: Fiume la mattina, giro n. 3 il pomeriggio
+    momenti:
+    - orario: '10:00'
+      titolo:
+        it: Rafting con Gaia
+      testo:
+        it: 'Tratta lunga, circa due ore in acqua. Chiedete la partenza delle 10, al ritrovo alle 9:30: alle 13 si pranza a Norcia, a pochi minuti dal ritrovo. Le altre partenze sono alle 13 e alle 16.'
+      cosa:
+      - posizione: pos-gaia
+      - link: '#gift-rafting'
+        testo: Voucher
+    - orario: '13:00'
+      titolo:
+        it: Pranzo a Norcia
+      testo:
+        it: 'Osteria Sienti''n può. Chiusa il {{chiuso:r-sienti}}: quel giorno, tagliere da Brancaleone.'
+      cosa:
+      - scheda: r-sienti
+    - orario: '15:00'
+      titolo:
+        it: 'In moto: giro n. 3, Forca Canapine e Arquata'
+      testo:
+        it: 'Si parte da Norcia: Forca Canapine, Arquata, Forca di Presta, Castelluccio e rientro a FonteAntica. Circa 2 h 30 di guida: a casa verso le 18:30.'
+      cosa:
+      - link: '#giro-3'
+        testo: Giro e GPX
+    - orario: '20:00'
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 5
+      forma: piena
+      etichetta:
+        it: Rafting e giro in moto n. 3
+      icona: 🛶 🏍️
+      quota: 1
+      raft: 1
+      campi:
+      - k
+      - slot
+      - raft
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: rafting
+      r: 1
+    dove_comprare:
+      it: 'A pranzo siete a Norcia: fate la spesa prima di ripartire in moto.'
+  moto:2:
+    titolo:
+      it: Fiastra, Sassotetto, Sarnano
+    sottotitolo:
+      it: Giro n. 2, pranzo vicino al lago
+    momenti:
+    - orario: '9:00'
+      titolo:
+        it: 'In moto: giro n. 2, Fiastra e Sassotetto'
+      testo:
+        it: 'Giornata intera, circa {{kmgiro:giro-2}} da FonteAntica e ritorno. Prima tappa: Visso e il Lago di Fiastra.'
+      cosa:
+      - link: '#giro-2'
+        testo: Giro e GPX
+    - orario: '10:15'
+      titolo:
+        it: Sosta al Lago di Fiastra
+      testo:
+        it: 'Ci arrivate in circa un''ora. Restate al lago fino a pranzo: d''estate, costume nel bauletto.'
+      cosa:
+      - posizione: pos-fiastra
+      - link: '#pl-fiastra'
+        testo: La storia
+    - orario: '13:00'
+      titolo:
+        it: Pranzo alle Casette
+      testo:
+        it: 'A Campobonomo, a circa {{km0:pos-fiastra>pos-r-casette}} dalla diga. Prenotate: nel weekend si riempie. Dopo pranzo il resto del giro, Bolognola, Sassotetto, Sarnano: a casa verso le 17:30.'
+      cosa:
+      - scheda: r-casette
+    - orario: '20:00'
+      titolo:
+        it: Cena al Granaro del Monte
+      testo:
+        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      cosa:
+      - scheda: r-granaro
+    compositore:
+      ordine: 8
+      forma: piena
+      etichetta:
+        it: 'Giro in moto n. 2: Fiastra e Sassotetto'
+      icona: 🏍️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: giro n. 2
+      x:
+      - '📞 Prenotate oggi il pranzo alle Casette, sul Lago di Fiastra: nel weekend si riempie.'
+    dove_comprare:
+      it: 'Stasera cenate a Norcia: arrivate prima delle 19:30.'
+  moto:3:
+    titolo:
+      it: Cascia, Roccaporena e casa
+    sottotitolo:
+      it: Lo Scoglio di Santa Rita, pranzo a Cascia
+    momenti:
+    - orario: '9:00'
+      titolo:
+        it: In moto verso Roccaporena, con i bagagli
+      testo:
+        it: '{{km0:pos-scoglio}}, {{minuti:pos-scoglio}} da FonteAntica.'
+      cosa:
+      - posizione: pos-scoglio
+    - orario: '10:00'
+      titolo:
+        it: Lo Scoglio di Santa Rita
+      testo:
+        it: Circa 350 gradini fino alla cappellina, con la valle sotto. Aperto dalle 6 alle 21.
+      cosa:
+      - link: '#pl-roccaporena'
+        testo: La storia
+    - orario: '11:30'
+      titolo:
+        it: Basilica di Santa Rita
+      testo:
+        it: A Cascia, pochi minuti di moto da Roccaporena. Aperta dalle 6:45 alle 18:30.
+      cosa:
+      - posizione: pos-cascia
+    - orario: '13:00'
+      titolo:
+        it: Pranzo e strada di casa
+      testo:
+        it: 'Ristorante Tipico, in centro a Cascia. Chiuso il {{chiuso:r-tipico}}: quel giorno chiedete a FonteAntica un posto a Cascia.'
+      cosa:
+      - scheda: r-tipico
+    compositore:
+      ordine: 17
+      forma: partenza
+      etichetta:
+        it: Roccaporena, Santa Rita, Cascia e casa
+      icona: 🏛️
+      campi:
+      - k
+      - slot
+      - ic
+      - l
+  lento:0:
+    titolo:
+      it: Arrivo e Sant'Eutizio
+    sottotitolo:
+      it: L'abbazia a 8 minuti, cena lì accanto
+    momenti:
+    - orario: Pomeriggio
+      titolo:
+        it: Arrivo a FonteAntica
+      testo:
+        it: 'Con calma: bagagli in camera, poi sauna o vasca calda (la sauna si paga a parte: chiedete prezzo e orari). L''orario del check-in chiedetelo quando prenotate.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '18:30'
+      titolo:
+        it: Abbazia di Sant'Eutizio
+      testo:
+        it: 'Otto minuti di moto. Prima leggete la storia dei chirurghi di Preci. È in restauro: chiedete a FonteAntica a che punto sono i lavori. Se è chiusa, la vedete da fuori e poi vasca calda a FonteAntica
+          fino a cena.'
+      cosa:
+      - posizione: pos-eutizio
+      - link: '#pl-eutizio'
+        testo: La storia
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Proprio lì accanto.
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 1
+      forma: arrivo
+      etichetta:
+        it: Arrivo con calma, Sant'Eutizio e Guaita
+      icona: 🏛️
+      campi:
+      - k
+      - slot
+      - ic
+      - l
+  lento:1:
+    titolo:
+      it: Rafting e Norcia
+    sottotitolo:
+      it: La basilica rinata, cena al Granaro
+    momenti:
+    - orario: Da concordare
+      titolo:
+        it: Rafting con Gaia
+      testo:
+        it: Tratta lunga, circa due ore. Partenze alle 10, alle 13 e alle 16, al ritrovo mezz'ora prima. Meglio quella delle 10; se c'è posto solo alle 16, fate prima Norcia.
+      cosa:
+      - posizione: pos-gaia
+      - link: '#gift-rafting'
+        testo: Voucher
+    - orario: Pranzo
+      titolo:
+        it: Tagliere da Brancaleone
+      testo:
+        it: 'A Norcia, al banco: prosciutto tagliato a mano e pecorini. Dal ritrovo del rafting sono pochi minuti.'
+      cosa:
+      - scheda: r-branca
+    - orario: Pomeriggio
+      titolo:
+        it: Norcia, poi vasca calda
+      testo:
+        it: La piazza, la basilica, le mura. Poi a casa.
+      cosa:
+      - posizione: pos-norcia
+      - link: '#pl-norcia'
+        testo: La storia
+    - orario: '20:00'
+      titolo:
+        it: Cena al Granaro del Monte
+      testo:
+        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      cosa:
+      - scheda: r-granaro
+    dove_comprare:
+      it: Oggi pomeriggio siete a Norcia.
+  lento:2:
+    titolo:
+      it: Castelluccio e Forca di Presta
+    sottotitolo:
+      it: I Piani a piedi, la foto col Vettore
+    momenti:
+    - orario: '8:30'
+      titolo:
+        it: In moto verso Castelluccio
+      testo:
+        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
+      cosa:
+      - posizione: pos-cast
+    - orario: '9:25'
+      titolo:
+        it: 'A piedi: anello del Pian Grande'
+      testo:
+        it: Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-B}} di cammino, più mezz'ora di soste; salite dolci. Cercate il bosco a forma d'Italia.
+      cosa:
+      - link: '#tk-B'
+        testo: Il trekking
+      - link: '#pl-castelluccio'
+        testo: La storia
+    - orario: '13:30'
+      titolo:
+        it: Pranzo da Mamma Ida
+      testo:
+        it: 'Il giro finisce verso l''una e mezza: prenotate per le 13:45 e dite che arrivate a piedi dal Pian Grande. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '15:30'
+      titolo:
+        it: 'In moto: la foto col Vettore'
+      testo:
+        it: Da Castelluccio a Forca di Presta, {{km0:pos-presta>pos-cast}} e {{minuti:pos-presta>pos-cast}}. Poi un'ora di strada fino a FonteAntica.
+      cosa:
+      - posizione: pos-presta
+    - orario: '20:00'
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 14
+      forma: piena
+      etichetta:
+        it: Castelluccio a piedi e la foto col Vettore
+      icona: 🥾 🏛️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Pian Grande a piedi
+      f: spunt
+      h: Acqua e uno spuntino.
+      txt: Il pranzo è dopo, a Castelluccio.
+  lento:3:
+    titolo:
+      it: Visso e Leopardi
+    sottotitolo:
+      it: L'Infinito scritto a mano, pranzo alla Filanda
+    momenti:
+    - orario: '9:30'
+      titolo:
+        it: Colazione lenta
+      testo:
+        it: Poi bagagli sulla moto e lasciate la camera.
+      cosa: []
+    - orario: '10:30'
+      titolo:
+        it: In moto a Visso, con i bagagli
+      testo:
+        it: '{{minuti:pos-visso}} da FonteAntica. La Collegiata e il museo leopardiano provvisorio: gli orari cambiano, telefonate al Comune prima di partire.'
+      cosa:
+      - posizione: pos-visso
+      - link: '#pl-visso'
+        testo: La storia
+    - orario: '12:45'
+      titolo:
+        it: Pranzo e strada di casa
+      testo:
+        it: 'La Filanda, appena fuori Visso. Chiusa il {{chiuso:r-filanda}}: quel giorno Il Laghetto, a Visso (chiamate prima).'
+      tappa:
+        opzioni:
+        - scheda: r-filanda
+          ordine: 1
+        - scheda: r-laghetto
+          ordine: 2
+      cosa:
+      - scheda: r-filanda
+      - scheda: r-laghetto
+    compositore:
+      ordine: 18
+      forma: partenza
+      etichetta:
+        it: Visso, Leopardi e casa
+      icona: 🏛️
+      campi:
+      - k
+      - slot
+      - ic
+      - l
+  extra:0:
+    titolo:
+      it: Giro in moto n. 4
+    sottotitolo:
+      it: Il versante marchigiano, pranzo a Montemonaco
+    momenti:
+    - orario: '9:30'
+      titolo:
+        it: 'In moto: giro n. 4, il versante marchigiano'
+      testo:
+        it: Giornata intera, {{kmgiro:giro-4}} e circa {{guida:giro-4}} di guida. Si sale a Castelluccio e a Forca di Presta, poi si scende nelle Marche verso Montegallo. Caricate il GPX prima di partire.
+      cosa:
+      - link: '#giro-4'
+        testo: Giro e GPX
+    - orario: '12:30'
+      titolo:
+        it: Pranzo alla Tavernetta, a Montemonaco
+      testo:
+        it: 'Da FonteAntica sono circa due ore di guida, più le soste per le foto. Google non riporta gli orari: chiamate il giorno prima.'
+      cosa:
+      - scheda: r-tavernetta
+    - orario: '14:00'
+      titolo:
+        it: Montefortino, Amandola e rientro
+      testo:
+        it: 'Poi Sarnano e la Val di Chienti fino a Visso: circa due ore di guida, a casa verso le 17.'
+      cosa:
+      - link: '#giro-4'
+        testo: Giro e GPX
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: 'Accanto all''abbazia di Sant''Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa: dopo una giornata in sella, stasera niente strada.'
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 11
+      forma: piena
+      etichetta:
+        it: 'Giro in moto n. 4: il versante marchigiano'
+      icona: 🏍️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: giro n. 4
+      x:
+      - '📞 Chiamate oggi La Tavernetta di Montemonaco per il pranzo di domani: Google non riporta gli orari.'
+  extra:1:
+    titolo:
+      it: Giro in moto n. 1
+    sottotitolo:
+      it: L'anello dei Piani in giornata, pranzo a Castelluccio
+    momenti:
+    - orario: '10:00'
+      titolo:
+        it: 'In moto: giro n. 1, anello dei Piani'
+      testo:
+        it: 'Visso, Castelsantangelo e i tornanti di Forca di Gualdo: fino a Castelluccio sono 39 km, circa un''ora di guida. Caricate il GPX prima di partire.'
+      cosa:
+      - link: '#giro-1'
+        testo: Giro e GPX
+    - orario: '12:30'
+      titolo:
+        it: Pranzo da Mamma Ida, a Castelluccio
+      testo:
+        it: 'Prima il Pian Grande con calma, per le foto. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '14:30'
+      titolo:
+        it: Forca di Presta e la discesa su Norcia
+      testo:
+        it: '{{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}, fino al valico sotto il Vettore, poi giù verso Norcia e casa: a FonteAntica verso le 16:30.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '17:00'
+      titolo:
+        it: Sauna e vasca calda
+      testo:
+        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '20:00'
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 9
+      forma: piena
+      etichetta:
+        it: Giro in moto n. 1, giornata intera, pranzo a Castelluccio
+      icona: 🏍️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    dove_comprare:
+      it: 'Nel pomeriggio scendete da Forca di Presta verso Norcia: fermatevi lì.'
+  extra:2:
+    titolo:
+      it: Giro in moto n. 3
+    sottotitolo:
+      it: Forca Canapine e Arquata, pranzo a Castelluccio
+    momenti:
+    - orario: '9:30'
+      titolo:
+        it: 'In moto: giro n. 3, Forca Canapine e Arquata'
+      testo:
+        it: 'Norcia, Forca Canapine, Arquata, Pretare e la salita a Forca di Presta con il Vettore davanti: fino a Castelluccio sono 82 km, circa due ore di guida. Caricate il GPX prima di partire.'
+      cosa:
+      - link: '#giro-3'
+        testo: Giro e GPX
+    - orario: '12:30'
+      titolo:
+        it: Pranzo da Mamma Ida, a Castelluccio
+      testo:
+        it: 'Siete sul Pian Grande, alla fine della salita. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '14:30'
+      titolo:
+        it: Rientro a FonteAntica
+      testo:
+        it: 'Circa 50 minuti di strada: a casa verso le 15:30, con il pomeriggio libero.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '20:00'
+      titolo:
+        it: Cena al Granaro del Monte
+      testo:
+        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      cosa:
+      - scheda: r-granaro
+    compositore:
+      ordine: 10
+      forma: piena
+      etichetta:
+        it: Giro in moto n. 3, pranzo a Castelluccio
+      icona: 🏍️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    dove_comprare:
+      it: 'Stasera cenate a Norcia: arrivate prima delle 19:30.'
+  extra:3:
+    titolo:
+      it: Cima del Lago
+    sottotitolo:
+      it: Uscita alle 7, il lago dall'alto, pranzo a Castelluccio
+    momenti:
+    - orario: '7:00'
+      titolo:
+        it: In moto verso Forca di Presta
+      testo:
+        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione presto: chiedetela la sera prima.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '8:00'
+      titolo:
+        it: 'A piedi: Cima del Lago'
+      testo:
+        it: 'Si parte dal parcheggio di Forca di Presta. {{ore:tk-4}} di cammino, più circa un''ora di soste: il Lago di Pilato visto dall''alto. Acqua e uno spuntino: in salita non c''è niente.'
+      cosa:
+      - link: '#tk-4'
+        testo: Il trekking
+    - orario: '13:15'
+      titolo:
+        it: Fine del cammino, di nuovo in moto
+      testo:
+        it: Siete tornati al parcheggio. Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
+      cosa:
+      - posizione: pos-cast
+    - orario: '13:45'
+      titolo:
+        it: Pranzo da Mamma Ida
+      testo:
+        it: 'A Castelluccio. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 12
+      forma: piena
+      etichetta:
+        it: Cima del Lago, pranzo a Castelluccio
+      icona: 🥾
+      quota: 1
+      heavy: 1
+      campi:
+      - k
+      - slot
+      - heavy
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Cima del Lago
+      f: spunt
+      t: '7:00'
+      h: Uno spuntino e l'acqua.
+      txt: In salita non c'è niente; il pranzo è dopo, a Castelluccio.
+  extra:4:
+    titolo:
+      it: Monte Macchialta e il Belvedere
+    sottotitolo:
+      it: Quasi in piano, pranzo a Castelluccio e Norcia
+    momenti:
+    - orario: '8:30'
+      titolo:
+        it: In moto verso Forca di Presta
+      testo:
+        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Niente sveglia all''alba.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '9:30'
+      titolo:
+        it: 'A piedi: Monte Macchialta e il Belvedere'
+      testo:
+        it: 'Dal parcheggio di Forca di Presta, quasi in piano: 3 ore di cammino più le soste, fino alla piattaforma panoramica. Acqua e uno spuntino.'
+      cosa:
+      - link: '#tk-A'
+        testo: Il trekking
+    - orario: '13:15'
+      titolo:
+        it: Fine del cammino, di nuovo in moto
+      testo:
+        it: Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
+      cosa:
+      - posizione: pos-cast
+    - orario: '13:45'
+      titolo:
+        it: Pranzo da Mamma Ida
+      testo:
+        it: 'A Castelluccio. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: Pomeriggio
+      titolo:
+        it: Norcia a piedi
+      testo:
+        it: Piazza San Benedetto, la basilica riaperta nel 2025, il giro delle mura.
+      cosa:
+      - posizione: pos-norcia
+      - link: '#pl-norcia'
+        testo: La storia
+    - orario: '20:00'
+      titolo:
+        it: Cena al Granaro del Monte
+      testo:
+        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
+      cosa:
+      - scheda: r-granaro
+    compositore:
+      ordine: 13
+      forma: piena
+      etichetta:
+        it: Monte Macchialta e il Belvedere, poi Norcia
+      icona: 🥾 🏛️
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Monte Macchialta
+      f: spunt
+      h: Acqua e uno spuntino.
+      txt: Il pranzo è dopo, a Castelluccio.
+    dove_comprare:
+      it: Oggi pomeriggio siete a Norcia.
+  extra:5:
+    titolo:
+      it: Arrivo e Monte Abuzzago
+    sottotitolo:
+      it: Arrivo prima di pranzo, un sentiero corto sui Piani
+    momenti:
+    - orario: Entro le 12
+      titolo:
+        it: Arrivo a FonteAntica
+      testo:
+        it: L'orario del check-in chiedetelo quando prenotate, e se potete lasciare i bagagli prima; poi un pranzo veloce.
+      cosa:
+      - posizione: pos-casa
+    - orario: '14:00'
+      titolo:
+        it: In moto verso Castelluccio
+      testo:
+        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
+      cosa:
+      - posizione: pos-cast
+    - orario: '15:00'
+      titolo:
+        it: 'A piedi: Monte Abuzzago'
+      testo:
+        it: 'Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-C}} di cammino, più mezz''ora di soste: il primo sguardo su tutti i Piani. Acqua e una giacca.'
+      cosa:
+      - link: '#tk-C'
+        testo: Il trekking
+    - orario: '18:00'
+      titolo:
+        it: Rientro a FonteAntica
+      testo:
+        it: '{{minuti:pl-castelluccio}} di strada: a casa verso le 19.'
+      cosa: []
+    - orario: '20:00'
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 2
+      forma: arrivo
+      etichetta:
+        it: Arrivo prima di pranzo e Monte Abuzzago
+      icona: 🥾
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Monte Abuzzago
+      f: spunt
+proposte:
+  classico:
+    nome_breve: Il classico
+    titolo:
+      it: Un po' di tutto
+    testo:
+      it: Moto, fiume, una cima vera e i Piani. Il programma che vi consiglio se volete assaggiare tutto.
+    giornate:
+    - classico:0
+    - classico:1
+    - classico:2
+    - classico:3
+    presentazione:
+      colore: '#1d6b3a'
+      foto: moto.jpg
+    da_prenotare:
+    - r-guaita
+    - r-granaro
+    - r-castoro
+    - r-ida
+  cime:
+    nome_breve: Alta quota
+    titolo:
+      it: Per gambe allenate
+    testo:
+      it: 'Due giornate di montagna seria: il Lago di Pilato con la cresta e il Monte Bove. Solo con meteo stabile.'
+    giornate:
+    - cime:0
+    - cime:1
+    - cime:2
+    - cime:3
+    presentazione:
+      colore: '#b3201f'
+      foto: trek_pilato.jpg
+    da_prenotare:
+    - r-guaita
+    - r-sienti
+    - r-castoro
+  moto:
+    nome_breve: In sella
+    titolo:
+      it: Più curve, meno scarponi
+    testo:
+      it: Tre giri in moto, il fiume e Santa Rita. Per chi è venuto soprattutto per la KTM.
+    giornate:
+    - moto:0
+    - moto:1
+    - moto:2
+    - moto:3
+    presentazione:
+      colore: '#e25c00'
+      foto: fiume.jpg
+    da_prenotare:
+    - r-guaita
+    - r-sienti
+    - r-castoro
+    - r-casette
+    - r-granaro
+    - r-tipico
+  lento:
+    nome_breve: Con calma
+    titolo:
+      it: Poche ore di strada, molte storie
+    testo:
+      it: 'Il ritmo lento: abbazie, Leopardi, i Piani a piedi, la vasca calda e cene lunghe.'
+    giornate:
+    - lento:0
+    - lento:1
+    - lento:2
+    - lento:3
+    presentazione:
+      colore: '#1f7fb0'
+      foto: pl_castelluccio.jpg
+    da_prenotare:
+    - r-guaita
+    - r-granaro
+    - r-ida
+    - r-castoro
+    - r-filanda
+persone:
+  p-claudio:
+    nome: Claudio
+  p-walter:
+    nome: Walter
+  p-manola:
+    nome: Manola
+viaggio:
+  codice: wm-sibillini
+  stato: Consegnato
+  zone:
+  - sibillini
+  regalo:
+    occasione: Natale
+    chi_regala:
+    - p-claudio
+    pezzi:
+    - v-fonteantica
+    - v-gaia
+  ancore:
+  - gift-fonte
+  - gift-rafting
+  basi:
+  - alloggio: gift-fonte
+    notti: 3
+  date:
+    proposte: null
+    confermate: null
+    nota: le date le scelgono Walter e Manola; nel compositore la data di arrivo è facoltativa
+  giorni: 4
+  partecipazioni:
+  - persona: p-claudio
+    ruoli:
+    - chi regala
+    - curatore
+  - persona: p-walter
+    ruoli:
+    - chi riceve
+    - chi viaggia
+  - persona: p-manola
+    ruoli:
+    - chi riceve
+    - chi viaggia
+  versione_dello_schema: 1
+voucher:
+  v-gaia:
+    emesso_da: gift-rafting
+    codice: [codice]
+    comprende: 2 persone, tratta lunga
+    validita: nessuna scadenza
+    stato: da usare
+  v-fonteantica:
+    emesso_da: gift-fonte
+    comprende: tre notti
+    stato: da usare
+presentazione:
+  foto_piatti:
+    strangozzi:
+      file: food_strangozzi.jpg
+      autore_licenza: Cantalamessa, pubblico dominio
+    frittata:
+      file: d_frittata.jpg
+      autore_licenza: Mr. Mystery, CC BY 2.0
+    tagliata:
+      file: food_tipico.jpg
+      autore_licenza: Pug Girl, CC BY 2.0
+    tagliere:
+      file: d_tagliere.jpg
+      autore_licenza: Albarubescens, CC BY-SA 4.0
+    griglia:
+      file: d_griglia.jpg
+      autore_licenza: Tobias Spitaler, CC BY 3.0
+    lenticchie:
+      file: food_lenticchie.jpg
+      autore_licenza: Umbria Lovers, CC BY-SA 2.0
+    roveja:
+      file: d_roveja.jpg
+      autore_licenza: Spinoziano, CC BY-SA 3.0
+    funghi:
+      file: food_casette.jpg
+      autore_licenza: Ezio D'Onghia, CC BY-SA 3.0
+    porcini:
+      file: food_tavernetta.jpg
+      autore_licenza: Gius.arena, CC BY-SA 4.0
+    norcina:
+      file: food_sienti.jpg
+      autore_licenza: Andreone93, CC0
+    cinghiale:
+      file: food_filanda.jpg
+      autore_licenza: I-Food, CC BY-SA 4.0
+    trota:
+      file: d_trota.jpg
+      autore_licenza: Bdx, CC0
+    agnello:
+      file: d_agnello.jpg
+      autore_licenza: domdomegg, CC BY 4.0
+    pecorino:
+      file: d_pecorino.jpg
+      autore_licenza: Marco Varisco, CC BY-SA 2.0
+    prosciutto:
+      file: food_prosciutto.jpg
+      autore_licenza: Emanuele Persiani, CC BY-SA 2.0
+    tortellini:
+      file: food_taverna.jpg
+      autore_licenza: Lasagnolo9, CC BY-SA 4.0
+    pinsa:
+      file: food_laghetto.jpg
+      autore_licenza: Elmschrat, CC0
+    branca:
+      file: food_branca.jpg
+      autore_licenza: Zyance, CC BY-SA 2.5
+      del_locale: 1
+  eventi_quando:
+    rita:
+      dove:
+      - cascia
+      - scoglio
+      distanza_scritta: '{{km0:pl-roccaporena}} · {{min:pl-roccaporena}}'
+      collegamenti_scritti:
+      - a: '#pl-roccaporena'
+        testo: '🏛️ Cascia e Roccaporena: la storia e gli orari'
+      - a: '#r-tipico'
+        testo: 🍝 Pranzo al Ristorante Tipico, a Cascia
+      campi:
+      - dove
+      - dr
+      - lk
+    raft:
+      dove:
+      - gaia
+      distanza_scritta: '{{km0:pos-gaia}} · {{min:pos-gaia}}'
+      collegamenti_scritti:
+      - a: '#gift-rafting'
+        testo: '🎁 Il vostro voucher: codice [codice], telefono e partenze'
+      campi:
+      - dove
+      - dr
+      - lk
+    fior:
+      dove:
+      - cast
+      distanza_scritta: '{{km0:pl-castelluccio}} · {{min:pl-castelluccio}}'
+      collegamenti_scritti:
+      - a: '#pl-castelluccio'
+        testo: 🏛️ Castelluccio e il Pian Grande
+      - a: '#tk-B'
+        testo: '🥾 A piedi: anello del Pian Grande, sui bordi della piana'
+      - a: '#tk-C'
+        testo: 🥾 Monte Abuzzago, con la vista su tutto il Pian Grande
+      - a: '#giro-1'
+        testo: 🏍️ Giro n. 1, che attraversa il Pian Grande
+      - a: '#giro-3'
+        testo: 🏍️ Giro n. 3, che passa da Castelluccio
+      - a: '#giro-4'
+        testo: 🏍️ Giro n. 4, che passa da Castelluccio
+      - a: '#r-ida'
+        testo: 🍝 Pranzo da Mamma Ida
+      - a: '#r-taverna'
+        testo: 🍝 Taverna Castelluccio
+      campi:
+      - dove
+      - dr
+      - lk
+    lent:
+      dove:
+      - cast
+      distanza_scritta: '{{km0:pl-castelluccio}} · {{min:pl-castelluccio}}'
+      collegamenti_scritti:
+      - a: '#pl-castelluccio'
+        testo: 🏛️ Castelluccio e il Pian Grande
+      - a: '#tk-B'
+        testo: '🥾 A piedi: anello del Pian Grande'
+      - a: '#giro-1'
+        testo: 🏍️ Giro n. 1, che attraversa il Pian Grande
+      - a: '#r-ida'
+        testo: 🍝 Le lenticchie da Mamma Ida
+      campi:
+      - dove
+      - dr
+      - lk
+    bened:
+      dove:
+      - norcia
+      distanza_scritta: '{{km0:pl-norcia}} · {{min:pl-norcia}}'
+      collegamenti_scritti:
+      - a: '#pl-norcia'
+        testo: '🏛️ Norcia: la basilica rinata'
+      - a: '#r-granaro'
+        testo: 🍝 Cena al Granaro del Monte
+      - a: '#r-branca'
+        testo: 🍝 Tagliere da Brancaleone
+      campi:
+      - dove
+      - dr
+      - lk
+    nero:
+      dove:
+      - norcia
+      distanza_scritta: '{{km0:pl-norcia}} · {{min:pl-norcia}}'
+      collegamenti_scritti:
+      - a: '#pl-norcia'
+        testo: 🏛️ Norcia
+      - a: '#r-castoro'
+        testo: '🍄 Il tartufo tutto l''anno: Il Castoro, a Preci'
+      campi:
+      - dove
+      - dr
+      - lk
+    fol:
+      dove: []
+      distanza_scritta: null
+      collegamenti_scritti:
+      - a: '#giro-2'
+        testo: '🏍️ Giro in moto n. 2: Fiastra, Sassotetto e Sarnano'
+      - a: '#giro-4'
+        testo: '🏍️ Giro in moto n. 4: Il versante marchigiano: Montegallo, Montemonaco e Amandola'
+      - a: '#pl-visso'
+        testo: 🏛️ Visso
+      campi:
+      - dove
+      - lk
+  sentieri_gruppi:
+  - I quattro migliori · da 4 ore in su
+  - Se siete stanchi · tre giri più corti
+  giornate_in_piu:
+    id: extra
+    nome_breve: giornata in più
+    colore: '#e25c00'
+  alias_giornate:
+    cime:0: classico:0
+    moto:0: classico:0
+    lento:1: classico:1
+  per_domani:
+    norcia: {}
+    ordine_need:
+    - cime:2
+    - cime:3
+    - classico:2
+    - extra:3
+    - extra:4
+    - lento:2
+    - classico:3
+    - extra:5
+    - extra:0
+    - moto:2
+    - classico:1
+    - cime:1
+    - moto:1
+    ordine_where:
+    - classico:0
+    - classico:1
+    - cime:1
+    - lento:1
+    - extra:4
+    - moto:1
+    - extra:1
+    - moto:2
+    - extra:2
+  ordine:
+    R:
+    - guaita
+    - castoro
+    - granaro
+    - sienti
+    - ida
+    - taverna
+    - branca
+    - casette
+    - tipico
+    - filanda
+    - tavernetta
+    - laghetto
+    R_campi:
+      guaita:
+      - n
+      - pid
+      - tel
+      - a
+      - x
+      castoro:
+      - n
+      - pid
+      - tel
+      - a
+      - x
+      granaro:
+      - n
+      - pid
+      - tel
+      - web
+      - a
+      - x
+      sienti:
+      - n
+      - pid
+      - tel
+      - a
+      - x
+      ida:
+      - n
+      - pid
+      - tel
+      - a
+      - x
+      taverna:
+      - n
+      - pid
+      - tel
+      - a
+      - x
+      branca:
+      - n
+      - pid
+      - tel
+      - x
+      casette:
+      - n
+      - pid
+      - tel
+      - x
+      tipico:
+      - n
+      - pid
+      - tel
+      - x
+      filanda:
+      - n
+      - pid
+      - tel
+      - x
+      tavernetta:
+      - n
+      - pid
+      - tel
+      - cu
+      - g
+      - x
+      laghetto:
+      - n
+      - pid
+      - tel
+      - x
+    R_PLUS:
+    - guaita
+    - castoro
+    - granaro
+    - sienti
+    - ida
+    - taverna
+    - branca
+    - casette
+    - tipico
+    - filanda
+    - laghetto
+    R_PLUS_campi:
+      guaita:
+      - ta
+      - cu
+      - g
+      - t
+      castoro:
+      - ta
+      - cu
+      - g
+      - t
+      granaro:
+      - ta
+      - cu
+      - g
+      - t
+      sienti:
+      - ta
+      - cu
+      - g
+      - t
+      ida:
+      - ta
+      - cu
+      - g
+      - t
+      taverna:
+      - ta
+      - cu
+      - g
+      - t
+      branca:
+      - ta
+      - cu
+      - g
+      - t
+      casette:
+      - ta
+      - cu
+      - g
+      - t
+      tipico:
+      - ta
+      - cu
+      - g
+      - t
+      filanda:
+      - ta
+      - cu
+      - g
+      - t
+      laghetto:
+      - ta
+      - cu
+      - g
+      - t
+    FD_gruppi:
+    - - Cene vicino all'agriturismo
+      - - fd-guaita
+        - fd-castoro
+    - - Norcia
+      - - fd-granaro
+        - fd-massari
+        - fd-sientinpuo
+    - - Castelluccio, dopo il trekking
+      - - fd-mammaida
+        - fd-taverna
+    - - 'Norcinerie: assaggiare e portare a casa'
+      - - fd-brancaleone
+        - fd-mastropeppe
+    FD_campi:
+      fd-guaita:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-castoro:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-granaro:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-massari:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-sientinpuo:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-mammaida:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-taverna:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-brancaleone:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+      fd-mastropeppe:
+      - n
+      - w
+      - m
+      - r
+      - c
+      - pid
+      - tel
+      - o
+      - y
+      - n2
+      - h
+      - u
+      - t
+      - km
+      - id
+    CLOSE:
+    - ida
+    - sienti
+    - tipico
+    - castoro
+    - filanda
+    ALTR:
+    - guaita
+    - castoro
+    - ida
+    - taverna
+    - sienti
+    - branca
+    NMF:
+    - guaita
+    - castoro
+    - ida
+    - taverna
+    - sienti
+    - branca
+    - granaro
+    DINT:
+    - guaita
+    - castoro
+    - granaro
+    ZIM:
+    - castoro
+    - guaita
+    - granaro
+    - ida
+    RPL:
+    - guaita
+    - castoro
+    - granaro
+    - sienti
+    - branca
+    - ida
+    - taverna
+    - tipico
+    - filanda
+    - laghetto
+    - casette
+    FOTO_R:
+    - branca
+    - sienti
+    - taverna
+    - casette
+    - tipico
+    - filanda
+    - laghetto
+    - tavernetta
+    DISH:
+    - castoro
+    - guaita
+    - granaro
+    - ida
+    - casette
+    - tipico
+    - taverna
+    - sienti
+    - branca
+    - filanda
+    - tavernetta
+    - laghetto
+    TV_campi:
+    - - ty
+      - k
+      - a
+      - img
+      - cr
+      - dist
+      - rv
+      - ord
+      - alt
+    - - ty
+      - k
+      - a
+      - img
+      - cr
+      - dist
+      - rv
+      - ord
+      - alt
+    - - ty
+      - k
+      - a
+      - img
+      - cr
+      - dist
+      - rv
+      - ord
+      - alt
+    - - ty
+      - k
+      - a
+      - img
+      - cr
+      - dist
+      - rv
+      - ord
+      - alt
+    PT2PL:
+    - norcia
+    - cast
+    - presta
+    - eutizio
+    - scoglio
+    - cascia
+    - visso
+    - fiastra
+    SEA:
+    - giro-1
+    - giro-2
+    - giro-3
+    - giro-4
+    - pl-castelluccio
+    TV2_campi:
+    - - ty
+      - k
+      - dist
+      - rv
+      - ord
+      - nb
+    - - ty
+      - k
+      - dist
+      - rv
+      - ord
+      - nb
+    - - ty
+      - k
+      - dist
+      - rv
+      - ord
+      - nb
+    - - ty
+      - k
+      - dist
+      - rv
+      - ord
+      - nb

@@ -1,0 +1,233 @@
+# Correzioni alla base dati, una per una, con il motivo. Si applicano una volta sola alla
+# versione 1 (estratta dal sito pubblicato) e restano scritte in registro_modifiche.
+# Uso: python3 correzioni.py trip_v1.yaml trip.yaml
+import sys, yaml, re
+from collections import OrderedDict
+class D(yaml.SafeDumper): pass  # stesso formato di scrittura di migra.py
+D.add_representer(OrderedDict, lambda d, o: d.represent_mapping('tag:yaml.org,2002:map', o.items()))
+D.add_representer(str, lambda d, s: d.represent_scalar('tag:yaml.org,2002:str', s, style='|' if '\n' in s else None))
+
+doc = yaml.safe_load(open(sys.argv[1], encoding='utf-8'))
+S, G = doc['schede'], doc['giornate']
+REG = []
+
+def reg(codice, cosa, perche, fonte='curatore'):
+    REG.append(OrderedDict([('codice', codice), ('data', '2026-12-19'), ('cosa', cosa), ('perche', perche), ('fonte', fonte)]))
+
+def T(x): return x['it'] if isinstance(x, dict) else x
+
+def sost(obj, chiave, vecchio, nuovo, volte=1):
+    """sostituzione su stringa esatta e contata, dentro obj[chiave] (testo per lingua o stringa)"""
+    v = obj[chiave]; s = T(v); n = s.count(vecchio)
+    assert n == volte, (chiave, vecchio, n)
+    s = s.replace(vecchio, nuovo)
+    if isinstance(v, dict): v['it'] = s
+    else: obj[chiave] = s
+
+def mom(g, i): return G[g]['momenti'][i]
+
+# ---------- K1: un solo voto Google per ristorante, letto una volta, usato ovunque
+for c, s in S.items():
+    g = s.get('giudizio')
+    if not g or 'fonti_lette' not in g: continue
+    fl = g['fonti_lette']
+    if any(f['sito'] == 'google' and 'voto' in f for f in fl):
+        g['fonti_lette'] = [f for f in fl if not (f['sito'] == 'google' and 'valore_mostrato' in f)]
+reg('K1', 'Un solo voto Google per ristorante: la scheda e «Dove mangiare» leggono lo stesso dato.',
+    "Sienti'n può e Brancaleone avevano il voto in «Dove mangiare» (4,6 e 4,8) ma non nella scheda.")
+
+# ---------- K2, K3, K4: i numeri scritti a mano diventano riferimenti alle tratte e alle schede
+sost(mom('moto:1', 2), 'testo', 'Circa 2 h 30 di guida', 'Circa {{guida:giro-3}} di guida')
+reg('K2', 'Giro n. 3 nella giornata Rafting: la guida è quella della scheda del giro (2 h 45), non 2 h 30.', 'Due numeri diversi per lo stesso giro.')
+sost(mom('extra:2', 2), 'testo', 'Circa 50 minuti di strada', '{{minuti:pos-cast}} di strada')
+sost(mom('lento:2', 3), 'testo', "Poi un'ora di strada fino a FonteAntica.", 'Poi {{minuti:pos-presta}} di strada fino a FonteAntica.')
+sost(mom('lento:0', 1), 'testo', 'Otto minuti di moto.', '{{minuti:pos-eutizio}} di moto.')
+sost(G['lento:0'], 'sottotitolo', "L'abbazia a 8 minuti", "L'abbazia a {{minuti:pos-eutizio}}")
+reg('K3', 'Tempi di strada scritti a mano («circa 50 minuti», «un\'ora», «otto minuti») sostituiti dal riferimento alla tratta.', 'Ogni numero ha una sola fonte: le tratte.')
+sost(mom('classico:3', 3), 'testo', 'Se è mercoledì Mamma Ida è chiusa', 'Se è {{chiuso:r-ida}} Mamma Ida è chiusa')
+reg('K4', 'Il giorno di chiusura di Mamma Ida nella giornata del Monte Abuzzago viene dalla scheda.', 'Era scritto a mano.')
+# la riga della distanza di Preci (testo con km1) diventa km0: «Preci 7 km», come il Castoro
+txt = yaml.dump(doc['schede']['pl-eutizio'], allow_unicode=True)
+assert txt.count('Preci {{km1:pos-preci}}') == 1
+def giu(o):
+    if isinstance(o, dict):
+        for kk, vv in o.items():
+            if isinstance(vv, str) and 'Preci {{km1:pos-preci}}' in vv: o[kk] = vv.replace('Preci {{km1:pos-preci}}', 'Preci {{km0:pos-preci}}')
+            else: giu(vv)
+    elif isinstance(o, list):
+        for i, vv in enumerate(o):
+            if isinstance(vv, str) and 'Preci {{km1:pos-preci}}' in vv: o[i] = vv.replace('Preci {{km1:pos-preci}}', 'Preci {{km0:pos-preci}}')
+            else: giu(vv)
+giu(doc['schede']['pl-eutizio'])
+reg('K4b', 'Preci nella scheda di Sant\'Eutizio: «7 km» arrotondato come nelle cene al Castoro (prima «6,8 km»).',
+    'Stesso paese, due numeri: il controllo l\'ha segnalato nel sito e nel PDF. I due valori restano nelle tratte (Preci 6,8 km, Il Castoro 7,0 km).')
+
+# ---------- K5: «Dove mangerete» e «Da prenotare» si calcolano dalle giornate
+for p in doc['proposte'].values(): p.pop('da_prenotare', None)
+S['r-branca']['prenotare'] = False
+reg('K5', "«Dove mangerete» e «Da prenotare» delle proposte non sono più liste scritte a mano: si calcolano dai pasti delle giornate, nell'ordine dei giorni. Brancaleone è una bottega: in «Dove mangerete» sì, da prenotare no.",
+    'Brancaleone mancava nelle proposte 1, 2 e 4, Il Laghetto nella 2; i pallini di «Dove prenotare» non tornavano.')
+
+# ---------- K6: dove comprare il pranzo al sacco, giornata per giornata
+NORCIA = 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
+for c in ['classico:2', 'cime:2', 'extra:3', 'lento:2', 'extra:5']:
+    assert not G[c].get('dove_comprare'); G[c]['dove_comprare'] = {'it': NORCIA}
+reg('K6', 'Nelle giornate a Castelluccio e Forca di Presta il promemoria non dice più «Oggi non passate da Norcia»: dice che rientrando potete scendere per Norcia.',
+    'Era falso: il sito stesso, nel giro n. 1, scende da Forca di Presta a Norcia e poi a casa.')
+
+# ---------- K7: piano B del Monte Bove, diverso dalla giornata del Lago di Pilato
+m = mom('cime:3', 0)
+m['testo'] = {'it': "Chiedete a FonteAntica se la zona della cabinovia è riaperta. Se non lo è, al posto del Bove fate il Monte Abuzzago, sopra Castelluccio: {{ore:tk-C}} di cammino, partenza da FonteAntica alle 8:30 con i bagagli, pranzo a Castelluccio e poi casa."}
+m['cosa'] = [{'link': '#tk-3', 'testo': 'Avviso'}, {'link': '#tk-C', 'testo': 'Piano B'}]
+G['cime:3']['per_domani']['x'] = ['🚧 Chiedete stasera a FonteAntica se la zona del cantiere della cabinovia è riaperta: se non lo è, domani fate il piano B, il Monte Abuzzago.']
+sost(S['tk-3']['racconto'], 'attenzione', "Se la zona è chiusa, il piano B è il Monte Vettore, da Forca di Presta; se il Vettore l'avete già salito in questo viaggio, la Cima del Lago.",
+     "Se la zona è chiusa, il piano B è il Monte Abuzzago, sopra Castelluccio: corto, e si fa anche il giorno della partenza.")
+reg('K7', 'Piano B del Monte Bove: il Monte Abuzzago (sentiero corto da Castelluccio), al posto del Vettore o della Cima del Lago.',
+    'Nella proposta 2 il giorno prima è il Lago di Pilato con la cresta: il piano B ripeteva la stessa montagna. Il testo aveva tre condizioni annidate.')
+
+# ---------- K8: un nome solo per ogni giro in moto (quello della scheda)
+NOMEGIRO = {'giro-1': 'giro n. 1, anello dei Piani', 'giro-3': 'giro n. 3, Forca Canapine e Arquata', 'giro-2': 'giro n. 2, Fiastra e Sassotetto', 'giro-4': 'giro n. 4, il versante marchigiano'}
+for c, g in G.items():
+    for mm in g.get('momenti', []):
+        t = T(mm['titolo'])
+        for gk, v in NOMEGIRO.items():
+            if v in t: sost(mm, 'titolo', v, '{{giro:' + gk + '}}')
+reg('K8', 'I giri in moto nei momenti delle giornate si chiamano come nella loro scheda («giro n. 3, Forca Canapine, Arquata e Forca di Presta»).',
+    'Lo stesso giro aveva tre nomi nella stessa giornata.')
+
+# ---------- K9: il periodo giusto e quello da evitare, scheda per scheda
+NEVE = 'da novembre ad aprile, per la neve sulle strade in quota'
+def per(c, **kw): S[c]['periodi'] = OrderedDict(kw)
+for c in ['giro-1', 'giro-2', 'giro-3', 'giro-4']: per(c, giusto_scritto='da maggio a ottobre', no_scritto=NEVE)
+per('pl-castelluccio', adatti=['fioritura'], no_scritto=NEVE)
+per('pl-presta', giusto_scritto='da maggio a ottobre', no_scritto=NEVE)
+for c in ['pl-norcia', 'pl-roccaporena', 'pl-visso', 'pl-eutizio', 'pl-fiastra']: per(c, giusto_scritto="tutto l'anno")
+for c in ['tk-1', 'tk-2', 'tk-3', 'tk-4']: per(c, giusto_scritto='da giugno a settembre', no=['primavera', 'inverno'])
+for c in ['tk-A', 'tk-B', 'tk-C']: per(c, giusto_scritto='da giugno a settembre', no_scritto=NEVE)
+reg('K9', "Il periodo giusto è scritto nella base dati per ogni giro, luogo e sentiero, con la stessa regola per lo stesso tipo: giri e luoghi in quota no da novembre ad aprile (neve sulle strade), borghi di valle tutto l'anno, sentieri da giugno a settembre.",
+    'Norcia e Cascia avevano «aprile e maggio · da novembre a marzo», il giro 2 solo l\'autunno, Forca di Presta e Sant\'Eutizio niente, i sentieri corti «no da novembre a marzo» mentre le loro strade sono chiuse fino ad aprile.')
+
+# ---------- K13: i bagagli sulla moto durante il cammino del Bove
+sost(mom('cime:3', 1), 'testo', '{{km0:pos-front}}, {{minuti:pos-front}} da FonteAntica.',
+     '{{km0:pos-front}}, {{minuti:pos-front}} da FonteAntica. I bagagli restano sulla moto per tutto il cammino: chiudeteli nelle borse e non lasciate niente a vista.')
+reg('K13', 'Giorno del Monte Bove con i bagagli: avviso di chiuderli nelle borse della moto.', 'Restano sulla moto quasi 7 ore al parcheggio di Frontignano.')
+
+
+# ---------- V: verifica sulle fonti, 19/12/2026 sera, Google Maps dal browser del PC di Claudio (in auto, «parti ora»)
+# Regola: i km si confrontano al decimo; i minuti cambiano di 1–2 con il traffico del momento, quindi il valore resta se la differenza è al massimo 2 minuti.
+OGGI = '2026-12-19'
+LETTE = {  # (da, a): (km letti, minuti letti, nota)
+ ('pos-casa','pos-r-castoro'): (7.0, 11, ''), ('pos-casa','pos-r-guaita'): (5.0, 8, ''), ('pos-casa','pos-r-granaro'): (12.4, 20, ''),
+ ('pos-casa','pos-r-sienti'): (12.2, 19, ''), ('pos-casa','pos-r-ida'): (40.4, 53, ''), ('pos-casa','pos-r-taverna'): (40.4, 54, 'Google: «percorso migliore per il traffico»'),
+ ('pos-casa','pos-cast'): (40.2, 53, ''), ('pos-casa','pos-presta'): (45.4, 60, ''), ('pos-casa','pos-eutizio'): (4.9, 8, ''),
+ ('pos-casa','pos-preci'): (6.6, 10, ''), ('pos-casa','pos-pl-roccaporena'): (34.0, 45, ''), ('pos-casa','pos-visso'): (16.4, 23, ''),
+ ('pos-casa','pos-fiastra'): (42.9, 60, 'percorso più veloce, per Macereto (SP66); passando da Visso 56,2 km e 1 h 10'),
+ ('pos-casa','pos-front'): (31.2, 43, ''), ('pos-casa','pos-gaia'): (18.3, 24, ''), ('pos-presta','pos-cast'): (7.0, 9, ''),
+ ('pos-front','pos-visso'): (15.3, 20, ''), ('pos-fiastra','pos-r-casette'): (6.9, 11, 'dal punto «Lago di Fiastra» di Google, non dalla diga'),
+ ('pos-casa','pos-norcia'): (12.6, 21, 'fino a Piazza San Benedetto'),
+ ('pos-casa','pos-r-branca'): (12.3, 19, ''), ('pos-casa','pos-r-massari'): (13.4, 20, ''), ('pos-casa','pos-r-mastropeppe'): (12.3, 19, ''),
+}
+cambiate = []
+for t in doc['tratte']:
+    k = (t['da'], t['a'])
+    if k not in LETTE:
+        t['verifica'] = OrderedDict([('fonte', 'google-maps'), ('letto_il', None), ('stato', 'da_riverificare'), ('nota', 'non ancora riletta il 19/12/2026')]); continue
+    km, mi, nota = LETTE[k]
+    old = (t.get('km'), t.get('minuti'))
+    if t.get('km') is None or abs(t['km'] - km) >= 0.1 or t.get('minuti') is None or abs(t['minuti'] - mi) > 2:
+        cambiate.append(f"{k[0]}→{k[1]}: {old[0]} km {old[1]} min → {km} km {mi} min"); t['km'], t['minuti'] = km, mi
+    t['verifica'] = OrderedDict([('fonte', 'google-maps'), ('letto_il', OGGI), ('stato', 'verificato'), ('letto', OrderedDict([('km', km), ('minuti', mi)])), ('nota', nota or 'in auto, partenza «ora»')])
+    t.pop('conteso', None)
+reg('V1', 'Tratte rilette su Google Maps il 19/12/2026: ' + str(len(LETTE)) + ' su ' + str(len(doc['tratte'])) + '. Cambiate: ' + ('; '.join(cambiate) or 'nessuna') + '.',
+    'Verifica dato per dato chiesta da Claudio. Le altre tratte restano «da riverificare».', 'google-maps')
+# il tempo per Visso dopo il Bove era 15 minuti: Google ne dà 20
+# le Casette: la distanza «dalla diga» non si può verificare (Google non ha il punto della diga): si scrive il tempo dal lago
+sost(mom('moto:2', 2), 'testo', 'a circa {{km0:pos-fiastra>pos-r-casette}} dalla diga.', 'a {{minuti:pos-fiastra>pos-r-casette}} dal lago.')
+sost(S['r-casette'], 'dove_e_quando', 'a circa {{km0:pos-fiastra>pos-r-casette}} dalla diga del Lago di Fiastra.', 'a {{minuti:pos-fiastra>pos-r-casette}} dal Lago di Fiastra.')
+reg('V2', 'Le Casette: «a 11 minuti dal lago» invece di «a circa 3 km dalla diga».', 'I 3 km dalla diga non si possono verificare: Google non ha il punto della diga.', 'google-maps')
+GIU = {  # voti Google riletti
+ 'r-guaita': ('4,7', '404'), 'r-castoro': ('4,6', '3.056'), 'r-granaro': ('4,5', '1.929'), 'r-sienti': ('4,6', '1.288'), 'r-ida': ('4,7', '533'),
+ 'r-taverna': ('4,6', '972'), 'r-branca': ('4,8', '522'), 'r-casette': ('4,6', '2.224'), 'r-tipico': ('4,6', '1.276'), 'r-filanda': ('4,6', '757'),
+ 'r-tavernetta': ('4,6', '587'), 'r-laghetto': ('4,6', '574'), 'r-massari': ('4,6', '646'), 'r-mastropeppe': ('4,6', '1.425')}
+gc = []
+for c, (v, n) in GIU.items():
+    fl = S[c]['giudizio']['fonti_lette']
+    g = [f for f in fl if f['sito'] == 'google']
+    if 'voto' in g[0]:
+        if (g[0]['voto'], g[0]['recensioni']) != (v, n): gc.append(f"{c}: {g[0]['voto']} ({g[0]['recensioni']}) → {v} ({n})")
+        g[0]['voto'], g[0]['recensioni'] = v, n
+    else:
+        if g[0]['valore_mostrato'] != f'{v} ({n})': gc.append(f"{c}: {g[0]['valore_mostrato']} → {v} ({n})")
+        g[0]['valore_mostrato'] = f'{v} ({n})'
+    g[0]['letta_il'] = OGGI
+    for f in fl:
+        if f['sito'] == 'google' and f is not g[0]: f['letta_il'] = OGGI
+reg('V3', 'Voti Google dei 14 ristoranti riletti il 19/12/2026. Cambiati: ' + ('; '.join(gc) or 'nessuno') + '. TripAdvisor non riletto.', 'Verifica dato per dato.', 'google-maps')
+for f in doc['fatti_nel_tempo']:
+    f['verifica'] = OrderedDict([('fonte', 'google-maps'), ('letto_il', OGGI), ('stato', 'verificato'), ('nota', 'orari di Google: la settimana di Natale può fare eccezione')])
+reg('V4', 'Giorni di chiusura (Castoro giovedì, Sienti\'n può e Mamma Ida mercoledì, Tipico mercoledì, Filanda lunedì) confermati sugli orari di Google. Guaita, Granaro, Brancaleone: aperti tutti i giorni, confermato. Il Laghetto: oggi Google dice chiuso il mercoledì; il sito già dice che il giorno cambia con la stagione e di chiamare prima, quindi resta così.', 'Verifica dato per dato.', 'google-maps')
+for c, n in [('r-ida', "Ristobar L'Altopiano"), ('r-tavernetta', 'La Locanda della Sventola di Pacifici Antonio')]:
+    S[c]['nome_su_google'] = n
+    d = S[c]['dove_e_quando']; d['it'] = d['it'].rstrip() + f' Su Google Maps lo trovate come «{n}».'
+reg('V5', "Mamma Ida e La Tavernetta su Google Maps compaiono con un altro nome («Ristobar L'Altopiano», «La Locanda della Sventola»), con il nostro nome sotto: è scritto nella base dati e nella scheda, così chi apre «Portami lì» non si spaventa.", 'Trovato verificando.', 'google-maps')
+# ---------- V6: voti dei luoghi e delle tappe dei giri, riletti su Google Maps (19/12/2026 sera)
+for c in ['pl-castelluccio', 'pl-presta', 'pl-eutizio', 'pl-roccaporena', 'pl-fiastra']:
+    for f in S[c]['giudizio']['fonti_lette']:
+        if f['sito'] == 'google': f['letta_il'] = OGGI
+reg('V6', 'Voti Google dei luoghi riletti: Piani di Castelluccio 4,9 (367), Forca di Presta 4,8 (451), Sant\'Eutizio 4,4 (71, Google la segna «temporaneamente chiusa», il sito dice già che è in restauro), Scoglio di Santa Rita 4,8 (632), Lago di Fiastra 4,7 (2.222). Tappe dei giri: Piani di Ragnolo 4,8 (166), Cascatelle di Sarnano 4,4 (1.269), Monte Vettore 4,8 (306). Tutti uguali al sito.', 'Verifica dato per dato.', 'google-maps')
+# ---------- V7: Forca di Presta, il link porta alla scheda giusta
+P = doc['posizioni']
+assert P['pos-pl-presta']['google_place_id'] == 'ChIJ2xEE9PIRLhMRjYNAJum2EaM'
+del P['pos-pl-presta']['google_place_id']
+P['pos-pl-presta']['cerca'] = 'Forca di Presta, 63096 Arquata del Tronto'
+n = 0
+for g in ['giro-1', 'giro-3']:
+    for x in S[g]['parte_del_tipo']['soste']:
+        if x['nome'] == 'Forca di Presta': x['cerca'] = 'Forca di Presta, 63096 Arquata del Tronto'; n += 1
+assert n == 2, n
+reg('V7', "Forca di Presta: «Foto e recensioni» e le tappe dei giri 1 e 3 ora aprono la scheda Google del valico (4,8 con 451 recensioni, quella che il sito cita), cercata con «Forca di Presta, 63096 Arquata del Tronto».", "Il link del luogo apriva un'altra scheda Google («Park», 231 recensioni) e la ricerca «Forca di Presta» da sola, dal PC di Claudio, dava «nessun risultato».", 'google-maps')
+# ---------- V8: i giri in moto misurati su Google Maps sui punti del loro GPX (19/12/2026 sera)
+def gl(pts): return 'https://www.google.com/maps/dir/?api=1&origin=42.854526,13.098045&destination=42.854526,13.098045&waypoints=' + '%7C'.join(pts) + '&travelmode=driving'
+GIRI = {  # punti intermedi del GPX, km e minuti letti con quei punti
+ 'giro-1': (['42.9318,13.0883', '42.8935,13.1543', '42.8572,13.1798', '42.8285,13.2063', '42.7905,13.2655', '42.8285,13.2063', '42.7925,13.0935'], 108.0, 151),
+ 'giro-2': (['42.9318,13.0883', '43.0405,13.1545', '42.993,13.2263', '43.0094,13.2553', '43.0349,13.2998', '43.1386,13.2258', '43.0419,13.0466', '42.9318,13.0883'], 150.0, 190),
+ 'giro-3': (['42.7925,13.0935', '42.7705,13.182', '42.7728,13.2961', '42.8008,13.274', '42.7905,13.2655', '42.8285,13.2063', '42.7925,13.0935'], 134.0, 185),
+ 'giro-4': (['42.8285,13.2063', '42.7905,13.2655', '42.8413,13.3326', '42.8987,13.3307', '42.9432,13.3451', '42.98,13.3559', '43.0357,13.2984', '42.9318,13.0883'], 179.0, 229),
+}
+gch = []
+for c, (pts, km, mi) in GIRI.items():
+    pc = S[c]['per_chi']; old = (pc['km'], pc['minuti_di_guida'])
+    if abs(pc['km'] - km) >= 0.1 or abs(pc['minuti_di_guida'] - mi) > 2:
+        gch.append(f"{c}: {old[0]:g} km {old[1]} min → {km:g} km {mi} min"); pc['km'], pc['minuti_di_guida'] = km, mi
+    S[c]['parte_del_tipo']['link_mappa'] = gl(pts)
+    S[c]['verifica'] = OrderedDict([('livello', 1), ('fonte', 'google-maps'), ('letto_il', OGGI), ('stato', 'verificato'), ('nota', 'km e guida letti su Google Maps con i punti del GPX, «parti ora»')])
+reg('V8', 'Giri in moto rimisurati su Google Maps con gli stessi punti dei file GPX, e il link «Mappa» ora usa quei punti. Cambiati: ' + '; '.join(gch) + '. Il giro 2 era giusto (150 km, 3 h 10).',
+    "I km del sito erano stati misurati su un percorso più corto di quello del GPX e della mappa disegnata: il giro 1 nel GPX torna da Castelluccio e scende a Norcia attraverso il Pian Grande (il link del sito invece scendeva da Arquata), il giro 3 nel GPX rientra da Norcia (il link da Visso). Chi seguiva il GPX faceva 7 e 13 km in più di quelli scritti. Il giro 4 era 175 km, Google ne dà 179.", 'google-maps')
+sost(mom('moto:1', 2), 'testo', 'Castelluccio e rientro a FonteAntica. Circa {{guida:giro-3}} di guida: a casa verso le 18:30.', 'Castelluccio, poi giù per il Pian Grande fino a Norcia e a casa. Da Norcia fino a casa sono 121 km, circa 2 h 45 di guida: a casa verso le 18:30.')
+sost(S['giro-3']['parte_del_tipo'], 'percorso', 'Castelluccio → FonteAntica', 'Castelluccio → Norcia → FonteAntica')
+sost(S['giro-1']['parte_del_tipo'], 'percorso', 'Forca di Presta → Norcia', 'Forca di Presta → Pian Grande → Norcia')
+sost(mom('extra:2', 0), 'testo', 'fino a Castelluccio sono 82 km, circa due ore di guida.', 'fino a Castelluccio sono 92 km, poco più di due ore di guida.')
+reg('V9', "Giornata «Più curve», giro 3 dal pomeriggio: «da Norcia sono 121 km, circa 2 h 45» (prima diceva il tempo del giro intero da FonteAntica). Giornata «Giro in moto n. 3»: fino a Castelluccio 92 km, non 82. Percorsi scritti dei giri 1 e 3 come il GPX: il giro 1 torna da Forca di Presta attraverso il Pian Grande, il giro 3 rientra da Norcia.", 'Misurati su Google Maps con i punti del GPX, 19/12/2026.', 'google-maps')
+# ---------- V10: dati dei sentieri riletti su Komoot (19/12/2026 sera)
+for c in ['tk-1', 'tk-2', 'tk-3', 'tk-4', 'tk-A', 'tk-B', 'tk-C']:
+    for f in S[c]['giudizio']['fonti_lette']:
+        if f['sito'] == 'komoot': f['letta_il'] = OGGI
+f4 = S['tk-4']['giudizio']['fonti_lette'][0]
+assert (f4['voti'], f4['escursionisti']) == ('97 voti', '783 escursionisti')
+f4['voti'], f4['escursionisti'] = '98 voti', '785 escursionisti'
+pro = S['tk-4']['racconto']['pro']; n = 0
+for x in pro:
+    if x['it'] == '97 voti, media 4,7': x['it'] = '98 voti, media 4,7'; n += 1
+assert n == 1
+reg('V10', "Sentieri riletti su Komoot: km, ore, dislivello, voto e numero di voti dei 7 sentieri uguali al sito (le ore di Komoot cambiano di 1-2 minuti: Vettore 4 h 19, Bove 5 h 49, Cima del Lago 4 h 13, Pian Grande 3 h 28, Abuzzago 2 h 36; restano come scritte). Cima del Lago: 98 voti e 785 escursionisti, non 97 e 783.", 'Verifica dato per dato.', 'komoot')
+# ---------- V11: autori e licenze delle foto, riletti su Wikimedia Commons (19/12/2026 notte)
+reg('V11', "Autore e licenza delle 33 foto riletti sulle pagine di Wikimedia Commons: tutti uguali al sito. Fonti delle 4 foto dei piatti che non avevano il link: File:Tartuf.JPG (Sl-Ziga, pubblico dominio), File:Strangozzi_ragu.JPG (Cantalamessa, pubblico dominio), File:Lentils_soup_with_strangozzi.jpg (Umbria Lovers, CC BY-SA 2.0), File:Prosciutto_di_Norcia_IGP_in_stagionatura.jpg o File:Marchiatura_del_Prosciutto_di_Norcia_IGP.jpeg (Emanuele Persiani, CC BY-SA 2.0: stesso autore e licenza, il file esatto non l'ho confrontato).", 'Verifica dato per dato.', 'wikimedia-commons')
+
+# ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
+doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
+reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")
+doc['registro_modifiche'] = REG
+with open(sys.argv[2], 'w', encoding='utf-8') as f:
+    f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')
+    yaml.dump(doc, f, Dumper=D, allow_unicode=True, sort_keys=False, width=200)
+print('correzioni applicate:', ', '.join(r['codice'] for r in REG))

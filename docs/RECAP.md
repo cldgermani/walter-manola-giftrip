@@ -54,6 +54,15 @@ In ordine, tutto pubblicato e collaudato:
 
 Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le proposte), f7753e2 (bussola). Backup della versione pubblicata: commit f7753e2 su main e copia completa in `/mnt/project-files/pubblicazione_19dic/versione_pubblicata_f7753e2/`. Il tag `pub-20261219-bussola` esiste solo in locale: la creazione del tag su GitHub è stata bloccata e va approvata.
 
+## 3b. La base dati (19/12/2026 notte)
+
+- **Una sola fonte**: `trips/sibillini/trip.yaml`, nel modello logico Giftrip a 31 entità. I dati del sito (29 blocchi: ristoranti, luoghi, giri, sentieri, giornate, proposte, «Per domani»…) **non si scrivono più nell'HTML**: si scrivono lì e si rigenerano.
+- **Come si genera**: `python3 tools/dati/correzioni.py /tmp/trip0.yaml trips/sibillini/trip.yaml` (applica le correzioni registrate alla versione 1 estratta dal sito: codici K, V, T, ognuno con cosa, perché e fonte, in `registro_modifiche` in fondo alla base dati) → `python3 tools/dati/genera.py trips/sibillini/trip.yaml --json gen.json` → `node tools/dati/scrivi.js anteprima/index.html gen.json --scrivi` (riscrive solo i blocchi che cambiano) e `--controlla` (fallisce se un blocco è diverso).
+- **Segnaposti** nei testi: `{{km0:…}}`, `{{minuti:…}}`, `{{guida:giro-n}}`, `{{kmgiro:giro-n}}`, `{{chiuso:…}}`, `{{giro:…}}`: un numero cambiato nella base dati cambia ovunque.
+- **Verifiche** (19/12/2026, Google Maps e Komoot dal browser del PC di Claudio, Wikimedia Commons): 22 percorsi da FonteAntica, i 4 giri sui punti del loro GPX, voti e chiusure dei 14 ristoranti, voti di 7 luoghi e 5 tappe, i 7 sentieri, autore e licenza delle 33 foto. Ogni lettura ha `fonte`, `letto_il`, `stato`. Regola di tolleranza: km al decimo; i minuti restano se la differenza è al massimo 2 (cambiano col traffico).
+- **Controlli nuovi nel collaudo**: «dati del sito = base dati» e `tools/controlli_dati.js` (link a nome intero, copilota sul momento giusto, chiusure contro la data, frasi doppie, nomi dei giri, «Dove mangerete»), su 4 proposte × 4 giorni e sul compositore con date, telefono e PC.
+- **Il riepilogo PDF** si aggiorna con `riepilogo_dati.py` (sostituzioni contate nel PDF, stesso carattere Outfit); il generatore originale stava su un'altra macchina. Le mappe dei giri con `mappe_etichette.py`. Gli script di costruzione sono in `/home/user/work/patch/` e copiati in `/mnt/project-files/pubblicazione_19dic/coerenza/`.
+
 ## 4. Errori da non ripetere (dettaglio tecnico; l'elenco breve è in REGOLE.md §6)
 
 - **Pila delle schede**: aprire una scheda nuova spingeva nella pila quella vecchia anche quando non c'entrava; l'osservatore che gestisce la pila è asincrono, quindi un flag «quiet» non serviva (si usa un contatore `skipN`); l'evento `close` arriva in ritardo dopo una riapertura (si ignora se la finestra è aperta).
