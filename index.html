@@ -1334,6 +1334,53 @@ section#quando::before,section#programma::before,section#mangiare::before,sectio
 section#quando>.w>h2,section#programma>.w>h2,section#mangiare>.w>h2,section#moto>.w>h2,section#trekking>.w>h2,section#luoghi>.w>h2,section#dove>.w>h2{position:relative}
 section#quando>.w>h2::after,section#programma>.w>h2::after,section#mangiare>.w>h2::after,section#moto>.w>h2::after,section#trekking>.w>h2::after,section#luoghi>.w>h2::after,section#dove>.w>h2::after{content:"";display:inline-block;width:52px;height:36px;margin-left:12px;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Cpath d='M46 34l-16 32 12-5 7 8 3-34zM54 34l16 32-12-5-7 8-3-34z' fill='%23d8a943' stroke='%23a8792a' stroke-width='2'/%3E%3Cpath d='M50 32C30-2-4 2 6 20c6 11 30 12 44 12z' fill='%23c22a25' stroke='%238f1b18' stroke-width='2.5'/%3E%3Cpath d='M50 32C70-2 104 2 94 20c-6 11-30 12-44 12z' fill='%23c22a25' stroke='%238f1b18' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='32' r='8' fill='%23e0b453' stroke='%23a8792a' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 @media print{section::before,h2::after{display:none!important}}
+
+/* barra dei voucher: larga, centrale, incartata, con la slitta che corre */
+.gx-vt{display:block!important;margin:10px 0 20px!important}
+#regalo .gx-vb{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);width:100%;min-height:118px;padding:16px clamp(10px,2.5vw,24px) 40px;border-radius:22px;border:0!important;background:repeating-linear-gradient(135deg,#b3201f 0 22px,#a51c1b 22px 44px)!important;color:#fff!important;font:700 clamp(20px,5vw,28px)/1.15 Fraunces,Georgia,serif;text-align:center;overflow:hidden;cursor:pointer;box-shadow:inset 0 7px 0 #e0b453,inset 0 -7px 0 #e0b453,0 4px 0 #7d1414,0 12px 26px rgba(125,20,20,.28);transition:transform .15s,filter .15s}
+#regalo .gx-vb:hover{filter:brightness(1.06)}#regalo .gx-vb:active{transform:translateY(2px)}
+.gx-vtx{position:relative;z-index:1}.gx-vtx small{display:block;margin-top:6px;font:500 clamp(13.5px,3.5vw,16px)/1.35 Outfit,sans-serif;color:#ffe9e4}
+#regalo .gx-vbo,#regalo .gx-vbc{display:none}#regalo:not(.vc-shut) .gx-vbo,#regalo.vc-shut .gx-vbc{display:block}
+.gx-vci{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;vertical-align:middle;margin:-4px 0 0 10px;box-shadow:0 2px 0 #7d1414}
+.gx-vci::after{content:"";width:8px;height:8px;border-right:3px solid #b3201f;border-bottom:3px solid #b3201f;transform:translateY(-2px) rotate(45deg)}
+.gx-vbo .gx-vci::after{transform:translateY(2px) rotate(-135deg)}
+.gx-vdec{display:flex;flex-direction:column;gap:4px;flex:none;font-size:clamp(24px,6vw,34px);line-height:1}
+.gx-vdec i{font-style:normal;display:block;animation:gxwig 2.8s ease-in-out infinite}.gx-vdec i+i{animation-delay:1.4s}
+@keyframes gxwig{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(9deg)}94%{transform:rotate(-4deg)}}
+.gx-vrun{position:absolute;left:0;right:0;bottom:9px;height:28px;pointer-events:none}
+.gx-vrun::before{content:"";position:absolute;left:0;right:0;bottom:3px;border-top:2px dashed #ffffff55}
+.gx-vrun b{position:absolute;bottom:3px;left:100%;font-size:21px;font-weight:400;white-space:nowrap;animation:gxrun 9s linear infinite}
+.gx-vrun b{animation-name:gxrun,gxhop}.gx-vrun b{animation-duration:9s,.45s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes gxrun{from{left:100%}to{left:-150px}}@keyframes gxhop{to{margin-bottom:4px}}
+.gx-vrun em{position:absolute;top:-80px;font-style:normal;font-size:12px;color:#fff;opacity:.7;animation:gxsnow 6s linear infinite}
+.gx-vrun em:nth-of-type(1){left:8%}.gx-vrun em:nth-of-type(2){left:27%;animation-delay:-2s;font-size:9px}.gx-vrun em:nth-of-type(3){left:52%;animation-delay:-4s}.gx-vrun em:nth-of-type(4){left:73%;animation-delay:-1s;font-size:10px}.gx-vrun em:nth-of-type(5){left:91%;animation-delay:-3s}
+@keyframes gxsnow{from{transform:translateY(0)}to{transform:translateY(100px)}}
+@media(max-width:480px){.gx-vdec i+i{display:none}}
+@media (prefers-reduced-motion:reduce){.gx-vrun b{animation:none;left:auto;right:14px}.gx-vrun em,.gx-vdec i{animation:none;display:none}.gx-vdec i{display:block}}
+@media print{.gx-vt{display:none!important}}
+/* foto in testa a «Ma non da meno» */
+.tv2f{margin:-14px -16px 4px;position:relative;border-radius:18px 18px 0 0;overflow:hidden}
+.tv2f img{display:block;width:100%;height:150px;object-fit:cover}
+.tv2f figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 5px;font-size:11px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.tv2f figcaption b{font-weight:700}
+/* miniature in «Dove prenotare» */
+.zbh .zbim{flex:none;width:46px;height:46px;border-radius:12px;object-fit:cover;margin-right:2px}
+.zbh .zbn{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+/* miniature delle giornate */
+.cmi{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover;margin:-2px 2px 0 0}
+.cmoh .cic{display:none}
+.gt-vd>summary{display:flex;align-items:center;gap:12px}.gt-vd>summary>h2{flex:1;min-width:0}
+.gt-vdi{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover}
+@media(max-width:480px){.gt-vdi{width:52px;height:52px}}
+.gt-sd .gt-sdi{width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px;float:left}
+/* eventi nelle tendine dei periodi: righe con foto */
+.gt-qe li.gt-qeim{display:grid!important;grid-template-columns:64px 1fr;column-gap:12px;align-items:start}
+.gt-qe li.gt-qeim>img{grid-row:1/span 6;width:64px;height:64px;border-radius:12px;object-fit:cover}
+.gt-qe li.gt-qeim>:not(img){grid-column:2}
+@media print{.cmi,.gt-vdi,.zbim,.gt-qeim>img{display:none!important}}
+.peekr .rhf{margin:0 0 12px;position:relative;border-radius:16px 16px 0 0;overflow:hidden}.peekr .rhf img{display:block;width:100%;height:200px;object-fit:cover}
+.peekr .rhf figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.peekr .rhb{height:90px;display:grid;place-items:center;font-size:44px;border-radius:16px 16px 0 0;margin:0 0 12px;background:repeating-linear-gradient(135deg,light-dark(#fff3e6,#2a2015) 0 18px,light-dark(#fbe9d4,#31251a) 18px 36px)}
 </style>
 </head>
 <body>
@@ -1398,7 +1445,7 @@ try{
 <ol><li>Scegliete i vostri tre giorni.</li><li>Chiamate <b class="i">FonteAntica</b> e <b class="i">Gaia Rafting</b> lo stesso giorno, e chiedete a tutti e due se quelle date sono libere.</li><li>Confermate solo quando entrambi vi dicono sì: il rafting deve cadere dentro i vostri tre giorni.</li></ol>
 <div class="row"><a class="btn" href="tel:+393275679456">Chiama FonteAntica</a><a class="btn or" href="tel:+393487356565">Chiama Gaia Rafting</a></div>
 <p class="sm2">Tutto il resto è già pensato.</p></div>
-<div class="gx-vt"><button type="button" class="gx-vb" aria-expanded="true" aria-controls="gift-fonte gift-rafting"><span class="gx-vbo">🎁 Chiudi i voucher ▴</span><span class="gx-vbc">🎁 Apri i voucher ▾</span></button></div>
+<div class="gx-vt"><button type="button" class="gx-vb" aria-expanded="true" aria-controls="gift-fonte gift-rafting"><span class="gx-vdec" aria-hidden="true"><i>🎄</i><i>🎁</i></span><span class="gx-vtx"><span class="gx-vbo">Richiudete i voucher<i class="gx-vci"></i><small>Restano qui, incartati: li riaprite quando volete</small></span><span class="gx-vbc">Aprite i vostri due regali<i class="gx-vci"></i><small>Tre notti a FonteAntica e il rafting: voucher, come si usano, da scaricare</small></span></span><span class="gx-vdec" aria-hidden="true"><i>🎁</i><i>🎄</i></span><span class="gx-vrun" aria-hidden="true"><b>🦌🦌🛷🎅</b><em>❄</em><em>❄</em><em>❄</em><em>❄</em><em>❄</em></span></button></div>
 <div class="gifts">
 
 <article class="card gb gift-rib" id="gift-fonte">
@@ -1835,10 +1882,12 @@ document.getElementById('prg').innerHTML=PRG.map((p,i)=>`<article class="card pg
 (function(){const use={};PRG.forEach((p,i)=>p.dev.flat().forEach(st=>st[3].forEach(a=>{if(a[0]==='r'){(use[a[1]]=use[a[1]]||new Set()).add(i)}})));
 const ks=Object.keys(use).sort((a,b)=>use[b].size-use[a].size);
 const tag=i=>`<span class="zbt" style="--c:${PRG[i].col}" title="Proposta ${i+1} · ${PRG[i].tag}">${i+1}</span>`;
-const ent=k=>{const r=R[k];return `<div class="zbe"><div class="zbh"><b>${r.n}</b><span>${[...use[k]].sort().map(tag).join('')}</span></div>${r.cu?`<span class="rcu">${r.cu}</span>`:''}<span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span><small>${r.x}</small><div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${r.ta?chip(r.ta,'TripAdvisor','ta'):''}${r.web?chip(r.web,'Prenota online','o2'):''}${r.site?chip(r.site,'Sito web',''):''}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Mappa e recensioni','')}</div></div>`};
+const ZIM={castoro:'food_tartufo.jpg',guaita:'food_strangozzi.jpg',granaro:'food_prosciutto.jpg',ida:'food_lenticchie.jpg'},ZPL={sienti:'norcia',branca:'norcia',taverna:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra'};
+const zim=k=>ZIM[k]||((PL.find(x=>x.id===ZPL[k])||{}).img)||'';
+const ent=k=>{const r=R[k];return `<div class="zbe"><div class="zbh"><span class="zbn">${zim(k)?`<img class="zbim" src="${zim(k)}" alt="" loading="lazy">`:''}<b>${r.n}</b></span><span>${[...use[k]].sort().map(tag).join('')}</span></div>${r.cu?`<span class="rcu">${r.cu}</span>`:''}<span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span><small>${r.x}</small><div class="chs">${chip(tel(r.tel),'☎ '+fmtT(r.tel),'o')}${r.ta?chip(r.ta,'TripAdvisor','ta'):''}${r.web?chip(r.web,'Prenota online','o2'):''}${r.site?chip(r.site,'Sito web',''):''}${chip('https://www.google.com/maps/place/?q=place_id:'+r.pid,'Mappa e recensioni','')}</div></div>`};
 document.getElementById('dove-prenotare').innerHTML=`<h3>📋 Dove prenotare</h3><p class="zbi">Tutti i contatti delle quattro proposte in un posto solo.</p><div class="zbleg"><b>I pallini = in quale proposta compare</b>${PRG.map((p,i)=>`<span>${tag(i)} ${p.tag}</span>`).join('')}</div>
-<div class="bkgrp"><h4>1 · Prima le date</h4><div class="zbe"><div class="zbh"><b>FonteAntica</b></div><small>Tre notti. Chiedete di Paolo e dite che avete il voucher.</small><div class="chs">${chip('tel:+393275679456','☎ 327 567 9456','o')}${chip('https://wa.me/393275679456','WhatsApp','')}${chip('tel:+390743828523','☎ 0743 828523','')}</div></div>
-<div class="zbe"><div class="zbh"><b>Gaia Rafting</b></div><small>Codice voucher [codice]. Solo per telefono.</small><div class="chs">${chip('tel:+393487356565','☎ 348 735 6565','o')}</div></div></div>
+<div class="bkgrp"><h4>1 · Prima le date</h4><div class="zbe"><div class="zbh"><span class="zbn"><img class="zbim" src="borgo.jpg" alt="" loading="lazy"><b>FonteAntica</b></span></div><small>Tre notti. Chiedete di Paolo e dite che avete il voucher.</small><div class="chs">${chip('tel:+393275679456','☎ 327 567 9456','o')}${chip('https://wa.me/393275679456','WhatsApp','')}${chip('tel:+390743828523','☎ 0743 828523','')}</div></div>
+<div class="zbe"><div class="zbh"><span class="zbn"><img class="zbim" src="fiume.jpg" alt="" loading="lazy"><b>Gaia Rafting</b></span></div><small>Codice voucher [codice]. Solo per telefono.</small><div class="chs">${chip('tel:+393487356565','☎ 348 735 6565','o')}</div></div></div>
 <div class="bkgrp"><h4>2 · Poi i ristoranti</h4>${ks.map(ent).join('')}</div>`;})();
 
 window.__TVIMG={castoro:'food_tartufo.jpg',guaita:'food_strangozzi.jpg',granaro:'food_prosciutto.jpg',ida:'food_lenticchie.jpg'};
@@ -1882,7 +1931,7 @@ ord:"le zuppe, frittata ricotta e tartufo, tagliere",nb:"Fuori stagione apre sop
 {ty:"Osteria",k:"sienti",dist:"Norcia, sul corso principale",
 rv:["TripAdvisor, ottobre 2026","Le fregnacce alla norcina, secondo un cliente, da sole valgono la sosta; e più di uno loda la signora in sala."],
 ord:"fregnacce alla norcina, salumi, carne alla brace",nb:"Spesso c'è il menù fisso, uguale per tutto il tavolo. Chiusa il mercoledì."}];
-document.getElementById('cibo2').innerHTML=TV2.map(c=>{const r=R[c.k];return `<article class="card tv2"><span class="tv2t">${c.ty}</span>
+document.getElementById('cibo2').innerHTML=TV2.map(c=>{const r=R[c.k];const pl=PL.find(x=>x.id===({casette:'fiastra',tipico:'roccaporena',taverna:'castelluccio',sienti:'norcia'})[c.k]);return `<article class="card tv2">${pl?`<figure class="tv2f"><img src="${pl.img}" alt="${pl.cap}" loading="lazy"><figcaption><b>Lì vicino:</b> ${pl.cap} · ${pl.cr}</figcaption></figure>`:''}<span class="tv2t">${c.ty}</span>
 <h4><a href="${r.ta}">${r.n}</a></h4><span class="tvd">${c.dist}</span>
 <span class="rvt">${r.g?`<span>★ ${r.g} Google</span>`:''}${r.t?`<span>★ ${r.t} TripAdvisor</span>`:''}</span>
 <blockquote><p>${c.rv[1]}</p><cite>${c.rv[0]}</cite></blockquote>
@@ -1948,6 +1997,8 @@ const ALIAS={'cime:0':'classico:0','moto:0':'classico:0','lento:1':'classico:1'}
 const TY=[['moto','🏍️','In moto'],['piedi','🥾','A piedi'],['raft','🛶','Rafting'],['borghi','🏛️','Borghi e visite']];
 const tys=o=>TY.filter(t=>o.ic.includes(t[1])).map(t=>t[0]);
 const oacts=k=>{const {p,d}=src(k);return dayActs(p,d)};
+const DPIC={'pl-norcia':'pl_norcia.jpg','pl-castelluccio':'pl_castelluccio.jpg','pl-presta':'pl_presta.jpg','pl-eutizio':'pl_eutizio.jpg','pl-roccaporena':'pl_roccaporena.jpg','pl-visso':'pl_visso.jpg','pl-fiastra':'pl_fiastra.jpg','r-guaita':'food_strangozzi.jpg','r-castoro':'food_tartufo.jpg','r-granaro':'food_prosciutto.jpg','r-ida':'food_lenticchie.jpg'};
+const dimg=k=>{const o=byK(k)||{};if(o.raft)return 'fiume.jpg';const ac=oacts(k);for(const re of [/^tk-/,/^giro-/,/^pl-/,/^r-/])for(const a of ac.filter(x=>re.test(x))){if(/^tk-/.test(a)){const im=document.querySelector('#'+a+' img');if(im)return im.getAttribute('src')}else if(/^giro-/.test(a))return 'mappa_giro'+a.slice(5)+'.jpg';else if(DPIC[a])return DPIC[a]}return 'hero.jpg'};
 let FIL=[[],[],[],[]],ONLYMK=[0,0,0,0];
 const CLOSE={ida:3,sienti:3,tipico:3,castoro:4,filanda:1};
 const WD=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
@@ -1978,9 +2029,9 @@ function eff(sel){const used={},out=[];
      used[alt]={kind,day:i+1};return ne}}
    if(!used[pr])used[pr]={kind,day:i+1};return e});
   out.push({p,d,dev})});return out}
-function check(){const N=[[],[],[],[]],G=[];if(SEL.every(x=>!x))return {N,G,ok:false};if(SEL.some(x=>!x)){G.push(['err',"Scegliete una giornata per ogni giorno."]);return {N,G,ok:false}}
- const o=SEL.map(byK);
- if(!o.some(x=>x.raft))G.push(['err',"Manca il rafting, che è uno dei due regali: mettetelo nel giorno 2 o nel giorno 3."]);
+function check(){const N=[[],[],[],[]],G=[];if(SEL.every(x=>!x))return {N,G,ok:false};const partial=SEL.some(x=>!x);
+ const o=SEL.map(k=>k?byK(k):{});
+ if(!o.some(x=>x.raft)&&(!partial||(SEL[1]&&SEL[2])))G.push(['err',"Manca il rafting, che è uno dei due regali: mettetelo nel giorno 2 o nel giorno 3."]);
  for(let k=1;k<=3;k++){const nd=DMN.need[ALIAS[SEL[k]]||SEL[k]];if(nd&&nd.f==='sacco'){const t=`Giorno ${k+1}, ${nd.n}: servono i panini, da comprare il giorno prima. Nel giorno ${k}, alla voce «Per domani», trovate dove.`;G.push(['info',t])}}
  if(SEL.includes('cime:2')&&SEL.includes('extra:3'))G.push(['info',"Lago di Pilato e Cima del Lago: lo stesso lago, una volta da vicino e una dall'alto, con la stessa partenza da Forca di Presta. Si può fare, ma potete scegliere un'altra giornata."]);
  for(let k=1;k<=2;k++)if(o[k].heavy&&o[k+1].heavy){N[k+1].push(['warn',"Due giorni di fila con molte ore di salita: fatelo solo se avete gambe allenate."]);G.push(['warn',`Giorni ${k+1} e ${k+2}: due giorni di fila con molte ore di salita. Solo per gambe allenate.`])}
@@ -1995,6 +2046,17 @@ function check(){const N=[[],[],[],[]],G=[];if(SEL.every(x=>!x))return {N,G,ok:f
   SEL.forEach((k,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const w=d.getDay();
    [...new Set((EF[i]?EF[i].dev:[]).flatMap(e=>e[3].filter(a=>a[0]==='r').map(a=>a[1])))].forEach(r=>{if(CLOSE[r]===w){const t=`Il giorno ${i+1} è ${WD[w]}: ${R[r].n.replace(/^Ristorante /,'')} è chiuso. Nella nota di quel giorno trovate cosa fare.`;N[i].push(['warn',t]);G.push(['warn',t])}})});
   const m=d0.getMonth()+1;if(m>=11||m<=4){if(o.some(x=>x.quota))G.push(['warn',"Da novembre ad aprile le strade di Castelluccio, Forca di Presta e Forca Canapine possono chiudere per neve, e i sentieri alti diventano da alpinismo: prima di partire chiedete a FonteAntica."]);G.push(['warn',"In questo periodo chiedete a Gaia se il rafting si fa."])}}
+ const dd=(...ks)=>ks.map(k=>SEL.indexOf(k)+1).filter(x=>x>0);
+ G.forEach(g=>{if(g[2])return;const t=g[1];let d=[];
+  if(/giro in moto n\. 1 compare/.test(t))d=dd('classico:0','extra:1');
+  else if(/giro in moto n\. 3 compare/.test(t))d=dd('moto:1','extra:2');
+  else if(/Lago di Pilato e Cima del Lago/.test(t))d=dd('cime:2','extra:3');
+  else if(/Manca il rafting/.test(t))d=[2,3];
+  else if(/strade di Castelluccio/.test(t))d=o.map((x,i)=>x.quota?i+1:0).filter(Boolean);
+  else if(/chiedete a Gaia/.test(t))d=o.map((x,i)=>x.raft?i+1:0).filter(Boolean);
+  else [...t.matchAll(/[Gg]iorn[oi] (\d+(?:(?:, | e )\d+)*)/g)].forEach(m=>d.push(...m[1].match(/\d/g).map(Number)));
+  g[2]=[...new Set(d)].sort((a,b)=>a-b)});
+ if(partial)G.unshift(['err',"Scegliete una giornata per ogni giorno.",SEL.map((x,i)=>x?0:i+1).filter(Boolean)]);
  const ord={err:0,warn:1,info:2};G.sort((a,b)=>ord[a[0]]-ord[b[0]]);
  return {N,G,ok:!G.some(g=>g[0]==='err')}}
 const detail=k=>{const {p,d}=src(k);return `<ul class="cmdt">${p.dev[d].map(e=>`<li><span>${e[0]}</span><b>${e[1]}</b>${e[3].filter(a=>a[0]==='r').map(a=>`<em>🍽 ${R[a[1]].n.replace(/^Ristorante /,'')}</em>`).join('')}</li>`).join('')}</ul>`};
@@ -2006,7 +2068,7 @@ function draw(){const g=document.getElementById('cmpg');
  g.innerHTML='<div class="cmpmk" id="cmpmk"></div>'+SL.map(([sl,t],i)=>{const all=OPT.filter(o=>o.slot===sl);const pres=TY.filter(y=>all.some(o=>tys(o).includes(y[0])));
   const vis=all.filter(o=>SEL[i]===o.k||(tys(o).some(x=>!FIL[i].includes(x))&&(!ONLYMK[i]||oacts(o.k).some(a=>MARK.includes(a)))));const hid=all.length-vis.length;
   return `<fieldset class="cms" id="cms-${i}"><legend>${t}${DATE?' · '+lbl(i):''}</legend><div class="cfl"><span>Mostra:</span>${pres.map(y=>`<button type="button" class="cft${FIL[i].includes(y[0])?'':' on'}" data-s="${i}" data-t="${y[0]}" aria-pressed="${!FIL[i].includes(y[0])}">${y[1]} ${y[2]}</button>`).join('')}${(()=>{const nm=all.filter(o=>oacts(o.k).some(a=>MARK.includes(a))).length;return `<button type="button" class="cft mkf${ONLYMK[i]?' on':''}" data-s="${i}" data-m="1" aria-pressed="${!!ONLYMK[i]}"${nm||ONLYMK[i]?'':` disabled title="${MARK.length?'Nessuna giornata di questo giorno contiene le cose che avete segnato':'Toccate «☆ Segna per il viaggio» su quello che vi piace: qui comparirà il conto'}"`}>⭐ Solo le segnate <b class="mkn">${nm}</b></button>`})()}</div>${hid?`<p class="cfh">${hid===1?'Una giornata nascosta':hid+' giornate nascoste'} dai filtri · <button type="button" class="cfa" data-s="${i}">mostrale tutte</button></p>`:''}<div class="cmos">${vis.map(o=>{const {p,i:pi,d}=src(o.k);const on=SEL[i]===o.k,w=on?'':why(i,o.k),op=OPEN===i+'|'+o.k;const mk=oacts(o.k).filter(a=>MARK.includes(a));
-  return `<div class="cmo${on?' on':''}${w?' off':''}${mk.length?' mk':''}"><div class="cmoh"><span class="cic" aria-hidden="true">${o.ic}</span><b>${o.l}</b>${o.raft?'<span class="rf">🛶 rafting</span>':''}</div>${mk.length?`<span class="cmk">⭐ Avete segnato: ${mk.map(ANAME).join(', ')}</span>`:''}<small>${p.days[d][1]}</small><em>${pi<0?'Giornata in più, non è in nessuna proposta':'dalla Proposta '+(pi+1)+' · '+p.tag+((n=>n.length?' · uguale nell'+(n.length>1?'e Proposte '+n.join(' e '):'a Proposta '+n[0]):'')(Object.entries(ALIAS).filter(([a,b])=>b===o.k).map(([a])=>PRG.findIndex(x=>x.id===a.split(':')[0])+1)))}</em>
+  return `<div class="cmo${on?' on':''}${w?' off':''}${mk.length?' mk':''}"><div class="cmoh"><img class="cmi" src="${dimg(o.k)}" alt="" loading="lazy"><span class="cic" aria-hidden="true">${o.ic}</span><b>${o.l}</b>${o.raft?'<span class="rf">🛶 rafting</span>':''}</div>${mk.length?`<span class="cmk">⭐ Avete segnato: ${mk.map(ANAME).join(', ')}</span>`:''}<small>${p.days[d][1]}</small><em>${pi<0?'Giornata in più, non è in nessuna proposta':'dalla Proposta '+(pi+1)+' · '+p.tag+((n=>n.length?' · uguale nell'+(n.length>1?'e Proposte '+n.join(' e '):'a Proposta '+n[0]):'')(Object.entries(ALIAS).filter(([a,b])=>b===o.k).map(([a])=>PRG.findIndex(x=>x.id===a.split(':')[0])+1)))}</em>
   <div class="cmoa"><button type="button" class="cdet" data-s="${i}" data-k="${o.k}">Vedi la giornata ›</button>${on?`<button type="button" class="cok" data-s="${i}" title="Togli questa scelta">✓ Scelta ✕</button>`:w?`<span class="cwhy">${w}</span>`:`<button type="button" class="csel" data-s="${i}" data-k="${o.k}">Scegli</button>`}</div></div>`}).join('')}</div></fieldset>`}).join('');drawMk();
  g.querySelectorAll('.cft').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(b.dataset.m)ONLYMK[i]=ONLYMK[i]?0:1;else{const t=b.dataset.t;FIL[i]=FIL[i].includes(t)?FIL[i].filter(x=>x!==t):[...FIL[i],t]}save();draw()});
  g.querySelectorAll('.cfa').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;FIL[i]=[];ONLYMK[i]=0;save();draw()});
@@ -2018,7 +2080,7 @@ function draw(){const g=document.getElementById('cmpg');
  document.getElementById('cmpst').innerHTML=`<div class="cst ${st[0]}">${st[1]}</div>`;
  document.getElementById('cmpa').innerHTML=c.G.map(x=>`<div class="mnote ${x[0]}">${x[0]==='err'?'✋ ':x[0]==='warn'?'⚠️ ':'💡 '}${x[1]}</div>`).join('');
  document.getElementById('cmpls').innerHTML=SEL.map((k,i)=>`<li><span>Giorno ${i+1}${DATE?' · '+lbl(i):''}</span><b>${k?byK(k).ic+' '+byK(k).l:'— da scegliere —'}</b><a href="#cms-${i}">cambia</a></li>`).join('');
- const go=document.getElementById('cmpgo');go.disabled=!c.ok;go.style.opacity=c.ok?1:.45;
+ window.__GUIDA&&window.__CMP&&window.__GUIDA(c);const go=document.getElementById('cmpgo');go.disabled=!c.ok;go.style.opacity=c.ok?1:.45;
  document.getElementById('cmpbs').innerHTML=st[1];document.getElementById('cmpbs').className='cst '+st[0];
  const bg=document.getElementById('cmpbg');bg.disabled=!c.ok;bg.style.opacity=c.ok?1:.45;
  const txt='Il nostro viaggio nei Sibillini\n'+SEL.map((k,i)=>`Giorno ${i+1}${DATE?' ('+lbl(i)+')':''}: ${k?byK(k).l:'da scegliere'}`).join('\n')+'\n\nTutti i dettagli sul sito, sezione Programmi, «Componete il vostro viaggio»: https://claude.ai/artifact/38rcb2oQ7N6d2g9nymFXs8';
@@ -2054,7 +2116,7 @@ const open=()=>{const c=draw();if(!c.ok){document.getElementById('cmpsum').scrol
  openP({id:'mio',keys:[...SEL],tag:'Il vostro viaggio, composto da voi',col:'#7a4b9e',t:'Walter e Manola, a modo vostro',days:days.map((d,i)=>[d[0]+(DATE?' · '+lbl(i):''),d[1]]),dev,bk,notes:c.N},1)};
 document.getElementById('cmpgo').onclick=open;document.getElementById('cmpbg').onclick=open;
 draw();
-CMP={OPT,EXTRA,src,byK,ALIAS,oacts,draw,eff,sel:()=>SEL};window.__CMP=CMP;}
+CMP={OPT,EXTRA,src,byK,ALIAS,oacts,draw,eff,dimg,check,tryK:(i,k)=>{const o=SEL[i];SEL[i]=k;const r=check();SEL[i]=o;return r},_set:a=>{SEL.splice(0,4,...a)},sel:()=>SEL};addEventListener('load',()=>{if(document.querySelector('.cmi[src="hero.jpg"]'))draw()});window.__CMP=CMP;}
 
 
 {const LU={
@@ -2089,12 +2151,17 @@ document.querySelectorAll('#trk .card.tk').forEach(c=>{const n=c.id.slice(3),l=T
  c.querySelector('.top').appendChild(f);});}
 
 
+/* la scheda di un ristorante aperta sopra la pagina ha sempre un'immagine vera: il piatto, se c'è, altrimenti il paese dove si trova (stesse foto e crediti delle schede) */
+const RPLX={sienti:'norcia',branca:'norcia',granaro:'norcia',taverna:'castelluccio',ida:'castelluccio',tipico:'roccaporena',filanda:'visso',laghetto:'visso',casette:'fiastra',guaita:'eutizio',castoro:'eutizio'};
+const RHEAD=k=>{const f=document.querySelector('#fd-'+k+' img');if(f){const fc=f.closest('figure,.card').querySelector('figcaption');return `<figure class="rhf"><img src="${f.getAttribute('src')}" alt="" loading="lazy">${fc?`<figcaption>${fc.textContent}</figcaption>`:''}</figure>`}
+ const pl=RPLX[k]&&document.getElementById('pl-'+RPLX[k]);if(pl){const im=pl.querySelector('img'),fc=pl.querySelector('figcaption'),n=pl.querySelector('h3');return `<figure class="rhf"><img src="${im.getAttribute('src')}" alt="" loading="lazy"><figcaption><b>Lì vicino:</b> ${fc?fc.textContent:(n?n.textContent:'')}</figcaption></figure>`}
+ return `<div class="rhb" aria-hidden="true">🍝</div>`};
 {const pk=document.getElementById('peek'),pb=pk.querySelector('.dlb');
 const OK=/^#(tk-|giro-|pl-|fd-|gift-|prg-|r-)/;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
  const inside=a.closest('#pov,#cmpdlg,#pldlg,#peek,#pl,.lks,.todo');if(!inside)return;
  const h=a.getAttribute('href');if(!OK.test(h))return;
- if(h.startsWith('#r-')){const k=h.slice(3);if(!R[k])return;e.preventDefault();e.stopPropagation();const d=document.createElement('div');d.className='card peekr';d.innerHTML=rbox(k,true)+(window.__inpHTML?window.__inpHTML('r-'+k):'')+(window.__relHTML?window.__relHTML('r-'+k):'');pb.replaceChildren(d);if(!pk.open)pk.showModal();pb.scrollTop=0;return;}
+ if(h.startsWith('#r-')){const k=h.slice(3);if(!R[k])return;e.preventDefault();e.stopPropagation();const d=document.createElement('div');d.className='card peekr';d.innerHTML=RHEAD(k)+rbox(k,true)+(window.__inpHTML?window.__inpHTML('r-'+k):'')+(window.__relHTML?window.__relHTML('r-'+k):'');pb.replaceChildren(d);if(!pk.open)pk.showModal();pb.scrollTop=0;return;}
  const t=document.querySelector(h);if(!t)return;
  e.preventDefault();e.stopPropagation();
  const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
@@ -2302,7 +2369,7 @@ const VD=(p,d)=>typeof window.__vday==='function'?window.__vday(p,d):'';
 const render=()=>{const sel=CMP.sel(),any=sel.some(Boolean),n=MARK.length;
  document.querySelectorAll('#cmpls .gt-tl').forEach(x=>x.remove());
  if(any){top.innerHTML=`<div class="gt-box gt-trip gt-tripc"><span class="gt-k">Bentornati</span><h2>Il vostro viaggio è pronto</h2><p class="gt-tip">Toccate una giornata per aprirla.</p><div class="gt-tdays">${sel.map((k,i)=>{const o=k&&CMP.OPT.find(x=>x.k===k);if(!o)return `<button type="button" class="gt-vd gt-vd0 gt-tdx" data-g="day" data-i="${i}"><h2><span>${esc(dl(i))}</span>Da scegliere ›</h2></button>`;const {p,d}=CMP.src(k);const ef=CMP.eff(sel)[i],pe=ef?Object.assign({},p,{dev:Object.assign([],p.dev,{[d]:ef.dev})}):p;
-  return `<details class="gt-vd"><summary><h2><span>${esc(dl(i))}</span>${esc(o.ic+' '+o.l)}</h2><i class="gt-vi" aria-hidden="true"></i></summary>${VD(pe,d)}${domani(k,sel[i+1]||null,i,'trip')}<button type="button" class="gt-b gt-tch" data-g="day" data-i="${i}">Cambiate questa giornata ›</button></details>`}).join('')}</div><div class="gt-row"><button type="button" class="gt-b gt-go" data-g="page">📱 La vostra pagina per il viaggio</button><button type="button" class="gt-b gt-pr" data-g="edit">Modificate il viaggio</button><button type="button" class="gt-b" data-g="mk">⭐ Segnate (${n})</button></div></div>`}
+  return `<details class="gt-vd"><summary><img class="gt-vdi" src="${esc(CMP.dimg(k))}" alt="" loading="lazy"><h2><span>${esc(dl(i))}</span>${esc(o.ic+' '+o.l)}</h2><i class="gt-vi" aria-hidden="true"></i></summary>${VD(pe,d)}${domani(k,sel[i+1]||null,i,'trip')}<button type="button" class="gt-b gt-tch" data-g="day" data-i="${i}">Cambiate questa giornata ›</button></details>`}).join('')}</div><div class="gt-row"><button type="button" class="gt-b gt-go" data-g="page">📱 La vostra pagina per il viaggio</button><button type="button" class="gt-b gt-pr" data-g="edit">Modificate il viaggio</button><button type="button" class="gt-b" data-g="mk">⭐ Segnate (${n})</button></div></div>`}
  else{top.innerHTML=`<div class="gt-box"><h2>Come si usa</h2><p class="gt-hint">Questa pagina è per sfogliare e comporre, con calma, la sera. Quando il viaggio è deciso, ne generate una seconda, snella, da usare in vacanza.</p><ol class="gt-steps"><li><span class="gt-n" style="background:#e25c00">1</span><span><b>Sfogliate e segnate</b>Giri in moto, sentieri, ristoranti e luoghi: su quello che vi piace toccate «☆ Segna per il viaggio».</span></li><li><span class="gt-n" style="background:#7a4b9e">2</span><span><b>Componete i quattro giorni</b>Partite da una delle nostre proposte o mettete insieme le giornate.</span></li><li><span class="gt-n" style="background:#16412f">3</span><span><b>Fissate le date</b>Chiamate FonteAntica e Gaia Rafting: i numeri sono qui sopra, nel regalo.</span></li><li><span class="gt-n" style="background:#c47f00">4</span><span><b>Generate la pagina del viaggio</b>Solo le vostre giornate, con orari, numeri e «Portami lì». Copiate il link o mandatevelo per email: in vacanza aprite quella. Questa resta qui per tutto il resto.</span></li></ol><div class="gt-row"><button type="button" class="gt-b gt-pr" data-g="prop">Le nostre quattro proposte</button><button type="button" class="gt-b" data-g="edit">Componete il vostro viaggio</button></div><div class="gt-have"><span>Avete già composto il viaggio su un altro telefono? Scrivete qui il suo codice (è nel messaggio WhatsApp).</span><div class="gt-row"><input type="text" aria-label="Codice del viaggio" placeholder="WM…" autocapitalize="characters" spellcheck="false"><button type="button" class="gt-b gt-pr" data-g="code">Apri</button></div><div class="gt-msg" role="status"></div></div></div>`}
  place(any);
  side.querySelector('.gt-sv').innerHTML=any?`<p class="gt-sh">Il vostro viaggio</p><div class="gt-sd">${sel.map((k,i)=>{const o=k&&CMP.OPT.find(x=>x.k===k);return `<button type="button" data-g="day" data-i="${i}"><span>${esc(dl(i))}</span>${o?esc(o.l):'<i>da scegliere</i>'}</button>`}).join('')}</div><button type="button" class="gt-b gt-go" data-g="page">📱 La pagina per il viaggio</button><button type="button" class="gt-b gt-pr" data-g="edit">Modificate il viaggio</button>`:`<p class="gt-sh">Il vostro viaggio</p><p class="gt-se">Ancora da comporre: partite da una proposta o scegliete le giornate.</p><button type="button" class="gt-b gt-pr" data-g="edit">Componete il viaggio</button>`;
@@ -2376,7 +2443,7 @@ window.__vday=vday;render();
 const renderView=code=>{const v=dec(code);if(!v)return false;
  const days=v.s.map((k,i)=>{if(!k)return `<section class="gt-vd gt-vd0"><h2><span>Giorno ${i+1}${v.d?' · '+vdate(v.d,i):''}</span>Da scegliere</h2></section>`;
   const o=CMP.OPT.find(x=>x.k===k),{p:p0,d}=CMP.src(k);const ef=CMP.eff(v.s)[i],p=ef?Object.assign({},p0,{dev:Object.assign([],p0.dev,{[d]:ef.dev})}):p0;
-  return `<details class="gt-vd"><summary><h2><span>Giorno ${i+1}${v.d?' · '+vdate(v.d,i):''}</span>${esc(o?o.ic+' '+o.l:'')}</h2><i class="gt-vi" aria-hidden="true"></i></summary>${vday(p,d)}${domani(k,v.s[i+1]||null,i,'trip')}</details>`}).join('');
+  return `<details class="gt-vd"><summary>${o?`<img class="gt-vdi" src="${esc(CMP.dimg(k))}" alt="" loading="lazy">`:''}<h2><span>Giorno ${i+1}${v.d?' · '+vdate(v.d,i):''}</span>${esc(o?o.ic+' '+o.l:'')}</h2><i class="gt-vi" aria-hidden="true"></i></summary>${vday(p,d)}${domani(k,v.s[i+1]||null,i,'trip')}</details>`}).join('');
  const gifts=[...document.querySelectorAll('#regalo .gifts > article')].map(a=>{const c=a.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c.outerHTML}).join('');
  const dove=$('dove-siete')?$('dove-siete').cloneNode(true):null;if(dove){dove.removeAttribute('id');dove.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))}
  const mail='mailto:?subject='+encodeURIComponent('Il nostro viaggio nei Sibillini')+'&body='+encodeURIComponent('La pagina del nostro viaggio, da aprire sul telefono:\n'+vlink(code));
@@ -2496,6 +2563,8 @@ if(window.top===window){const dl=()=>document.querySelectorAll('a[href$=".gpx"]'
   rita:['pl_roccaporena.jpg','Roccaporena · Mentnafunangann, CC BY-SA 3.0'],bened:['pl_norcia.jpg','Norcia · Hagai Agmon-Snir, CC BY-SA 4.0'],nero:['food_tartufo.jpg','Tartufo nero · Sl-Ziga, pubblico dominio'],
   fol:['pl_visso.jpg','Visso · Hans Peter Schaefer, CC BY-SA 3.0']};
  /* i mesi di ogni evento, presi dal testo delle schede (stessa fonte) */
+ /* righe con foto nelle tendine dei periodi: la stessa foto della scheda evento */
+ document.querySelectorAll('.gt-qe li[data-p]').forEach(li=>{const p=P.find(x=>x.id===li.dataset.p),e=p&&p.ev[+li.dataset.i];if(!e)return;const kk=e[4]||'fol';const im=kk==='raft'?'fiume.jpg':(EVIMG[kk]||[p.img])[0];li.classList.add('gt-qeim');li.insertAdjacentHTML('afterbegin',`<img src="${im}" alt="" loading="lazy">`)});
  const EVM={fior:[6,7],lent:[8],rita:[5],bened:[3,7],nero:[2,3],raft:[4,5,6,7,8,9,10],fol:[9,10]};
  const EVHINT={fior:"Giugno e luglio: il Pian Grande in fiore",lent:"Agosto: la raccolta sui Piani",rita:"21 e 22 maggio",bened:"21 marzo e 11 luglio",nero:"Fine febbraio, inizio marzo",fol:"Settembre e ottobre",raft:"Da aprile a ottobre"};
  const evFind=k=>{for(const p of P){const j=p.ev.findIndex(e=>(e[4]||'fol')===k);if(j>=0)return [p,j]}return null};
@@ -2691,5 +2760,193 @@ b.addEventListener('click',()=>{const shut=!sec.classList.contains('vc-shut');se
 const open=()=>{if(sec.classList.contains('vc-shut'))set(false,true)};
 sec.querySelectorAll('.gift-rib').forEach(c=>c.addEventListener('click',e=>{if(sec.classList.contains('vc-shut')&&!e.target.closest('a,button')){open()}}));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#gift-fonte"],a[href="#gift-rafting"]');if(a)open()},true);
-addEventListener('hashchange',()=>{if(/^#gift-/.test(location.hash))open()});})()</script><script>(()=>{const opened=[];addEventListener('beforeprint',()=>{const v=document.getElementById('gt-v');if(!v||v.hidden)return;v.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;opened.push(d)})});addEventListener('afterprint',()=>{while(opened.length)opened.pop().open=false})})()</script></body>
+addEventListener('hashchange',()=>{if(/^#gift-/.test(location.hash))open()});})()</script><script>(()=>{const opened=[];addEventListener('beforeprint',()=>{const v=document.getElementById('gt-v');if(!v||v.hidden)return;v.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;opened.push(d)})});addEventListener('afterprint',()=>{while(opened.length)opened.pop().open=false})})()</script><style>#cp{position:relative;margin:0 0 18px;scroll-margin-top:76px;border-radius:20px;padding:12px 14px;background:light-dark(#fffdf8,#1d2a24);border:2.5px solid #7a4b9e;box-shadow:0 12px 28px rgba(40,20,60,.2)}
+#cp.cp-in{animation:cpin .5s ease-out}@keyframes cpin{from{transform:translateY(-14px);opacity:0}}
+
+#cp.cp-warn{border-color:#e25c00}#cp.cp-err{border-color:#b3201f}#cp.cp-ok{border-color:#2e8b57}
+.cpH{display:flex;align-items:flex-start;gap:12px}
+.cpA{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#7a4b9e,#a46cc9);box-shadow:0 3px 0 #4e2c6b;animation:cpb 3s ease-in-out infinite}
+#cp.cp-ok .cpA{background:linear-gradient(135deg,#2e8b57,#4fb07a);box-shadow:0 3px 0 #1d5c38}#cp.cp-warn .cpA,#cp.cp-err .cpA{background:linear-gradient(135deg,#e25c00,#f0893a);box-shadow:0 3px 0 #8a3a00}
+@keyframes cpb{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.cpM{flex:1;min-width:0}.cpM small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7a4b9e}.cpM b{display:block;font-size:clamp(14.5px,3.7vw,17px);line-height:1.35}
+.cpT{all:unset;cursor:pointer;flex:none;align-self:flex-start;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:99px;background:#7a4b9e;color:#fff}.cpT i{font-style:normal;display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;border-radius:99px;background:#fff;color:#e25c00;font-size:12px}
+.cpT:focus-visible,.cpDay:focus-visible,.cpS:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
+.cpDays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.cpDay{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;border:2px solid var(--line);text-decoration:none;color:inherit;min-width:0;position:relative;background:var(--card,#fff)}
+.cpDay img,.cpQ{flex:none;width:40px;height:40px;border-radius:9px;object-fit:cover}.cpQ{display:grid;place-items:center;background:light-dark(#f2ede4,#2a2a2a);font-weight:700;opacity:.6}
+.cpDay>span{min-width:0;font-size:12.5px;line-height:1.25;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cpDay small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--orng)}
+.cpDay i{position:absolute;top:-8px;right:-6px;font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);color:#555}
+.cpN{display:none;font-style:normal}
+.cpDay.s-ok{border-color:#2e8b57}.cpDay.s-ok i{background:#2e8b57;color:#fff}.cpDay.s-warn,.cpDay.s-err{border-color:#e25c00;background:light-dark(#fff8ea,#3a3220)}.cpDay.s-info{border-color:#1f7fb0}.cpDay.s-no{border-style:dashed}.cpDay.s-next{border-color:#7a4b9e;border-style:solid;box-shadow:0 0 0 3px #7a4b9e33}
+.cpB{display:none;margin-top:10px;max-height:min(46vh,420px);overflow:auto}#cp.cp-open .cpB{display:block}.cpB .mnote:last-child{margin-bottom:0}
+.cpD{display:inline-block;background:#7a4b9e;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;margin-right:5px}
+.cpS{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:light-dark(#f3ecfa,#2b2236);border:1.5px solid #7a4b9e;font-size:14px;line-height:1.35}
+.cpS b{color:light-dark(#5a2f80,#d7b6f2)}.cpS span{display:block;font-size:12.5px;font-weight:700;color:#7a4b9e;margin-top:2px}.cpS span::after{content:" ›"}
+@media(max-width:600px){#cp{padding:9px 10px;border-radius:16px}.cpH{gap:9px}.cpA{width:34px;height:34px;font-size:19px}.cpM b{font-size:14px}.cpM small{font-size:10.5px}.cpT{padding:6px 10px;font-size:12.5px}.cpDays{gap:6px;margin-top:8px}.cpDay{justify-content:center;padding:4px 2px;border-radius:99px}.cpDay img,.cpDay .cpQ,.cpDay>span{display:none}.cpDay .cpN{display:inline;font-size:13px;font-weight:800;color:var(--orng)}.cpDay{gap:5px}.cpDay i{position:static;width:18px;height:18px;font-size:11px;box-shadow:none;flex:none}.cpS{padding:7px 10px;font-size:13px;margin-top:6px}.cpS span{display:inline;margin:0 0 0 4px}}
+.cpP .cpS{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.cpA,#cp.cp-in{animation:none}}
+@media print{#cp{display:none!important}}
+.gC{border-radius:10px;padding:8px 10px;margin:8px 0 2px;font-size:13.5px;line-height:1.4;border:1.5px solid}.gC b{font-weight:700}
+.gC.warn,.gC.err{background:light-dark(#fff3d6,#3a3220);border-color:#e25c00;color:light-dark(#7a3300,#ffc98f)}.gC.info{background:light-dark(#eef3f7,#1e2830);border-color:#1f7fb0}.gC.ok{background:light-dark(#e8f3ec,#1b2e22);border-color:#2e8b57;color:light-dark(#1d6b3a,#9fd8b4)}
+.cmo.off .gC{display:none}
+
+.cpS em{display:block;font-style:normal;font-size:12.5px;color:light-dark(#8a5a00,#ffd27a);margin-top:2px}
+.cpG{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cpG a{flex:1 1 auto;text-align:center;padding:7px 10px;border-radius:99px;border:1.5px solid #7a4b9e;color:light-dark(#5a2f80,#d7b6f2);font-weight:700;font-size:13.5px;text-decoration:none;background:light-dark(#fff,#2b2236)}
+.cpAuto{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:9px 12px;border-radius:12px;background:#7a4b9e;color:#fff;font-weight:700;font-size:14px;text-align:center}
+.cpAuto:focus-visible,.cpG a:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
+@media(max-width:600px){.cpG a{font-size:12.5px;padding:6px 8px}.cpAuto{font-size:13px;padding:8px 10px}}
+#componi .cms,#componi .cmo{scroll-margin-top:140px}
+@media(min-width:1101px){#componi .cms,#componi .cmo{scroll-margin-top:80px}}
+
+#cpm{position:sticky;top:8px;z-index:30;height:52px;margin:0 0 -52px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s,transform .2s}
+@media(max-width:1100px){#cpm{top:64px}}
+#cpm.on{opacity:1;pointer-events:auto;transform:none}
+.cpmB{all:unset;cursor:pointer;box-sizing:border-box;width:100%;height:52px;display:flex;align-items:center;gap:10px;padding:0 12px 0 6px;border-radius:99px;background:light-dark(#fffdf8,#1d2a24);border:2.5px solid #7a4b9e;box-shadow:0 8px 20px rgba(40,20,60,.22)}
+#cpm.cp-warn .cpmB,#cpm.cp-err .cpmB{border-color:#e25c00}#cpm.cp-ok .cpmB{border-color:#2e8b57}
+.cpmB .cpA{width:38px;height:38px;font-size:20px;box-shadow:none}.cpmB b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.cpmD{display:flex;gap:4px;flex:none}.cpmD i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px dashed #bbb;color:#888}
+.cpmD i.s-ok{background:#2e8b57;border:0;color:#fff}.cpmD i.s-warn,.cpmD i.s-err{background:#e25c00;border:0;color:#fff}.cpmD i.s-info{background:#1f7fb0;border:0;color:#fff}.cpmD i.s-next{border:2px solid #7a4b9e;color:#7a4b9e}
+.cpmB u{text-decoration:none;font-weight:700;font-size:13px;color:#7a4b9e;flex:none}
+.cpmB:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
+@media(max-width:600px){.cpmB u{display:none}.cpmB b{font-size:13.5px}.cpmD i{width:22px;height:22px}}
+@media print{#cpm{display:none!important}}
+.cpGo{background:#2e8b57}
+</style><script>(()=>{const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RANK={err:3,warn:2,info:1},SLOT=['a','m','m','p'],key=g=>g[0]+'|'+g[1],isMiss=g=>/Scegliete una giornata/.test(g[1]);
+const MK=()=>{try{const m=JSON.parse(localStorage.getItem('wm_segnati')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
+const NAME=a=>{const e=document.getElementById(a);const h=e&&e.querySelector('h3,h4');return h?h.textContent.replace(/^[^A-Za-zÀ-ú]+/,'').trim():''};
+const mkIn=k=>{const m=MK();return window.__CMP.oacts(k).filter(a=>m.includes(a))};
+const TYP=o=>o.raft?'raft':/🏍️/.test(o.ic)?'moto':/🥾/.test(o.ic)?'piedi':'borghi';
+const score=r=>r.G.filter(g=>!isMiss(g)).reduce((a,g)=>a+(g[0]==='err'?100:g[0]==='warn'?10:1),0);
+/* la giornata migliore per il giorno i: non già scelta, rafting una volta sola, meno avvisi possibile, e diversa dai giorni vicini */
+function best(i,must){const C=window.__CMP,sel=C.sel();let bestK=null,bs=1e9;
+ C.OPT.filter(o=>o.slot===SLOT[i]&&o.k!==sel[i]&&!sel.some((x,j)=>j!==i&&x===o.k)&&!(o.raft&&sel.some((x,j)=>j!==i&&x&&C.byK(x).raft))).forEach(o=>{
+  const r=C.tryK(i,o.k);if(must&&!must(r))return;let sc=score(r);
+  [i-1,i+1].forEach(j=>{const x=sel[j]&&C.byK(sel[j]);if(x&&TYP(x)===TYP(o))sc+=2});if(o.k.startsWith('extra:'))sc+=.5;const cov=new Set(sel.flatMap((x,j)=>j!==i&&x?mkIn(x):[]));mkIn(o.k).filter(a=>!cov.has(a)).forEach(a=>{sc-=/^(tk|giro)-/.test(a)?8:3});
+  if(sc<bs){bs=sc;bestK=o.k}});return bestK}
+const sug=(i,k,why)=>{const m=mkIn(k).map(NAME).filter(Boolean);return `<button type="button" class="cpS" data-i="${i}" data-k="${k}">👉 ${why} <b>${esc(window.__CMP.byK(k).l)}</b>${m.length?` <em>⭐ c'è ${esc(m.join(', '))}, che avete segnato</em>`:''} <span>Mettila nel giorno ${i+1}</span></button>`};
+let USER=null,OPEN=false,SEEN=false;
+window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));let bar=document.getElementById('cp');
+ if(!bar){bar=document.createElement('section');bar.id='cp';bar.setAttribute('aria-live','polite');const l=document.querySelector('#componi .cmpl');l.parentNode.insertBefore(bar,l);const mini=document.createElement('div');mini.id='cpm';bar.after(mini);new IntersectionObserver(e=>mini.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0),{threshold:0}).observe(bar);
+  new IntersectionObserver(e=>{if(e[0].isIntersecting&&!SEEN){SEEN=true;bar.classList.add('cp-in')}},{threshold:.01}).observe(document.getElementById('componi'))}
+ const next=sel.findIndex(x=>!x),bad=G.filter(g=>g[0]!=='info'),inf=G.filter(g=>g[0]==='info');
+ let msg,mood,body='',prim='';
+ if(next<0){if(!bad.length){prim='<button type="button" class="cpAuto cpGo">📱 Aprite la vostra pagina per il viaggio</button>';mood='ok';msg=inf.length?`Fatto! Il viaggio torna. Vi lascio ${inf.length===1?'una cosa':inf.length+' cose'} da sapere, poi aprite la vostra pagina.`:'Fatto! Il viaggio torna, tutto a posto. Ora aprite la vostra pagina per il viaggio.'}
+  else{mood=bad.some(g=>g[0]==='err')?'err':'warn';msg=bad.length>1?`Quasi! Ci sono ${bad.length} cose da sistemare:`:'Quasi! Una cosa da sistemare:'}}
+ else{mood='go';const n=sel.filter(Boolean).length;
+  const nm=MK().length;
+  if(!n)msg=nm?`Ciao Walter e Manola! Sono il vostro copilota. Avete segnato ${nm===1?'una cosa':nm+' cose'}: partiamo da lì. Vi propongo le giornate che le contengono, un giorno alla volta.`:'Ciao Walter e Manola! Sono il vostro copilota. Un consiglio prima di iniziare: girate il sito e toccate «☆ Segna per il viaggio» su sentieri, giri in moto, ristoranti e luoghi che vi piacciono. Poi tornate qui: vi propongo le giornate che li contengono. Oppure partiamo subito dal giorno 1.';
+  else{const raftDone=sel.some(x=>x&&C.byK(x).raft),prev=next>0&&sel[next-1]&&C.byK(sel[next-1]);
+   msg=`Bene! Ora il giorno ${next+1}${next===3?', l\'ultimo: mezza giornata e poi casa':''}.`;
+   if((next===1||next===2)&&!raftDone)msg+=next===2?' Il rafting non c\'è ancora: va per forza qui, è uno dei due regali.':' Qui o nel giorno 3 va il rafting, che è uno dei due regali.';
+   else if(prev&&prev.heavy)msg+=' Ieri si cammina tanto: oggi vi consiglio qualcosa di più leggero.';}
+  const k=best(next);if(k)prim=sug(next,k,'Vi suggerisco');
+  if(!n&&!MK().length)prim=`<div class="cpG"><a href="#trekking">🥾 Sentieri</a><a href="#moto">🏍️ Giri in moto</a><a href="#mangiare">🍝 A tavola</a><a href="#luoghi">🏛️ Luoghi</a></div>`+prim;
+  prim+=`<button type="button" class="cpAuto">✨ Componete voi per noi: ${sel.some(Boolean)?'riempite i giorni che mancano':'proponeteci un viaggio intero'}${MK().length?', partendo dalle cose segnate':''}</button>`}
+ /* per ogni problema, una giornata che lo risolve */
+ body+=[...bad,...inf].map(g=>{let s='';if(g[0]!=='info'&&g[2].length){const d=Math.max(...g[2])-1;const k=best(d,r=>!r.G.some(x=>key(x)===key(g))&&!r.G.some(x=>x[0]!=='info'&&!isMiss(x)&&!c.G.some(y=>key(y)===key(x))));if(k)s=sug(d,k,'Per sistemare:')}
+  return `<div class="mnote ${g[0]}">${g[2].map(d=>`<span class="cpD">G${d}</span>`).join('')}${IC[g[0]]} ${esc(g[1])}${s}</div>`}).join('');
+ const nb=bad.length+inf.length;OPEN=USER!==null?USER:(matchMedia('(min-width:761px)').matches||bad.length>0);if(!nb&&!body)OPEN=OPEN;
+ bar.className=(bar.classList.contains('cp-in')?'cp-in ':'')+'cp-'+mood+(OPEN?' cp-open':'');
+ bar.innerHTML=`<div class="cpH"><span class="cpA" aria-hidden="true">🧭</span><div class="cpM"><small>Il vostro copilota</small><b>${esc(msg)}</b></div>${nb?`<button type="button" class="cpT" aria-expanded="${OPEN}">${OPEN?'Riduci':`Avvisi <i>${nb}</i>`}</button>`:''}</div>
+ <div class="cpDays">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');const o=k&&C.byK(k);
+  return `<a class="cpDay ${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}" href="#cms-${i}">${k?`<img src="${esc(C.dimg(k))}" alt="">`:'<span class="cpQ">?</span>'}<em class="cpN">G${i+1}</em><span><small>Giorno ${i+1}</small>${k?esc(o.l):'da scegliere'}</span><i>${!k?(i===next?'👆':'○'):w==='err'?'✋':w==='warn'?'⚠️':w==='info'?'💡':'✓'}</i></a>`}).join('')}</div>
+ ${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
+ const mini=document.getElementById('cpm');const shortM=next<0?(bad.length?`${bad.length===1?'Una cosa':bad.length+' cose'} da sistemare`:'Il viaggio torna ✓'):(sel.some(Boolean)?`Ora il giorno ${next+1}`:'Iniziamo dal giorno 1');
+ mini.className=(mini.classList.contains('on')?'on ':'')+'cp-'+mood;
+ mini.innerHTML=`<button type="button" class="cpmB"><span class="cpA" aria-hidden="true">🧭</span><b>${esc(shortM)}</b><span class="cpmD">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');return `<i class="${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}">${i+1}</i>`}).join('')}</span><u>Copilota ›</u></button>`;
+ mini.querySelector('.cpmB').addEventListener('click',()=>{USER=true;window.__GUIDA(C.check());const cp=document.getElementById('cp');window.scrollTo({top:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ const tg=bar.querySelector('.cpT');tg&&tg.addEventListener('click',()=>{USER=!OPEN;window.__GUIDA(C.check())});
+ bar.querySelectorAll('.cpS').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,s=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);if(s){s.click()}else{const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();const s2=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);s2&&s2.click()}}));
+ const pick=(i,k)=>{let s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`);if(!s){const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`)}s&&s.click()};
+ const pg=bar.querySelector('.cpGo');pg&&pg.addEventListener('click',()=>{const b=document.querySelector('[data-g="page"]');b&&b.click()});
+ const au=bar.querySelector('.cpAuto:not(.cpGo)');au&&au.addEventListener('click',()=>{for(let i=0;i<4;i++){if(C.sel()[i])continue;const k=best(i);if(k)pick(i,k)}const t=document.getElementById('cp');t&&t.scrollIntoView({block:'nearest'})});
+ /* sulle schede: cosa succede se la scegliete */
+ const now=new Set(c.G.map(key));
+ document.querySelectorAll('#cmpg .cms').forEach((fs,i)=>fs.querySelectorAll('.cmo').forEach(card=>{const b=card.querySelector('.csel'),ok=card.querySelector('.cok');let h='';
+  if(b){const r=C.tryK(i,b.dataset.k),nx=new Set(r.G.map(key));
+   const add=r.G.filter(g=>!now.has(key(g))&&!isMiss(g)),gone=c.G.filter(g=>!nx.has(key(g))&&g[0]!=='info'&&!isMiss(g));
+   const bd=add.filter(g=>g[0]!=='info'),nf=add.filter(g=>g[0]==='info');
+   if(bd.length)h=`<div class="gC ${bd[0][0]}"><b>${IC[bd[0][0]]} Se la scegliete:</b> ${esc(bd[0][1])}</div>`;
+   else if(gone.length)h=`<div class="gC ok"><b>✓ Questa sistema:</b> ${esc(gone[0][1])}</div>`;
+   else if(nf.length)h=`<div class="gC info"><b>💡 Da sapere:</b> ${esc(nf[0][1])}</div>`;
+  }
+  else if(ok)h=G.filter(g=>g[2].includes(i+1)).map(g=>`<div class="gC ${g[0]}"><b>${IC[g[0]]}</b> ${esc(g[1])}</div>`).join('');
+  if(h)card.querySelector('.cmoa').insertAdjacentHTML('beforebegin',h)}))};
+window.__CP={best,score,key,isMiss,mkIn};
+window.__CMP&&window.__CMP.draw();
+})()</script>
+<style>dialog .dlx.gxback{left:10px;right:auto;width:auto;padding:0 14px 0 10px;border-radius:99px;gap:6px;font:700 14.5px Outfit,sans-serif;display:flex;align-items:center;background:rgba(22,65,47,.92);color:#fff;height:40px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+dialog .dlx.gxback span{font-size:18px;line-height:1}
+.peek .dlb>.card>:first-child,.pldlg .dlb>.card>:first-child{scroll-margin-top:0}
+/* una scheda aperta sopra la pagina è sempre aperta per intero, anche quella che in pagina è a fisarmonica */
+dialog .gt-acc>:not(.gt-acch):not(.gt-accx){display:block!important}
+dialog .gt-acc>.gt-acch,dialog .gt-acc>.gt-accx{display:none!important}
+dialog:has(>.dlx.gxback)>.dlb{padding-top:58px}
+.gxtop{position:fixed;right:0;z-index:70;display:flex;align-items:center;gap:8px;padding:7px 10px;background:light-dark(#fffdf8,#1d2a24);border-bottom:2.5px solid #16412f;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:gxdn .2s ease-out}
+.gxtop[hidden]{display:none}.gxtop.cop{border-bottom-color:#7a4b9e}
+@keyframes gxdn{from{transform:translateY(-100%);opacity:0}}
+.gxtc{flex:1;min-width:0;display:flex;align-items:center;gap:8px}.gxtc b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.gxtc .cpA{width:32px;height:32px;font-size:17px;box-shadow:none;animation:none}
+.gxtop .gxgo{all:unset;cursor:pointer;flex:none;padding:9px 14px;border-radius:99px;background:#16412f;color:#fff;font:700 14.5px Outfit,sans-serif}
+.gxtop:not(.cop) .gxgo{flex:1;text-align:center}.gxtop.cop .gxgo{background:#7a4b9e}
+.gxtop .gxx{all:unset;cursor:pointer;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:16px;color:var(--ink)}
+.gxtop .gxgo:focus-visible,.gxtop .gxx:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
+@media(max-width:600px){.gxtop .cpmD{display:none}.gxtop.cop .gxgo{padding:8px 11px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.gxtop{animation:none}}
+@media print{.gxtop{display:none!important}}
+</style><script>/* Navigazione da telefono: le schede si aprono sopra la pagina e si chiudono tornando esattamente dove eravate
+   (Indietro, tasto indietro del telefono, gesto da sinistra a destra). Le sezioni lontane: scorrimento + «Torna dove eravate». */
+(()=>{const pk=document.getElementById('peek');if(!pk)return;const pb=pk.querySelector('.dlb');
+const CARD=/^#(tk-|giro-|pl-|fd-|gift-|prg-)/;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 1. ogni link a una scheda, ovunque sia, la apre sopra la pagina */
+document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a||a.closest('dialog'))return;
+ const h=a.getAttribute('href');if(!CARD.test(h))return;const t=document.querySelector(h);if(!t)return;
+ const r=t.getBoundingClientRect();if(r.top>=0&&r.top<innerHeight*.5&&r.height<innerHeight)return; /* è già lì davanti */
+ e.preventDefault();const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ pb.replaceChildren(c);if(!pk.open)pk.showModal();pb.scrollTop=0},true);
+/* 2. il tasto indietro del telefono chiude la scheda aperta, e non lascia la pagina */
+const DL=[...document.querySelectorAll('dialog')].filter(d=>d.id!=='rstdlg');let mine=0,popping=false;
+const watch=d=>new MutationObserver(()=>{if(d.open){history.pushState({gxdlg:d.id},'');mine++}else if(!popping&&mine>0&&history.state&&history.state.gxdlg){mine--;history.back()}}).observe(d,{attributes:true,attributeFilter:['open']});
+DL.forEach(watch);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.tagName==='DIALOG'&&n.id!=='rstdlg'){DL.push(n);watch(n);addSwipe(n)}}))).observe(document.body,{childList:true});
+addEventListener('popstate',()=>{const o=[...document.querySelectorAll('dialog[open]')].pop();if(o&&mine>0){mine--;popping=true;o.close();popping=false}});
+/* 3. gesto: trascinate la scheda verso destra per chiuderla (si parte lontano dal bordo, per non litigare con il gesto di iPhone) */
+function addSwipe(d){let x0=null,y0=0,dx=0,lock=null;
+ d.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length>1||t.clientX<28){x0=null;return}x0=t.clientX;y0=t.clientY;dx=0;lock=null},{passive:true});
+ d.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0];const mx=t.clientX-x0,my=t.clientY-y0;
+  if(lock===null&&(Math.abs(mx)>10||Math.abs(my)>10))lock=Math.abs(mx)>Math.abs(my)*1.4&&mx>0?'x':'y';
+  if(lock==='x'){dx=Math.max(0,mx);d.style.transform=`translateX(${dx}px)`;d.style.opacity=String(Math.max(.4,1-dx/500))}},{passive:true});
+ d.addEventListener('touchend',()=>{if(lock==='x'){if(dx>90){d.style.transition=reduce?'':'transform .18s,opacity .18s';d.style.transform='translateX(100vw)';setTimeout(()=>{d.close();d.style.cssText=''},reduce?0:180)}else{d.style.transition='transform .18s';d.style.transform='';d.style.opacity='';setTimeout(()=>d.style.transition='',200)}}x0=null;lock=null});}
+DL.forEach(addSwipe);
+/* «Indietro» ben visibile in alto a sinistra, sempre lo stesso */
+DL.forEach(d=>{const x=d.querySelector(':scope>.dlx');if(x&&!x.dataset.no){x.innerHTML='<span aria-hidden="true">←</span> Indietro';x.classList.add('gxback')}});
+/* 4. link a una sezione lontana: ci andate, e una barra in alto vi riporta dove eravate.
+   Se partite dal compositore, la barra è il copilota: resta in alto finché non tornate al viaggio o scegliete un'altra voce del menu. */
+let back=null,cop=false;const bar=document.createElement('div');bar.className='gxtop';bar.hidden=true;document.body.appendChild(bar);
+const place=()=>{const n=document.querySelector('.gt-mnav');const nb=n&&getComputedStyle(n).display!=='none'?Math.max(0,n.getBoundingClientRect().bottom):0;
+ const sd=document.querySelector('.gt-side');const sl=sd&&getComputedStyle(sd).display!=='none'?sd.getBoundingClientRect().right:0;bar.style.top=nb+'px';bar.style.left=sl+'px'};
+const show=()=>{const m=document.querySelector('#cpm .cpmB');
+ bar.innerHTML=cop&&m?`<div class="gxtc"><span class="cpA" aria-hidden="true">🧭</span><b>${m.querySelector('b').textContent}</b>${m.querySelector('.cpmD').outerHTML}</div><button type="button" class="gxgo">↩ Torna al viaggio</button><button type="button" class="gxx" aria-label="Chiudi">✕</button>`
+  :`<button type="button" class="gxgo">↩ Torna dove eravate</button><button type="button" class="gxx" aria-label="Chiudi">✕</button>`;
+ bar.classList.toggle('cop',cop);place();bar.hidden=false;
+ bar.querySelector('.gxgo').addEventListener('click',()=>{const y=back;hide();if(y!==null)scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+ bar.querySelector('.gxx').addEventListener('click',hide)};
+const hide=()=>{back=null;cop=false;bar.hidden=true};
+addEventListener('resize',()=>{if(!bar.hidden)place()});
+document.addEventListener('click',e=>{
+ if(e.target.closest('.gt-mnav,.gt-side,.nav')&&!bar.contains(e.target)){hide();return}  /* un'altra voce del menu: si esce dal viaggio */
+ const a=e.target.closest('a[href^="#"]');if(!a||a.closest('dialog')||bar.contains(a))return;
+ const h=a.getAttribute('href');if(h.length<2||CARD.test(h)||/^#(apri-|ricomincia)/.test(h))return;const t=document.getElementById(h.slice(1));if(!t)return;
+ const fromCmp=!!a.closest('#componi');if(fromCmp&&t.closest('#componi'))return;
+ const y=scrollY;setTimeout(()=>{if(fromCmp||Math.abs(scrollY-y)>innerHeight*.8){if(back===null||fromCmp)back=y;cop=cop||fromCmp;show()}},650)});
+/* tornati al viaggio (o al punto di partenza), la barra si toglie da sola */
+addEventListener('scroll',()=>{if(bar.hidden||back===null)return;
+ if(cop){const c=document.getElementById('componi');const r=c&&c.getBoundingClientRect();if(r&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5)hide()}
+ else if(Math.abs(scrollY-back)<innerHeight*.4)hide()},{passive:true});
+/* il copilota cambia mentre siete via (per esempio segnate qualcosa): la barra si aggiorna */
+new MutationObserver(()=>{if(!bar.hidden&&cop)show()}).observe(document.body,{childList:true,subtree:false});
+})();
+</script>
+</body>
 </html>
