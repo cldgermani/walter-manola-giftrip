@@ -82,6 +82,20 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
    const b=document.querySelector('#peek>.cpr .cprGo');if(!b)return 'nella scheda manca «Apri il copilota»';b.click();await new Promise(r=>setTimeout(r,700));const d=document.getElementById('cpd');
    if(document.getElementById('peek').open)return '«Apri il copilota» non chiude la scheda';return d&&!d.hidden&&d.getClientRects().length&&!d.classList.contains('cpd-min')?'':'«Apri il copilota» non mostra il copilota'});
   if(go)F(dev,'copilota:',go)}
+ /* 7. la bussola del copilota (19/12 sera): grande nel copilota, e la stessa nell'angolo in alto a sinistra di ogni pannello che parla con lui */
+ {await p.evaluate(()=>{location.hash='#collaudo';window.__CMP._set([null,null,null,null]);const b=document.querySelector('.pgy[data-pu="0"]');b&&b.click()});await p.waitForTimeout(500);
+  await p.evaluate(()=>{['hsdlg','pdlg','rstdlg'].forEach(x=>{const d=document.getElementById(x);d&&d.open&&d.close()})});await p.waitForTimeout(300);
+  const k=await p.evaluate(()=>{const P='rgb(122, 75, 158)';const ok=e=>!!e&&getComputedStyle(e).backgroundImage.includes(P);const kk=s=>ok(document.querySelector(s));
+   const A=[...document.querySelectorAll('#cpd .cpA')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.getBoundingClientRect().width));
+   const pg=[...document.querySelectorAll('.pgact')];
+   return {tripc:kk('.gt-tripc>.gt-k>.cpk'),componi:kk('#componi>h3>.cpk'),riepilogo:kk('#cmpsum>h4>.cpk'),proposte:pg.length>0&&pg.every(a=>ok(a.querySelector(':scope>.cpkP>.cpk'))),fatto:kk('.pgok:not(:empty)>.cpkP>.cpk'),
+    avatar:A.length?Math.min(...A):-1,cpdMin:document.getElementById('cpd').classList.contains('cpd-min')}});
+  ['tripc','componi','riepilogo','proposte','fatto'].forEach(x=>{if(!k[x])F(dev,'bussola: manca la bussola viola in alto a sinistra in',x)});
+  const minA=dev.startsWith('PC')?60:48;if(k.avatar>=0&&k.avatar<minA)F(dev,'bussola: la bussola del copilota è piccola ('+k.avatar+' px, almeno '+minA+')');if(k.avatar<0)F(dev,'bussola: il copilota non si vede dopo «Facciamo questo viaggio»');
+  const pos=await p.evaluate(async()=>{location.hash='#collaudo';await new Promise(r=>setTimeout(r,300));const a=[...document.querySelectorAll('a[href="#r-ida"]')].find(a=>a.getClientRects().length&&!a.closest('dialog'));if(!a)return 'manca un link a Mamma Ida';a.click();await new Promise(r=>setTimeout(r,400));
+   const c=document.querySelector('#peek>.cpr');if(!c)return 'nella scheda manca la riga del copilota';const A=c.firstElementChild;if(!A||!A.classList.contains('cprA'))return 'la riga del copilota non comincia con la bussola';
+   const r=c.getBoundingClientRect(),q=A.getBoundingClientRect();document.getElementById('peek').close();return q.top-r.top<=24&&q.left-r.left<=24?'':'la bussola della riga non è in alto a sinistra ('+Math.round(q.top-r.top)+','+Math.round(q.left-r.left)+')'});
+  if(pos)F(dev,'bussola:',pos)}
  /* 5. il passaggio dal telefono al PC non si perde: voce nel menu, riquadro «Mandatevi il link», riquadro nella pagina del viaggio */
  if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.gt-pc [data-pc="mail"]')&&!!document.querySelector('.gt-pc [data-pc="copy"]')}));
   if(!pc.menu)F(dev,'manca «💻 Al PC» nel menu');if(!pc.box)F(dev,'manca il riquadro «Mandatevi il link» (email e copia)');
