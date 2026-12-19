@@ -1,0 +1,85 @@
+/* Collaudo delle schede uniche e dei collegamenti (19/12/2026).
+   Blocca la pubblicazione (esce con codice 1) se:
+   - un ristorante, sentiero, giro o luogo ha una scheda diversa da un punto all'altro del sito;
+   - un nome di ristorante, in qualunque punto (A tavola, programma, giornate, compositore, promemoria, pagina del viaggio), non si apre;
+   - un collegamento interno non porta a niente, o «Indietro» non riporta alla scheda di prima e poi alla pagina;
+   - la scheda completa di un ristorante perde un pezzo (foto, Da ordinare con le foto dei piatti, Perché piace, La critica, recensioni, contatti);
+   - c'è un errore JavaScript.
+   Uso: node tools/collaudo_schede.js [cartella o URL]   (predefinito: anteprima/, servita in locale) */
+const {chromium,devices}=require('playwright');const path=require('path'),http=require('http'),fs=require('fs');
+const ARG=process.argv[2]||path.join(__dirname,'..','anteprima');
+/* dati che oggi non esistono: si dicono, non si inventano (vedi docs/REGOLE.md) */
+const SENZA_CRITICA=new Set(['casette','tipico','filanda','laghetto','tavernetta']);
+const SENZA_RECENSIONI=new Set(['branca','filanda','laghetto','tavernetta']);
+const fails=[],notes=[];const F=(...a)=>fails.push(a.join(' '));
+function serve(dir){return new Promise(r=>{const s=http.createServer((q,res)=>{let p=decodeURIComponent(q.url.split('?')[0].split('#')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(dir,p);
+ fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);res.end();return}const t={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.pdf':'application/pdf','.gpx':'application/gpx+xml','.svg':'image/svg+xml'}[path.extname(f)]||'application/octet-stream';res.writeHead(200,{'content-type':t});res.end(d)})});s.listen(0,()=>r(s))})}
+const norm=h=>h.replace(/\s+id="[^"]*"/g,'').replace(/\s+(open|data-from)="?[^"\s>]*"?/g,'').replace(/ aria-expanded="(true|false)"/g,'').replace(/ class="([^"]*)"/g,(m,c)=>' class="'+c.split(/\s+/).filter(x=>x&&!/^(gt-peekr|on|gt-open|gt-flash)$/.test(x)).sort().join(' ')+'"').replace(/\s+/g,' ').trim();
+(async()=>{let srv=null,URL0=ARG;if(!/^https?:/.test(ARG)){srv=await serve(ARG);URL0=`http://127.0.0.1:${srv.address().port}/index.html`}
+const b=await chromium.launch();
+for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefono',{...devices['Pixel 7']}]]){
+ const ctx=await b.newContext(opt);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(URL0);await p.evaluate(()=>{localStorage.clear();localStorage.setItem('gs-mai','1');localStorage.setItem('gx-open','1')});await p.goto(URL0+'#collaudo');await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.documentElement.classList.remove('gs-lock');const g=document.getElementById('gs');if(g)g.remove()});
+ /* 1. una sola scheda completa per ristorante, con tutti i pezzi */
+ const cards=await p.evaluate(()=>[...document.querySelectorAll('.rcx[data-rk]')].map(c=>({k:c.dataset.rk,img:!!c.querySelector('.tvf img'),h:(c.querySelector('h3')||{}).textContent||'',ord:/Da ordinare/.test(c.textContent),dsh:!!c.querySelector('.rdsh img'),y:/Perché piace/.test(c.textContent),n:/La critica/.test(c.textContent),rv:!!c.querySelector('.tvr blockquote'),tel:!!c.querySelector('a[href^="tel:"]'),go:/Portami lì/.test(c.textContent),seg:!!c.querySelector('.inp')})));
+ const ks={};cards.forEach(c=>{ks[c.k]=(ks[c.k]||0)+1});
+ Object.entries(ks).forEach(([k,n])=>{if(n!==1)F(dev,'scheda',k,'presente',n,'volte invece di una')});
+ if(Object.keys(ks).length<12)F(dev,'schede ristoranti',Object.keys(ks).length,'invece di 12');
+ cards.forEach(c=>{['img','h','ord','dsh','tel','go','seg'].forEach(x=>{if(!c[x])F(dev,'scheda',c.k,'senza',x)});
+  if(!c.y&&!SENZA_CRITICA.has(c.k))F(dev,'scheda',c.k,'senza «Perché piace»');if(!c.n&&!SENZA_CRITICA.has(c.k))F(dev,'scheda',c.k,'senza «La critica»');
+  if(!c.rv&&!SENZA_RECENSIONI.has(c.k))F(dev,'scheda',c.k,'senza recensioni');
+  if(SENZA_CRITICA.has(c.k)&&c.y&&c.n)notes.push(c.k+': ora ha «Perché piace» e «La critica», toglierlo da SENZA_CRITICA')});
+ /* 2. tutti i contesti: proposte giorno per giorno, compositore, Dove prenotare, pagina del viaggio di ogni proposta */
+ const NM={guaita:/Guaita/,castoro:/Castoro/,granaro:/Granaro/,sienti:/Sienti['’]n può/,ida:/Mamma Ida/,taverna:/Taverna Castelluccio/,branca:/Brancaleone/,casette:/Casette/,tipico:/Ristorante Tipico/,filanda:/Filanda/,tavernetta:/Tavernetta/,laghetto:/Laghetto/};
+ const scan=async ctx=>{const r=await p.evaluate(NMs=>{const NM=Object.fromEntries(Object.entries(NMs).map(([k,v])=>[k,new RegExp(v)]));const out=[];
+   const ok='a,button,summary,h1,h2,h3,h4,figcaption,.rvt,nav,.nav,.gt-side,#gt-vp,.gxtop,.pv-p,option,label,title,script,style,code';
+   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const el=n.parentElement;if(!el||!el.getClientRects().length||el.closest(ok))continue;
+    for(const [k,rx] of Object.entries(NM))if(rx.test(n.data))out.push(k+' «'+n.data.trim().slice(0,70)+'»')}
+   document.querySelectorAll('.rr').forEach(r=>{if(!r.getClientRects().length)return;const f=r.querySelector('[data-rk]');const k=f&&f.dataset.rk;if(!k||!r.querySelector('a[href="#r-'+k+'"]'))out.push('scheda breve senza link: '+r.textContent.trim().slice(0,50))});
+   const bad=[...document.querySelectorAll('a[href^="#"]')].filter(a=>a.getClientRects().length).map(a=>a.getAttribute('href')).filter(h=>{if(h==='#'||/^#(apri-|viaggio-|ricomincia|wm|collaudo)/.test(h))return false;if(/^#r-/.test(h))return !document.querySelector('.rcx[data-rk="'+h.slice(3)+'"]');if(/^#ev-/.test(h))return false;return !document.getElementById(h.slice(1))});
+   return {out,bad:[...new Set(bad)]}},Object.fromEntries(Object.entries(NM).map(([k,v])=>[k,v.source])));
+  r.out.forEach(x=>F(dev,ctx,'nome che non si apre:',x));r.bad.forEach(h=>F(dev,ctx,'collegamento interno che non porta a niente:',h));};
+ await scan('pagina');
+ const NP=await p.evaluate(()=>typeof PRG!=='undefined'?PRG.length:document.querySelectorAll('.pgy[data-pu]').length);
+ const clicks=[];let vpc=false;
+ const tryLinks=async ctx=>{const hs=await p.evaluate(()=>[...new Set([...document.querySelectorAll('a[href^="#r-"],a[href^="#tk-"],a[href^="#giro-"],a[href^="#pl-"]')].filter(a=>a.getClientRects().length&&!a.closest('#peek')).map(a=>a.getAttribute('href')))]);
+  for(const h of hs){const key=(/^viaggio/.test(ctx)?ctx:ctx.split(' ')[0])+h;if(clicks.includes(key))continue;clicks.push(key);
+   const y0=await p.evaluate(()=>scrollY);
+   const res=await p.evaluate(h=>{const a=[...document.querySelectorAll('a[href="'+h+'"]')].find(a=>a.getClientRects().length&&!a.closest('#peek'));a.click();const pk=document.getElementById('peek');const c=pk&&pk.open&&pk.querySelector('.dlb').firstElementChild;
+    const src=/^#r-/.test(h)?document.querySelector('.rcx[data-rk="'+h.slice(3)+'"]:not(.gt-peekr)'):document.getElementById(h.slice(1));return {open:!!(pk&&pk.open),got:c?c.outerHTML:'',want:src?src.outerHTML:''}},h);
+   if(!res.open){F(dev,ctx,h,'non apre la scheda');continue}
+   if(norm(res.got)!==norm(res.want))F(dev,ctx,h,'apre una scheda diversa da quella unica');
+   await p.evaluate(()=>document.querySelector('#peek .dlx').click());await p.waitForTimeout(60);
+   const st=await p.evaluate(()=>({open:document.getElementById('peek').open,y:scrollY}));if(st.open)F(dev,ctx,h,'«Indietro» non chiude');if(Math.abs(st.y-y0)>3)F(dev,ctx,h,'dopo «Indietro» la pagina non è dove era ('+y0+' → '+st.y+')')}};
+ await tryLinks('pagina');
+ for(let i=0;i<NP;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(120);await scan(`proposta ${i+1} giorno ${d}`);await tryLinks(`proposta ${i+1} giorno ${d}`);await p.evaluate(()=>{typeof closeP==='function'&&closeP()})}
+ /* 3. il circolo: da una scheda all'alternativa e indietro */
+ const circ=await p.evaluate(async()=>{const a=document.querySelector('#cibo a[href="#r-ida"]')||document.querySelector('a[href="#r-ida"]');if(!a)return 'manca il link a Mamma Ida';a.click();const pk=document.getElementById('peek');
+  const alt=pk.querySelector('.tva a[href^="#r-"]');if(!alt)return 'nella scheda di Mamma Ida manca l\'alternativa cliccabile';alt.click();await new Promise(r=>setTimeout(r,30));
+  const k2=(pk.querySelector('.rcx')||{}).dataset;if(!k2||k2.rk!=='taverna')return 'l\'alternativa non apre la Taverna';pk.querySelector('.dlx').click();await new Promise(r=>setTimeout(r,30));
+  if(!pk.open||(pk.querySelector('.rcx')||{dataset:{}}).dataset.rk!=='ida')return '«Indietro» non torna a Mamma Ida';pk.querySelector('.dlx').click();await new Promise(r=>setTimeout(r,30));return pk.open?'«Indietro» non chiude alla fine':''});
+ if(circ)F(dev,'circolo:',circ);
+ /* 4. pagina del viaggio di ogni proposta, con tutte le giornate aperte */
+ for(let i=0;i<NP;i++){await p.evaluate(i=>{const b=document.querySelector('.pgy[data-pu="'+i+'"]');b&&b.click()},i);await p.waitForTimeout(300);
+  await p.evaluate(()=>{['hsdlg','pdlg','rstdlg'].forEach(x=>{const d=document.getElementById(x);d&&d.open&&d.close()})});
+  const h=await p.evaluate(()=>{const a=[...document.querySelectorAll('a[href*="viaggio-wm"]')][0];const m=a&&decodeURIComponent(a.getAttribute('href')).match(/#viaggio-wm[0-9a-z-]+/i);return m&&m[0]});
+  if(!h){F(dev,'proposta',i+1,'non genera la pagina del viaggio');continue}
+  await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(700);await p.evaluate(()=>document.querySelectorAll('#gt-v details').forEach(d=>d.open=true));await p.waitForTimeout(150);
+  const sh=await p.evaluate(()=>{const s=document.querySelector('#gt-v .vsh');return s?{qr_o_share:!!(s.querySelector('svg')||s.querySelector('[data-v="share"]')||s.querySelector('a[href*="wa.me"]')),copy:!!s.querySelector('[data-v="copy"]'),mail:!!s.querySelector('a[href^="mailto:"]'),salva:!!s.querySelector('.vshs')}:null});
+  if(dev==='telefono'&&await p.evaluate(()=>!!document.querySelector('#gt-v .vshpc')))vpc=true;if(!sh)F(dev,'pagina del viaggio',i+1,'senza «Portatela con voi»');else Object.entries(sh).forEach(([k,v])=>{if(!v)F(dev,'pagina del viaggio',i+1,'«Portatela con voi» senza',k)});
+  await scan(`pagina del viaggio ${i+1}`);await tryLinks(`viaggio ${i+1}`);
+  await p.evaluate(()=>{location.hash='#collaudo'});await p.waitForTimeout(300)}
+ /* 5. il passaggio dal telefono al PC non si perde: voce nel menu, riquadro «Mandatevi il link», riquadro nella pagina del viaggio */
+ if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.gt-pc [data-pc="mail"]')&&!!document.querySelector('.gt-pc [data-pc="copy"]')}));
+  if(!pc.menu)F(dev,'manca «💻 Al PC» nel menu');if(!pc.box)F(dev,'manca il riquadro «Mandatevi il link» (email e copia)');
+  if(pc.menu){await p.evaluate(()=>scrollTo(0,20000));await p.click('.gt-mnav [data-m="pc"]');await p.waitForTimeout(1000);
+   const r=await p.evaluate(()=>{const b=document.querySelector('.gt-pc').getBoundingClientRect(),n=document.querySelector('.gt-mnav').getBoundingClientRect();return b.top>=n.bottom-2&&b.top<innerHeight});if(!r)F(dev,'«Al PC» non porta al riquadro «Mandatevi il link» in vista')}
+  if(!vpc)F(dev,'pagina del viaggio senza «Dal telefono al PC»')}
+ errs.forEach(e=>F(dev,'errore JavaScript:',e));
+ console.log(`${dev}: ${cards.length} schede ristorante, ${clicks.length} aperture di schede provate`);
+ await ctx.close()}
+await b.close();if(srv)srv.close();
+notes.forEach(n=>console.log('nota:',n));
+if(fails.length){console.log('\n❌ COLLAUDO FALLITO: '+fails.length+' problemi. Non si pubblica.\n'+[...new Set(fails)].slice(0,200).join('\n'));process.exit(1)}
+console.log('\n✅ Collaudo delle schede superato: schede uniche, ogni nome si apre, ogni collegamento porta dove deve.');})().catch(e=>{console.error(e);process.exit(1)});

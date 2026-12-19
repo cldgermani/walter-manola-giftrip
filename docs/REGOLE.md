@@ -1,0 +1,91 @@
+# Registro delle regole di Giftrip
+
+Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
+Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
+Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e fonte. Non si cancella niente: una regola superata si barra e si scrive quella che la sostituisce.
+
+## 1. La costituzione
+
+- 18/12/2026 · **Non dire cazzate: onestà sempre e comunque, e spirito critico.** Se qualcosa non funziona, non è verificato o non è fatto, si dice chiaro; se un'idea di Claudio non regge, si dice. · Claudio, istruzioni del progetto
+- 18/12/2026 · Il regalo non è il voucher, è l'esperienza: ogni pagina deve far venire voglia di partire. · CLAUDE.md, regola 1
+- 18/12/2026 · Priorità assoluta: la vacanza di Walter e Manola. Domanda guida: «Andranno nei Sibillini e staranno bene, abbiamo pensato a tutto?». La piattaforma futura non deve mai rallentarla. · Claudio, istruzioni del progetto
+- 18/12/2026 · Non inventare nulla: se un dato non si trova o non si verifica, si dice. Meglio «chiamate prima» che un orario inventato. · CLAUDE.md, regola 2
+- 18/12/2026 · Ogni dato è verificato: distanze e tempi da Google Maps, voti e recensioni dalle schede vere con il numero di recensioni, ogni foto con autore e licenza. · CLAUDE.md, regola 3
+- 18/12/2026 · Ogni numero ha una sola fonte, scritta una volta e letta da tutti i punti che lo usano. · CLAUDE.md, regola 9; RECAP §7
+- 18/12/2026 · Niente che non funzioni alla perfezione: prima i test, poi la consegna. · CLAUDE.md, regola 4
+- 18/12/2026 · Solo risultati: si mostra che si migliora e non si peggiora, con test e schermate prima e dopo, su telefono e PC. · CLAUDE.md, regola 5
+- 18/12/2026 · Backup prima di ogni modifica, per tornare indietro su un singolo punto. · CLAUDE.md, regola 6
+- 18/12/2026 · Niente link a forum né a siti con pop-up: solo fonti ufficiali e pulite. · CLAUDE.md, regola 7
+- 18/12/2026 · Tono caldo e con un po' di ironia, mai sensi di colpa né rinfacciare; mai battute sui consigli di sicurezza. · CLAUDE.md, regola 8; DECISIONI 18/12
+- 18/12/2026 · Sito e volantino dicono la stessa cosa: se cambia un dato, si avvisa Claudio e si aggiorna anche il volantino (e il riepilogo in PDF). · CLAUDE.md, regola 9
+- 18/12/2026 · Sicurezza: mai digitare password o credenziali; mai mandare messaggi a nome di Claudio, solo bozze. · CLAUDE.md, regola 10
+- 18/12/2026 · Leggibile e chiaro prima che completo: chi legge capisce cosa fare, dove e quando, senza studiare. · RECAP §2, regola 8
+
+## 2. Come si lavora
+
+- 18/12/2026 · Iniziativa piena: non si aspetta la direttiva voce per voce; si trova da soli cosa manca, si prepara su una copia completa del sito, si mostra prima e dopo e si aspetta l'ok per pubblicare. · Claudio; DECISIONI 18/12
+- 18/12/2026 · Le prove si fanno sul sito completo, mai su pagine spoglie o ibride. · Claudio, istruzioni del progetto
+- 18/12/2026 · Quando si corregge un problema, lo si cerca da soli in tutto il sito e nel volantino e lo si corregge ovunque. · Claudio, istruzioni del progetto
+- 18/12/2026 · Ogni clic e ogni combinazione si provano prima di mostrare: i bug non li deve trovare Claudio. · Claudio, istruzioni del progetto
+- 18/12/2026 · Scrivere a Claudio solo quando c'è qualcosa da vedere o da decidere, con tutti gli ok raggruppati in uno. · Claudio, istruzioni del progetto
+- 18/12/2026 · Lavoro nel cloud, non sul PC di Claudio, per non generare richieste di permesso. · Claudio, istruzioni del progetto
+- 18/12/2026 · Per ogni proposta si dichiara prima il rischio (basso, medio, alto) e perché. · DECISIONI 18/12
+- 18/12/2026 · Le idee nuove: «subito o in lista?»; quelle in lista vanno in docs/IDEE_SVILUPPO.md e non si implementano senza il sì di Claudio. · DECISIONI 18/12
+- 18/12/2026 · Sostituzioni nel codice solo su stringhe esatte e contate (assert count == 1); dopo ogni modifica JS, node --check. · CLAUDE.md; RECAP §7
+- 18/12/2026 · Prefissi di classe CSS unici per componente (collisioni già successe: .cmp, .rln; il 19/12 .dsh e .gt-sh). · RECAP §7; questo thread, 19/12
+- 18/12/2026 · Di ogni link si verifica la destinazione, non solo che si apra: Maps con coordinate, place_id o nome + comune + provincia. · DECISIONI 18/12 («Forca di Presta» apriva Zurigo)
+- 18/12/2026 · Nessun indirizzo email nella pagina pubblica: le email partono con il destinatario vuoto. · DECISIONI 18/12
+- 18/12/2026 · I file .claude e .env non si committano mai con dentro segreti. · CLAUDE.md
+- 19/12/2026 · Una sola mano sul file da pubblicare: quando un thread pubblica, gli altri gli passano i pacchetti e non toccano anteprima/index.html. · questo thread e il thread «Pubblicare il sito», 19/12
+- 19/12/2026 · Il pacchetto grafico si applica per ultimo, sopra tutto il resto, e si ricollauda sul file che ne esce. · thread della grafica, LEGGIMI del pacchetto
+
+## 3. Le schede
+
+- 18/12/2026 · Una sola scheda consolidata per ogni cosa (ristorante, luogo, sentiero, giro), aperta uguale ovunque; cambiano solo i pulsanti di contesto. · DECISIONI 18/12 («una montagna per spostare una cucchiaiata di sabbia»)
+- 19/12/2026 · Ogni nome di ristorante, luogo, sentiero e giro, in qualunque punto del sito (A tavola, finestre, giornate, programma, compositore, promemoria, pagina del viaggio), apre la sua scheda unica. · Claudio, 19/12 («voglio che sia tutto consistente»)
+- 19/12/2026 · Le schede si aprono e si chiudono come un circolo: da una scheda se ne apre un'altra, «← Indietro» (e il tasto indietro del telefono) riporta alla scheda di prima, poi alla pagina, nello stesso punto. · Claudio, 19/12
+- 19/12/2026 · La scheda completa del ristorante ha: foto con autore e licenza, distanza, voti, cucina, orari e chiusure, «Da ordinare» con le foto dei piatti, «Perché piace», «La critica», le recensioni, telefono, prenotazione, recensioni TripAdvisor e Google, «Portami lì», l'alternativa. Dove un pezzo non esiste nei dati verificati, non si inventa: si dice. · Claudio, 19/12; regola 1.4
+- 18/12/2026 · Nessun link interno fa scorrere la pagina: si apre in una finestra sopra («peek»). · CLAUDE.md, funzioni da conservare
+- 18/12/2026 · La giornata si mostra sempre con lo stesso componente (vday), nella pagina del viaggio, in «Vedi la giornata» e nei programmi pronti. · DECISIONI 18/12
+- 18/12/2026 · Nella pagina del viaggio (chi è in vacanza): niente «Segna» né «Partite da qui» nelle finestre, niente rimandi che fanno uscire dal viaggio. · DECISIONI 18/12
+- 19/12/2026 · Schede senza riquadri dentro riquadri, niente ripetizioni. · Claudio, proposte grafiche approvate (5 e 6)
+- 19/12/2026 · Un componente consolidato si scrive una volta e si riusa ovunque abbia senso; ciò che non è all'altezza si nasconde finché non lo è. · Claudio, istruzioni del progetto
+
+## 4. Telefono e PC
+
+- 18/12/2026 · Sul telefono un menu in alto a scorrimento orizzontale, non una barra fissa in basso. · DECISIONI 18/12
+- 19/12/2026 · Il passaggio dal telefono al PC (e dal PC al telefono) non si perde mai: voce «💻 Al PC» nel menu del telefono, riquadro «Mandatevi il link» in cima, QR e «Dal telefono al PC» nella pagina del viaggio. Togliere la striscia fissa non vuol dire togliere l'invito. · Claudio, 19/12 («Non vedo più il link per inviarlo al PC»)
+- 19/12/2026 · Sempre chiaro anche con il telefono in modalità scura; un solo verde, niente viola; testo più grande sul PC; copilota compatto sul telefono; sentieri 2×2 sul PC. · Claudio, proposte grafiche approvate
+- 19/12/2026 · La pagina del viaggio si porta con sé: QR, link, email e WhatsApp come bozze, date nel calendario, salvarla sul telefono anche senza rete. · Claudio, 19/12 («pensa ai casi d'uso»)
+- 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
+
+## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)
+
+Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: se un solo controllo fallisce, non si pubblica.
+
+- Regalo: «rincarta», barra dei voucher, PDF del riepilogo e dei voucher · tools/funzioni.js
+- Proposte: 4 schede, avvisi 🚧 una volta sola per giornata · tools/funzioni.js
+- Giornate: «Per domani», componente unico vday · tools/funzioni.js
+- Giri in moto: 4 GPX · tools/funzioni.js
+- Feste e «Quando andare»: righe con foto · tools/funzioni.js
+- Dove prenotare: miniature, nomi che aprono la scheda · tools/funzioni.js, tools/collaudo_schede.js
+- Ristoranti: 12 schede complete, uniche, con foto e piatti · tools/collaudo_schede.js
+- «☆ Segna per il viaggio» su ogni attività, e funziona · tools/funzioni.js
+- Compositore: giornate, filtri (🏍️ 🥾 🛶 🏛️ ⭐), scambio dei giorni 2 e 3, data di arrivo, WhatsApp, «Svuota il viaggio» con la scelta sulle segnate · tools/funzioni.js
+- Copilota: pannello, sempre presente, «Apri ▴ / Riduci ▾», storia dei viaggi · tools/funzioni.js, tools/thist.js, tools/tuser.js
+- Finestre: si aprono sopra, «← Indietro» visibile, circolo tra schede · tools/funzioni.js, tools/coerenza.js, tools/collaudo_schede.js
+- Ogni nome e ogni collegamento interno apre la scheda giusta, uguale a quella unica · tools/collaudo_schede.js, tools/coerenza.js
+- «Tutti i contatti» · tools/funzioni.js
+- Pagina del viaggio: si apre per ogni proposta, «Portatela con voi», «Dal telefono al PC» · tools/funzioni.js, tools/collaudo_schede.js
+- Telefono → PC: «💻 Al PC» nel menu porta al riquadro «Mandatevi il link», con email e copia · tools/collaudo_schede.js
+- Stampa della pagina del viaggio: al massimo 5 pagine, PC e telefono, 4 proposte · tools/stampa_viaggio.js
+- Nessun errore JavaScript · tutti i collaudi
+
+## 6. Errori da non ripetere
+
+- 18/12/2026 · Sostituzioni troppo larghe hanno cancellato codice → stringhe esatte e contate. · RECAP §7
+- 18/12/2026 · Lo stesso dato scritto a mano in più posti diverge → una sola fonte. · RECAP §7
+- 18/12/2026 · Link che si aprono ma portano nel posto sbagliato → si verifica la destinazione. · RECAP §7
+- 19/12/2026 · Due thread hanno fatto in parallelo la stessa scheda unica sullo stesso file → una sola mano sul file, gli altri passano pacchetti. · questo thread
+- 19/12/2026 · Una miglioria grafica ha tolto una funzione (la striscia «apritelo dal PC» era anche l'unico invito visibile scorrendo) → ogni pubblicazione si confronta con l'elenco delle funzioni da conservare. · Claudio, 19/12
+- 19/12/2026 · La stampa in 5 pagine esisteva solo nell'anteprima mentre il sito vero ne stampava 16 → il collaudo misura la stampa sul file che si pubblica. · Claudio, 19/12
