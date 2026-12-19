@@ -55,13 +55,17 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 
 - 18/12/2026 · Sul telefono un menu in alto a scorrimento orizzontale, non una barra fissa in basso. · DECISIONI 18/12
 - 19/12/2026 · Il passaggio dal telefono al PC (e dal PC al telefono) non si perde mai: voce «💻 Al PC» nel menu del telefono, riquadro «Mandatevi il link» in cima, QR e «Dal telefono al PC» nella pagina del viaggio. Togliere la striscia fissa non vuol dire togliere l'invito. · Claudio, 19/12 («Non vedo più il link per inviarlo al PC»)
-- 19/12/2026 · Sempre chiaro anche con il telefono in modalità scura; un solo verde, niente viola; testo più grande sul PC; copilota compatto sul telefono; sentieri 2×2 sul PC. · Claudio, proposte grafiche approvate
+- ~~19/12/2026 · Sempre chiaro anche con il telefono in modalità scura; un solo verde, niente viola; testo più grande sul PC; copilota compatto sul telefono; sentieri 2×2 sul PC.~~ Superata dalla riga sotto per il viola. · Claudio, proposte grafiche approvate
+- 19/12/2026 · Sempre chiaro anche in modalità scura, testo più grande sul PC, copilota compatto sul telefono, sentieri 2×2 sul PC. Il verde resta per tutto il resto. · Claudio, proposte grafiche approvate
+- 19/12/2026 sera · **Il viola è il colore del copilota** e di tutto ciò che parla con lui: il pannello, «Facciamo questo viaggio», «Partiamo da questo e lo cambiamo», «☆ Segna per il viaggio», ★, «cambia», «Componete», «Mandate il viaggio», la riga del copilota. Chi vede viola sa che sta parlando con il copilota. · Claudio, 19/12 («violaceo andava bene… importante che ha un senso logico»)
+- 19/12/2026 sera · Il copilota è ben in vista e presente in ogni pagina e in ogni cosa che si apre (schede, finestre delle proposte, giornate del compositore, giornate della pagina del viaggio), con consigli concreti sul punto: partenza presto, pranzo al sacco, chiusure, cantieri, neve, «è nel vostro viaggio il giorno N». Quando non ha niente da dire, si fa vedere lo stesso con una riga sua («mi annoio un po' 😄»). Dice solo cose già scritte nel sito. · Claudio, 19/12
+- 19/12/2026 sera · Collegamenti tra pagine e copilota nei due sensi: dal copilota si aprono le schede (i nomi nei suoi consigli sono link), dalle schede si torna al copilota («🧭 Apri il copilota»), dalla finestra di una proposta si passa al viaggio («✓ Facciamo questo viaggio»). · Claudio, 19/12
 - 19/12/2026 · La pagina del viaggio si porta con sé: QR, link, email e WhatsApp come bozze, date nel calendario, salvarla sul telefono anche senza rete. · Claudio, 19/12 («pensa ai casi d'uso»)
 - 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
 
 ## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)
 
-Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: se un solo controllo fallisce, non si pubblica.
+Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: se un solo controllo fallisce, non si pubblica. Per pubblicare: `bash tools/pubblica.sh` (backup, collaudo dell'anteprima, copia, collaudo del sito vero, e se fallisce rimette il backup).
 
 - Regalo: «rincarta», barra dei voucher, PDF del riepilogo e dei voucher · tools/funzioni.js
 - Proposte: 4 schede, avvisi 🚧 una volta sola per giornata · tools/funzioni.js
@@ -79,6 +83,7 @@ Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: 
 - Pagina del viaggio: si apre per ogni proposta, «Portatela con voi», «Dal telefono al PC» · tools/funzioni.js, tools/collaudo_schede.js
 - Telefono → PC: «💻 Al PC» nel menu porta al riquadro «Mandatevi il link», con email e copia · tools/collaudo_schede.js
 - Stampa della pagina del viaggio: al massimo 5 pagine, PC e telefono, 4 proposte · tools/stampa_viaggio.js
+- Copilota viola (pannello, «Facciamo questo viaggio», «Segna per il viaggio») e riga del copilota in ogni scheda aperta, in ogni finestra di proposta, in cima e in ogni giornata della pagina del viaggio; «Apri il copilota» chiude la scheda e mostra il copilota · tools/collaudo_schede.js
 - Nessun errore JavaScript · tutti i collaudi
 
 ## 6. Errori da non ripetere
@@ -88,4 +93,7 @@ Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: 
 - 18/12/2026 · Link che si aprono ma portano nel posto sbagliato → si verifica la destinazione. · RECAP §7
 - 19/12/2026 · Due thread hanno fatto in parallelo la stessa scheda unica sullo stesso file → una sola mano sul file, gli altri passano pacchetti. · questo thread
 - 19/12/2026 · Una miglioria grafica ha tolto una funzione (la striscia «apritelo dal PC» era anche l'unico invito visibile scorrendo) → ogni pubblicazione si confronta con l'elenco delle funzioni da conservare. · Claudio, 19/12
+- 19/12/2026 · Una proposta grafica approvata (un solo verde) ha tolto il segnale che teneva insieme il copilota (il viola) → prima di togliere un colore o un elemento, chiedersi che cosa comunica. · Claudio, 19/12
+- 19/12/2026 · Il copilota compatto del telefono ricompariva anche dove era nascosto apposta (pagina del viaggio), perché una regola con !important vinceva su [hidden] → controllato dal collaudo. · questo thread
+- 19/12/2026 · «Indietro» tra due schede ogni tanto chiudeva tutto: l'evento di chiusura della finestra arriva in ritardo, dopo che la finestra si è già riaperta, e svuotava la pila → si ignora una chiusura arrivata a finestra aperta; il collaudo ripete il giro 75 volte. · questo thread
 - 19/12/2026 · La stampa in 5 pagine esisteva solo nell'anteprima mentre il sito vero ne stampava 16 → il collaudo misura la stampa sul file che si pubblica. · Claudio, 19/12

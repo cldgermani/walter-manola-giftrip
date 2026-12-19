@@ -14,6 +14,7 @@ run "coerenza schede, telefono"     node tools/coerenza.js "$U" tel
 run "coerenza schede, PC"           node tools/coerenza.js "$U" pc
 run "copilota e storia (thist)"     nonno node tools/thist.js "$U"
 run "copilota, uso reale (tuser)"   nonno node tools/tuser.js "$U"
+run "«Indietro» tra due schede, 75 volte" node tools/collaudo_indietro.js "$U"
 run "stampa della pagina del viaggio (max 5 pagine)" node tools/stampa_viaggio.js "$U"
 mkdir -p /tmp/dk
 if [ $KO -ne 0 ]; then echo; echo "❌ COLLAUDO FALLITO: non si pubblica."; exit 1; fi

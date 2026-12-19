@@ -50,10 +50,11 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
     const src=/^#r-/.test(h)?document.querySelector('.rcx[data-rk="'+h.slice(3)+'"]:not(.gt-peekr)'):document.getElementById(h.slice(1));return {open:!!(pk&&pk.open),got:c?c.outerHTML:'',want:src?src.outerHTML:''}},h);
    if(!res.open){F(dev,ctx,h,'non apre la scheda');continue}
    if(norm(res.got)!==norm(res.want))F(dev,ctx,h,'apre una scheda diversa da quella unica');
+   await p.waitForTimeout(40);if(!await p.evaluate(()=>{const c=document.querySelector('#peek>.cpr');return !!(c&&c.getClientRects().length&&/copilota/i.test(c.textContent))}))F(dev,ctx,h,'scheda aperta senza la riga del copilota');
    await p.evaluate(()=>document.querySelector('#peek .dlx').click());await p.waitForTimeout(60);
    const st=await p.evaluate(()=>({open:document.getElementById('peek').open,y:scrollY}));if(st.open)F(dev,ctx,h,'«Indietro» non chiude');if(Math.abs(st.y-y0)>3)F(dev,ctx,h,'dopo «Indietro» la pagina non è dove era ('+y0+' → '+st.y+')')}};
  await tryLinks('pagina');
- for(let i=0;i<NP;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(120);await scan(`proposta ${i+1} giorno ${d}`);await tryLinks(`proposta ${i+1} giorno ${d}`);await p.evaluate(()=>{typeof closeP==='function'&&closeP()})}
+ for(let i=0;i<NP;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(120);if(!await p.evaluate(()=>{const c=document.querySelector('#pov .cpr');return !!(c&&c.getClientRects().length)}))F(dev,`proposta ${i+1} giorno ${d}`,'finestra della proposta senza la riga del copilota');await scan(`proposta ${i+1} giorno ${d}`);await tryLinks(`proposta ${i+1} giorno ${d}`);await p.evaluate(()=>{typeof closeP==='function'&&closeP()})}
  /* 3. il circolo: da una scheda all'alternativa e indietro */
  const circ=await p.evaluate(async()=>{const a=document.querySelector('#cibo a[href="#r-ida"]')||document.querySelector('a[href="#r-ida"]');if(!a)return 'manca il link a Mamma Ida';a.click();const pk=document.getElementById('peek');
   const alt=pk.querySelector('.tva a[href^="#r-"]');if(!alt)return 'nella scheda di Mamma Ida manca l\'alternativa cliccabile';alt.click();await new Promise(r=>setTimeout(r,30));
@@ -67,9 +68,18 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   if(!h){F(dev,'proposta',i+1,'non genera la pagina del viaggio');continue}
   await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(700);await p.evaluate(()=>document.querySelectorAll('#gt-v details').forEach(d=>d.open=true));await p.waitForTimeout(150);
   const sh=await p.evaluate(()=>{const s=document.querySelector('#gt-v .vsh');return s?{qr_o_share:!!(s.querySelector('svg')||s.querySelector('[data-v="share"]')||s.querySelector('a[href*="wa.me"]')),copy:!!s.querySelector('[data-v="copy"]'),mail:!!s.querySelector('a[href^="mailto:"]'),salva:!!s.querySelector('.vshs')}:null});
-  if(dev==='telefono'&&await p.evaluate(()=>!!document.querySelector('#gt-v .vshpc')))vpc=true;if(!sh)F(dev,'pagina del viaggio',i+1,'senza «Portatela con voi»');else Object.entries(sh).forEach(([k,v])=>{if(!v)F(dev,'pagina del viaggio',i+1,'«Portatela con voi» senza',k)});
+  if(dev==='telefono'&&await p.evaluate(()=>!!document.querySelector('#gt-v .vshpc')))vpc=true;{const cv=await p.evaluate(()=>({top:!!document.querySelector('#gt-v .gt-vw>.cpr'),days:document.querySelectorAll('#gt-v details.gt-vd').length,cp:document.querySelectorAll('#gt-v details.gt-vd>.cpr').length}));
+   if(!cv.top)F(dev,'pagina del viaggio',i+1,'senza il copilota in cima');if(cv.cp!==cv.days)F(dev,'pagina del viaggio',i+1,'copilota in',cv.cp,'giornate su',cv.days)}
+  if(!sh)F(dev,'pagina del viaggio',i+1,'senza «Portatela con voi»');else Object.entries(sh).forEach(([k,v])=>{if(!v)F(dev,'pagina del viaggio',i+1,'«Portatela con voi» senza',k)});
   await scan(`pagina del viaggio ${i+1}`);await tryLinks(`viaggio ${i+1}`);
   await p.evaluate(()=>{location.hash='#collaudo'});await p.waitForTimeout(300)}
+ /* 6. il copilota: viola, e dalla scheda si torna a lui */
+ {const v=await p.evaluate(()=>{const V='rgb(122, 75, 158)';const pg=document.querySelector('.pgy');const mk=document.querySelector('.mkb:not(.on)');return {pgy:pg&&getComputedStyle(pg).backgroundColor===V,mkb:mk&&getComputedStyle(mk).borderTopColor===V}});
+  Object.entries(v).forEach(([k,x])=>{if(!x)F(dev,'copilota: il bottone',k,'non è viola')});
+  const go=await p.evaluate(async()=>{location.hash='#collaudo';await new Promise(r=>setTimeout(r,300));const a=[...document.querySelectorAll('a[href="#tk-2"]')].find(a=>a.getClientRects().length&&!a.closest('dialog'));if(!a)return 'manca un link al Vettore';a.click();await new Promise(r=>setTimeout(r,200));
+   const b=document.querySelector('#peek>.cpr .cprGo');if(!b)return 'nella scheda manca «Apri il copilota»';b.click();await new Promise(r=>setTimeout(r,700));const d=document.getElementById('cpd');
+   if(document.getElementById('peek').open)return '«Apri il copilota» non chiude la scheda';return d&&!d.hidden&&d.getClientRects().length&&!d.classList.contains('cpd-min')?'':'«Apri il copilota» non mostra il copilota'});
+  if(go)F(dev,'copilota:',go)}
  /* 5. il passaggio dal telefono al PC non si perde: voce nel menu, riquadro «Mandatevi il link», riquadro nella pagina del viaggio */
  if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.gt-pc [data-pc="mail"]')&&!!document.querySelector('.gt-pc [data-pc="copy"]')}));
   if(!pc.menu)F(dev,'manca «💻 Al PC» nel menu');if(!pc.box)F(dev,'manca il riquadro «Mandatevi il link» (email e copia)');
