@@ -38,6 +38,7 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 - 18/12/2026 · I file .claude e .env non si committano mai con dentro segreti. · CLAUDE.md
 - 19/12/2026 · Una sola mano sul file da pubblicare: quando un thread pubblica, gli altri gli passano i pacchetti e non toccano anteprima/index.html. · questo thread e il thread «Pubblicare il sito», 19/12
 - 19/12/2026 · Il pacchetto grafico si applica per ultimo, sopra tutto il resto, e si ricollauda sul file che ne esce. · thread della grafica, LEGGIMI del pacchetto
+- 19/12/2026 · Ogni versione pubblicata ha un tag `pub-AAAAMMGG-nome` su GitHub, per tornare indietro su un punto preciso; dopo la pubblicazione si rilancia il collaudo delle schede sul sito online. · Claudio, 19/12 («consolida e pubblica»)
 
 ## 3. Le schede
 
@@ -100,3 +101,4 @@ Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: 
 - 19/12/2026 · «Indietro» tra due schede ogni tanto chiudeva tutto: l'evento di chiusura della finestra arriva in ritardo, dopo che la finestra si è già riaperta, e svuotava la pila → si ignora una chiusura arrivata a finestra aperta; il collaudo ripete il giro 75 volte. · questo thread
 - 19/12/2026 · I miei collaudi provavano la pagina del viaggio sempre sulla proposta 1: cliccare «Facciamo questo viaggio» con un viaggio già fatto apre una conferma, e il collaudo la chiudeva senza confermare → si svuota il viaggio prima di ogni proposta e si controlla che ogni proposta dia un codice diverso. Un collaudo che passa va anche guardato: cosa ha provato davvero? · questo thread
 - 19/12/2026 · La stampa in 5 pagine esisteva solo nell'anteprima mentre il sito vero ne stampava 16 → il collaudo misura la stampa sul file che si pubblica. · Claudio, 19/12
+- 19/12/2026 · Una regola CSS scritta leggendo l'HTML non valeva mai (`#cpd ~ #cpx`), perché il JavaScript sposta gli elementi; e «Componete» era un h3, non un h2 → si prova ogni regola nella pagina viva e si guarda la struttura vera prima di agganciarsi. · questo thread
