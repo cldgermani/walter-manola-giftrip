@@ -2867,37 +2867,38 @@ body.cpd-open>.mktoast{display:none!important}
 #cpd .cpdOpen .cpA{width:100%;height:100%;font-size:28px}
 @media(prefers-reduced-motion:reduce){#cpd.cpd-pop .cpR{animation:none}}
 @media print{#cpd{display:none!important}}
-</style><script>(()=>{const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}
+</style><script>(()=>{const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}if(st==='off')st='min'; /* non si chiude più: al massimo si riduce a icona */
  const d=document.createElement('aside');d.id='cpd';d.setAttribute('aria-label','Il vostro copilota');d.hidden=true;document.body.appendChild(d);
- let bubT=0,lastMini='';const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const inCmp=()=>{const c=document.getElementById('componi');if(!c)return false;const r=c.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
+ let bubT=0,eff='',cpHTML='',lastFresh=false;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const cpVis=()=>{const c=document.getElementById('cp');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>90&&r.top<innerHeight-90};
- const ready=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.offsetParent!==null&&getComputedStyle(gs).display!=='none')return false;
-  const pv=document.getElementById('pov');if(pv&&!pv.hidden)return false;
-  const rg=document.getElementById('regalo');return !rg||rg.getBoundingClientRect().bottom<innerHeight*.5};
+ /* sempre presente, tranne mentre si scarta il regalo, sulla pagina del viaggio e sopra una proposta aperta */
+ const can=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.getClientRects().length&&getComputedStyle(gs).display!=='none')return false;
+  const pv=document.getElementById('pov');return !(pv&&!pv.hidden)};
+ /* intero dove serve; icona in cima alla pagina (il regalo) e quando il pannello del compositore è già sullo schermo */
+ const roomy=()=>{const rg=document.getElementById('regalo');return (!rg||rg.getBoundingClientRect().bottom<innerHeight*.5)&&!cpVis()};
  const place=()=>{const pcs=document.querySelector('.gt-pcs');const h=pcs&&pcs.getClientRects().length&&getComputedStyle(pcs).display!=='none'&&!pcs.hidden?pcs.getBoundingClientRect().height:0;d.style.setProperty('--cpdb',h+'px')};
- const vis=()=>{const on=st!=='off'&&ready()&&!cpVis();if(d.hidden===on){d.hidden=!on}document.body.classList.toggle('cpd-open',on);if(on)place()};
- let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);
- const backY=()=>window.__cpBack;
- d.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!d.contains(t))return;const C=window.__CMP;
+ const draw=fresh=>{const cp=document.getElementById('cp');if(!cp)return;
+  d.className=cp.className.replace(/\bcp-in\b/,'').trim()+(eff==='min'?' cpd-min':'');
+  if(eff==='min'){const badge=(cp.querySelector('.cpT i')||{}).textContent||'';const say=fresh&&cp.querySelector('.cpR');
+   d.innerHTML=`<button type="button" class="cpdOpen" aria-label="Apri il copilota"><span class="cpA" aria-hidden="true">🧭</span>${badge?`<i>${esc(badge)}</i>`:''}</button>${say?`<div class="cpdSay">${say.innerHTML.replace(/<button[\s\S]*$/,'')}</div>`:''}`;
+   if(say){clearTimeout(bubT);bubT=setTimeout(()=>{const s=d.querySelector('.cpdSay');s&&s.remove()},4500)}}
+  else{d.innerHTML=`<div class="cpdCtl"><button type="button" class="cpdMin" aria-label="Riduci il copilota a icona" title="Riduci a icona">▾</button></div>${cpHTML}<button type="button" class="cpdBack">${window.__cpBack!=null?'↩ Torna al viaggio, dove eravate':'🧩 Andate al vostro viaggio'}</button>`;
+   d.querySelectorAll('.cpM b[data-short]').forEach(b=>b.textContent=b.dataset.short);d.querySelectorAll('.cpFol').forEach(x=>x.remove());
+   if(fresh&&!reduce){d.classList.add('cpd-pop');setTimeout(()=>d.classList.remove('cpd-pop'),700)}}};
+ const vis=()=>{const ok=can();if(d.hidden===ok)d.hidden=!ok;document.body.classList.toggle('cpd-open',ok);if(!ok)return;place();
+  const e=st==='min'||!roomy()?'min':'on';if(e!==eff){eff=e;draw(false)}};
+ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);setInterval(()=>{if(!document.hidden)vis()},800); /* per esempio, appena scartato il regalo */
+ const toCp=()=>{const cp=document.getElementById('cp');if(cp)scrollTo({top:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16),behavior:reduce?'auto':'smooth'})};
+ d.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!d.contains(t))return;
   if(t.classList.contains('cpdMin')){set('min');return}
-  if(t.classList.contains('cpdX')){set('off');return}
-  if(t.classList.contains('cpdOpen')){set('on');return}
-  if(t.classList.contains('cpdBack')){const y=backY();window.__cpBack=null;const cp=document.getElementById('cp');const to=y!=null?y:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16);scrollTo({top:to,behavior:reduce?'auto':'smooth'});return}
+  if(t.classList.contains('cpdOpen')){if(st==='min'){set('on');if(!roomy())toCp()}else toCp();return}
+  if(t.classList.contains('cpdBack')){const y=window.__cpBack;window.__cpBack=null;if(y!=null)scrollTo({top:y,behavior:reduce?'auto':'smooth'});else toCp();return}
   let m=null;if(t.classList.contains('cpS'))m=document.querySelector(`#cp .cpS[data-i="${t.dataset.i}"][data-k="${t.dataset.k}"]`);
   else if(t.classList.contains('cpGo'))m=document.querySelector('#cp .cpGo');else if(t.classList.contains('cpAuto'))m=document.querySelector('#cp .cpAuto:not(.cpGo)');else if(t.classList.contains('cpT'))m=document.querySelector('#cp .cpT');
   if(m){e.preventDefault();m.click()}});
- function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
- function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;
-  d.className=cp.className.replace(/\bcp-in\b/,'').trim()+(st==='min'?' cpd-min':'');
-  if(st==='min'){const b=cp.querySelector('.cpM b');const badge=(cp.querySelector('.cpT i')||{}).textContent||'';
-   d.innerHTML=`<button type="button" class="cpdOpen" aria-label="Apri il copilota"><span class="cpA" aria-hidden="true">🧭</span>${badge?`<i>${esc(badge)}</i>`:''}</button>${fresh?`<div class="cpdSay">${cp.querySelector('.cpR').innerHTML.replace(/<button[\s\S]*$/,'')}</div>`:''}`;
-   if(fresh){clearTimeout(bubT);bubT=setTimeout(()=>{const s=d.querySelector('.cpdSay');s&&s.remove()},4500)}}
-  else{d.innerHTML=`<div class="cpdCtl"><button type="button" class="cpdMin" aria-label="Riduci il copilota" title="Riduci">▾</button><button type="button" class="cpdX" aria-label="Chiudi il copilota" title="Chiudi">✕</button></div>${cp.innerHTML}<button type="button" class="cpdBack">${backY()!=null?'↩ Torna al viaggio, dove eravate':'🧩 Andate al vostro viaggio'}</button>`;
-   d.querySelectorAll('.cpM b[data-short]').forEach(b=>b.textContent=b.dataset.short);d.querySelectorAll('.cpFol').forEach(x=>x.remove());
-   if(fresh&&!reduce){d.classList.add('cpd-pop');setTimeout(()=>d.classList.remove('cpd-pop'),700)}}
-  vis()}
- return {state:()=>st,set,sync,on:()=>st!=='off',vis}})();
+ function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}eff='';window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
+ function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;cpHTML=cp.innerHTML;eff='';vis();if(!d.hidden)draw(fresh)}
+ return {state:()=>st,set,sync,on:()=>true,vis}})();
 const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RANK={err:3,warn:2,info:1},SLOT=['a','m','m','p'],key=g=>g[0]+'|'+g[1],isMiss=g=>/Scegliete una giornata/.test(g[1]);
 const MK=()=>{try{const m=JSON.parse(localStorage.getItem('wm_segnati')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
@@ -2954,7 +2955,7 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
  bar.innerHTML=`<div class="cpH"><span class="cpA" aria-hidden="true">🧭</span><div class="cpM"><small>Il vostro copilota</small><b data-short="${esc(SHORT||msg)}">${esc(msg)}</b></div>${nb?`<button type="button" class="cpT" aria-expanded="${OPEN}">${OPEN?'Riduci':`Avvisi <i>${nb}</i>`}</button>`:''}</div>
  <div class="cpDays">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');const o=k&&C.byK(k);
   return `<a class="cpDay ${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}" href="#cms-${i}">${k?`<img src="${esc(C.dimg(k))}" alt="">`:'<span class="cpQ">?</span>'}<em class="cpN">G${i+1}</em><span><small>Giorno ${i+1}</small>${k?esc(o.l):'da scegliere'}</span><i>${!k?(i===next?'👆':'○'):w==='err'?'✋':w==='warn'?'⚠️':w==='info'?'💡':'✓'}</i></a>`}).join('')}</div>
- ${REACT?`<div class="cpR">${REACT}</div>`:''}${DOCK.state()==='off'?'<button type="button" class="cpFol">📌 Seguitemi per tutto il sito</button>':''}${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
+ ${REACT?`<div class="cpR">${REACT}</div>`:''}${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
  const shortM=next<0?(bad.length?`${bad.length===1?'Una cosa':bad.length+' cose'} da sistemare`:'Il viaggio torna ✓'):(sel.some(Boolean)?`Ora il giorno ${next+1}`:'Iniziamo dal giorno 1');
  const miniHTML=`<button type="button" class="cpmB"><span class="cpA" aria-hidden="true">🧭</span><b>${esc(shortM)}</b><span class="cpmD">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');return `<i class="${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}">${i+1}</i>`}).join('')}</span><u>Copilota ›</u></button>`;
  const fo=bar.querySelector('.cpFol');fo&&fo.addEventListener('click',()=>{DOCK.set('on');window.__GUIDA(C.check())});
