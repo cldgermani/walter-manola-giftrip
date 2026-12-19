@@ -1393,6 +1393,26 @@ section#quando>.w>h2::after,section#programma>.w>h2::after,section#mangiare>.w>h
 .gt-alc{margin:8px 0 2px;font-size:13px;line-height:1.4}.gt-alc .gt-alh{font-size:13.5px}.gt-alc p{margin:4px 0 0;font-size:13px}
 #gt-v .gt-vd>summary:has(>.gt-vdi){grid-template-columns:auto minmax(0,1fr) auto}
 .pgdb small.gt-pgr{display:block;margin-top:3px;font-weight:700;color:light-dark(#9a2a00,#ffb38a)}
+
+/* la locandina del regalo */
+.gx-pos{position:relative;margin:4px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);border:3px solid #f3d48a}
+.gx-pos img{display:block;width:100%;height:clamp(220px,46vw,360px);object-fit:cover}
+.gx-pos figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 16px;background:linear-gradient(transparent,rgba(30,6,6,.6) 35%,rgba(30,6,6,.88));color:#fff;text-align:left}
+.gx-pos .gx-pk{display:block;font:700 12px/1.2 Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f3d48a}
+.gx-pos b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,6.4vw,44px);line-height:1.02;margin:4px 0 2px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.gx-pos .gx-ps{display:block;font:italic 600 clamp(16px,3.6vw,20px) Fraunces,serif;color:#ffe9b8}
+.gx-acts{display:grid;gap:10px;text-align:left}
+.gx-act{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:rgba(255,250,240,.96);color:#26332c;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.gx-act img{flex:none;width:84px;height:84px;border-radius:12px;object-fit:cover}
+.gx-act span{font-size:14px;line-height:1.4}
+.gx-act em{display:block;font:700 11.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#b3201f}
+.gx-act b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15;color:#16412f;margin:1px 0 3px}
+.gx-pq{margin:16px 6px 6px;font:italic 600 clamp(17px,3.8vw,21px)/1.35 Fraunces,serif;color:#fff;text-align:center}
+.gx-lk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:6px 0 2px}
+.gx-lk a{color:#ffe9b8;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gx-act:focus-visible,.gx-lk a:focus-visible{outline:3px solid #f3d48a;outline-offset:2px}
+@media(min-width:900px){.gx-acts{grid-template-columns:repeat(3,1fr)}.gx-act{flex-direction:column;align-items:stretch;padding:0;overflow:hidden}.gx-act img{width:100%;height:150px;border-radius:0}.gx-act span{padding:2px 14px 14px}}
+@media print{.gx-pos img{height:200px}}
 </style>
 </head>
 <body>
@@ -1432,7 +1452,10 @@ try{
 </header>
 <section id="nota"><div class="w"><div class="letter">
 <p class="sal">Cari Walter e Manola,</p>
-<p class="big" style="margin-bottom:0">quattro giorni pensati col cuore.<br>Da me, per voi.</p><p class="gt-cl" style="margin:6px 0 0;font-size:14px;font-style:italic;opacity:.8">(…e un pochino anche da me, Claude: io ho controllato gli orari, il cuore ce l'ha messo Claudio 😉)</p>
+<p>L'anno scorso vi ho regalato uno Smartbox, e mi ha fatto tanto piacere sapere che ve lo siete goduto. Quest'anno ho voluto metterci qualcosa in più. Non sarà perfetto neanche stavolta, lo so già 🙈, ma ci ho provato fino all'ultimo dettaglio. E soprattutto, l'ho fatto davvero con il cuore ❤.</p>
+<p>Quello che ho provato a regalarvi è un'esperienza. Senza pensieri, senza carte da sistemare, niente da organizzare, a parte un paio di telefonate 😉. L'ho immaginata pensando a voi due: in sella alla KTM con le curve davanti, oppure a piedi, come piace a voi, se vorrete, lassù dove il silenzio arriva prima del vento. In altri momenti rischierete di bagnarvi un po' (attenti a non finire in acqua 😄), ma spero che alla fine ne sarà valsa la pena. E la sera, seduti vicini a una tavola apparecchiata, con un bicchiere di rosso e del buon cibo davanti. Ogni strada, ogni sentiero e ogni ristorante l'ho scelto come se fosse per me, ma con un occhio a come siete voi. Ho tenuto solo il bello, e spero di non aver dimenticato niente.</p>
+<p>Adesso tocca a voi. Spegnete i pensieri, prendetevi per mano e godetevi questi giorni: ve li meritate tutti. Poi tornate a raccontarmeli. Vi voglio bene.</p>
+<p class="sig">Buon Natale, <span>Claudio</span></p>
 </div></div></section>
 <nav class="nav"><div class="scroll">
 <a href="#regalo">Il regalo e i voucher</a><a href="#dove-siete">Dove siete</a><a href="#programma">Programmi</a><a href="#mangiare">A tavola</a><a href="#moto">In moto</a><a href="#trekking">Trekking</a><a href="#luoghi">Luoghi</a>
@@ -1446,11 +1469,17 @@ try{
 <ellipse cx="100" cy="171" rx="78" ry="5" fill="#000" opacity=".28"/><pattern id="gxdot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#fff" opacity=".22"/><circle cx="16" cy="16" r="2.6" fill="#fff" opacity=".22"/></pattern><rect x="32" y="78" width="136" height="92" rx="6" fill="url(#gxr)"/><rect x="32" y="78" width="136" height="92" rx="6" fill="url(#gxdot)"/><rect x="32" y="116" width="136" height="16" fill="url(#gxg)"/><rect x="91" y="78" width="18" height="92" fill="url(#gxg)"/><rect x="36" y="82" width="8" height="84" rx="4" fill="#fff" opacity=".12"/><rect x="32" y="78" width="136" height="10" fill="#000" opacity=".12"/>
 <g class="gx-lid"><rect x="24" y="56" width="152" height="26" rx="5" fill="url(#gxr)"/><rect x="24" y="56" width="152" height="26" rx="5" fill="url(#gxdot)"/><rect x="91" y="56" width="18" height="26" fill="url(#gxg)"/>
 <path d="M100 56C80 22 46 26 56 44c6 11 30 12 44 12z" fill="url(#gxg)" stroke="#a8792a" stroke-width="2"/><path d="M100 56c20-34 54-30 44-12-6 11-30 12-44 12z" fill="url(#gxg)" stroke="#a8792a" stroke-width="2"/><circle cx="100" cy="55" r="8" fill="#e0b453" stroke="#a8792a" stroke-width="2"/></g></svg><span class="gx-cta">🎁 Scartatelo</span></button>
-<div class="gx-in" id="gx-in"><p class="gx-p">Il regalo è in tre pezzi: due voucher e questa pagina, con tutto il viaggio già pensato.</p><ol class="gx-l">
-<li><a href="#gift-fonte"><span class="gx-ic" aria-hidden="true">🏡</span><span><b>Tre notti a FonteAntica</b><small>con colazione, le date le scegliete voi</small></span></a></li>
-<li><a href="#gift-rafting"><span class="gx-ic" aria-hidden="true">🛶</span><span><b>Rafting sul fiume Corno</b><small>circa due ore in acqua, per due</small></span></a></li>
-<li><a href="#programma"><span class="gx-ic" aria-hidden="true">🗺️</span><span><b>E il viaggio, già pensato</b><small>4 programmi giorno per giorno, 4 giri in moto, 7 sentieri e 7 luoghi</small></span></a></li>
-</ol><p class="gx-pdf"><a href="Walter_e_Manola_nei_Sibillini_riepilogo.pdf" download>📄 Tutto in un PDF da stampare</a></p><p class="gx-sig">Buon Natale, con affetto. <span>Claudio</span></p></div></div>
+<div class="gx-in" id="gx-in"><figure class="gx-pos">
+<img src="hero.jpg" alt="Moto arancione su una strada panoramica sopra un borgo e un fiume">
+<figcaption><span class="gx-pk">Walter e Manola nei Sibillini</span><b>Quattro giorni da raccontare</b><span class="gx-ps">in sella, in acqua e a tavola</span></figcaption>
+</figure>
+<div class="gx-acts">
+<a class="gx-act" href="#gift-fonte"><img src="borgo.jpg" alt="" loading="lazy"><span><em>La casa</em><b>Tre notti a FonteAntica</b>A Campi di Norcia, con colazione. La sera, vasca calda o sauna (la sauna si paga a parte), poi cena lì vicino.</span></a>
+<a class="gx-act" href="#gift-rafting"><img src="fiume.jpg" alt="" loading="lazy"><span><em>Il fiume</em><b>Rafting sul Corno</b>Circa due ore in gommone, voi due, con Gaia Rafting. Si torna bagnati e contenti.</span></a>
+<a class="gx-act" href="#programma"><img src="moto.jpg" alt="" loading="lazy"><span><em>La strada</em><b>Il viaggio, già pensato</b>Quattro giri in moto, sette sentieri, sette luoghi e le cene giuste. Voi scegliete, il resto è pronto.</span></a>
+</div>
+<p class="gx-pq">Le date le scegliete voi. A tutto il resto abbiamo già pensato.</p>
+<nav class="gx-lk" aria-label="I pezzi del regalo"><a href="#gift-fonte">🏡 Voucher FonteAntica</a><a href="#gift-rafting">🛶 Voucher rafting</a><a href="#programma">🗺️ Il viaggio</a></nav><p class="gx-pdf"><a href="Walter_e_Manola_nei_Sibillini_riepilogo.pdf" download>📄 Tutto in un PDF da stampare</a></p><p class="gx-sig">Buon Natale, con affetto. <span>Claudio</span></p></div></div>
 <p class="lead">Due voucher confermati, da usare quando volete. Su questa pagina è tutto cliccabile: toccate un numero e parte la chiamata, toccate «Portami lì» e parte il navigatore.</p>
 <div class="vnote top"><b>Prima di tutto: le date le fissate voi</b>
 <p>Purtroppo i due voucher sono separati: FonteAntica e Gaia Rafting non si conoscono e non si parlano. Tocca a voi trovare giorni che vadano bene a entrambi. È l'unica fatica che vi lascio, e mi dispiace.</p>
@@ -2867,37 +2896,62 @@ body.cpd-open>.mktoast{display:none!important}
 #cpd .cpdOpen .cpA{width:100%;height:100%;font-size:28px}
 @media(prefers-reduced-motion:reduce){#cpd.cpd-pop .cpR{animation:none}}
 @media print{#cpd{display:none!important}}
-</style><script>(()=>{const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}
+
+/* ---- proposte per il PC (solo schermi larghi) ---- */
+@media(min-width:1101px){
+ /* B: nella barra verde a sinistra, sotto «Dove siete», un solo blocco con «La pagina per il viaggio» e «Modificate il viaggio» */
+ body.cpv-B{padding-left:360px}body.cpv-B .gt-side{width:360px}
+ body.cpv-B #cp{display:none}
+ body.cpv-B .gt-side .gt-sv{margin-top:26px;background:light-dark(#fffdf8,#1d2a24);border:3px solid #7a4b9e;border-radius:20px;padding:14px 14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.32);color:var(--ink,#18241f);display:flex;flex-direction:column;gap:10px}
+ body.cpv-B .gt-side .gt-sv>.gt-sh,body.cpv-B .gt-side .gt-sv>.gt-se{display:none}
+ body.cpv-B .gt-side .gt-sv:has(#cpd.cp-ok){border-color:#2e8b57}body.cpv-B .gt-side .gt-sv:has(#cpd.cp-warn),body.cpv-B .gt-side .gt-sv:has(#cpd.cp-err){border-color:#e25c00}
+ body.cpv-B .gt-side #cpd:not(.cpd-min){position:relative;inset:auto;width:auto;max-height:none;overflow:visible;margin:0;padding:0;border:0;box-shadow:none;background:none;border-radius:0}
+ body.cpv-B .gt-side #cpd:not(.cpd-min) .cpdCtl{top:-4px;right:-4px}
+ body.cpv-B .gt-side #cpd:not(.cpd-min) .cpDays{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.cpv-B .gt-side #cpd:not(.cpd-min) .cpDay{flex-direction:row;justify-content:flex-start;padding:5px 6px}
+ body.cpv-B .gt-side #cpd:not(.cpd-min) .cpDay>span{display:block;font-size:11.5px}body.cpv-B .gt-side #cpd:not(.cpd-min) .cpN{display:none}
+ body.cpv-B .gt-side #cpd.cpd-min{position:static;align-self:center}
+ body.cpv-B .gt-side .cpdBack{display:none}
+ body.cpv-B .gt-side .gt-sv>.gt-b{margin:0}
+body.cpv-B .gt-side .gt-sv>:not(#cpd):not(.gt-b){display:none!important}
+ body.cpv-B .gt-side .gt-sv>.gt-b.gt-pr{background:transparent;border:2px solid #7a4b9e;border-radius:999px;color:light-dark(#5a2f80,#d7b6f2)}
+ body.cpv-B .gxtop{left:360px!important}
+}
+</style><script>(()=>{const CPV=(()=>{document.body.classList.add('cpv-B');return 'B'})();
+const PCW=()=>matchMedia('(min-width:1101px)').matches;
+const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}catch(e){st='on'}if(st==='off')st='min'; /* non si chiude più: al massimo si riduce a icona */
  const d=document.createElement('aside');d.id='cpd';d.setAttribute('aria-label','Il vostro copilota');d.hidden=true;document.body.appendChild(d);
- let bubT=0,lastMini='';const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const inCmp=()=>{const c=document.getElementById('componi');if(!c)return false;const r=c.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
+ let bubT=0,eff='',cpHTML='',lastFresh=false;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const cpVis=()=>{const c=document.getElementById('cp');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>90&&r.top<innerHeight-90};
- const ready=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.offsetParent!==null&&getComputedStyle(gs).display!=='none')return false;
-  const pv=document.getElementById('pov');if(pv&&!pv.hidden)return false;
-  const rg=document.getElementById('regalo');return !rg||rg.getBoundingClientRect().bottom<innerHeight*.5};
+ /* sempre presente, tranne mentre si scarta il regalo, sulla pagina del viaggio e sopra una proposta aperta */
+ const can=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.getClientRects().length&&getComputedStyle(gs).display!=='none')return false;
+  const pv=document.getElementById('pov');return !(pv&&!pv.hidden)};
+ /* intero dove serve; icona in cima alla pagina (il regalo) e quando il pannello del compositore è già sullo schermo */
+ const roomy=()=>{if((CPV==='A'||CPV==='B')&&PCW())return true;const rg=document.getElementById('regalo');return (!rg||rg.getBoundingClientRect().bottom<innerHeight*.5)&&!cpVis()};
  const place=()=>{const pcs=document.querySelector('.gt-pcs');const h=pcs&&pcs.getClientRects().length&&getComputedStyle(pcs).display!=='none'&&!pcs.hidden?pcs.getBoundingClientRect().height:0;d.style.setProperty('--cpdb',h+'px')};
- const vis=()=>{const on=st!=='off'&&ready()&&!cpVis();if(d.hidden===on){d.hidden=!on}document.body.classList.toggle('cpd-open',on);if(on)place()};
- let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);
- const backY=()=>window.__cpBack;
- d.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!d.contains(t))return;const C=window.__CMP;
+ const draw=fresh=>{const cp=document.getElementById('cp');if(!cp)return;
+  d.className=cp.className.replace(/\bcp-in\b/,'').trim()+(eff==='min'?' cpd-min':'');
+  if(eff==='min'){const badge=(cp.querySelector('.cpT i')||{}).textContent||'';const say=fresh&&cp.querySelector('.cpR');
+   d.innerHTML=`<button type="button" class="cpdOpen" aria-label="Apri il copilota"><span class="cpA" aria-hidden="true">🧭</span>${badge?`<i>${esc(badge)}</i>`:''}</button>${say?`<div class="cpdSay">${say.innerHTML.replace(/<button[\s\S]*$/,'')}</div>`:''}`;
+   if(say){clearTimeout(bubT);bubT=setTimeout(()=>{const s=d.querySelector('.cpdSay');s&&s.remove()},4500)}}
+  else{d.innerHTML=`<div class="cpdCtl"><button type="button" class="cpdMin" aria-label="Riduci il copilota a icona" title="Riduci a icona">▾</button></div>${cpHTML}<button type="button" class="cpdBack">${window.__cpBack!=null?'↩ Torna al viaggio, dove eravate':'🧩 Andate al vostro viaggio'}</button>`;
+   d.querySelectorAll('.cpM b[data-short]').forEach(b=>b.textContent=b.dataset.short);d.querySelectorAll('.cpFol').forEach(x=>x.remove());
+   if(fresh&&!reduce){d.classList.add('cpd-pop');setTimeout(()=>d.classList.remove('cpd-pop'),700)}}};
+ const home=()=>{if(CPV==='B'&&PCW()){const sv=document.querySelector('.gt-side .gt-sv');if(sv&&d.parentNode!==sv)sv.prepend(d)}else if(d.parentNode!==document.body)document.body.appendChild(d)};
+ const vis=()=>{home();const ok=can();if(d.hidden===ok)d.hidden=!ok;document.body.classList.toggle('cpd-open',ok);if(!ok)return;place();
+  const e=st==='min'||!roomy()?'min':'on';if(e!==eff){eff=e;draw(false)}};
+ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;vis()})},{passive:true});addEventListener('resize',vis);setInterval(()=>{if(!document.hidden)vis()},800); /* per esempio, appena scartato il regalo */
+ const toCp=()=>{const cp=document.getElementById('cp');if(cp)scrollTo({top:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16),behavior:reduce?'auto':'smooth'})};
+ d.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!d.contains(t))return;
   if(t.classList.contains('cpdMin')){set('min');return}
-  if(t.classList.contains('cpdX')){set('off');return}
-  if(t.classList.contains('cpdOpen')){set('on');return}
-  if(t.classList.contains('cpdBack')){const y=backY();window.__cpBack=null;const cp=document.getElementById('cp');const to=y!=null?y:cp.getBoundingClientRect().top+scrollY-(innerWidth<=1100?76:16);scrollTo({top:to,behavior:reduce?'auto':'smooth'});return}
+  if(t.classList.contains('cpdOpen')){if(st==='min'){set('on');if(!roomy())toCp()}else toCp();return}
+  if(t.classList.contains('cpdBack')){const y=window.__cpBack;window.__cpBack=null;if(y!=null)scrollTo({top:y,behavior:reduce?'auto':'smooth'});else toCp();return}
   let m=null;if(t.classList.contains('cpS'))m=document.querySelector(`#cp .cpS[data-i="${t.dataset.i}"][data-k="${t.dataset.k}"]`);
   else if(t.classList.contains('cpGo'))m=document.querySelector('#cp .cpGo');else if(t.classList.contains('cpAuto'))m=document.querySelector('#cp .cpAuto:not(.cpGo)');else if(t.classList.contains('cpT'))m=document.querySelector('#cp .cpT');
   if(m){e.preventDefault();m.click()}});
- function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
- function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;
-  d.className=cp.className.replace(/\bcp-in\b/,'').trim()+(st==='min'?' cpd-min':'');
-  if(st==='min'){const b=cp.querySelector('.cpM b');const badge=(cp.querySelector('.cpT i')||{}).textContent||'';
-   d.innerHTML=`<button type="button" class="cpdOpen" aria-label="Apri il copilota"><span class="cpA" aria-hidden="true">🧭</span>${badge?`<i>${esc(badge)}</i>`:''}</button>${fresh?`<div class="cpdSay">${cp.querySelector('.cpR').innerHTML.replace(/<button[\s\S]*$/,'')}</div>`:''}`;
-   if(fresh){clearTimeout(bubT);bubT=setTimeout(()=>{const s=d.querySelector('.cpdSay');s&&s.remove()},4500)}}
-  else{d.innerHTML=`<div class="cpdCtl"><button type="button" class="cpdMin" aria-label="Riduci il copilota" title="Riduci">▾</button><button type="button" class="cpdX" aria-label="Chiudi il copilota" title="Chiudi">✕</button></div>${cp.innerHTML}<button type="button" class="cpdBack">${backY()!=null?'↩ Torna al viaggio, dove eravate':'🧩 Andate al vostro viaggio'}</button>`;
-   d.querySelectorAll('.cpM b[data-short]').forEach(b=>b.textContent=b.dataset.short);d.querySelectorAll('.cpFol').forEach(x=>x.remove());
-   if(fresh&&!reduce){d.classList.add('cpd-pop');setTimeout(()=>d.classList.remove('cpd-pop'),700)}}
-  vis()}
- return {state:()=>st,set,sync,on:()=>st!=='off',vis}})();
+ function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}eff='';window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
+ function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;cpHTML=cp.innerHTML;eff='';vis();if(!d.hidden)draw(fresh)}
+ return {state:()=>st,set,sync,on:()=>true,vis}})();
 const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RANK={err:3,warn:2,info:1},SLOT=['a','m','m','p'],key=g=>g[0]+'|'+g[1],isMiss=g=>/Scegliete una giornata/.test(g[1]);
 const MK=()=>{try{const m=JSON.parse(localStorage.getItem('wm_segnati')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
@@ -2954,7 +3008,7 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
  bar.innerHTML=`<div class="cpH"><span class="cpA" aria-hidden="true">🧭</span><div class="cpM"><small>Il vostro copilota</small><b data-short="${esc(SHORT||msg)}">${esc(msg)}</b></div>${nb?`<button type="button" class="cpT" aria-expanded="${OPEN}">${OPEN?'Riduci':`Avvisi <i>${nb}</i>`}</button>`:''}</div>
  <div class="cpDays">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');const o=k&&C.byK(k);
   return `<a class="cpDay ${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}" href="#cms-${i}">${k?`<img src="${esc(C.dimg(k))}" alt="">`:'<span class="cpQ">?</span>'}<em class="cpN">G${i+1}</em><span><small>Giorno ${i+1}</small>${k?esc(o.l):'da scegliere'}</span><i>${!k?(i===next?'👆':'○'):w==='err'?'✋':w==='warn'?'⚠️':w==='info'?'💡':'✓'}</i></a>`}).join('')}</div>
- ${REACT?`<div class="cpR">${REACT}</div>`:''}${DOCK.state()==='off'?'<button type="button" class="cpFol">📌 Seguitemi per tutto il sito</button>':''}${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
+ ${REACT?`<div class="cpR">${REACT}</div>`:''}${prim?`<div class="cpP">${prim}</div>`:''}<div class="cpB">${body}</div>`;
  const shortM=next<0?(bad.length?`${bad.length===1?'Una cosa':bad.length+' cose'} da sistemare`:'Il viaggio torna ✓'):(sel.some(Boolean)?`Ora il giorno ${next+1}`:'Iniziamo dal giorno 1');
  const miniHTML=`<button type="button" class="cpmB"><span class="cpA" aria-hidden="true">🧭</span><b>${esc(shortM)}</b><span class="cpmD">${sel.map((k,i)=>{const n=G.filter(g=>g[2].includes(i+1));const w=n.reduce((a,g)=>RANK[g[0]]>(RANK[a]||0)?g[0]:a,'');return `<i class="${k?'s-'+(w||'ok'):'s-no'}${i===next?' s-next':''}">${i+1}</i>`}).join('')}</span><u>Copilota ›</u></button>`;
  const fo=bar.querySelector('.cpFol');fo&&fo.addEventListener('click',()=>{DOCK.set('on');window.__GUIDA(C.check())});
