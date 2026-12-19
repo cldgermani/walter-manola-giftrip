@@ -2929,7 +2929,7 @@ const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}ca
  let bubT=0,eff='',cpHTML='',lastFresh=false;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const cpVis=()=>{const c=document.getElementById('cp');if(!c)return false;const r=c.getBoundingClientRect();return r.bottom>90&&r.top<innerHeight-90};
  /* sempre presente, tranne mentre si scarta il regalo, sulla pagina del viaggio e sopra una proposta aperta */
- const can=()=>{const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.getClientRects().length&&getComputedStyle(gs).display!=='none')return false;
+ const can=()=>{if(!PCW())return false;const de=document.documentElement;if(de.classList.contains('gt-vm'))return false;const gs=document.getElementById('gs');if(gs&&gs.getClientRects().length&&getComputedStyle(gs).display!=='none')return false;
   const pv=document.getElementById('pov');return !(pv&&!pv.hidden)};
  /* intero dove serve; icona in cima alla pagina (il regalo) e quando il pannello del compositore è già sullo schermo */
  const roomy=()=>{if((CPV==='A'||CPV==='B')&&PCW())return true;const rg=document.getElementById('regalo');return (!rg||rg.getBoundingClientRect().bottom<innerHeight*.5)&&!cpVis()};
@@ -2956,7 +2956,7 @@ const DOCK=(()=>{const K='wm_cpd';let st;try{st=localStorage.getItem(K)||'on'}ca
   if(m){e.preventDefault();m.click()}});
  function set(v){st=v;try{localStorage.setItem(K,v)}catch(e){}eff='';window.__GUIDA&&window.__CMP&&window.__GUIDA(window.__CMP.check())}
  function sync(miniHTML,fresh){const cp=document.getElementById('cp');if(!cp)return;cpHTML=cp.innerHTML;eff='';vis();if(!d.hidden)draw(fresh)}
- return {state:()=>st,set,sync,on:()=>true,vis}})();
+ return {state:()=>st,set,sync,on:()=>PCW(),vis}})();
 const IC={err:'✋',warn:'⚠️',info:'💡'};const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RANK={err:3,warn:2,info:1},SLOT=['a','m','m','p'],key=g=>g[0]+'|'+g[1],isMiss=g=>/Scegliete una giornata/.test(g[1]);
 const MK=()=>{try{const m=JSON.parse(localStorage.getItem('wm_segnati')||'[]');return Array.isArray(m)?m:[]}catch(e){return []}};
