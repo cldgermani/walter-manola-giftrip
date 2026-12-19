@@ -42,7 +42,7 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   r.out.forEach(x=>F(dev,ctx,'nome che non si apre:',x));r.bad.forEach(h=>F(dev,ctx,'collegamento interno che non porta a niente:',h));};
  await scan('pagina');
  const NP=await p.evaluate(()=>typeof PRG!=='undefined'?PRG.length:document.querySelectorAll('.pgy[data-pu]').length);
- const clicks=[];let vpc=false;
+ const clicks=[];let vpc=false;const vh=new Set();
  const tryLinks=async ctx=>{const hs=await p.evaluate(()=>[...new Set([...document.querySelectorAll('a[href^="#r-"],a[href^="#tk-"],a[href^="#giro-"],a[href^="#pl-"]')].filter(a=>a.getClientRects().length&&!a.closest('#peek')).map(a=>a.getAttribute('href')))]);
   for(const h of hs){const key=(/^viaggio/.test(ctx)?ctx:ctx.split(' ')[0])+h;if(clicks.includes(key))continue;clicks.push(key);
    const y0=await p.evaluate(()=>scrollY);
@@ -62,10 +62,12 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   if(!pk.open||(pk.querySelector('.rcx')||{dataset:{}}).dataset.rk!=='ida')return '«Indietro» non torna a Mamma Ida';pk.querySelector('.dlx').click();await new Promise(r=>setTimeout(r,30));return pk.open?'«Indietro» non chiude alla fine':''});
  if(circ)F(dev,'circolo:',circ);
  /* 4. pagina del viaggio di ogni proposta, con tutte le giornate aperte */
- for(let i=0;i<NP;i++){await p.evaluate(i=>{const b=document.querySelector('.pgy[data-pu="'+i+'"]');b&&b.click()},i);await p.waitForTimeout(300);
+ for(let i=0;i<NP;i++){await p.evaluate(i=>{location.hash='#collaudo';window.__CMP._set([null,null,null,null]);const b=document.querySelector('.pgy[data-pu="'+i+'"]');b&&b.click()},i);await p.waitForTimeout(300);
   await p.evaluate(()=>{['hsdlg','pdlg','rstdlg'].forEach(x=>{const d=document.getElementById(x);d&&d.open&&d.close()})});
   const h=await p.evaluate(()=>{const a=[...document.querySelectorAll('a[href*="viaggio-wm"]')][0];const m=a&&decodeURIComponent(a.getAttribute('href')).match(/#viaggio-wm[0-9a-z-]+/i);return m&&m[0]});
   if(!h){F(dev,'proposta',i+1,'non genera la pagina del viaggio');continue}
+  /* giornate uguali tra proposte hanno la stessa chiave (es. classico:0 nella proposta 2): per questo si confronta il codice del viaggio, che cambia da una proposta all'altra */
+  if(vh.has(h))F(dev,'proposta',i+1,'dà la stessa pagina del viaggio di un\'altra proposta ('+h+')');vh.add(h);
   await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(700);await p.evaluate(()=>document.querySelectorAll('#gt-v details').forEach(d=>d.open=true));await p.waitForTimeout(150);
   const sh=await p.evaluate(()=>{const s=document.querySelector('#gt-v .vsh');return s?{qr_o_share:!!(s.querySelector('svg')||s.querySelector('[data-v="share"]')||s.querySelector('a[href*="wa.me"]')),copy:!!s.querySelector('[data-v="copy"]'),mail:!!s.querySelector('a[href^="mailto:"]'),salva:!!s.querySelector('.vshs')}:null});
   if(dev==='telefono'&&await p.evaluate(()=>!!document.querySelector('#gt-v .vshpc')))vpc=true;{const cv=await p.evaluate(()=>({top:!!document.querySelector('#gt-v .gt-vw>.cpr'),days:document.querySelectorAll('#gt-v details.gt-vd').length,cp:document.querySelectorAll('#gt-v details.gt-vd>.cpr').length}));
