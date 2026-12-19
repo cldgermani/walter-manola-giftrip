@@ -2846,7 +2846,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 window.__v2={enc,dec,apply,route};}
 
 /* v47: 🚧 sulle righe dei programmi e sulle schede del composer */
-{const riskOf=window.__risk;const tag=(el,p,d)=>{if(!el||el.querySelector('.gt-riskt'))return;const r=riskOf(p,d);if(!r.length)return;
+{const riskOf=window.__risk;const tag=(el,p,d)=>{if(!el||el.querySelector('.gt-riskt'))return;const r=riskOf(p,d);if(!r.length)return;el.querySelectorAll('.gt-pgr').forEach(x=>x.remove());
   const s=document.createElement('span');s.className='gt-riskt';s.textContent='🚧 '+r.map(x=>x[1]).join(' · ');el.appendChild(s);el.classList.add('gt-riskd')};
  const prg=()=>document.querySelectorAll('button.pgdb[onclick^="openP("]').forEach(b=>{const m=/openP\((\d+),(\d+)\)/.exec(b.getAttribute('onclick'));if(m)tag(b,PRG[+m[1]],+m[2]-1)});
  const cmp=()=>document.querySelectorAll('#componi .cmo').forEach(o=>{const k=(o.querySelector('[data-k]')||{}).dataset;if(!k||!k.k)return;const {p,d}=CMP.src(k.k);if(o.querySelector('.gt-riskt'))return;const r=riskOf(p,d);if(!r.length)return;
@@ -3257,6 +3257,6 @@ new MutationObserver(()=>{if(!bar.hidden&&cop)show()}).observe(document.body,{ch
 })();
 </script>
 <script>addEventListener('load',()=>{document.querySelectorAll('.rrim:empty').forEach(f=>{const t=document.createElement('div');t.innerHTML=window.__RIMG?window.__RIMG(f.dataset.rk):'';const n=t.firstElementChild;if(n&&n.innerHTML)f.replaceWith(n)})});
-addEventListener('load',()=>{const C=window.__CMP;if(!C||!window.__risk)return;document.querySelectorAll('.card.pg').forEach(c=>{const id=c.id.slice(4);c.querySelectorAll('.pgd li').forEach((li,j)=>{let r=[];try{const {p,d}=C.src(id+':'+j);r=window.__risk(p,d)}catch(e){}const b=li.querySelector('.pgdb');if(r.length&&b&&!b.querySelector('.gt-pgr'))b.querySelector('small').insertAdjacentHTML('afterend',`<small class="gt-pgr">🚧 ${r[0][1]}</small>`)})})});</script>
+addEventListener('load',()=>{const C=window.__CMP;if(!C||!window.__risk)return;document.querySelectorAll('.card.pg').forEach(c=>{const id=c.id.slice(4);c.querySelectorAll('.pgd li').forEach((li,j)=>{let r=[];try{const {p,d}=C.src(id+':'+j);r=window.__risk(p,d)}catch(e){}const b=li.querySelector('.pgdb');if(r.length&&b&&!b.querySelector('.gt-pgr,.gt-riskt'))b.querySelector('small').insertAdjacentHTML('afterend',`<small class="gt-pgr">🚧 ${r[0][1]}</small>`)})})});</script>
 </body>
 </html>
