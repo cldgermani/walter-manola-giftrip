@@ -223,6 +223,31 @@ reg('V10', "Sentieri riletti su Komoot: km, ore, dislivello, voto e numero di vo
 # ---------- V11: autori e licenze delle foto, riletti su Wikimedia Commons (19/12/2026 notte)
 reg('V11', "Autore e licenza delle 33 foto riletti sulle pagine di Wikimedia Commons: tutti uguali al sito. Fonti delle 4 foto dei piatti che non avevano il link: File:Tartuf.JPG (Sl-Ziga, pubblico dominio), File:Strangozzi_ragu.JPG (Cantalamessa, pubblico dominio), File:Lentils_soup_with_strangozzi.jpg (Umbria Lovers, CC BY-SA 2.0), File:Prosciutto_di_Norcia_IGP_in_stagionatura.jpg o File:Marchiatura_del_Prosciutto_di_Norcia_IGP.jpeg (Emanuele Persiani, CC BY-SA 2.0: stesso autore e licenza, il file esatto non l'ho confrontato).", 'Verifica dato per dato.', 'wikimedia-commons')
 
+# ---------- V12: dai 350 test d'uso (19/12/2026 notte)
+# un nome solo per ogni giornata: il compositore, la pagina del viaggio e «Per domani» usano il titolo delle proposte e del PDF
+nt = 0
+for c, g in G.items():
+    o = g.get('compositore')
+    if o and 'etichetta' in o and T(o['etichetta']) != T(g['titolo']):
+        o['etichetta'] = OrderedDict([('it', T(g['titolo']))]); nt += 1
+assert nt == 17, nt
+reg('V12', "Un nome solo per ogni giornata: il compositore, la pagina del viaggio, «Per domani» e il calendario usano il titolo delle proposte e del PDF (es. «Rafting e Norcia», non «Rafting, tagliere da Brancaleone e Norcia a piedi»). Il sottotitolo distingue le giornate con lo stesso titolo.", "Test d'uso: «Per domani» annunciava un titolo e il giorno dopo se ne apriva un altro; nel compositore titolo e sottotitolo dicevano quasi la stessa cosa.")
+def tratta(da, a):
+    x = [t for t in doc['tratte'] if (t['da'], t['a']) == (da, a)]; assert len(x) == 1, (da, a); return x[0]
+tn = tratta('pos-casa', 'pos-norcia'); assert (tn['km'], tn['minuti']) == (12.6, 21)
+tn['km'], tn['minuti'] = 12.4, 19
+tn['verifica']['letto'] = OrderedDict([('km', 12.4), ('minuti', 19)])
+tn['verifica']['nota'] = "il centro, misurato fino al Granaro del Monte (12,4 km, 19-20 minuti); fino a Piazza San Benedetto Google dà 12,6 km e 21 minuti. Per Norcia si usa un numero solo, quello del centro, come la mappa e i ristoranti"
+tg = tratta('pos-casa', 'pos-gaia'); assert (tg['km'], tg['minuti']) == (18.3, 24)
+tg['minuti'] = 25
+tg['verifica']['nota'] = 'Google il 19/12/2026: 18,3 km e 24 minuti; i minuti restano 25 (differenza entro 2 minuti, come la mappa e la scheda del regalo)'
+reg('V12b', "Norcia: un numero solo, 12 km e 19 minuti (il centro, come la mappa di «Dove siete», la tabella e i ristoranti), invece di 13 km e 21 minuti fino a Piazza San Benedetto. Gaia Rafting: 25 minuti come la mappa (Google 24).", "Test d'uso: Norcia aveva 13 km · 21 min nelle schede e 12 km · 19 min in «Dove siete», nella mappa e nei ristoranti. Errore mio del giro V1: avevo cambiato anche i minuti dentro la tolleranza di 2.", 'google-maps')
+sost(S['giro-2']['parte_del_tipo'], 'km_scritti', '≈ {{kmgiro:giro-2}}', '{{kmgiro:giro-2}}')
+sost(S['giro-2']['sosta_pranzo'], 'testo', 'È la sosta del programma «Più curve, meno scarponi».', 'È la sosta della Proposta 3 · In sella.')
+sost(S['giro-3']['sosta_pranzo'], 'testo', 'come nel programma «Più curve»', 'come nella Proposta 3 · In sella')
+assert mom('lento:2', 2)['orario'] == '13:30'; mom('lento:2', 2)['orario'] = '13:45'
+reg('V12c', "Giro 2: 150 km senza «≈» (misurato sul GPX come gli altri). Le schede dei giri 2 e 3 chiamano la proposta «Proposta 3 · In sella», come il resto del sito. Pranzo da Mamma Ida nella Proposta 4: alle 13:45, come dice il testo («prenotate per le 13:45»).", "Test d'uso: nomi delle proposte diversi e orario del pranzo diverso dal testo.")
+
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")

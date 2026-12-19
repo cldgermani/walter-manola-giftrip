@@ -2572,7 +2572,7 @@ schede:
     parte_del_tipo:
       numero: 2
       percorso: FonteAntica → Visso → Lago di Fiastra → Bolognola → Sassotetto → Sarnano → Caldarola → Pieve Torina → Visso → FonteAntica
-      km_scritti: ≈ {{kmgiro:giro-2}}
+      km_scritti: '{{kmgiro:giro-2}}'
       guida_scritta: ≈ {{guida:giro-2}} di guida
       soste:
       - nome: Piani di Ragnolo
@@ -2610,7 +2610,7 @@ schede:
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
     sosta_pranzo:
       testo:
-        it: Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta del programma «Più curve, meno scarponi».
+        it: Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta della Proposta 3 · In sella.
       opzioni:
       - r-casette
       nota:
@@ -2671,7 +2671,7 @@ schede:
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
     sosta_pranzo:
       testo:
-        it: Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nel programma «Più curve», mangiate prima a Norcia.
+        it: Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nella Proposta 3 · In sella, mangiate prima a Norcia.
       opzioni:
       - r-ida
       - r-sienti
@@ -3098,16 +3098,17 @@ tratte:
 - da: pos-casa
   a: pos-norcia
   mezzo: moto
-  km: 12.6
-  minuti: 21
+  km: 12.4
+  minuti: 19
   verifica:
     fonte: google-maps
     letto_il: '2026-12-19'
     stato: verificato
     letto:
-      km: 12.6
-      minuti: 21
-    nota: fino a Piazza San Benedetto
+      km: 12.4
+      minuti: 19
+    nota: il centro, misurato fino al Granaro del Monte (12,4 km, 19-20 minuti); fino a Piazza San Benedetto Google dà 12,6 km e 21 minuti. Per Norcia si usa un numero solo, quello del centro, come la mappa
+      e i ristoranti
   dove: PL
 - da: pos-casa
   a: pos-cast
@@ -3268,7 +3269,7 @@ tratte:
   a: pos-gaia
   mezzo: moto
   km: 18.3
-  minuti: 24
+  minuti: 25
   verifica:
     fonte: google-maps
     letto_il: '2026-12-19'
@@ -3276,7 +3277,7 @@ tratte:
     letto:
       km: 18.3
       minuti: 24
-    nota: in auto, partenza «ora»
+    nota: 'Google il 19/12/2026: 18,3 km e 24 minuti; i minuti restano 25 (differenza entro 2 minuti, come la mappa e la scheda del regalo)'
   dove: EVX raft
 fatti_nel_tempo:
 - di: r-castoro
@@ -3459,7 +3460,7 @@ giornate:
       ordine: 0
       forma: arrivo
       etichetta:
-        it: Giro in moto n. 1, sauna e cena da Guaita
+        it: Arrivo e anello dei Piani
       icona: 🏍️
       quota: 1
       campi:
@@ -3513,7 +3514,7 @@ giornate:
       ordine: 3
       forma: piena
       etichetta:
-        it: Rafting, tagliere da Brancaleone e Norcia a piedi
+        it: Rafting e Norcia
       icona: 🛶 🏛️
       raft: 1
       campi:
@@ -3651,7 +3652,7 @@ giornate:
       ordine: 15
       forma: partenza
       etichetta:
-        it: Monte Abuzzago, pranzo a Castelluccio e casa
+        it: Monte Abuzzago e casa
       icona: 🥾
       quota: 1
       campi:
@@ -3742,7 +3743,7 @@ giornate:
       ordine: 4
       forma: piena
       etichetta:
-        it: Rafting, osteria e Norcia a piedi
+        it: Rafting e Norcia
       icona: 🛶 🏛️
       raft: 1
       campi:
@@ -3863,7 +3864,7 @@ giornate:
       ordine: 16
       forma: partenza
       etichetta:
-        it: Monte Bove, merenda a Visso e casa
+        it: Monte Bove e casa
       icona: 🥾
       quota: 1
       heavy: 1
@@ -3959,7 +3960,7 @@ giornate:
       ordine: 5
       forma: piena
       etichetta:
-        it: Rafting e giro in moto n. 3
+        it: Rafting e Forca Canapine
       icona: 🛶 🏍️
       quota: 1
       raft: 1
@@ -4016,7 +4017,7 @@ giornate:
       ordine: 8
       forma: piena
       etichetta:
-        it: 'Giro in moto n. 2: Fiastra e Sassotetto'
+        it: Fiastra, Sassotetto, Sarnano
       icona: 🏍️
       quota: 1
       campi:
@@ -4070,7 +4071,7 @@ giornate:
       ordine: 17
       forma: partenza
       etichetta:
-        it: Roccaporena, Santa Rita, Cascia e casa
+        it: Cascia, Roccaporena e casa
       icona: 🏛️
       campi:
       - k
@@ -4111,7 +4112,7 @@ giornate:
       ordine: 1
       forma: arrivo
       etichetta:
-        it: Arrivo con calma, Sant'Eutizio e Guaita
+        it: Arrivo e Sant'Eutizio
       icona: 🏛️
       campi:
       - k
@@ -4181,7 +4182,7 @@ giornate:
         testo: Il trekking
       - link: '#pl-castelluccio'
         testo: La storia
-    - orario: '13:30'
+    - orario: '13:45'
       titolo:
         it: Pranzo da Mamma Ida
       testo:
@@ -4220,7 +4221,7 @@ giornate:
       ordine: 14
       forma: piena
       etichetta:
-        it: Castelluccio a piedi e la foto col Vettore
+        it: Castelluccio e Forca di Presta
       icona: 🥾 🏛️
       quota: 1
       campi:
@@ -4275,7 +4276,7 @@ giornate:
       ordine: 18
       forma: partenza
       etichetta:
-        it: Visso, Leopardi e casa
+        it: Visso e Leopardi
       icona: 🏛️
       campi:
       - k
@@ -4322,7 +4323,7 @@ giornate:
       ordine: 11
       forma: piena
       etichetta:
-        it: 'Giro in moto n. 4: il versante marchigiano'
+        it: Giro in moto n. 4
       icona: 🏍️
       quota: 1
       campi:
@@ -4395,7 +4396,7 @@ giornate:
       ordine: 9
       forma: piena
       etichetta:
-        it: Giro in moto n. 1, giornata intera, pranzo a Castelluccio
+        it: Giro in moto n. 1
       icona: 🏍️
       quota: 1
       campi:
@@ -4452,7 +4453,7 @@ giornate:
       ordine: 10
       forma: piena
       etichetta:
-        it: Giro in moto n. 3, pranzo a Castelluccio
+        it: Giro in moto n. 3
       icona: 🏍️
       quota: 1
       campi:
@@ -4516,7 +4517,7 @@ giornate:
       ordine: 12
       forma: piena
       etichetta:
-        it: Cima del Lago, pranzo a Castelluccio
+        it: Cima del Lago
       icona: 🥾
       quota: 1
       heavy: 1
@@ -4597,7 +4598,7 @@ giornate:
       ordine: 13
       forma: piena
       etichetta:
-        it: Monte Macchialta e il Belvedere, poi Norcia
+        it: Monte Macchialta e il Belvedere
       icona: 🥾 🏛️
       quota: 1
       campi:
@@ -4658,7 +4659,7 @@ giornate:
       ordine: 2
       forma: arrivo
       etichetta:
-        it: Arrivo prima di pranzo e Monte Abuzzago
+        it: Arrivo e Monte Abuzzago
       icona: 🥾
       quota: 1
       campi:
@@ -5566,6 +5567,25 @@ registro_modifiche:
     (Emanuele Persiani, CC BY-SA 2.0: stesso autore e licenza, il file esatto non l''ho confrontato).'
   perche: Verifica dato per dato.
   fonte: wikimedia-commons
+- codice: V12
+  data: '2026-12-19'
+  cosa: 'Un nome solo per ogni giornata: il compositore, la pagina del viaggio, «Per domani» e il calendario usano il titolo delle proposte e del PDF (es. «Rafting e Norcia», non «Rafting, tagliere da Brancaleone
+    e Norcia a piedi»). Il sottotitolo distingue le giornate con lo stesso titolo.'
+  perche: 'Test d''uso: «Per domani» annunciava un titolo e il giorno dopo se ne apriva un altro; nel compositore titolo e sottotitolo dicevano quasi la stessa cosa.'
+  fonte: curatore
+- codice: V12b
+  data: '2026-12-19'
+  cosa: 'Norcia: un numero solo, 12 km e 19 minuti (il centro, come la mappa di «Dove siete», la tabella e i ristoranti), invece di 13 km e 21 minuti fino a Piazza San Benedetto. Gaia Rafting: 25 minuti
+    come la mappa (Google 24).'
+  perche: 'Test d''uso: Norcia aveva 13 km · 21 min nelle schede e 12 km · 19 min in «Dove siete», nella mappa e nei ristoranti. Errore mio del giro V1: avevo cambiato anche i minuti dentro la tolleranza
+    di 2.'
+  fonte: google-maps
+- codice: V12c
+  data: '2026-12-19'
+  cosa: 'Giro 2: 150 km senza «≈» (misurato sul GPX come gli altri). Le schede dei giri 2 e 3 chiamano la proposta «Proposta 3 · In sella», come il resto del sito. Pranzo da Mamma Ida nella Proposta 4:
+    alle 13:45, come dice il testo («prenotate per le 13:45»).'
+  perche: 'Test d''uso: nomi delle proposte diversi e orario del pranzo diverso dal testo.'
+  fonte: curatore
 - codice: T1
   data: '2026-12-19'
   cosa: 'Il blocco «per domani» del sito ha un''espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.'
