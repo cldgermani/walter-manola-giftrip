@@ -4781,7 +4781,7 @@ viaggio:
 voucher:
   v-gaia:
     emesso_da: gift-rafting
-    codice: [codice]
+    codice: nel file cifrato voucher.bin (si apre con la password di Claudio)
     comprende: 2 persone, tratta lunga
     validita: nessuna scadenza
     stato: da usare
@@ -4867,7 +4867,7 @@ presentazione:
       distanza_scritta: '{{km0:pos-gaia}} · {{min:pos-gaia}}'
       collegamenti_scritti:
       - a: '#gift-rafting'
-        testo: '🎁 Il vostro voucher: codice [codice], telefono e partenze'
+        testo: '🎁 Il vostro voucher: codice, telefono e partenze'
       campi:
       - dove
       - dr
@@ -5621,6 +5621,12 @@ registro_modifiche:
   cosa: 'Giro in moto n. 3, sosta pranzo: due gruppi, «se partite la mattina» (Castelluccio: Mamma Ida o la Taverna, come la giornata in più) e «se partite dopo pranzo» (Norcia: Sienti''n può, come la Proposta
     3). Prima Mamma Ida e Sienti''n può sembravano alternative e la Taverna mancava.'
   perche: 'Claudio, 20/12: la scheda del giro proponeva Sienti''n può, la giornata la Taverna Castelluccio. Il ragionamento era giusto ma non si leggeva.'
+  fonte: curatore
+- codice: V15
+  data: '2026-12-20'
+  cosa: 'Il codice del rafting e i PDF dei voucher non sono più in chiaro: un solo pannello «🔒 I vostri due voucher» li apre con la password (file cifrato voucher.bin, AES-GCM con chiave PBKDF2). Nei testi:
+    «il codice del voucher».'
+  perche: 'Claudio, 20/12: chiunque avesse il link vedeva il codice e scaricava i voucher. Il repository è pubblico: codice e PDF restano nella cronologia git.'
   fonte: curatore
 - codice: T1
   data: '2026-12-19'

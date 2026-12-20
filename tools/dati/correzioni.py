@@ -285,6 +285,21 @@ sp['opzioni'] = [OrderedDict([('quando', {'it': "Se partite la mattina, come nel
 sp['nota'] = {'it': "Mamma Ida è aperta solo a pranzo. Il {{chiuso:r-ida}} sono chiusi sia Mamma Ida sia Sienti'n può: la mattina c'è la Taverna Castelluccio (fuori stagione chiamate prima), a Norcia il tagliere da Brancaleone."}
 REG.append(OrderedDict([('codice', 'V14'), ('data', '2026-12-20'), ('cosa', "Giro in moto n. 3, sosta pranzo: due gruppi, «se partite la mattina» (Castelluccio: Mamma Ida o la Taverna, come la giornata in più) e «se partite dopo pranzo» (Norcia: Sienti'n può, come la Proposta 3). Prima Mamma Ida e Sienti'n può sembravano alternative e la Taverna mancava."),
     ('perche', "Claudio, 20/12: la scheda del giro proponeva Sienti'n può, la giornata la Taverna Castelluccio. Il ragionamento era giusto ma non si leggeva."), ('fonte', 'curatore')]))
+# ---------- V15: il codice del rafting non sta più in chiaro (né nel sito né qui): è nel file cifrato dei voucher
+assert doc['voucher']['v-gaia']['codice'] == '[codice]'
+doc['voucher']['v-gaia']['codice'] = 'nel file cifrato voucher.bin (si apre con la password di Claudio)'
+n = 0
+def _cod(o):
+    global n
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, str) and 'codice [codice], ' in v: o[k] = v.replace('codice [codice], ', 'codice, '); n += 1
+            else: _cod(v)
+    elif isinstance(o, list):
+        for v in o: _cod(v)
+_cod(doc); assert n == 1, n
+REG.append(OrderedDict([('codice', 'V15'), ('data', '2026-12-20'), ('cosa', "Il codice del rafting e i PDF dei voucher non sono più in chiaro: un solo pannello «🔒 I vostri due voucher» li apre con la password (file cifrato voucher.bin, AES-GCM con chiave PBKDF2). Nei testi: «il codice del voucher»."),
+    ('perche', "Claudio, 20/12: chiunque avesse il link vedeva il codice e scaricava i voucher. Il repository è pubblico: codice e PDF restano nella cronologia git."), ('fonte', 'curatore')]))
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")
