@@ -90,12 +90,23 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   const q=await p.evaluate(()=>new Promise(r=>{let n=0;const o=new MutationObserver(m=>n+=m.length);o.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});setTimeout(()=>{o.disconnect();r(n)},1500)}));
   ok(`${dev} · a riposo la pagina è ferma (${q} modifiche in 1,5 s)`,q<20);
   await c.close()}
+ // ── la zona del copilota (20/12 sera): nel regalo, passo 3, e i bottoni di «Come si usa» funzionano
+ {const {c,p}=await nuova(dev,opt);
+  const inV=sel=>p.evaluate(s=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0},sel);
+  await p.evaluate(()=>[...document.querySelectorAll('.rt button')].find(x=>x.dataset.t=='2').click());await p.waitForTimeout(600);
+  ok(`${dev} · regalo, passo 3: la zona del copilota con bussola e due bande`,await p.evaluate(()=>{const z=document.querySelector('.cpz-s');return !!z&&!!z.getClientRects().length&&z.querySelectorAll('.cpz-band').length===2&&!!z.querySelector('.cpz-a').getClientRects().length}));
+  await p.evaluate(()=>document.querySelector('.cpz-s .cu-go').click());await p.waitForTimeout(1200);
+  ok(`${dev} · «Scegliete il vostro viaggio» porta a «Come completare il viaggio»`,await inV('.cpz-cu'));
+  await p.evaluate(()=>document.querySelector('.cpz-cu [data-g="prop"]').click());await p.waitForTimeout(1200);
+  ok(`${dev} · «Le nostre quattro proposte» porta alle proposte`,await inV('#programma h2')||await inV('.card.pg'));
+  await p.evaluate(()=>document.querySelector('.cpz-cu [data-g="edit"]').click());await p.waitForTimeout(1200);
+  ok(`${dev} · «Componete il vostro viaggio» porta al compositore`,await inV('#componi'));
+  await c.close()}
  // ── l'esempio di «Come si usa», rifatto davvero: le frasi dell'esempio sono quelle che il copilota dice
  {const {c,p}=await nuova(dev,opt);
-  const ex=await p.evaluate(()=>[...document.querySelectorAll('.gt-ex .gt-bub')].map(x=>x.textContent));
-  ok(`${dev} · «Come si usa»: due strade, 4 passi ciascuna, con l'esempio`,await p.evaluate(()=>document.querySelectorAll('.gt-exa>li').length===4&&document.querySelectorAll('.gt-exb>li').length===4)&&ex.length===4);
-  await p.evaluate(()=>document.getElementById('gtexb').click());await p.waitForTimeout(300);
-  ok(`${dev} · «Partite da: una giornata pronta» mostra il secondo esempio e nasconde il primo`,await p.evaluate(()=>!!document.querySelector('.gt-exb').getClientRects().length&&!document.querySelector('.gt-exa').getClientRects().length));
+  const ex=await p.evaluate(()=>[...document.querySelectorAll('.cpz-cu .gt-bub')].map(x=>x.textContent));
+  ok(`${dev} · «Come si usa» è del copilota: riquadro viola con la bussola, due bande parallele di 3 passi e il passo 4 comune, con 4 esempi del copilota`,await p.evaluate(()=>{const z=document.querySelector('.cpz-cu');const v=x=>!!x&&!!x.getClientRects().length;return v(z)&&v(z.querySelector('.cpz-a'))&&getComputedStyle(z).borderTopColor==='rgb(122, 75, 158)'&&[...z.querySelectorAll('.cpz-band')].filter(v).length===2&&z.querySelectorAll('.cpz-ba .cpz-row>li').length===3&&z.querySelectorAll('.cpz-bb .cpz-row>li').length===3&&v(z.querySelector('.cpz-fin'))&&v(z.querySelector('[data-g="prop"]'))&&v(z.querySelector('[data-g="edit"]'))})&&ex.length===4);
+  ok(`${dev} · la bussola ridotta non ha il quadrato attorno`,await p.evaluate(()=>{const d=document.getElementById('cpd');return !d.classList.contains('cpd-min')||getComputedStyle(d).borderTopStyle==='none'}));
   await p.evaluate(()=>{const b=[...document.querySelectorAll('.mkb[data-a="giro-1"]')].find(x=>!x.closest('dialog'));b.click()});await p.waitForTimeout(800);
   if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
   const t1=await p.evaluate(()=>document.getElementById('cpd').textContent);
