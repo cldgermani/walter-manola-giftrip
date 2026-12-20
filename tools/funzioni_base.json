@@ -1,6 +1,7 @@
 {
  "tel · regalo: rincarta": true,
- "tel · regalo: barra voucher": true,
+ "tel · regalo: tre bottoni (regalo, come si usa, voucher)": true,
+ "tel · compositore: righe per tipo e riga ⭐ in cima": true,
  "tel · regalo: PDF riepilogo": true,
  "tel · regalo: voucher con password": true,
  "tel · giri: GPX (4)": true,
@@ -31,7 +32,8 @@
  "tel · schede compatte: avvisi (restauro)": true,
  "tel · nessun errore JS": true,
  "pc · regalo: rincarta": true,
- "pc · regalo: barra voucher": true,
+ "pc · regalo: tre bottoni (regalo, come si usa, voucher)": true,
+ "pc · compositore: righe per tipo e riga ⭐ in cima": true,
  "pc · regalo: PDF riepilogo": true,
  "pc · regalo: voucher con password": true,
  "pc · giri: GPX (4)": true,

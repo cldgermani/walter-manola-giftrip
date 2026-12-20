@@ -9,7 +9,7 @@ U="http://127.0.0.1:$PORT/index.html"; KO=0
 run(){ local nome="$1"; shift; echo "── $nome"; if "$@" >"$T/out" 2>&1; then tail -2 "$T/out"; else tail -15 "$T/out"; echo "❌ $nome"; KO=1; fi; }
 nonno(){ "$@" >"$T/o2" 2>&1; local rc=$?; cat "$T/o2"; ! grep -q "^NO " "$T/o2" && [ $rc -eq 0 ] && grep -q "errori \[\]" "$T/o2"; }
 run "schede uniche, nomi e collegamenti, telefono → PC" node tools/collaudo_schede.js "$DIR"
-run "funzioni da conservare (64)"   node tools/funzioni.js "$U"
+run "funzioni da conservare (66)"   node tools/funzioni.js "$U"
 run "coerenza schede, telefono"     node tools/coerenza.js "$U" tel
 run "coerenza schede, PC"           node tools/coerenza.js "$U" pc
 run "copilota e storia (thist)"     nonno node tools/thist.js "$U"

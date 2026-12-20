@@ -80,7 +80,8 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 
 Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: se un solo controllo fallisce, non si pubblica. Per pubblicare: `bash tools/pubblica.sh` (backup, collaudo dell'anteprima, copia, collaudo del sito vero, e se fallisce rimette il backup).
 
-- Regalo: «rincarta», barra dei voucher, PDF del riepilogo e dei voucher · tools/funzioni.js
+- Regalo: «rincarta», tre bottoni «💌 Il regalo · 🧭 Come si usa · 🔒 Voucher», voucher con password, PDF del riepilogo · tools/funzioni.js
+- Compositore a righe: righe per tipo (con 🔀 Giornate miste) e riga ⭐ in cima a ogni giorno · tools/funzioni.js
 - Proposte: 4 schede, avvisi 🚧 una volta sola per giornata · tools/funzioni.js
 - Giornate: «Per domani», componente unico vday · tools/funzioni.js
 - Giri in moto: 4 GPX · tools/funzioni.js
@@ -90,6 +91,7 @@ Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: 
 - «☆ Segna per il viaggio» su ogni attività, e funziona · tools/funzioni.js
 - Compositore: giornate, filtri (🏍️ 🥾 🛶 🏛️ ⭐), scambio dei giorni 2 e 3, data di arrivo, WhatsApp, «Svuota il viaggio» con la scelta sulle segnate · tools/funzioni.js
 - Copilota: pannello, sempre presente, «Apri ▴ / Riduci ▾», storia dei viaggi · tools/funzioni.js, tools/thist.js, tools/tuser.js
+- Copilota che guida la pagina: ogni sua azione che cambia il viaggio porta la vista al giorno cambiato · tools/tuser.js
 - Finestre: si aprono sopra, «← Indietro» visibile, circolo tra schede · tools/funzioni.js, tools/coerenza.js, tools/collaudo_schede.js
 - Ogni nome e ogni collegamento interno apre la scheda giusta, uguale a quella unica · tools/collaudo_schede.js, tools/coerenza.js
 - «Tutti i contatti» · tools/funzioni.js
@@ -126,3 +128,8 @@ Ogni riga dice come si controlla. Il comando unico è `bash tools/collaudo.sh`: 
 - 20/12/2026 · Il bottone diceva «anche senza rete» ma il sito senza rete non si apre (niente service worker), e il PDF consigliava la schermata Home → non si promette niente che non si è provato; per l'offline c'è il PDF. · test d'uso, 20/12
 
 - **20/12/2026, Claudio — Voucher, blocco unico.** «Aprite i vostri due regali» apre insieme schede e pannello 🔒; «Richiudete» chiude tutto: da chiuso si vede solo la fascia, da aperto schede e pannello stanno in un unico riquadro. All'arrivo è chiuso. La password si mette una volta: il dispositivo ricorda la chiave derivata (mai la password) e il form permette al browser di salvarla; «Dimentica la password su questo dispositivo» la toglie.
+- **20/12/2026, Claudio — Il regalo, tre bottoni (sostituisce «Voucher, blocco unico»).** «💌 Il regalo» (lettera e locandina), «🧭 Come si usa» (passi e dettagli delle strutture), «🔒 Voucher» (password e download), con avanti e indietro. «Non mostrare più la lettera»: le volte dopo solo la fascia dei tre bottoni. La password si mette una volta, come prima.
+- **20/12/2026, Claudio — Compositore a righe.** Ogni giorno ha righe per tipo (🛶 🏍️ 🥾 🏛️ e 🔀 miste, cioè almeno due tra rafting, moto e piedi); nessuna giornata nascosta, ognuna in una riga sola; in cima la riga ⭐ con le giornate che contengono le cose segnate, che nella loro riga restano in grigio con «⭐ già nelle vostre segnate»; se è vuota, un invito a segnare.
+- **20/12/2026, Claudio — Un sentiero o un giro in un giorno solo.** Come il rafting: se ce l'avete già in un giorno, le altre giornate che lo contengono non si possono scegliere («… è già nel giorno N»), anche per il copilota. I ristoranti possono tornare.
+- **20/12/2026, Claudio — Il copilota guida la pagina.** Ogni azione del copilota che cambia il viaggio porta la vista al punto cambiato e lo evidenzia. Il suggerimento dice il giorno e il perché, preso solo dai fattori veri del punteggio.
+- **20/12/2026, Claudio — Prenotazioni a scomparsa.** Nella finestra della proposta la giornata occupa tutto; le prenotazioni stanno in una barra a destra, aperta dalla linguetta viola «🧭 Prenotazioni».

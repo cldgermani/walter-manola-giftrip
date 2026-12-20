@@ -88,6 +88,36 @@ Tutto deciso con Claudio; la regola è anche in REGOLE.md quando vale per sempre
 - **Etichette delle versioni**: da questo ambiente GitHub rifiuta l'invio delle etichette (`pub-AAAAMMGG-…`). Per tornare indietro si usano i commit sul ramo main: base dati e 350 test `b94647e`, iconcine `a2cc825`, sosta pranzo del giro 3 e conferma del copilota `b368ce1`.
 - **Voucher in chiaro sul sito pubblico**: il repository su GitHub è pubblico. Il codice del rafting e i due PDF dei voucher sono sul sito e nella cronologia git, e lì restano anche se li togliamo dal sito. Claudio ha chiesto un pannello unico «I vostri due voucher» con password, con i file cifrati (AES-GCM, chiave PBKDF2 dalla password) e aperti nel browser: la prova è pronta su una copia, da pubblicare solo con il suo ok. La protezione vera resta chiedere a Gaia di cambiare o intestare il codice.
 
+## 3e. Il rilascio unico del 20/12/2026 (sera, in anteprima)
+
+Scelto da Claudio sulle copie di prova (screenshot in `/mnt/project-files/proposte_20dic/`). Nel build è un solo passo dopo `voucher2.py`: `rilascio20/rilascio20.py`, con `regalo.py`, `sostituzioni.json` e `coda.html` nella stessa cartella (copia in `coerenza/script/`).
+
+- **Il regalo, tre bottoni**: «💌 Il regalo» (lettera, poi il pacco che apre la locandina), «🧭 Come si usa» (i tre passi e, dentro le schede di FonteAntica e del rafting, i dettagli della casa, della sauna, del ritrovo, cosa portare e le recensioni, a scomparsa), «🔒 Voucher» (password e download). Bottoni avanti e indietro tra le parti. Spunta «Non mostrare più la lettera»: le volte dopo resta solo la fascia dei tre bottoni (chiave `rg-min`). Le due schede grandi del regalo restano nella pagina, nascoste: le usano la finestra della proposta, la pagina del viaggio e la finestra che si apre dai link `#gift-…`.
+- **Compositore**: fasce alternate bianco e viola chiaro; schede di altezza uguale; avvisi su una riga che si apre al tocco; dentro ogni giorno righe per tipo con l'icona grande a sinistra (🛶 Rafting, 🏍️ In moto, 🥾 A piedi, 🏛️ Borghi e visite, 🔀 Giornate miste = almeno due tra rafting, moto e piedi); le righe con una sola giornata la mostrano distesa su PC; nessuna giornata nascosta, ognuna in una riga sola.
+- **Riga ⭐ sempre in cima a ogni giorno**: le giornate con le cose segnate; nella loro riga di tipo restano, in grigio chiaro, con «⭐ già nelle vostre segnate» (Vedi e Scegli funzionano). Vuota: un invito (lungo nel giorno 1, corto negli altri); se le segnate non sono in quel giorno, lo dice. Con «⭐ Solo le segnate» niente grigie né copie.
+- **«Come funziona»** sopra il compositore: due modi (giornate già pronte, oppure partire da quello che vi piace), un sentiero o un giro in un giorno solo, «sono solo consigli».
+- **Finestra della proposta**: la giornata a tutta larghezza; le prenotazioni in una barra a destra che si apre con la linguetta viola verticale «🧭 Prenotazioni» (col numero) e si chiude con la linguetta, Esc o un clic fuori; uguale sul telefono.
+- **Copilota**: «👉 Per il giorno N vi suggerisco …» con il perché in una riga, preso solo dai fattori veri del punteggio (avvisi che la scelta aggiunge, diversa dai giorni vicini, proposta o giornata in più), più «Vedi la giornata» e «Mettila nel giorno N». Ogni sua azione che cambia il viaggio porta la vista al giorno cambiato e lo evidenzia (sul telefono al riepilogo «Il vostro viaggio»). Con cose segnate il bottone è «Componete con le vostre ⭐» e dopo dice in quali giorni sono finite le ⭐.
+- **Giro doppio**: un sentiero o un giro in moto già in un giorno rende non sceglibili le altre giornate che lo contengono («Giro in moto n. 3 è già nel giorno 2»), come il secondo rafting; vale anche per il suggerimento e per «Componete». Oggi l'unico caso nei dati è il giro 3 (Rafting e Forca Canapine / Giro in moto n. 3).
+- **Controlli**: `funzioni.js` passa a 66 (al posto di «barra voucher»: «tre bottoni» e «righe per tipo e riga ⭐ in cima»).
+- Fuori dal rilascio, per scelta di Claudio: righe più larghe sugli schermi grandi, ☆ sulla giornata intera, il «perché» più ricco e le combinazioni rimaste (vedi IDEE_SVILUPPO.md).
+
+### Le chiavi salvate sul dispositivo (localStorage)
+
+Non si rinominano. Se cambia un formato, serve una migrazione. Nell'anteprima ogni chiave ha davanti `ant:`.
+
+| Chiave | Cosa tiene | Formato |
+|---|---|---|
+| `wm_viaggio` | viaggio composto, data, filtri | JSON `{s:[4 chiavi di giornata o null], d:"AAAA-MM-GG" o "", f2:[4 elenchi di tipi]}` |
+| `wm_segnati` | cose segnate | JSON, elenco di id (`tk-…`, `giro-…`, `r-…`, `pl-…`) |
+| `wm_storia` | viaggi salvati | JSON, elenco |
+| `wm_cpd` | copilota aperto o ridotto | `on` / `min` |
+| `wm-vk` | chiave del voucher (mai la password) | JSON `{s: sale base64, k: chiave base64}` |
+| `gx-open` | pacco già scartato | `1` |
+| `gs-mai` | non mostrare più il regalo a schermo intero | `1` |
+| `rg-min` | non mostrare più la lettera: solo i tre bottoni | `1` |
+| `gx-vc` | (vecchia) voucher chiusi | `1`, si cancella con «Ricomincia» |
+
 ## 4. Errori da non ripetere (dettaglio tecnico; l'elenco breve è in REGOLE.md §6)
 
 - **Pila delle schede**: aprire una scheda nuova spingeva nella pila quella vecchia anche quando non c'entrava; l'osservatore che gestisce la pila è asincrono, quindi un flag «quiet» non serviva (si usa un contatore `skipN`); l'evento `close` arriva in ritardo dopo una riapertura (si ignora se la finestra è aperta).
@@ -99,8 +129,11 @@ Tutto deciso con Claudio; la regola è anche in REGOLE.md quando vale per sempre
 - **Toccare uno script mentre il collaudo gira**: il collaudo legge i file mentre gira; si modifica solo a collaudo finito.
 - **Un'ondata di miglioramenti ne toglie un altro**: il pacchetto grafico ha tolto la striscia «apritelo dal PC» e il viola del copilota. Ogni pubblicazione si confronta con l'elenco delle funzioni da conservare.
 
+- **Un elemento nascosto «è in alto»**: il test di «Mettila nel giorno N» guardava il riepilogo del viaggio, che sul PC è nascosto; un elemento nascosto ha posizione 0 e il test passava anche se la pagina restava ferma. Prima di misurare una posizione, controllare che l'elemento si veda.
+- **Screenshot di pannelli fissi**: il copilota a sinistra è fisso e scorre dentro la sua colonna. Fotografato da solo o a pagina intera esce tagliato. Le immagini da mandare si fanno come vista reale dello schermo e si guardano una per una prima di mandarle.
+
 ## 5. Cosa resta aperto
 
 - Claudio rilegge il sito con calma (20/12).
-- Voucher con password: prova pronta, aspetta l'ok di Claudio (vedi 3d).
+- Rilascio unico del 20/12 (3e): in anteprima, collaudato; si pubblica solo con l'ok di Claudio, copiando anche `voucher.bin` e il nuovo PDF nella radice e togliendo dalla radice i tre file dei voucher in chiaro.
 - Il RECAP generale nel repository GIFTRIP va allineato con questo file: da qui quel repository non è raggiungibile.

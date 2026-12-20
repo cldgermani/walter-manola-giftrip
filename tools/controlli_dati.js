@@ -90,7 +90,7 @@ const CHECK = ([rootSel, wd, dove]) => new Promise(async res => {
     }
     // 6. la bussola su «Scegli per il giorno N»
     await p.evaluate(() => { __CMP._set(['classico:0', 'classico:1', 'classico:2', 'classico:3']); __CMP.draw() });
-    const bus = await p.evaluate(() => new Promise(r => { const o = [...document.querySelectorAll('#cmpg .cmo:not(.on) .cdet')][0]; o.click(); setTimeout(() => { const s = document.querySelector('#cmpdlg .sv2'); r(s ? getComputedStyle(s, '::before').content : 'manca'); document.getElementById('cmpdlg').close() }, 600) }));
+    const bus = await p.evaluate(() => new Promise(r => { const o = [...document.querySelectorAll('#cmpg .cmo:not(.on):not(.off) .cdet')][0]; /* una giornata sceglibile: quelle «già nel giorno N» non hanno «Scegli» */ o.click(); setTimeout(() => { const s = document.querySelector('#cmpdlg .sv2'); r(s ? getComputedStyle(s, '::before').content : 'manca'); document.getElementById('cmpdlg').close() }, 600) }));
     if (!bus.includes('🧭')) ko(dev, '«Scegli per il giorno» senza bussola (' + bus + ')');
     // 7. «Dove mangerete» e «Da prenotare»
     const dm = await p.evaluate(() => __PRG.map((pr, i) => { const fr = new Set(); pr.dev.forEach(d => d.forEach(e => { const r = e[3].find(a => a[0] === 'r'); if (r) fr.add(r[1]) })); const shown = [...document.querySelectorAll('.card.pg')[i].querySelectorAll('.pge a')].map(a => a.getAttribute('href').slice(3)); return [i, [...fr].filter(k => !shown.includes(k)), pr.bk.filter(k => !shown.includes(k))] }));
