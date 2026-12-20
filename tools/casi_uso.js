@@ -7,6 +7,12 @@ const U=process.argv[2]||'http://localhost:8767/anteprima/rel3.html';
 const nuova=async(dev,opt)=>{const c=await b.newContext(opt);await c.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});const p=await c.newPage();
  p.on('pageerror',e=>{if(!/Access is denied/.test(e.message))errs.push(dev+': '+e.message)});
  await p.goto(U);await p.waitForTimeout(400);await p.evaluate(()=>{for(const k of ['gs-mai','gx-open','rg-min'])localStorage.setItem(k,'1')});await p.reload();await p.waitForTimeout(2500);return {c,p}};
+// ── proporzioni del PC (20/12 sera): colonna del copilota più larga e caratteri più grandi; il copilota si vede sul portatile
+for(const [w,h,min,max] of [[1366,768,370,400],[1536,864,400,430],[1920,1080,500,540],[2560,1440,590,640]]){const {c,p}=await nuova('PC '+w,{viewport:{width:w,height:h}});
+ const r=await p.evaluate(()=>{const s=document.querySelector('.gt-side').getBoundingClientRect(),d=document.getElementById('cpd').getBoundingClientRect(),a=document.querySelector('#cpd .cpA').getBoundingClientRect();
+  return {sw:Math.round(s.width),top:Math.round(d.top),pl:parseFloat(getComputedStyle(document.body).paddingLeft),aw:Math.round(a.width)}});
+ ok(`PC ${w}×${h} · colonna del copilota ${r.sw}px (pagina da ${r.pl}px), copilota a ${r.top}px dall'alto, bussola ${r.aw}px`,r.sw>=min&&r.sw<=max&&Math.abs(r.pl-r.sw)<2&&r.top<h*0.55&&r.aw>=60);
+ await c.close()}
 for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
  // ── stato visibile: finestre aperte (dall'alto), titolo della scheda in primo piano, pagina del viaggio, posizione
  const S=p=>p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className.split(' ')[0]);const pk=document.getElementById('peek');
@@ -90,6 +96,41 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   const q=await p.evaluate(()=>new Promise(r=>{let n=0;const o=new MutationObserver(m=>n+=m.length);o.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});setTimeout(()=>{o.disconnect();r(n)},1500)}));
   ok(`${dev} · a riposo la pagina è ferma (${q} modifiche in 1,5 s)`,q<20);
   await c.close()}
+ // ── i vostri viaggi (20/12 sera): due viaggi salvati, riaperti, condivisi uno per uno; email e PDF della pagina del viaggio
+ {const {c,p}=await nuova(dev,opt);
+  const A=["classico:0","classico:1","classico:2","classico:3"],B=["classico:0","classico:2","classico:1","classico:3"];
+  const dlgOk=async()=>{const h=await p.evaluate(()=>{const d=document.getElementById('hsdlg');if(d&&d.open){(d.querySelector('[data-hq="save"]')||d.querySelector('[data-hq="go"]')).click();return 1}return 0});if(h)await p.waitForTimeout(700)};
+  const salva=async()=>{if(!await p.evaluate(()=>!!document.querySelector('.hs-sv'))){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(500);await p.evaluate(()=>document.querySelector('#cpd .pp3o')?.click());await p.waitForTimeout(500)}
+   const u=await p.evaluate(()=>{const b=document.querySelector('.hs-sv');if(b){b.click();return 'bottone'}return 'nessun bottone'});ok(`${dev} · «💾 Salva questo viaggio» dal copilota (${u})`,u==='bottone');await p.waitForTimeout(600)};
+  await p.evaluate(()=>__pUse(0,'go'));await p.waitForTimeout(1200);await dlgOk();
+  await salva();
+  await p.evaluate(()=>document.querySelector('.cmpsw').click());await p.waitForTimeout(900);
+  ok(`${dev} · «Scambia giorno 2 e giorno 3» fa il secondo viaggio`,JSON.stringify(await p.evaluate(()=>__CMP.sel()))===JSON.stringify(B));
+  await salva();
+  const L=await p.evaluate(()=>__hist.list().map(x=>({id:x.id,s:x.s.join()})));
+  ok(`${dev} · in «I vostri viaggi» ci sono tutti e due ${L.length}`,L.length===2&&L.some(x=>x.s===A.join())&&L.some(x=>x.s===B.join()));
+  const idA=(L.find(x=>x.s===A.join())||{}).id,idB=(L.find(x=>x.s===B.join())||{}).id;
+  await p.evaluate(id=>document.querySelector(`[data-hs="open"][data-id="${id}"]`).click(),idA);await p.waitForTimeout(900);await dlgOk();
+  ok(`${dev} · «Riaprite questo» riporta il primo viaggio`,JSON.stringify(await p.evaluate(()=>__CMP.sel()))===JSON.stringify(A));
+  await p.evaluate(id=>document.querySelector(`[data-hs="share"][data-id="${id}"]`).click(),idB);await p.waitForTimeout(700);
+  const sh=await p.evaluate(()=>{const d=document.querySelector('dialog.pdlg[open]');if(!d)return null;return {l:(d.querySelector('.gt-vl code')||{}).textContent||'',m:(d.querySelector('[data-q="mail"]')||{}).href||'',pdf:!!d.querySelector('[data-q="pdf"]'),open:!!d.querySelector('[data-q="open"]')}});
+  ok(`${dev} · «📤 Condividi» su un viaggio salvato: finestra con il suo link, email in bozza e PDF ${sh&&sh.l}`,!!sh&&/#viaggio-wm/i.test(sh.l)&&sh.m.startsWith('mailto:')&&decodeURIComponent(sh.m).includes(sh.l)&&sh.pdf&&sh.open);
+  if(sh){const p2=await c.newPage();await p2.goto(U+sh.l.slice(sh.l.indexOf('#')));await p2.waitForTimeout(2000);
+   const v=await p2.evaluate(()=>({vm:document.documentElement.classList.contains('gt-vm'),g:[...document.querySelectorAll('#gt-v .gt-vd h2')].map(h=>h.textContent)}));
+   ok(`${dev} · quel link apre la pagina di quel viaggio (giorno 2 Monte Vettore, giorno 3 Rafting) ${JSON.stringify(v.g.map(x=>x.slice(-28)))}`,v.vm&&/Monte Vettore/.test(v.g[1]||'')&&/Rafting e Norcia/.test(v.g[2]||''));await p2.close()}
+  await p.evaluate(()=>{window.__pr=0;window.print=()=>{window.__pr=1}});
+  await p.evaluate(()=>document.querySelector('dialog.pdlg[open] [data-q="pdf"]').click());await p.waitForTimeout(2600);
+  const pr=await p.evaluate(()=>({pr:window.__pr,h:location.hash,vm:document.documentElement.classList.contains('gt-vm'),dl:!!document.querySelector('dialog[open]')}));
+  ok(`${dev} · «📄 Salvate il PDF» apre la pagina di quel viaggio e la stampa ${JSON.stringify(pr)}`,pr.pr===1&&/^#viaggio-wm/i.test(pr.h)&&pr.vm&&!pr.dl);
+  await p.goBack().catch(()=>{});await p.waitForTimeout(1200);
+  ok(`${dev} · Indietro dalla pagina del viaggio torna al sito, viaggio aperto intatto`,!(await p.evaluate(()=>document.documentElement.classList.contains('gt-vm')))&&JSON.stringify(await p.evaluate(()=>__CMP.sel()))===JSON.stringify(A));
+  await p.evaluate(()=>{window.__pr=0;__shareTrip()});await p.waitForTimeout(700);
+  const st=await p.evaluate(()=>{const d=document.querySelector('dialog.pdlg[open]');return d?{m:(d.querySelector('[data-sp="mail"]')||{}).href||'',pdf:!!d.querySelector('[data-sp="pdf"]')}:null});
+  ok(`${dev} · «Condividete il viaggio», per la vacanza: email in bozza con il link della pagina e PDF`,!!st&&st.m.startsWith('mailto:')&&/viaggio-wm/i.test(decodeURIComponent(st.m))&&st.pdf);
+  if(st){await p.evaluate(()=>document.querySelector('dialog.pdlg[open] [data-sp="pdf"]').click());await p.waitForTimeout(2600);
+  ok(`${dev} · …e il suo «📄 Salvate il PDF» stampa la pagina del viaggio`,await p.evaluate(()=>window.__pr===1&&document.documentElement.classList.contains('gt-vm')));
+  await p.goBack().catch(()=>{});await p.waitForTimeout(1000)}
+  await c.close()}
  // ── la zona del copilota (20/12 sera): nel regalo, passo 3, e i bottoni di «Come si usa» funzionano
  {const {c,p}=await nuova(dev,opt);
   const inV=sel=>p.evaluate(s=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0},sel);
@@ -106,6 +147,10 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
  {const {c,p}=await nuova(dev,opt);
   const ex=await p.evaluate(()=>[...document.querySelectorAll('.cpz-cu .gt-bub')].map(x=>x.textContent));
   ok(`${dev} · «Come si usa» è del copilota: riquadro viola con la bussola, due bande parallele di 3 passi e il passo 4 comune, con 4 esempi del copilota`,await p.evaluate(()=>{const z=document.querySelector('.cpz-cu');const v=x=>!!x&&!!x.getClientRects().length;return v(z)&&v(z.querySelector('.cpz-a'))&&getComputedStyle(z).borderTopColor==='rgb(122, 75, 158)'&&[...z.querySelectorAll('.cpz-band')].filter(v).length===2&&z.querySelectorAll('.cpz-ba .cpz-row>li').length===3&&z.querySelectorAll('.cpz-bb .cpz-row>li').length===3&&v(z.querySelector('.cpz-fin'))&&v(z.querySelector('[data-g="prop"]'))&&v(z.querySelector('[data-g="edit"]'))})&&ex.length===4);
+  if(dev==='telefono'){const fs=await p.evaluate(async()=>{localStorage.setItem('wm_cpd','min');const d=document.getElementById('cpd');const w=ms=>new Promise(r=>setTimeout(r,ms));
+    if(!d.classList.contains('cpd-min'))return 'non ridotto';const o=()=>+getComputedStyle(d).opacity;scrollBy(0,300);await w(250);const a=o();await w(700);const b=o();return [a,b]});
+   ok(`${dev} · la bussola ridotta si fa trasparente mentre si scorre e torna quando ci si ferma ${JSON.stringify(fs)}`,fs==='non ridotto'||(fs[0]<0.5&&fs[1]===1))}
+  ok(`${dev} · «Come si usa»: la striscia dei 4 giorni in ogni passo (7) e il passo 4 con link, email, PDF e viaggi salvati`,await p.evaluate(()=>document.querySelectorAll('.cpz-cu .cpz-ss').length===7&&document.querySelectorAll('.cpz-cu .cpz-fl>li').length===4&&[...document.querySelectorAll('.cpz-cu .cpz-ss')].every(x=>x.children.length===4)));
   ok(`${dev} · la bussola ridotta non ha il quadrato attorno`,await p.evaluate(()=>{const d=document.getElementById('cpd');return !d.classList.contains('cpd-min')||getComputedStyle(d).borderTopStyle==='none'}));
   await p.evaluate(()=>{const b=[...document.querySelectorAll('.mkb[data-a="giro-1"]')].find(x=>!x.closest('dialog'));b.click()});await p.waitForTimeout(800);
   if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
