@@ -2181,7 +2181,7 @@ function check(){const N=[[],[],[],[]],G=[];if(SEL.every(x=>!x))return {N,G,ok:f
  const EF=eff(SEL);EF.forEach((x,i)=>x&&x.dev.forEach(e=>{if(/🔁/.test(e[2])){const rs=e[3].filter(a=>a[0]==='r').map(a=>a[1]);G.push(['info',`Giorno ${i+1}: ${sn(rs[1])} c'è già in un altro giorno, così stavolta si va ${NMF[rs[0]]||'da '+sn(rs[0])}. Se il primo vi è piaciuto davvero, tornateci pure: nella giornata trovate tutti e due.`])}}));
  EF.forEach((x,i)=>{if(!x||!window.__risk)return;window.__risk({dev:[x.dev]},0).forEach(r=>G.push(['warn',`Giorno ${i+1}, ${r[1]}. ${r[2].charAt(0).toUpperCase()+r[2].slice(1)}.`]))});
  const din={};EF.forEach((x,i)=>x&&x.dev.filter(isDin).forEach(e=>{const a=e[3].find(y=>y[0]==='r');if(a)(din[a[1]]=din[a[1]]||[]).push(i+1)}));
- Object.entries(din).forEach(([r,ds])=>{if(ds.length>1)G.push(['info',`${['','','Due','Tre','Quattro'][ds.length]} cene ${NMF[r]||'da '+R[r].n.replace(/^Ristorante /,'')} (giorni ${ds.slice(0,-1).join(', ')} e ${ds[ds.length-1]}): va bene, ma se volete cambiare trovate gli altri nella lista «Dove prenotare».`])});
+ Object.entries(din).forEach(([r,ds])=>{if(ds.length>1)G.push(['info',`${['','','Due','Tre','Quattro'][ds.length]} cene ${NMF[r]||'da '+R[r].n.replace(/^Ristorante /,'')} (giorni ${ds.slice(0,-1).join(', ')} e ${ds[ds.length-1]}): va bene${(()=>{const fr=['guaita','castoro','granaro'].filter(x=>!din[x]&&R[x]);return fr.length?`; se volete cambiarne una, ${fr.length>1?'ci sono anche':"c'è anche"} ${fr.map(x=>sn(x).replace(/^Il /,'il ')).join(' e ')}, con il telefono nella lista «Dove prenotare»`:', ma se volete cambiare trovate gli altri nella lista «Dove prenotare»'})()}.`])});
  if(DATE){const d0=new Date(DATE+'T12:00:00');
   SEL.forEach((k,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const w=d.getDay();
    [...new Set((EF[i]?EF[i].dev:[]).flatMap(e=>e[3].filter(a=>a[0]==='r').map(a=>a[1])))].forEach(r=>{if(CLOSE[r]===w){const t=`Il giorno ${i+1} è ${WD[w]}: ${R[r].n.replace(/^Ristorante /,'')} è chiuso. ${(ALTR[r]||[]).filter(x=>CLOSE[x]!==w).slice(0,1).map(x=>'Andate '+(NMF[x]||'da '+R[x].n)+'.').join('')||'Nella giornata trovate cosa fare.'}`;N[i].push(['warn',t]);G.push(['warn',t])}})});
@@ -3330,7 +3330,7 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
  document.querySelectorAll('#cmpg .cms').forEach((fs,i)=>fs.querySelectorAll('.cmo').forEach(card=>{card.querySelectorAll('.gC').forEach(x=>x.remove());const b=card.querySelector('.csel'),ok=card.querySelector('.cok');let h='';
   if(b){const r=C.tryK(i,b.dataset.k),nx=new Set(r.G.map(key));
    const add=r.G.filter(g=>!now.has(key(g))&&!isMiss(g)),gone=c.G.filter(g=>!nx.has(key(g))&&g[0]!=='info'&&!isMiss(g));
-   const bd=add.filter(g=>g[0]!=='info'),nf=add.filter(g=>g[0]==='info');
+   const bd=add.filter(g=>g[0]!=='info'&&!/ Piano B: /.test(g[1])),nf=add.filter(g=>g[0]==='info');
    if(bd.length)h=`<div class="gC ${bd[0][0]}"><b>${IC[bd[0][0]]} Se la scegliete:</b> ${esc(bd[0][1])}</div>`;
    else if(gone.length)h=`<div class="gC ok"><b>✓ Questa sistema:</b> ${esc(gone[0][1])}</div>`;
    else if(nf.length)h=`<div class="gC info"><b>💡 Da sapere:</b> ${esc(nf[0][1])}</div>`;
