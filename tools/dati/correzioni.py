@@ -248,6 +248,10 @@ sost(S['giro-3']['sosta_pranzo'], 'testo', 'come nel programma «Più curve»', 
 assert mom('lento:2', 2)['orario'] == '13:30'; mom('lento:2', 2)['orario'] = '13:45'
 reg('V12c', "Giro 2: 150 km senza «≈» (misurato sul GPX come gli altri). Le schede dei giri 2 e 3 chiamano la proposta «Proposta 3 · In sella», come il resto del sito. Pranzo da Mamma Ida nella Proposta 4: alle 13:45, come dice il testo («prenotate per le 13:45»).", "Test d'uso: nomi delle proposte diversi e orario del pranzo diverso dal testo.")
 
+tc = tratta('pos-casa', 'pos-r-castoro'); assert (tc['km'], tc['minuti']) == (7.0, 11)
+tc['minuti'] = 10
+tc['verifica']['nota'] = 'Google il 19/12/2026: 7,0 km e 11 minuti; si scrive 10 come Preci (stesso paese, differenza entro 2 minuti), così il PDF e il sito non danno due tempi per Preci'
+reg('V12d', "Il Castoro: 10 minuti da casa, come Preci (Google dà 11: entro la tolleranza).", "Controllore, giro 3: nel PDF «Preci · 7 km · 11 min» (A tavola) e «Preci 7 km · 10 min» (Luoghi) sembravano un errore.", 'google-maps')
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")

@@ -2987,7 +2987,7 @@ tratte:
   a: pos-r-castoro
   mezzo: moto
   km: 7.0
-  minuti: 11
+  minuti: 10
   verifica:
     fonte: google-maps
     letto_il: '2026-12-19'
@@ -2995,7 +2995,7 @@ tratte:
     letto:
       km: 7.0
       minuti: 11
-    nota: in auto, partenza «ora»
+    nota: 'Google il 19/12/2026: 7,0 km e 11 minuti; si scrive 10 come Preci (stesso paese, differenza entro 2 minuti), così il PDF e il sito non danno due tempi per Preci'
   dove: FD
 - da: pos-casa
   a: pos-r-granaro
@@ -5586,6 +5586,11 @@ registro_modifiche:
     alle 13:45, come dice il testo («prenotate per le 13:45»).'
   perche: 'Test d''uso: nomi delle proposte diversi e orario del pranzo diverso dal testo.'
   fonte: curatore
+- codice: V12d
+  data: '2026-12-19'
+  cosa: 'Il Castoro: 10 minuti da casa, come Preci (Google dà 11: entro la tolleranza).'
+  perche: 'Controllore, giro 3: nel PDF «Preci · 7 km · 11 min» (A tavola) e «Preci 7 km · 10 min» (Luoghi) sembravano un errore.'
+  fonte: google-maps
 - codice: T1
   data: '2026-12-19'
   cosa: 'Il blocco «per domani» del sito ha un''espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.'
