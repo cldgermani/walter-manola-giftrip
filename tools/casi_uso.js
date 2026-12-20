@@ -1,0 +1,186 @@
+// Casi d'uso reali (20/12/2026): tutto quello che Claudio ha toccato il 20/12, provato come lo userebbero Walter e Manola.
+// Per ogni caso: PC (1366×641, lo schermo visibile di un portatile) e telefono (Pixel 7).
+// Uso: node tools/casi_uso.js http://127.0.0.1:8791/index.html   → righe «ok»/«NO» e «errori [...]»
+const {chromium,devices}=require('playwright');
+const U=process.argv[2]||'http://localhost:8767/anteprima/rel3.html';
+(async()=>{const b=await chromium.launch();const R=[];const ok=(n,c)=>{const l=(c?'ok  ':'NO  ')+n;R.push(l);if(process.env.V)console.error(l)};const errs=[];
+const nuova=async(dev,opt)=>{const c=await b.newContext(opt);await c.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});const p=await c.newPage();
+ p.on('pageerror',e=>{if(!/Access is denied/.test(e.message))errs.push(dev+': '+e.message)});
+ await p.goto(U);await p.waitForTimeout(400);await p.evaluate(()=>{for(const k of ['gs-mai','gx-open','rg-min'])localStorage.setItem(k,'1')});await p.reload();await p.waitForTimeout(2500);return {c,p}};
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
+ // ── stato visibile: finestre aperte (dall'alto), titolo della scheda in primo piano, pagina del viaggio, posizione
+ const S=p=>p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className.split(' ')[0]);const pk=document.getElementById('peek');
+  const pt=pk&&pk.open?((pk.querySelector('.dlb h2,.dlb h3')||{}).textContent||'').trim().slice(0,40):'';const pov=document.getElementById('pov');
+  return {d,pt,pov:!!(pov&&!pov.hidden),vm:document.documentElement.classList.contains('gt-vm'),y:Math.round(scrollY),url:location.pathname}});
+ const top=p=>p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d)return d.id||'dlg';const v=document.getElementById('pov');return v&&!v.hidden?'pov':''});
+ const indietro=async(p,m)=>{if(m==='bottone')await p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();const v=document.getElementById('pov');
+   const host=d||(v&&!v.hidden?v:null);if(!host)return;const x=[...host.querySelectorAll('.dlx,.ovx,[data-gtb]')].find(e=>e.getClientRects().length&&!e.closest('.cpr'));x&&x.click()});
+  else if(m==='Esc')await p.keyboard.press('Escape');else await p.goBack().catch(()=>{});await p.waitForTimeout(900)};
+ // apre il primo link a una scheda visibile nel livello in primo piano (salta la riga del copilota)
+ const apriScheda=(p,pref)=>p.evaluate(pref=>{const d=[...document.querySelectorAll('dialog[open]')].pop();const v=document.getElementById('pov');const host=d||(v&&!v.hidden?v:document.getElementById('programma'));
+  const a=[...host.querySelectorAll(pref.map(x=>'a[href^="#'+x+'"]').join(','))].find(x=>x.getClientRects().length&&!x.closest('.cpr,.cprDL'));if(!a)return '';a.click();return a.getAttribute('href')},pref);
+ const uguale=(a,b2)=>JSON.stringify(a.d)===JSON.stringify(b2.d)&&a.pt===b2.pt&&a.pov===b2.pov&&a.vm===b2.vm&&a.url===b2.url;
+ const desc=s=>'['+(s.d.join('>')||'pagina')+(s.pov?' +programma':'')+(s.pt?' «'+s.pt+'»':'')+']';
+ for(const m of ['bottone','Esc','browser']){
+  const {c,p}=await nuova(dev,opt);try{
+  // 1) giornata → scheda → Indietro → giornata → Indietro → pagina, nello stesso punto
+  await p.evaluate(()=>{document.getElementById('componi').scrollIntoView();scrollBy(0,300)});await p.waitForTimeout(500);
+  const s0=await S(p);await p.evaluate(()=>document.querySelector('.cdet[data-k="classico:2"]').click());await p.waitForTimeout(900);const s1=await S(p);
+  const h1=await apriScheda(p,['tk-','pl-','r-','giro-']);await p.waitForTimeout(900);const s2=await S(p);
+  await indietro(p,m);const s3=await S(p);ok(`${dev} · ${m} · giornata → scheda ${h1} → Indietro: torna alla giornata ${desc(s3)}`,s2.pt&&uguale(s3,s1));
+  await indietro(p,m);const s4=await S(p);ok(`${dev} · ${m} · … → Indietro: torna alla pagina, nello stesso punto (y ${s0.y}→${s4.y})`,uguale(s4,s0)&&Math.abs(s4.y-s0.y)<4);
+  // 2) giornata → scheda → scheda dentro la scheda → Indietro ×3
+  await p.evaluate(()=>document.querySelector('.cdet[data-k="moto:2"]').click());await p.waitForTimeout(900);const g=await S(p);
+  await apriScheda(p,['giro-']);await p.waitForTimeout(900);const k1=await S(p);
+  const h2=await apriScheda(p,['r-','pl-','tk-']);await p.waitForTimeout(900);const k2=await S(p);
+  await indietro(p,m);const k3=await S(p);ok(`${dev} · ${m} · giornata → giro → ${h2} → Indietro: torna al giro «${k1.pt}» ${desc(k3)}`,k2.pt&&k2.pt!==k1.pt&&uguale(k3,k1));
+  await indietro(p,m);const k4=await S(p);ok(`${dev} · ${m} · → Indietro: torna alla giornata ${desc(k4)}`,uguale(k4,g));
+  await indietro(p,m);const k5=await S(p);ok(`${dev} · ${m} · → Indietro: pagina ${desc(k5)}`,uguale(k5,s0));
+  // 3) pagina (Luoghi) → scheda → Indietro: stesso punto
+  await p.evaluate(()=>{const a=[...document.querySelectorAll('#luoghi a[href^="#r-"],#luoghi a[href^="#tk-"],#luoghi a[href^="#giro-"]')].find(x=>x.getClientRects().length);a.scrollIntoView({block:'center'});a.dataset.cuT='1'});await p.waitForTimeout(800);const l0=await S(p);
+  const hl=await p.evaluate(()=>{const a=document.querySelector('[data-cu-t]');if(!a)return '';a.click();return a.getAttribute('href')});
+  await p.waitForTimeout(900);const l1=await S(p);if(l1.d.length)await indietro(p,m);const l2=await S(p);
+  ok(`${dev} · ${m} · Luoghi → scheda ${hl} → Indietro: stesso punto della pagina (y ${l0.y}→${l2.y})`,!!hl&&l1.d.length===1&&uguale(l2,l0)&&Math.abs(l2.y-l0.y)<4);
+  // 4) programma di una proposta → scheda → Indietro: resta nel programma
+  await p.evaluate(()=>openP(0,3));await p.waitForTimeout(900);const v0=await S(p);const hv=await apriScheda(p,['tk-','r-','pl-']);await p.waitForTimeout(900);const v1=await S(p);
+  await indietro(p,m);const v2=await S(p);ok(`${dev} · ${m} · programma della proposta → scheda ${hv} → Indietro: resta nel programma ${desc(v2)}`,v0.pov&&v1.d.length===1&&uguale(v2,v0));
+  await indietro(p,m);const v3=await S(p);ok(`${dev} · ${m} · programma → Indietro: si chiude ${desc(v3)}`,!v3.pov&&v3.d.length===0&&v3.url===v0.url);
+  // 5) copilota, un giorno scelto: «vedi» → giornata → scheda → Indietro → giornata
+  await p.evaluate(()=>document.querySelector('#cms-1 .csel[data-k="moto:2"]').click());await p.waitForTimeout(800);
+  await p.evaluate(()=>{const v=document.querySelector('#cmpls .cmpv');v&&v.click()});await p.waitForTimeout(900);const w0=await S(p);
+  await apriScheda(p,['giro-','r-']);await p.waitForTimeout(900);await indietro(p,m);const w1=await S(p);
+  ok(`${dev} · ${m} · copilota «vedi» → giornata → scheda → Indietro: torna alla giornata ${desc(w1)}`,w0.d.includes('cmpdlg')&&uguale(w1,w0));
+  await indietro(p,m);
+  // 6) Condividete → Indietro
+  const z0=await S(p);await p.evaluate(()=>window.__shareTrip());await p.waitForTimeout(700);const z1=await S(p);await indietro(p,m);const z2=await S(p);
+  ok(`${dev} · ${m} · Condividete → Indietro: pagina, stesso punto`,z1.d.length===1&&uguale(z2,z0)&&Math.abs(z2.y-z0.y)<4);
+  ok(`${dev} · ${m} · si resta sempre nel sito (nessun Indietro esce dalla pagina)`,(await S(p)).url===new URL(U).pathname);
+  }catch(e){ok(`${dev} · ${m} · ERRORE: ${e.message.split('\n')[0].slice(0,140)} — stato ${JSON.stringify(await S(p).catch(()=>null))}`,false)}
+  await c.close()}
+ // ── il copilota segue la giornata mentre la scorrete (Claudio: «queste cose le adoro»)
+ {const {c,p}=await nuova(dev,opt);await p.evaluate(()=>document.querySelector('.cdet[data-k="classico:2"]').click());await p.waitForTimeout(900);
+  const n=await p.evaluate(()=>document.querySelectorAll('#cmpdlg .gt-vt>li').length);const viste=[];
+  for(let i=0;i<n;i++){await p.evaluate(i=>document.querySelectorAll('#cmpdlg .gt-vt>li')[i].scrollIntoView({block:'start'}),i);await p.waitForTimeout(700);
+   viste.push(await p.evaluate(i=>({t:document.querySelectorAll('#cmpdlg .gt-vt>li')[i].querySelector('.gt-t').textContent.trim(),c:((document.querySelector('#cmpdlg .cpr .cprC')||{}).textContent||'').trim(),m:((document.querySelector('#cmpdlg .cpr .cprB p, #cmpdlg .cpr .cprB li')||{}).textContent||'').trim().slice(0,60)}),i))}
+  const giusti=viste.filter(v=>v.c.includes(v.t)).length;
+  ok(`${dev} · copilota che segue la giornata: riconosce ${giusti} momenti su ${n} (${viste.map(v=>v.t+(v.c.includes(v.t)?'✓':'✗')).join(' ')})`,n>=4&&giusti>=n-1);
+  ok(`${dev} · …e cambia consiglio scorrendo (${new Set(viste.map(v=>v.m)).size} consigli diversi)`,new Set(viste.map(v=>v.m)).size>=3);
+  // sotto ogni ora precisa: mattina, pomeriggio, sera
+  const fasce=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .gt-t')].map(s=>[s.textContent.trim(),s.dataset.fl||'']));
+  const atteso=t=>{const m=t.match(/^(\d{1,2})[:.](\d{2})/);if(!m)return '';const h=+m[1];return h<12?'mattina':h<18?'pomeriggio':'sera'};
+  ok(`${dev} · orari con mattina/pomeriggio/sera giusti (${fasce.map(f=>f.join('→')).join(', ')})`,fasce.length>3&&fasce.every(f=>f[1]===atteso(f[0])));
+  // ⭐ dell'attività principale nella riga del copilota della giornata
+  const st=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cpr .cprMk')].map(b=>b.dataset.a+'|'+!!b.getClientRects().length));
+  ok(`${dev} · giornata del Vettore: nel copilota «☆ Segnate: Monte Vettore» ${JSON.stringify(st)}`,JSON.stringify(st)==='["tk-2|true"]');
+  await p.evaluate(()=>document.querySelector('#cmpdlg .cpr .cprMk').click());await p.waitForTimeout(500);
+  const sg=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));ok(`${dev} · segnato dalla giornata: lo ritrovo tra le segnate ${JSON.stringify(sg)}`,sg.includes('tk-2'));
+  await p.keyboard.press('Escape');await p.waitForTimeout(500);
+  const r3=await p.evaluate(()=>[...document.querySelectorAll('#cms-1 .cmstar .cmo,#cms-2 .cmstar .cmo')].map(o=>(o.querySelector('.cdet')||{}).dataset?.k).filter(Boolean));
+  ok(`${dev} · …e il compositore mette la giornata del Vettore nella riga ⭐ ${JSON.stringify(r3)}`,r3.includes('classico:2'));
+  // ⭐ nella scheda singola: nella riga del copilota, non nel corpo; segno e tolgo; la pagina lo sa
+  await p.evaluate(()=>{const a=document.createElement('a');a.href='#r-guaita';a.textContent='.';document.getElementById('programma').appendChild(a);a.click()});await p.waitForTimeout(900);
+  const sc=await p.evaluate(()=>({b:(document.querySelector('#peek .cpr .cprMk')||{}).textContent,corpo:[...document.querySelectorAll('#peek .dlb .mkb')].filter(x=>x.getClientRects().length).length}));
+  ok(`${dev} · scheda di un ristorante: ⭐ solo nella riga del copilota ${JSON.stringify(sc)}`,/Segna per il viaggio/.test(sc.b||'')&&sc.corpo===0);
+  await p.evaluate(()=>document.querySelector('#peek .cpr .cprMk').click());await p.waitForTimeout(500);
+  const s5=await p.evaluate(()=>({t:document.querySelector('#peek .cpr .cprMk').textContent,ls:JSON.parse(localStorage.getItem('wm_segnati')||'[]'),pg:[...document.querySelectorAll('.mkb[data-a="r-guaita"]')].filter(x=>!x.closest('dialog')).every(x=>x.classList.contains('on'))}));
+  ok(`${dev} · segno Guaita dalla riga: «${s5.t}», salvato, e la lista della pagina lo mostra`,/togli/.test(s5.t)&&s5.ls.includes('r-guaita')&&s5.pg);
+  await p.evaluate(()=>document.querySelector('#peek .cpr .cprMk').click());await p.waitForTimeout(500);
+  ok(`${dev} · lo tolgo dalla riga`,!(await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'))).includes('r-guaita'));
+  await p.keyboard.press('Escape');await p.waitForTimeout(400);
+  const q=await p.evaluate(()=>new Promise(r=>{let n=0;const o=new MutationObserver(m=>n+=m.length);o.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});setTimeout(()=>{o.disconnect();r(n)},1500)}));
+  ok(`${dev} · a riposo la pagina è ferma (${q} modifiche in 1,5 s)`,q<20);
+  await c.close()}
+ // ── l'esempio di «Come si usa», rifatto davvero: le frasi dell'esempio sono quelle che il copilota dice
+ {const {c,p}=await nuova(dev,opt);
+  const ex=await p.evaluate(()=>[...document.querySelectorAll('.gt-ex .gt-bub')].map(x=>x.textContent));
+  ok(`${dev} · «Come si usa»: due strade, 4 passi ciascuna, con l'esempio`,await p.evaluate(()=>document.querySelectorAll('.gt-exa>li').length===4&&document.querySelectorAll('.gt-exb>li').length===4)&&ex.length===4);
+  await p.evaluate(()=>document.getElementById('gtexb').click());await p.waitForTimeout(300);
+  ok(`${dev} · «Partite da: una giornata pronta» mostra il secondo esempio e nasconde il primo`,await p.evaluate(()=>!!document.querySelector('.gt-exb').getClientRects().length&&!document.querySelector('.gt-exa').getClientRects().length));
+  await p.evaluate(()=>{const b=[...document.querySelectorAll('.mkb[data-a="giro-1"]')].find(x=>!x.closest('dialog'));b.click()});await p.waitForTimeout(800);
+  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+  const t1=await p.evaluate(()=>document.getElementById('cpd').textContent);
+  ok(`${dev} · passo 2: il copilota dice «C'è in 2 giornate, nei giorni 1, 2 e 3» e «Ve la metto qui: Arrivo e anello dei Piani»`,/C'è in 2 giornate, nei giorni 1, 2 e 3/.test(t1)&&/Ve la metto qui: Arrivo e anello dei Piani/.test(t1)&&/Mettila nel giorno 1/.test(t1));
+  await p.evaluate(()=>[...document.querySelectorAll('#cpd button')].find(x=>/Mettila nel giorno 1/.test(x.textContent)).click());await p.waitForTimeout(1200);
+  const off=await p.evaluate(()=>[1,2].map(i=>[...document.querySelectorAll('#cms-'+i+' .cmo.off')].map(o=>o.textContent.includes('Giro in moto n. 1 è già nel giorno 1')).some(Boolean)));
+  ok(`${dev} · …nei giorni 2 e 3 la giornata con lo stesso giro si mette da parte ${JSON.stringify(off)}`,off.every(Boolean));
+  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+  const t2=await p.evaluate(()=>document.getElementById('cpd').textContent);
+  ok(`${dev} · passo 3: «Qui o nel giorno 3 va il rafting» e «Per il giorno 2 vi suggerisco Rafting e Norcia»`,/Qui o nel giorno 3 va il rafting, che è uno dei due regali/.test(t2)&&/Per il giorno 2 vi suggerisco Rafting e Norcia/.test(t2));
+  // completo il viaggio, poi prenotazioni e programma dal copilota
+  for(const [i,k] of [[1,'classico:1'],[2,'moto:2'],[3,'classico:3']]){await p.evaluate(([i,k])=>document.querySelector(`#cms-${i} .csel[data-k="${k}"]`).click(),[i,k]);await p.waitForTimeout(600);
+   const dl=await p.evaluate(()=>document.getElementById('autodlg')?.open);if(dl){await p.evaluate(()=>document.querySelector('#autodlg [data-si]').click());await p.waitForTimeout(600)}}
+  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+  const vd=await p.evaluate(()=>[...document.querySelectorAll('#cmpls .cmpv')].map(x=>x.dataset.k));ok(`${dev} · copilota: «vedi» su tutti e 4 i giorni ${JSON.stringify(vd)}`,vd.length===4);
+  await p.evaluate(()=>document.querySelector('#cpd .cpdBk').click());await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#pov .bkt').click());await p.waitForTimeout(700);
+  const bk=await p.evaluate(()=>{const o=document.getElementById('pov');const sd=o.querySelector('.ovside').innerText;return {on:o.classList.contains('bk-on'),fa:/Chiama FonteAntica/.test(sd),gaia:/Chiama Gaia/.test(sd),rist:/I ristoranti del vostro viaggio/.test(sd),guaita:/Guaita/.test(sd),gran:/Granaro/.test(sd)}});
+  ok(`${dev} · «Prenotazioni e programma»: FonteAntica, Gaia e i ristoranti del vostro viaggio ${JSON.stringify(bk)}`,Object.values(bk).every(Boolean));
+  await p.evaluate(()=>document.querySelector('#pov .bkt').click());await p.waitForTimeout(400);await p.keyboard.press('Escape');await p.waitForTimeout(600);
+  // Condividete: due link giusti; quello «insieme» apre lo stesso viaggio su un altro telefono; «Apritela» apre la pagina
+  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+  await p.evaluate(()=>document.querySelector('#cpd .cpdSh').click());await p.waitForTimeout(700);
+  await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sc]')].pop().click());await p.waitForTimeout(400);const l1=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));
+  await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sp="copy"]')].pop().click());await p.waitForTimeout(400);const l2=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));
+  const code=await p.evaluate(()=>location.href)&&l1.split('#')[1];
+  ok(`${dev} · Condividete: link «insieme» #${code} e link della pagina #${(l2.split('#')[1]||'')}`,/^wm/.test(code||'')&&l2.endsWith('#viaggio-'+code));
+  {const c2=await b.newContext(opt);const p2=await c2.newPage();await p2.goto(U.split('#')[0]+'#'+code);await p2.waitForTimeout(2800);
+   const a=await p.evaluate(()=>JSON.stringify(window.__CMP.sel())),a2=await p2.evaluate(()=>JSON.stringify(window.__CMP.sel()));const m2=await p2.evaluate(()=>localStorage.getItem('wm_segnati'));
+   ok(`${dev} · il link «insieme» aperto su un altro telefono ritrova lo stesso viaggio e le segnate (${a2}, ${m2})`,a===a2&&/giro-1/.test(m2||''));await c2.close()}
+  await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sp="open"]')].pop().click());await p.waitForTimeout(2200);
+  const pg=await S(p);ok(`${dev} · «Apritela»: si apre la pagina del viaggio e resta aperta`,pg.vm&&pg.d.length===0);
+  await p.goBack();await p.waitForTimeout(1200);const pg2=await S(p);ok(`${dev} · dalla pagina del viaggio, Indietro del browser torna al sito`,!pg2.vm&&pg2.url===new URL(U).pathname);
+  await c.close()}
+}
+// ── strade incrociate: parto da una proposta, poi cambio con le ⭐; dal programma alle schede e ritorno
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
+ const {c,p}=await nuova(dev,opt);try{
+ const sel=()=>p.evaluate(()=>JSON.stringify(window.__CMP.sel()));
+ const conf=async()=>{for(let i=0;i<3;i++){const d=await p.evaluate(()=>{const x=[...document.querySelectorAll('dialog[open]')].pop();if(!x)return 0;const b=x.querySelector('[data-x="ok"],[data-si],[data-hq="save"]');if(b){b.click();return 1}return 0});if(!d)break;await p.waitForTimeout(600)}};
+ // A) «Prima leggetelo, ora per ora» della Proposta 3 (bottone vero) → scheda di un giro (non un ristorante) → Indietro → programma
+ await p.evaluate(()=>{const b=document.querySelectorAll('.pgr')[2];b.scrollIntoView({block:'center'});b.click()});await p.waitForTimeout(1000);
+ const a0=await p.evaluate(()=>!document.getElementById('pov').hidden);
+ const hg=await p.evaluate(()=>{const v=document.getElementById('pov');const a=[...v.querySelectorAll('a[href^="#giro-"],a[href^="#tk-"],a[href^="#pl-"]')].find(x=>x.getClientRects().length&&!x.closest('.cpr'));if(!a)return '';a.click();return a.getAttribute('href')});await p.waitForTimeout(900);
+ const a1=await p.evaluate(()=>({pov:!document.getElementById('pov').hidden,pk:document.getElementById('peek').open}));
+ ok(`${dev} · programma della Proposta 3 → scheda ${hg}: si apre sopra il programma, il programma resta ${JSON.stringify(a1)}`,a0&&!!hg&&a1.pov&&a1.pk);
+ await p.goBack();await p.waitForTimeout(900);const a2=await p.evaluate(()=>({pov:!document.getElementById('pov').hidden,pk:document.getElementById('peek').open}));
+ ok(`${dev} · …tasto indietro: chiude la scheda, resta il programma ${JSON.stringify(a2)}`,a2.pov&&!a2.pk);
+ // B) dal programma, «Facciamo questo viaggio» nella pagina della proposta: carico la Proposta 3 intera
+ await p.goBack();await p.waitForTimeout(900);ok(`${dev} · …tasto indietro: chiude il programma e resta nel sito`,await p.evaluate(()=>document.getElementById('pov').hidden)&&new URL(p.url()).pathname===new URL(U).pathname);
+ await p.evaluate(()=>window.__pUse(2,'go'));await p.waitForTimeout(1200);await conf();
+ const s1=await sel();ok(`${dev} · «Facciamo questo viaggio» (Proposta 3): i 4 giorni sono nel viaggio (il giorno 1 è uguale a quello del Classico) ${s1}`,s1==='["classico:0","moto:1","moto:2","moto:3"]');
+ if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+ const cp=await p.evaluate(()=>({vedi:document.querySelectorAll('#cmpls .cmpv').length,bk:!!document.querySelector('#cpd .cpdBk'),sh:(document.querySelector('#cpd .cpdSh')||{}).textContent}));
+ ok(`${dev} · copilota con la proposta caricata: 4 «vedi», «Prenotazioni» e «Condividete» ${JSON.stringify(cp)}`,cp.vedi===4&&cp.bk&&/Condividete/.test(cp.sh||''));
+ // C) la cambio con le ⭐: dalla scheda del Lago di Pilato segno il sentiero nella riga del copilota
+ await p.evaluate(()=>{const a=document.createElement('a');a.href='#tk-1';a.textContent='.';document.getElementById('programma').appendChild(a);a.click()});await p.waitForTimeout(900);
+ await p.evaluate(()=>document.querySelector('#peek .cpr .cprMk').click());await p.waitForTimeout(500);await p.keyboard.press('Escape');await p.waitForTimeout(600);
+ const st=await p.evaluate(()=>[0,1,2,3].map(i=>[...document.querySelectorAll('#cms-'+i+' .cmstar .cmo')].map(o=>(o.querySelector('.cdet')||{dataset:{}}).dataset.k).filter(Boolean)));
+ ok(`${dev} · ho segnato il Lago di Pilato: la riga ⭐ lo propone nei giorni giusti ${JSON.stringify(st)}`,st[1].includes('cime:2')&&st[2].includes('cime:2')&&!st[0].length&&!st[3].length);
+ // lo metto nel giorno 3 al posto di Fiastra (il rafting resta nel giorno 2)
+ await p.evaluate(()=>document.querySelector('#cms-2 .cmstar .csel[data-k="cime:2"]').click());await p.waitForTimeout(900);await conf();
+ const s2=await sel();ok(`${dev} · lo metto nel giorno 3: il rafting resta nel giorno 2 ${s2}`,s2==='["classico:0","moto:1","cime:2","moto:3"]');
+ const off=await p.evaluate(()=>[...document.querySelectorAll('#cms-1 .cmo.off')].some(o=>o.querySelector('.cdet[data-k="cime:2"]')&&/giorno 3/i.test(o.textContent)));
+ ok(`${dev} · nel giorno 2 la giornata del Lago di Pilato ora è messa da parte («… giorno 3»)`,off);
+ // la giornata del giorno 3 si riapre da «vedi» e la ⭐ dice «togli»
+ if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+ await p.evaluate(()=>document.querySelectorAll('#cmpls .cmpv')[2].click());await p.waitForTimeout(900);
+ const g3=await p.evaluate(()=>({t:(document.querySelector('#cmpdlg .cdh [data-k]')||{}).dataset?.k,mk:[...document.querySelectorAll('#cmpdlg .cpr .cprMk')].map(b=>b.textContent)}));
+ ok(`${dev} · «vedi» del giorno 3 apre il Lago di Pilato, e il copilota sa che è già segnato ${JSON.stringify(g3)}`,g3.t==='cime:2'&&g3.mk.length===1&&/togli/.test(g3.mk[0]));
+ await p.keyboard.press('Escape');await p.waitForTimeout(600);
+ // D) prenotazioni del viaggio misto: ci sono i ristoranti del giorno 3 nuovo (Mamma Ida o Taverna) e quelli dei giorni della proposta
+ if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
+ await p.evaluate(()=>document.querySelector('#cpd .cpdBk').click());await p.waitForTimeout(1200);
+ const bk=await p.evaluate(()=>{const o=document.getElementById('pov');return {aperto:!o.hidden,tab:[...o.querySelectorAll('.ovtabs button')].map(b=>b.textContent.trim()).join(' | '),side:o.querySelector('.ovside').textContent}});
+ ok(`${dev} · Prenotazioni del viaggio misto: i 4 giorni giusti (${bk.tab})`,bk.aperto&&/Giorno 3 · Lago di Pilato/.test(bk.tab)&&/Giorno 2 · Rafting/.test(bk.tab));
+ ok(`${dev} · …e la cena del giorno del Lago di Pilato (Guaita) è tra le prenotazioni`,/Guaita/.test(bk.side));
+ // E) dal programma un link a una sezione chiude il programma e porta lì; il tasto indietro non esce dal sito
+ const sec=await p.evaluate(()=>{const a=[...document.querySelectorAll('#pov a[href^="#"]')].find(x=>!/^#(tk-|giro-|pl-|r-|fd-|gift-|prg-|ev-)/.test(x.getAttribute('href'))&&x.getClientRects().length);if(!a)return '';a.click();return a.getAttribute('href')});await p.waitForTimeout(1000);
+ if(sec){const e1=await p.evaluate(()=>document.getElementById('pov').hidden);await p.goBack();await p.waitForTimeout(1000);
+  ok(`${dev} · dal programma il link ${sec} chiude il programma; poi il tasto indietro resta nel sito`,e1&&new URL(p.url()).pathname===new URL(U).pathname)}
+ else{await p.keyboard.press('Escape');await p.waitForTimeout(500);ok(`${dev} · programma: Esc lo chiude`,await p.evaluate(()=>document.getElementById('pov').hidden))}
+ // F) «Partiamo da questo e lo cambiamo» con un viaggio già fatto: chiede conferma e non perde le ⭐
+ await p.evaluate(()=>window.__pUse(0,'edit'));await p.waitForTimeout(900);const ask=await p.evaluate(()=>!![...document.querySelectorAll('dialog[open]')].length);await conf();
+ const s3=await sel();const mk=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));
+ ok(`${dev} · «Partiamo da questo» (Proposta 1) sopra un viaggio già fatto: ${ask?'chiede conferma, ':''}carica la proposta, tiene le ⭐ e salva il viaggio di prima ${s3} ${JSON.stringify(mk)}`,s3==='["classico:0","classico:1","classico:2","classico:3"]'&&mk.includes('tk-1')&&/cime:2/.test(await p.evaluate(()=>localStorage.getItem('wm_storia')||'')));
+ }catch(e){ok(`${dev} · strade incrociate · ERRORE: ${e.message.split('\n')[0].slice(0,160)}`,false)}
+ await c.close()}
+console.log(R.join('\n'));console.log('errori',JSON.stringify(errs));await b.close();process.exit(R.some(r=>r.startsWith('NO'))||errs.length?1:0)})();

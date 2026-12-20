@@ -102,6 +102,22 @@ Scelto da Claudio sulle copie di prova (screenshot in `/mnt/project-files/propos
 - **Controlli**: `funzioni.js` passa a 66 (al posto di «barra voucher»: «tre bottoni» e «righe per tipo e riga ⭐ in cima»).
 - Fuori dal rilascio, per scelta di Claudio: righe più larghe sugli schermi grandi, ☆ sulla giornata intera, il «perché» più ricco e le combinazioni rimaste (vedi IDEE_SVILUPPO.md).
 
+### Il giro di feedback del 20/12 sera (in anteprima, ok di Claudio sui confronti)
+
+Ogni pezzo è un file a sé in `rilascio20/`, applicato da `rilascio20.py` (backup `.bak*` accanto). Confronti prima/dopo in `/mnt/project-files/proposte_20dic/confronto/` (01–08, portatile, desktop e telefono).
+
+- **Pergamena** (`regalo.py`): la lettera sta dentro la locandina, sotto «Ecco il vostro regalo», come pergamena con due fiocchi rossi e due campanelle dorate (SVG); sotto la parte pratica. Tolta la seconda firma in fondo alla locandina (resta quella della lettera).
+- **Passo 3 di «Come si usa» del regalo**: «Fatto. Ora il viaggio» con tre riquadri (🧩 giornate pronte, ⭐ preferite, 🧭 copilota) e «Scegliete il vostro viaggio ›».
+- **«Come si usa» del programma** (`come_si_usa.py`): due strade da mescolare, il copilota sempre a portata, e un esempio in 4 passi per strada, scelto con «Partite da: ⭐ quello che vi piace / 🧩 una giornata pronta» (radio + `:has`, niente JavaScript). Le frasi del copilota negli esempi sono quelle vere (provate da `casi_uso.js`): se cambia il copilota, cambia l'esempio.
+- **Riquadro del compositore** accorciato a tre righe brevi.
+- **Condividete il viaggio** (`condividi.py`): un solo bottone nel copilota; una finestra con «Per sceglierlo insieme» (link `#wm…`, QR sul PC, «Mandatelo…» col menu del telefono dove c'è) e «Per la vacanza» (pagina `#viaggio-wm…`: «Apritela» o copia il link). I link sono gli stessi di prima. «Apritela» chiude la finestra e aspetta il ritorno della storia prima di cambiare l'indirizzo, se no l'Indietro della finestra annullava la pagina.
+- **Copilota** (`giorni_cop.py`): «vedi» accanto a «cambia» su ogni giorno scelto (apre la giornata); a viaggio completo «📞 Prenotazioni e programma, ora per ora», che apre il programma del vostro viaggio con il copilota delle prenotazioni. Prima, sul PC, quel programma non aveva un bottone visibile (`#cmpgo`/`#cmpbg` stanno nel riquadro nascosto sul PC); sul telefono c'era «Sviluppa». Nel pannello: «I ristoranti del vostro viaggio» (prima diceva «di questa proposta» anche per il viaggio composto).
+- **⭐ nel copilota** (`stella_orari.py`): nella scheda aperta in finestra il bottone «☆ Segna per il viaggio» sta nella riga del copilota in fondo (che non si chiude mai) e non più nel corpo; nelle liste della pagina resta dov'è. Nella giornata e nel programma ora per ora il copilota propone solo le attività principali di quella giornata (sentieri e giri in moto), prese dai dati (`__CMP.oacts`), non da cosa c'è sullo schermo; i ristoranti e i luoghi si segnano dalla loro scheda. Il bottone della riga usa sempre il bottone unico della pagina, quindi stato e salvataggio sono uno solo.
+- **Orari**: sotto ogni ora precisa (7:00, 13:45…) 🌅 mattina (prima delle 12), ☀️ pomeriggio (12–17:59), 🌙 sera (dalle 18). «Entro le 14» e simili restano senza.
+- **Bordo nero delle finestre** (era il bordo predefinito di `<dialog>`): tolto (`dialog.pdlg{border:0}`).
+- **Indietro** (`indietro.py`), la causa vera: l'osservatore che segue apertura e chiusura delle finestre arriva dopo che `popping` è già tornato falso. Una chiusura fatta dal tasto indietro sembrava fatta a mano e faceva un `history.back()` in più. Così giornata → scheda → Indietro chiudeva anche la giornata, e col tasto indietro del telefono, dopo due finestre, si usciva dal sito. Ora la finestra chiusa dal tasto indietro porta un segno (`data-gxpop`) e i ritorni provocati da noi si ignorano (`selfBack`). Esc in una scheda aperta da un'altra scheda torna a quella di prima. Il programma ora per ora (`#pov`, che non è una `<dialog>`) ora ha la sua voce nella storia: il tasto indietro lo chiude invece di uscire dal sito.
+- **Test nuovi**: `tools/casi_uso.js`, dentro il collaudo. Su PC e telefono, con bottone, Esc e tasto indietro: giornata → scheda → scheda dentro la scheda e ritorno, Luoghi → scheda, programma → scheda, «vedi», Condividete. Poi il copilota che segue la giornata mentre si scorre (Claudio: «queste cose le adoro»), mattina/pomeriggio/sera, la ⭐ nella giornata e nella scheda, i due esempi di «Come si usa» rifatti davvero, prenotazioni, link «insieme» aperto su un altro telefono, «Apritela». Infine le strade incrociate: proposta caricata, cambiata con una ⭐, «Partiamo da questo» sopra un viaggio già fatto (salva il vecchio, tiene le ⭐).
+
 ### Le chiavi salvate sul dispositivo (localStorage)
 
 Non si rinominano. Se cambia un formato, serve una migrazione. Nell'anteprima ogni chiave ha davanti `ant:`.
@@ -130,10 +146,12 @@ Non si rinominano. Se cambia un formato, serve una migrazione. Nell'anteprima og
 - **Un'ondata di miglioramenti ne toglie un altro**: il pacchetto grafico ha tolto la striscia «apritelo dal PC» e il viola del copilota. Ogni pubblicazione si confronta con l'elenco delle funzioni da conservare.
 
 - **Un elemento nascosto «è in alto»**: il test di «Mettila nel giorno N» guardava il riepilogo del viaggio, che sul PC è nascosto; un elemento nascosto ha posizione 0 e il test passava anche se la pagina restava ferma. Prima di misurare una posizione, controllare che l'elemento si veda.
+- **Un test che prova solo il caso segnalato**: il collaudo «Indietro tra due schede, 75 volte» passava, ma nessuno provava giornata → scheda, né il tasto indietro del telefono con due finestre aperte, né il programma ora per ora. Per ogni cosa toccata si provano tutte le strade (parto dall'attività, dalla giornata, dalla proposta) e i loro incroci, con tutti i modi di tornare indietro (bottone, Esc, tasto indietro).
+- **Osservatori asincroni e flag sincroni**: un `MutationObserver` gira dopo; un flag messo e tolto intorno a `close()` lì è già sparito. Il segno va messo sull'elemento e tolto dall'osservatore.
 - **Screenshot di pannelli fissi**: il copilota a sinistra è fisso e scorre dentro la sua colonna. Fotografato da solo o a pagina intera esce tagliato. Le immagini da mandare si fanno come vista reale dello schermo e si guardano una per una prima di mandarle.
 
 ## 5. Cosa resta aperto
 
 - Claudio rilegge il sito con calma (20/12).
-- Rilascio unico del 20/12 (3e): in anteprima, collaudato; si pubblica solo con l'ok di Claudio, copiando anche `voucher.bin` e il nuovo PDF nella radice e togliendo dalla radice i tre file dei voucher in chiaro.
+- Rilascio unico del 20/12 (3e) con il giro di feedback della sera: in anteprima; si pubblica solo con l'ok di Claudio, copiando anche `voucher.bin` e il nuovo PDF nella radice e togliendo dalla radice i tre file dei voucher in chiaro.
 - Il RECAP generale nel repository GIFTRIP va allineato con questo file: da qui quel repository non è raggiungibile.
