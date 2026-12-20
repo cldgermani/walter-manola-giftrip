@@ -68,6 +68,26 @@ Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le propo
 - Il controllore ha provato l'anteprima a5785c9 come Walter e Manola (telefono Pixel 7 e PC): 261 passano, 43 in parte, 40 no. Esito in `/mnt/project-files/controllo_giro1/ESITO_350_TEST_a5785c9.md`.
 - Correzioni (patch `t350.py` nel build, `copilota.js`, `riepilogo_dati.py`, base dati V12): un nome solo per giornata; giornate riconosciute dalla chiave (`data-k`); Norcia 12 km · 19 min ovunque e Gaia 25 min (tolleranza dei minuti applicata davvero); tabella di «Dove siete» scritta dalle tratte; cantieri e restauri nel riquadro del compositore; «Torna alla pagina completa» carica il viaggio del link se il compositore è vuoto; giorno e data nelle finestre delle giornate; promemoria del viaggio in ordine di orario con partenze e sentieri a lettera; pallini di «Dove prenotare» solo sul posto scelto («alternativa» sugli altri); «Lo trovate in» con i luoghi da cui passano i giri (dal percorso della scheda); «Proposta N · nome» ovunque; copilota con minuscola dopo i due punti, punteggiatura del 🚧, parcheggio di Forca di Presta nei weekend d'estate; calendario con orari nella descrizione e virgole giuste; WhatsApp di FonteAntica con la bozza; stampa di una scheda aperta in 2 pagine invece di 46; PDF senza «Sviluppa il programma» e senza la promessa della schermata Home.
 
+## 3d. Le decisioni del 20/12/2026 (giorno)
+
+Tutto deciso con Claudio; la regola è anche in REGOLE.md quando vale per sempre.
+
+- **Filtri del compositore**: ogni filtro mostra solo il suo tipo, come «⭐ Solo le segnate»; più filtri insieme si sommano; restano salvati (chiave `f2`). Ok di Claudio.
+- **«Quando andare»** resta com'è. **«Meglio di no»** solo dove serve davvero: Castelluccio e Forca di Presta (neve sulle strade in quota da novembre ad aprile); i paesi aperti tutto l'anno non lo hanno.
+- **Senza rete il sito non funziona** e il testo lo dice («Senza segnale»: si salva il PDF sul telefono). Il service worker per l'uso offline è rinviato: scelta di Claudio («va bene così per ora»).
+- **Iconcine delle giornate (versione B)**: accanto al titolo di ogni giornata, tra parentesi, 🏍️ giro in moto, 🥾 a piedi, 🛶 rafting, 🌿 sosta nella natura, 🏛️ borgo da visitare. Niente 🍝: sarebbe stata in tutte le 22 giornate. Si calcolano in `genera.py` dai rimandi dei momenti e dal `genere` (natura o borgo) di luoghi e giri, scritto nella base dati (V13); il blocco nella pagina è `window.GICO`. Leggenda di una riga sopra il compositore e in ogni proposta. 🏛️ vuol dire borgo: Forca di Presta e il Lago di Fiastra hanno 🌿 anche nelle schede e in «Quando andare». La targhetta «🛶 rafting» delle schede del compositore è tolta (ripeteva l'icona). Il PDF resta senza icone.
+- **Bussola 🧭**: sui bottoni del copilota sì, nei filtri del compositore no (anche «⭐ Solo le segnate»). Il collaudo salta `.cft`.
+- **Giro in moto n. 3, sosta pranzo** (V14): divisa per ora di partenza. «Se partite la mattina», come la giornata in più: a Castelluccio, Mamma Ida oppure la Taverna. «Se partite dopo pranzo», come la Proposta 3 · In sella, giorno 2: a Norcia, Sienti'n può. La nota del mercoledì dice cosa fare nei due casi. Controllati tutti i giri e i sentieri: era l'unico caso con ristoranti diversi tra scheda e giornata. Le opzioni di una sosta pranzo ora possono avere gruppi `quando` (patch `pranzo.py`).
+- **Bottoni del copilota che cambiano il viaggio** («Componete voi per noi», «Mettila nel giorno N», anche dalla barra in basso del telefono): prima una finestra dice cosa cambia, giorno per giorno («al posto di…» se il giorno era già scelto); con «Sì» si fa, la pagina va a «Il vostro viaggio» e compare «↩ Annulla», che sparisce appena cambiate altro. Patch `auto.py`.
+- **Cosa viene dalla base dati e cosa no**: dalla base dati i 30 blocchi di dati (ristoranti, luoghi, giri, sentieri, giornate, proposte, «Per domani», periodi, iconcine…) e la tabella di «Dove siete». Non dalla base dati: lo scheletro della pagina, le frasi del copilota, i contatti, i testi dei rischi (RISK), il PDF (si corregge per sostituzione con `riepilogo_dati.py`) e le immagini delle mappe.
+
+### Punti aperti, detti chiari
+
+- **Norcia (12 km · 19 min) e il Castoro (10 min)**: i numeri sono quelli letti su Google Maps il 19/12 (giro V1), con la regola di tolleranza applicata il 20/12. Dopo quella scelta non li ho rimisurati.
+- **Foto dei piatti**: nella base dati sono 18, tutte con autore e licenza scritti. Il 19/12 ho riletto su Wikimedia Commons le 33 foto del registro (V11) e ho trovato la fonte delle 4 foto dei piatti senza link. Però la base dati non dice, foto per foto, quali piatti sono stati riletti. Finché non c'è questo campo, non posso dire che tutte e 18 sono verificate.
+- **Etichette delle versioni**: da questo ambiente GitHub rifiuta l'invio delle etichette (`pub-AAAAMMGG-…`). Per tornare indietro si usano i commit sul ramo main: base dati e 350 test `b94647e`, iconcine `a2cc825`, sosta pranzo del giro 3 e conferma del copilota `b368ce1`.
+- **Voucher in chiaro sul sito pubblico**: il repository su GitHub è pubblico. Il codice del rafting e i due PDF dei voucher sono sul sito e nella cronologia git, e lì restano anche se li togliamo dal sito. Claudio ha chiesto un pannello unico «I vostri due voucher» con password, con i file cifrati (AES-GCM, chiave PBKDF2 dalla password) e aperti nel browser: la prova è pronta su una copia, da pubblicare solo con il suo ok. La protezione vera resta chiedere a Gaia di cambiare o intestare il codice.
+
 ## 4. Errori da non ripetere (dettaglio tecnico; l'elenco breve è in REGOLE.md §6)
 
 - **Pila delle schede**: aprire una scheda nuova spingeva nella pila quella vecchia anche quando non c'entrava; l'osservatore che gestisce la pila è asincrono, quindi un flag «quiet» non serviva (si usa un contatore `skipN`); l'evento `close` arriva in ritardo dopo una riapertura (si ignora se la finestra è aperta).
@@ -82,4 +102,5 @@ Commit su main: 2b9dcc9 (pubblicazione), a79c74c (collaudo su tutte e 4 le propo
 ## 5. Cosa resta aperto
 
 - Claudio rilegge il sito con calma (20/12).
+- Voucher con password: prova pronta, aspetta l'ok di Claudio (vedi 3d).
 - Il RECAP generale nel repository GIFTRIP va allineato con questo file: da qui quel repository non è raggiungibile.
