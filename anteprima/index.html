@@ -2113,8 +2113,8 @@ const CLOSE={ida:3,sienti:3,tipico:3,castoro:4,filanda:1};
 const WD=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const DEF=[null,null,null,null];
 let SEL=[...DEF],DATE='',OPEN=null;
-try{const v=JSON.parse(localStorage.getItem('wm_viaggio')||'null');if(v&&Array.isArray(v.s)&&v.s.length===4&&v.s.every(k=>!k||byK(k))){SEL=v.s;DATE=v.d||'';if(Array.isArray(v.f)&&v.f.length===4)FIL=v.f.map(x=>Array.isArray(x)?x.filter(t=>TY.some(y=>y[0]===t)):[])}}catch(e){}
-const save=()=>{try{localStorage.setItem('wm_viaggio',JSON.stringify({s:SEL,d:DATE,f:FIL}))}catch(e){}};
+try{const v=JSON.parse(localStorage.getItem('wm_viaggio')||'null');if(v&&Array.isArray(v.s)&&v.s.length===4&&v.s.every(k=>!k||byK(k))){SEL=v.s;DATE=v.d||'';if(Array.isArray(v.f2)&&v.f2.length===4)FIL=v.f2.map(x=>Array.isArray(x)?x.filter(t=>TY.some(y=>y[0]===t)):[])}}catch(e){}
+const save=()=>{try{localStorage.setItem('wm_viaggio',JSON.stringify({s:SEL,d:DATE,f2:FIL}))}catch(e){}};
 const rk=(k,f)=>{const {p,d}=src(k);const out=[];p.dev[d].forEach(e=>e[3].forEach(a=>{if(a[0]==='r'&&(!f||f(e)))out.push(a[1])}));return out};
 const isDin=e=>/^(19|20)/.test(e[0]);
 const lbl=i=>{if(!DATE)return '';const d=new Date(DATE+'T12:00:00');d.setDate(d.getDate()+i);return WD[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)};
@@ -2206,8 +2206,8 @@ function drawMk(){const b=document.getElementById('cmpmk');if(!b)return;
   return `<li><span class="mki">${AIC(a)}</span><span class="mkn"><b>${ANAME(a)}</b><small>${inSel.length?`✓ È nel vostro giorno ${inSel.join(' e ')}`:ks.length?`In ${ks.length===1?'una giornata':ks.length+' giornate'}: ${[...new Set(ks.map(o=>o.slot))].map(x=>({a:'giorno 1',m:'giorno 2 o 3',p:'giorno 4'})[x]).join(', ')}, con la ★ qui sotto`:'Non c\'è in nessuna giornata già pronta'}</small></span><button type="button" class="mkx" data-a="${a}" aria-label="Togli">✕</button></li>`}).join('')}</ul>`}
 function draw(){const g=document.getElementById('cmpg');
  g.innerHTML='<div class="cmpmk" id="cmpmk"></div>'+SL.map(([sl,t],i)=>{const all=OPT.filter(o=>o.slot===sl);const pres=TY.filter(y=>all.some(o=>tys(o).includes(y[0])));
-  const vis=all.filter(o=>SEL[i]===o.k||(tys(o).some(x=>!FIL[i].includes(x))&&(!ONLYMK[i]||oacts(o.k).some(a=>MARK.includes(a)))));const hid=all.length-vis.length;
-  return `<fieldset class="cms" id="cms-${i}"><legend>${t}${DATE?' · '+lbl(i):''}</legend><div class="cfl"><span>Mostra:</span>${pres.map(y=>`<button type="button" class="cft${FIL[i].includes(y[0])?'':' on'}" data-s="${i}" data-t="${y[0]}" aria-pressed="${!FIL[i].includes(y[0])}">${y[1]} ${y[2]}</button>`).join('')}${(()=>{const nm=all.filter(o=>oacts(o.k).some(a=>MARK.includes(a))).length;return `<button type="button" class="cft mkf${ONLYMK[i]?' on':''}" data-s="${i}" data-m="1" aria-pressed="${!!ONLYMK[i]}"${nm||ONLYMK[i]?'':` disabled title="${MARK.length?'Nessuna giornata di questo giorno contiene le cose che avete segnato':'Toccate «☆ Segna per il viaggio» su quello che vi piace: qui comparirà il conto'}"`}>⭐ Solo le segnate <b class="mkn">${nm}</b></button>`})()}</div>${hid?`<p class="cfh">${hid===1?'Una giornata nascosta':hid+' giornate nascoste'} dai filtri · <button type="button" class="cfa" data-s="${i}">mostrale tutte</button></p>`:''}<div class="cmos">${vis.map(o=>{const {p,i:pi,d}=src(o.k);const on=SEL[i]===o.k,w=on?'':why(i,o.k),op=OPEN===i+'|'+o.k;const mk=oacts(o.k).filter(a=>MARK.includes(a));
+  const vis=all.filter(o=>SEL[i]===o.k||((!FIL[i].length||tys(o).some(x=>FIL[i].includes(x)))&&(!ONLYMK[i]||oacts(o.k).some(a=>MARK.includes(a)))));const hid=all.length-vis.length;
+  return `<fieldset class="cms" id="cms-${i}"><legend>${t}${DATE?' · '+lbl(i):''}</legend><div class="cfl"><span>Mostra:</span>${pres.map(y=>`<button type="button" class="cft${FIL[i].includes(y[0])?' on':''}" data-s="${i}" data-t="${y[0]}" aria-pressed="${FIL[i].includes(y[0])}">${y[1]} ${y[2]}</button>`).join('')}${(()=>{const nm=all.filter(o=>oacts(o.k).some(a=>MARK.includes(a))).length;return `<button type="button" class="cft mkf${ONLYMK[i]?' on':''}" data-s="${i}" data-m="1" aria-pressed="${!!ONLYMK[i]}"${nm||ONLYMK[i]?'':` disabled title="${MARK.length?'Nessuna giornata di questo giorno contiene le cose che avete segnato':'Toccate «☆ Segna per il viaggio» su quello che vi piace: qui comparirà il conto'}"`}>⭐ Solo le segnate <b class="mkn">${nm}</b></button>`})()}</div>${hid?`<p class="cfh">${hid===1?'Una giornata nascosta':hid+' giornate nascoste'} dai filtri · <button type="button" class="cfa" data-s="${i}">mostrale tutte</button></p>`:''}<div class="cmos">${vis.map(o=>{const {p,i:pi,d}=src(o.k);const on=SEL[i]===o.k,w=on?'':why(i,o.k),op=OPEN===i+'|'+o.k;const mk=oacts(o.k).filter(a=>MARK.includes(a));
   return `<div class="cmo${on?' on':''}${w?' off':''}${mk.length?' mk':''}"><div class="cmoh"><img class="cmi" src="${dimg(o.k)}" alt="" loading="lazy"><span class="cic" aria-hidden="true">${o.ic}</span><b>${o.l}</b>${o.raft?'<span class="rf">🛶 rafting</span>':''}</div>${mk.length?`<span class="cmk" title="Avete segnato: ${mk.map(ANAME).join(', ').replace(/"/g,'')}">★ ${mk.length} ${mk.length===1?'cosa segnata':'cose segnate'}</span>`:''}<small>${p.days[d][1]}</small><em>${pi<0?'Giornata in più, non è in nessuna proposta':'dalla Proposta '+(pi+1)+' · '+p.tag+((n=>n.length?' · uguale nell'+(n.length>1?'e Proposte '+n.join(' e '):'a Proposta '+n[0]):'')(Object.entries(ALIAS).filter(([a,b])=>b===o.k).map(([a])=>PRG.findIndex(x=>x.id===a.split(':')[0])+1)))}</em>
   <div class="cmoa"><button type="button" class="cdet" data-s="${i}" data-k="${o.k}">Vedi la giornata ›</button>${on?`<button type="button" class="cok" data-s="${i}" title="Togli questa scelta">✓ Scelta ✕</button>`:w?`<span class="cwhy">${w}</span>`:`<button type="button" class="csel" data-s="${i}" data-k="${o.k}">Scegli</button>`}</div></div>`}).join('')}</div></fieldset>`}).join('');drawMk();
  g.querySelectorAll('.cft').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(b.dataset.m)ONLYMK[i]=ONLYMK[i]?0:1;else{const t=b.dataset.t;FIL[i]=FIL[i].includes(t)?FIL[i].filter(x=>x!==t):[...FIL[i],t]}save();draw()});
@@ -3942,6 +3942,11 @@ html:has(dialog[open]) dialog[open] img{max-width:100%!important;width:auto!impo
 html:has(dialog[open]) dialog[open] figure{height:auto!important;aspect-ratio:auto!important}
 html:has(dialog[open]) dialog[open] .dlx,html:has(dialog[open]) dialog[open] .ovx{display:none!important}
 }
+</style>
+<style>
+/* filtri del compositore: spenti = tutte le giornate (niente barrato); acceso = solo quel tipo, come «⭐ Solo le segnate» */
+.cft:not(.mkf){opacity:1!important;text-decoration:none!important}
+.cft.on:not(.mkf){background:#7a4b9e!important;color:#fff!important}
 </style>
 </body>
 </html>
