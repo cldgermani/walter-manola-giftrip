@@ -234,7 +234,7 @@ periodi:
     - a: '#gift-rafting'
       testo: 🛶 Rafting
     - a: '#pl-fiastra'
-      testo: 🏛️ Lago di Fiastra
+      testo: 🌿 Lago di Fiastra
     meglio_di_no: null
     migliore: null
     foto:
@@ -1272,6 +1272,7 @@ schede:
       - q
     periodi:
       giusto_scritto: tutto l'anno
+    genere: borgo
   pl-castelluccio:
     tipo: luogo
     nome:
@@ -1346,6 +1347,7 @@ schede:
       adatti:
       - fioritura
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
+    genere: borgo
   pl-presta:
     tipo: luogo
     nome:
@@ -1421,6 +1423,7 @@ schede:
     periodi:
       giusto_scritto: da maggio a ottobre
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
+    genere: natura
   pl-eutizio:
     tipo: luogo
     nome:
@@ -1488,6 +1491,7 @@ schede:
       - q
     periodi:
       giusto_scritto: tutto l'anno
+    genere: borgo
   pl-roccaporena:
     tipo: luogo
     nome:
@@ -1552,6 +1556,7 @@ schede:
       - pid2
     periodi:
       giusto_scritto: tutto l'anno
+    genere: borgo
   pl-visso:
     tipo: luogo
     nome:
@@ -1617,6 +1622,7 @@ schede:
       - q
     periodi:
       giusto_scritto: tutto l'anno
+    genere: borgo
   pl-fiastra:
     tipo: luogo
     nome:
@@ -1677,6 +1683,7 @@ schede:
       - q
     periodi:
       giusto_scritto: tutto l'anno
+    genere: natura
   tk-1:
     tipo: sentiero
     nome:
@@ -2559,6 +2566,7 @@ schede:
       - r-taverna
       nota:
         it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+    genere: natura
   giro-2:
     tipo: giro_in_moto
     nome:
@@ -2615,6 +2623,7 @@ schede:
       - r-casette
       nota:
         it: 'Nel weekend si riempie: prenotate.'
+    genere: natura
   giro-3:
     tipo: giro_in_moto
     nome:
@@ -2677,6 +2686,7 @@ schede:
       - r-sienti
       nota:
         it: 'Mamma Ida è aperta solo a pranzo; tutti e due chiudono il {{chiuso:r-ida}}: quel giorno, a Norcia, il tagliere da Brancaleone.'
+    genere: natura
   giro-4:
     tipo: giro_in_moto
     nome:
@@ -2738,6 +2748,7 @@ schede:
       - r-tavernetta
       nota:
         it: 'Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare.'
+    genere: borgo
 posizioni:
   pos-casa:
     scheda: gift-fonte
@@ -3461,7 +3472,6 @@ giornate:
       forma: arrivo
       etichetta:
         it: Arrivo e anello dei Piani
-      icona: 🏍️
       quota: 1
       campi:
       - k
@@ -3515,7 +3525,6 @@ giornate:
       forma: piena
       etichetta:
         it: Rafting e Norcia
-      icona: 🛶 🏛️
       raft: 1
       campi:
       - k
@@ -3589,7 +3598,6 @@ giornate:
       forma: piena
       etichetta:
         it: Monte Vettore, 2.476 m
-      icona: 🥾
       quota: 1
       heavy: 1
       campi:
@@ -3653,7 +3661,6 @@ giornate:
       forma: partenza
       etichetta:
         it: Monte Abuzzago e casa
-      icona: 🥾
       quota: 1
       campi:
       - k
@@ -3744,7 +3751,6 @@ giornate:
       forma: piena
       etichetta:
         it: Rafting e Norcia
-      icona: 🛶 🏛️
       raft: 1
       campi:
       - k
@@ -3803,7 +3809,6 @@ giornate:
       forma: piena
       etichetta:
         it: Lago di Pilato e la cresta
-      icona: 🥾
       quota: 1
       heavy: 1
       campi:
@@ -3865,7 +3870,6 @@ giornate:
       forma: partenza
       etichetta:
         it: Monte Bove e casa
-      icona: 🥾
       quota: 1
       heavy: 1
       campi:
@@ -3961,7 +3965,6 @@ giornate:
       forma: piena
       etichetta:
         it: Rafting e Forca Canapine
-      icona: 🛶 🏍️
       quota: 1
       raft: 1
       campi:
@@ -4018,7 +4021,6 @@ giornate:
       forma: piena
       etichetta:
         it: Fiastra, Sassotetto, Sarnano
-      icona: 🏍️
       quota: 1
       campi:
       - k
@@ -4072,7 +4074,6 @@ giornate:
       forma: partenza
       etichetta:
         it: Cascia, Roccaporena e casa
-      icona: 🏛️
       campi:
       - k
       - slot
@@ -4113,7 +4114,6 @@ giornate:
       forma: arrivo
       etichetta:
         it: Arrivo e Sant'Eutizio
-      icona: 🏛️
       campi:
       - k
       - slot
@@ -4203,6 +4203,8 @@ giornate:
         it: Da Castelluccio a Forca di Presta, {{km0:pos-presta>pos-cast}} e {{minuti:pos-presta>pos-cast}}. Poi {{minuti:pos-presta}} di strada fino a FonteAntica.
       cosa:
       - posizione: pos-presta
+      - link: '#pl-presta'
+        testo: La storia
     - orario: '20:00'
       titolo:
         it: Cena al Castoro
@@ -4222,7 +4224,6 @@ giornate:
       forma: piena
       etichetta:
         it: Castelluccio e Forca di Presta
-      icona: 🥾 🏛️
       quota: 1
       campi:
       - k
@@ -4277,7 +4278,6 @@ giornate:
       forma: partenza
       etichetta:
         it: Visso e Leopardi
-      icona: 🏛️
       campi:
       - k
       - slot
@@ -4324,7 +4324,6 @@ giornate:
       forma: piena
       etichetta:
         it: Giro in moto n. 4
-      icona: 🏍️
       quota: 1
       campi:
       - k
@@ -4371,6 +4370,8 @@ giornate:
         it: '{{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}, fino al valico sotto il Vettore, poi giù verso Norcia e casa: a FonteAntica verso le 16:30.'
       cosa:
       - posizione: pos-presta
+      - link: '#pl-presta'
+        testo: La storia
     - orario: '17:00'
       titolo:
         it: Sauna e vasca calda
@@ -4397,7 +4398,6 @@ giornate:
       forma: piena
       etichetta:
         it: Giro in moto n. 1
-      icona: 🏍️
       quota: 1
       campi:
       - k
@@ -4454,7 +4454,6 @@ giornate:
       forma: piena
       etichetta:
         it: Giro in moto n. 3
-      icona: 🏍️
       quota: 1
       campi:
       - k
@@ -4518,7 +4517,6 @@ giornate:
       forma: piena
       etichetta:
         it: Cima del Lago
-      icona: 🥾
       quota: 1
       heavy: 1
       campi:
@@ -4599,7 +4597,6 @@ giornate:
       forma: piena
       etichetta:
         it: Monte Macchialta e il Belvedere
-      icona: 🥾 🏛️
       quota: 1
       campi:
       - k
@@ -4660,7 +4657,6 @@ giornate:
       forma: arrivo
       etichetta:
         it: Arrivo e Monte Abuzzago
-      icona: 🥾
       quota: 1
       campi:
       - k
@@ -5441,6 +5437,20 @@ presentazione:
       - rv
       - ord
       - nb
+  icone_giornata:
+    regola: 'Una giornata ha l''icona se un suo momento rimanda a: un giro in moto (🏍️, più 🌿 o 🏛️ secondo il genere del giro), un sentiero (🥾), il rafting (🛶), un luogo di genere natura (🌿) o borgo (🏛️).
+      I ristoranti non hanno icona: ci sono in tutte le giornate.'
+    ordine:
+    - icona: 🏍️
+      nome: giro in moto
+    - icona: 🥾
+      nome: a piedi
+    - icona: 🛶
+      nome: rafting
+    - icona: 🌿
+      nome: sosta nella natura
+    - icona: 🏛️
+      nome: borgo da visitare
 registro_modifiche:
 - codice: K1
   data: '2026-12-19'
@@ -5591,6 +5601,13 @@ registro_modifiche:
   cosa: 'Il Castoro: 10 minuti da casa, come Preci (Google dà 11: entro la tolleranza).'
   perche: 'Controllore, giro 3: nel PDF «Preci · 7 km · 11 min» (A tavola) e «Preci 7 km · 10 min» (Luoghi) sembravano un errore.'
   fonte: google-maps
+- codice: V13
+  data: '2026-12-20'
+  cosa: 'Iconcine accanto ai titoli delle giornate, calcolate dai momenti: 🏍️ giro in moto, 🥾 a piedi, 🛶 rafting, 🌿 sosta nella natura, 🏛️ borgo da visitare. I luoghi e i giri hanno un genere (natura o
+    borgo); l''icona scritta a mano nel compositore non c''è più; Forca di Presta e il Lago di Fiastra hanno 🌿 invece di 🏛️ anche nelle schede e in «Quando andare». Forca di Presta: «La storia» anche nelle
+    due giornate che ci si fermano (Proposta 4 giorno 3, giro in moto n. 1).'
+  perche: Richiesta di Claudio del 20/12, versione B (senza 🍝, che sarebbe in tutte le 22 giornate). Le icone erano scritte a mano in due posti diversi e non coincidevano.
+  fonte: curatore
 - codice: T1
   data: '2026-12-19'
   cosa: 'Il blocco «per domani» del sito ha un''espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.'

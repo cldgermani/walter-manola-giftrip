@@ -98,7 +98,7 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   if(pos)F(dev,'bussola:',pos)}
  /* 8. giro completo (19/12 sera): bussola su ogni comando viola, nomi delle proposte, stagioni uguali tra schede dello stesso tipo, nomi uguali tra «Quando andare» e le schede */
  {const VIOLA=()=>{const isP=c=>{const m=c&&c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);if(!m)return false;if(m[4]!==undefined&&+m[4]<.5)return false;const [r,g,b]=[+m[1]/255,+m[2]/255,+m[3]/255];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.15)return false;let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;return h>=255&&h<=310};
-   const SKIP='.cprMore,.cprDay,.cpdMin,.pp3o,.dlx,.ovx';const out=[];document.querySelectorAll('button,a,summary,[role=button]').forEach(e=>{if(!e.getClientRects().length||e.matches(SKIP))return;const cs=getComputedStyle(e);
+   const SKIP='.cprMore,.cprDay,.cpdMin,.pp3o,.dlx,.ovx,.cft';/* .cft: i filtri del compositore restano viola ma senza bussola (Claudio, 20/12) */const out=[];document.querySelectorAll('button,a,summary,[role=button]').forEach(e=>{if(!e.getClientRects().length||e.matches(SKIP))return;const cs=getComputedStyle(e);
     if(!(isP(cs.backgroundColor)||(parseFloat(cs.borderTopWidth)>=1&&isP(cs.borderTopColor))||isP(cs.color)))return;if((getComputedStyle(e,'::before').content||'').includes('🧭')||e.textContent.trim().startsWith('🧭'))return;
     out.push((e.className||e.tagName)+' «'+e.textContent.trim().slice(0,30)+'»')});return [...new Set(out)]};
   const vio=async lab=>{(await p.evaluate(VIOLA)).forEach(x=>F(dev,'bussola: comando viola senza bussola ('+lab+'):',x))};

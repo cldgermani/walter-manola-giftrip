@@ -221,9 +221,21 @@ def legacy(doc):
     out['PRG'] = PRG
     ex = doc['presentazione']['giornate_in_piu']; exk = sorted([c for c in G if c.startswith('extra:') and 'momenti' in G[c]], key=lambda c: int(c.split(':')[1]))
     out['EXTRA'] = OrderedDict([('id', ex['id']), ('tag', ex['nome_breve']), ('col', ex['colore']), ('days', [[t(G[c]['titolo']), t(G[c]['sottotitolo'])] for c in exk]), ('dev', [dev(c) for c in exk])])
+    ICN = doc['presentazione']['icone_giornata']; ORD = [x['icona'] for x in ICN['ordine']]; GI = {'natura': '🌿', 'borgo': '🏛️'}
+    def icone(c):  # le iconcine di una giornata, dai rimandi dei suoi momenti (regola in presentazione.icone_giornata)
+        s = set()
+        for m in G[c]['momenti']:
+            for x in m['cosa']:
+                l = x.get('link', '')
+                if l.startswith('#giro-'): s.add('🏍️'); s.add(GI[S[l[1:]]['genere']])
+                elif l.startswith('#tk-'): s.add('🥾')
+                elif l == '#gift-rafting': s.add('🛶')
+                elif l.startswith('#pl-'): s.add(GI[S[l[1:]]['genere']])
+        return ' '.join(i for i in ORD if i in s)
+    out['ICO'] = OrderedDict([('leg', [[x['icona'], t(x['nome'])] for x in ICN['ordine']]), ('g', OrderedDict((c, icone(c)) for c in G if 'momenti' in G[c])), ('nat', [c for c, x in S.items() if x.get('genere') == 'natura' and c.startswith('pl-')])])
     OPT = []
     for c, g in sorted([(c, g) for c, g in G.items() if 'compositore' in g], key=lambda x: x[1]['compositore']['ordine']):
-        o = g['compositore']; full = OrderedDict([('k', c), ('slot', {'arrivo': 'a', 'piena': 'm', 'partenza': 'p'}[o['forma']]), ('quota', o.get('quota')), ('ic', o['icona']), ('l', t(o['etichetta'])), ('raft', o.get('raft')), ('heavy', o.get('heavy'))])
+        o = g['compositore']; full = OrderedDict([('k', c), ('slot', {'arrivo': 'a', 'piena': 'm', 'partenza': 'p'}[o['forma']]), ('quota', o.get('quota')), ('ic', icone(c)), ('l', t(o['etichetta'])), ('raft', o.get('raft')), ('heavy', o.get('heavy'))])
         OPT.append(OrderedDict((f, full[f]) for f in o['campi']))
     out['OPT'] = OPT
     pd = doc['presentazione']['per_domani']

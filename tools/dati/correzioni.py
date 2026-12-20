@@ -252,6 +252,30 @@ tc = tratta('pos-casa', 'pos-r-castoro'); assert (tc['km'], tc['minuti']) == (7.
 tc['minuti'] = 10
 tc['verifica']['nota'] = 'Google il 19/12/2026: 7,0 km e 11 minuti; si scrive 10 come Preci (stesso paese, differenza entro 2 minuti), così il PDF e il sito non danno due tempi per Preci'
 reg('V12d', "Il Castoro: 10 minuti da casa, come Preci (Google dà 11: entro la tolleranza).", "Controllore, giro 3: nel PDF «Preci · 7 km · 11 min» (A tavola) e «Preci 7 km · 10 min» (Luoghi) sembravano un errore.", 'google-maps')
+# ---------- V13: le iconcine accanto ai titoli delle giornate si calcolano da qui, non si scrivono a mano
+GEN = {'pl-norcia': 'borgo', 'pl-castelluccio': 'borgo', 'pl-eutizio': 'borgo', 'pl-roccaporena': 'borgo', 'pl-visso': 'borgo',
+       'pl-presta': 'natura', 'pl-fiastra': 'natura', 'giro-1': 'natura', 'giro-2': 'natura', 'giro-3': 'natura', 'giro-4': 'borgo'}
+for c, g in GEN.items(): assert 'genere' not in S[c]; S[c]['genere'] = g
+for c, g in G.items():
+    if 'compositore' in g: g['compositore'].pop('icona')
+for c, i, t in [('lento:2', 3, 'In moto: la foto col Vettore'), ('extra:1', 2, 'Forca di Presta e la discesa su Norcia')]:
+    m = mom(c, i); assert T(m['titolo']) == t and m['cosa'] == [{'posizione': 'pos-presta'}]
+    m['cosa'].append(OrderedDict([('link', '#pl-presta'), ('testo', 'La storia')]))
+def _nat(o):  # i rimandi ai luoghi di natura scritti con 🏛️ nei periodi: ora 🌿
+    n = 0
+    if isinstance(o, dict):
+        if o.get('a') in ('#pl-presta', '#pl-fiastra') and str(o.get('testo', '')).startswith('🏛️ '): o['testo'] = '🌿 ' + o['testo'][len('🏛️ '):]; n += 1
+        for v in o.values(): n += _nat(v)
+    elif isinstance(o, list):
+        for v in o: n += _nat(v)
+    return n
+assert _nat(doc['periodi']) == 1
+doc['presentazione']['icone_giornata'] = OrderedDict([
+    ('regola', "Una giornata ha l'icona se un suo momento rimanda a: un giro in moto (🏍️, più 🌿 o 🏛️ secondo il genere del giro), un sentiero (🥾), il rafting (🛶), un luogo di genere natura (🌿) o borgo (🏛️). I ristoranti non hanno icona: ci sono in tutte le giornate."),
+    ('ordine', [OrderedDict([('icona', '🏍️'), ('nome', 'giro in moto')]), OrderedDict([('icona', '🥾'), ('nome', 'a piedi')]), OrderedDict([('icona', '🛶'), ('nome', 'rafting')]),
+                OrderedDict([('icona', '🌿'), ('nome', 'sosta nella natura')]), OrderedDict([('icona', '🏛️'), ('nome', 'borgo da visitare')])])])
+REG.append(OrderedDict([('codice', 'V13'), ('data', '2026-12-20'), ('cosa', "Iconcine accanto ai titoli delle giornate, calcolate dai momenti: 🏍️ giro in moto, 🥾 a piedi, 🛶 rafting, 🌿 sosta nella natura, 🏛️ borgo da visitare. I luoghi e i giri hanno un genere (natura o borgo); l'icona scritta a mano nel compositore non c'è più; Forca di Presta e il Lago di Fiastra hanno 🌿 invece di 🏛️ anche nelle schede e in «Quando andare». Forca di Presta: «La storia» anche nelle due giornate che ci si fermano (Proposta 4 giorno 3, giro in moto n. 1)."),
+    ('perche', "Richiesta di Claudio del 20/12, versione B (senza 🍝, che sarebbe in tutte le 22 giornate). Le icone erano scritte a mano in due posti diversi e non coincidevano."), ('fonte', 'curatore')]))
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")

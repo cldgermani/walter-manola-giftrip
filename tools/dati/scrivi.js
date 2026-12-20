@@ -10,7 +10,7 @@ const G = JSON.parse(fs.readFileSync(genFile, 'utf8'));
 const MAP = {R: ['R'], R_PLUS: ['@Object\\.entries\\('], FD: ['FD'], TV: ['TV'], TV2: ['TV2'], FOTO_R: ['FOTO_R'], I: ['I'],
   DISH: ['P', 0], SEASONS: ['P', 1], PL: ['PL'], TG: ['TG'], rides: ['rides'], PT: ['PT'], PT2PL: ['PT2PL'], SEA: ['SEA'], EVX: ['EVX'],
   CLOSE: ['CLOSE'], ALTR: ['ALTR'], NMF: ['NMF'], DINT: ['DINT'], LU: ['LU'], TL: ['TL'], DMN: ['DMN'], PRG: ['PRG'], EXTRA: ['EXTRA'],
-  OPT: ['OPT'], ZIM: ['ZIM'], RPL: ['RPL'], ALIAS: ['ALIAS']};
+  OPT: ['OPT'], ZIM: ['ZIM'], RPL: ['RPL'], ALIAS: ['ALIAS'], ICO: ['GICO']};
 function litEnd(i) {
   let st = [], j = i, q = null;
   for (; j < s.length; j++) { const c = s[j];
