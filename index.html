@@ -2261,10 +2261,10 @@ draw();
 CMP={OPT,EXTRA,src,byK,ALIAS,oacts,draw,eff,dimg,check,tryK:(i,k)=>{const o=SEL[i];SEL[i]=k;const r=check();SEL[i]=o;return r},_set:a=>{SEL.splice(0,4,...a)},load:(a,d)=>{SEL.splice(0,4,...a);DATE=d||'';const di=document.getElementById('cmpdate');if(di)di.value=DATE;save();draw()},sel:()=>SEL,CLOSE,ALTR,date:()=>DATE};addEventListener('load',()=>{if(document.querySelector('.cmi[src="hero.jpg"]'))draw()});window.__CMP=CMP;}
 
 
-{const LU={"1":["A metà giro siete a Castelluccio, dopo Forca di Gualdo e il Pian Grande: è il posto giusto per fermarsi. Nei programmi questo giro è di pomeriggio; la sosta pranzo vale se lo fate partendo la mattina.",["ida","taverna"],"Mamma Ida è aperta solo a pranzo e chiude il mercoledì: quel giorno, la Taverna (fuori stagione chiamate prima)."],"2":["Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta della Proposta 3 · In sella.",["casette"],"Nel weekend si riempie: prenotate."],"3":["Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nella Proposta 3 · In sella, mangiate prima a Norcia.",["ida","sienti"],"Mamma Ida è aperta solo a pranzo; tutti e due chiudono il mercoledì: quel giorno, a Norcia, il tagliere da Brancaleone."],"4":["A metà giro, a Montemonaco, dopo Forca di Presta e Montegallo: da FonteAntica ci arrivate in circa due ore, giusto per pranzo.",["tavernetta"],"Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare."]};
+{const LU={"1":["A metà giro siete a Castelluccio, dopo Forca di Gualdo e il Pian Grande: è il posto giusto per fermarsi. Nei programmi questo giro è di pomeriggio; la sosta pranzo vale se lo fate partendo la mattina.",["ida","taverna"],"Mamma Ida è aperta solo a pranzo e chiude il mercoledì: quel giorno, la Taverna (fuori stagione chiamate prima)."],"2":["Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta della Proposta 3 · In sella.",["casette"],"Nel weekend si riempie: prenotate."],"3":["Dipende da quando partite.",[["Se partite la mattina, come nella giornata in più «Giro in moto n. 3»: a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta.",["ida","taverna"]],["Se partite dopo pranzo, come nella Proposta 3 · In sella, giorno 2: prima di partire, a Norcia, sul corso.",["sienti"]]],"Mamma Ida è aperta solo a pranzo. Il mercoledì sono chiusi sia Mamma Ida sia Sienti'n può: la mattina c'è la Taverna Castelluccio (fuori stagione chiamate prima), a Norcia il tagliere da Brancaleone."],"4":["A metà giro, a Montemonaco, dopo Forca di Presta e Montegallo: da FonteAntica ci arrivate in circa due ore, giusto per pranzo.",["tavernetta"],"Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare."]};
 document.querySelectorAll('#rides .card.r').forEach(c=>{const n=c.id.split('-')[1],l=LU[n];if(!l)return;
  const box=document.createElement('div');box.className='rlunch';
- box.innerHTML=`<h4>🍝 Sosta pranzo</h4><p>${l[0]}</p>${l[1].map(k=>rbox(k,true)).join('')}<p class="rlnote">ℹ️ ${l[2]}</p>`;
+ box.innerHTML=`<h4>🍝 Sosta pranzo</h4><p>${l[0]}</p>${l[1].map(x=>Array.isArray(x)?`<p class="rlq">${x[0]}</p>`+x[1].map(k=>rbox(k,true)).join(x[1].length>1?'<p class="gt-or">oppure</p>':''):rbox(x,true)).join('')}<p class="rlnote">ℹ️ ${l[2]}</p>`;
  c.querySelector('.b .row').before(box);});}
 
 
@@ -3292,10 +3292,11 @@ window.__GUIDA=c=>{const C=window.__CMP,sel=C.sel(),G=c.G.filter(g=>!isMiss(g));
  const fo=bar.querySelector('.cpFol');fo&&fo.addEventListener('click',()=>{DOCK.set('on');window.__GUIDA(C.check())});
  bar.querySelectorAll('.cpR .cpS').forEach(b=>b.addEventListener('click',()=>{REACT=null}));
  const tg=bar.querySelector('.cpT');tg&&tg.addEventListener('click',()=>{USER=!OPEN;window.__GUIDA(C.check())});
- bar.querySelectorAll('.cpS').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,s=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);if(s){s.click()}else{const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();const s2=document.querySelector(`#cms-${i} .csel[data-k="${b.dataset.k}"]`);s2&&s2.click()}}));
+ bar.querySelectorAll('.cpS').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,go=()=>pick(i,b.dataset.k);if(C.sel()[i])window.__chiedi([[i,b.dataset.k]],go);else window.__fai(go,1)}));
  const pick=(i,k)=>{let s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`);if(!s){const f=document.querySelector(`#cms-${i} .cfa`);f&&f.click();s=document.querySelector(`#cms-${i} .csel[data-k="${k}"]`)}s&&s.click()};
  const pg=bar.querySelector('.cpGo');pg&&pg.addEventListener('click',()=>{const b=document.querySelector('[data-g="page"]');b&&b.click()});
- const au=bar.querySelector('.cpAuto:not(.cpGo)');au&&au.addEventListener('click',()=>{for(let i=0;i<4;i++){if(C.sel()[i])continue;const k=best(i);if(k)pick(i,k)}const t=document.getElementById('cp');t&&t.scrollIntoView({block:'nearest'})});
+ const au=bar.querySelector('.cpAuto:not(.cpGo)');au&&au.addEventListener('click',()=>{const prev=[...C.sel()],tmp=[...prev],plan=[];for(let i=0;i<4;i++){if(tmp[i])continue;C._set(tmp);const k=best(i);if(k){tmp[i]=k;plan.push([i,k])}}C._set(prev);
+  window.__chiedi(plan,()=>plan.forEach(([i,k])=>pick(i,k)))});
  /* sulle schede: cosa succede se la scegliete */
  const now=new Set(c.G.map(key));
  document.querySelectorAll('#cmpg .cms').forEach((fs,i)=>fs.querySelectorAll('.cmo').forEach(card=>{card.querySelectorAll('.gC').forEach(x=>x.remove());const b=card.querySelector('.csel'),ok=card.querySelector('.cok');let h='';
@@ -3923,5 +3924,38 @@ html:has(dialog[open]) dialog[open] .dlx,html:has(dialog[open]) dialog[open] .ov
 <style id="ico-css">.tic{font-style:normal;font-weight:400;white-space:nowrap;font-size:.88em;margin-left:.15em;letter-spacing:0;text-transform:none}
 h2[data-k] .tic,.pv-h .tic{font-size:.72em}
 .cft::before,.cft.mkf::before{content:none!important}</style>
+<style id="pranzo-css">.rlunch .rlq{font-weight:700;margin:14px 0 6px}.rlunch .rlq:first-of-type{margin-top:6px}</style>
+<dialog id="autodlg" class="pldlg rstdlg" aria-labelledby="autoh"><div class="rsb">
+<button type="button" class="dlx" data-no aria-label="Chiudi">✕</button>
+<h3 id="autoh"></h3><div class="autob"></div>
+<div class="rsa"><button type="button" class="rsk" data-si></button><button type="button" class="rsx" data-no>No, scelgo io</button></div></div></dialog>
+<script>
+(()=>{const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const C=()=>window.__CMP,nm=k=>E(C().byK(k).l)+(window.icg?icg(k):'');
+ const toTrip=()=>{const t=document.getElementById('cmpsum');if(!t)return;let top=0;document.querySelectorAll('.gt-mnav,.nav,header').forEach(h=>{const r=h.getBoundingClientRect(),cs=getComputedStyle(h);if((cs.position==='sticky'||cs.position==='fixed')&&r.top<=0+5)top=Math.max(top,r.bottom)});
+  const r=t.getBoundingClientRect();if(r.top<top||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-top-8,behavior:'instant'})};
+ /* fa la modifica, porta al viaggio e lascia «Annulla» finché non cambiate altro */
+ window.__fai=(go,n,msg)=>{const prev=[...C().sel()],pd=C().date();go();const after=JSON.stringify(C().sel());
+  document.getElementById('cmpundo')?.remove();const ls=document.getElementById('cmpls');
+  if(ls&&n){ls.insertAdjacentHTML('beforebegin',`<p id="cmpundo" class="cmpundo">✨ ${msg||(n===1?'Ho messo una giornata':'Ho messo '+n+' giornate')}. <button type="button">↩ Annulla</button></p>`);
+   const u=document.getElementById('cmpundo');u.querySelector('button').onclick=()=>{C().load(prev,pd);u.remove()};
+   const chk=()=>{if(!document.getElementById('cmpundo'))return;if(JSON.stringify(C().sel())!==after){u.remove();return}setTimeout(chk,700)};setTimeout(chk,700)}
+  toTrip()};
+ window.__chiedi=(plan,go)=>{const d=document.getElementById('autodlg'),sel=C().sel();
+  if(!plan.length){toTrip();return}
+  const one=plan.length===1&&sel[plan[0][0]];
+  d.querySelector('#autoh').textContent=one?`Cambiate il giorno ${plan[0][0]+1}?`:'✨ Componiamo il viaggio?';
+  d.querySelector('.autob').innerHTML=(one?'':`<p>Metto ${plan.length===1?'questa giornata':'queste giornate'} ${sel.some(Boolean)?'nei giorni ancora vuoti':'nel vostro viaggio'}:</p>`)+
+   `<ul class="rsl">${plan.map(([i,k])=>`<li><b>Giorno ${i+1}</b>: ${nm(k)}${sel[i]?` <span class="autox">al posto di ${nm(sel[i])}</span>`:''}</li>`).join('')}</ul>`+
+   `<p>${one?'Gli altri giorni restano come sono.':sel.some(Boolean)?'Quelle che avete già scelto restano.':''} Poi vi porto al vostro viaggio: se non vi piace, c'è «Annulla».</p>`;
+  d.querySelector('[data-si]').textContent=one?'Sì, cambiatela':plan.length===1?'✨ Sì, mettetela':'✨ Sì, mettetele';
+  d.querySelector('[data-si]').onclick=()=>{d.close();setTimeout(()=>window.__fai(go,plan.length,one?`Ho cambiato il giorno ${plan[0][0]+1}`:''),150)};/* dopo che la finestra ha rimesso a posto la pagina */
+  d.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>d.close());d.onclick=e=>{if(e.target===d)d.close()};
+  d.showModal();d.querySelector('[data-si]').focus()};
+})();
+</script>
+<style id="auto-css">.cmpundo{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:light-dark(#f3ecf8,#2a2233);font-size:calc(14px*var(--fz,1))}
+.cmpundo button{all:unset;cursor:pointer;font-weight:700;color:inherit;text-decoration:underline;margin-left:4px}
+#autodlg .autox{opacity:.75;font-size:.92em}</style>
 </body>
 </html>
