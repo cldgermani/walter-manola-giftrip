@@ -2261,10 +2261,10 @@ draw();
 CMP={OPT,EXTRA,src,byK,ALIAS,oacts,draw,eff,dimg,check,tryK:(i,k)=>{const o=SEL[i];SEL[i]=k;const r=check();SEL[i]=o;return r},_set:a=>{SEL.splice(0,4,...a)},load:(a,d)=>{SEL.splice(0,4,...a);DATE=d||'';const di=document.getElementById('cmpdate');if(di)di.value=DATE;save();draw()},sel:()=>SEL,CLOSE,ALTR,date:()=>DATE};addEventListener('load',()=>{if(document.querySelector('.cmi[src="hero.jpg"]'))draw()});window.__CMP=CMP;}
 
 
-{const LU={"1":["A metà giro siete a Castelluccio, dopo Forca di Gualdo e il Pian Grande: è il posto giusto per fermarsi. Nei programmi questo giro è di pomeriggio; la sosta pranzo vale se lo fate partendo la mattina.",["ida","taverna"],"Mamma Ida è aperta solo a pranzo e chiude il mercoledì: quel giorno, la Taverna (fuori stagione chiamate prima)."],"2":["Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta della Proposta 3 · In sella.",["casette"],"Nel weekend si riempie: prenotate."],"3":["Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nella Proposta 3 · In sella, mangiate prima a Norcia.",["ida","sienti"],"Mamma Ida è aperta solo a pranzo; tutti e due chiudono il mercoledì: quel giorno, a Norcia, il tagliere da Brancaleone."],"4":["A metà giro, a Montemonaco, dopo Forca di Presta e Montegallo: da FonteAntica ci arrivate in circa due ore, giusto per pranzo.",["tavernetta"],"Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare."]};
+{const LU={"1":["A metà giro siete a Castelluccio, dopo Forca di Gualdo e il Pian Grande: è il posto giusto per fermarsi. Nei programmi questo giro è di pomeriggio; la sosta pranzo vale se lo fate partendo la mattina.",["ida","taverna"],"Mamma Ida è aperta solo a pranzo e chiude il mercoledì: quel giorno, la Taverna (fuori stagione chiamate prima)."],"2":["Dopo il Lago di Fiastra, prima di salire a Bolognola e Sassotetto. È la sosta della Proposta 3 · In sella.",["casette"],"Nel weekend si riempie: prenotate."],"3":["Dipende da quando partite.",[["Se partite la mattina, come nella giornata in più «Giro in moto n. 3»: a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta.",["ida","taverna"]],["Se partite dopo pranzo, come nella Proposta 3 · In sella, giorno 2: prima di partire, a Norcia, sul corso.",["sienti"]]],"Mamma Ida è aperta solo a pranzo. Il mercoledì sono chiusi sia Mamma Ida sia Sienti'n può: la mattina c'è la Taverna Castelluccio (fuori stagione chiamate prima), a Norcia il tagliere da Brancaleone."],"4":["A metà giro, a Montemonaco, dopo Forca di Presta e Montegallo: da FonteAntica ci arrivate in circa due ore, giusto per pranzo.",["tavernetta"],"Google non riporta orari né giorno di chiusura: chiamate il giorno prima per prenotare."]};
 document.querySelectorAll('#rides .card.r').forEach(c=>{const n=c.id.split('-')[1],l=LU[n];if(!l)return;
  const box=document.createElement('div');box.className='rlunch';
- box.innerHTML=`<h4>🍝 Sosta pranzo</h4><p>${l[0]}</p>${l[1].map(k=>rbox(k,true)).join('')}<p class="rlnote">ℹ️ ${l[2]}</p>`;
+ box.innerHTML=`<h4>🍝 Sosta pranzo</h4><p>${l[0]}</p>${l[1].map(x=>Array.isArray(x)?`<p class="rlq">${x[0]}</p>`+x[1].map(k=>rbox(k,true)).join(x[1].length>1?'<p class="gt-or">oppure</p>':''):rbox(x,true)).join('')}<p class="rlnote">ℹ️ ${l[2]}</p>`;
  c.querySelector('.b .row').before(box);});}
 
 
@@ -3923,5 +3923,6 @@ html:has(dialog[open]) dialog[open] .dlx,html:has(dialog[open]) dialog[open] .ov
 <style id="ico-css">.tic{font-style:normal;font-weight:400;white-space:nowrap;font-size:.88em;margin-left:.15em;letter-spacing:0;text-transform:none}
 h2[data-k] .tic,.pv-h .tic{font-size:.72em}
 .cft::before,.cft.mkf::before{content:none!important}</style>
+<style id="pranzo-css">.rlunch .rlq{font-weight:700;margin:14px 0 6px}.rlunch .rlq:first-of-type{margin-top:6px}</style>
 </body>
 </html>

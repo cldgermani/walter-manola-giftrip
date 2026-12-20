@@ -2680,12 +2680,20 @@ schede:
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
     sosta_pranzo:
       testo:
-        it: Se partite la mattina, la sosta è a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta. Se partite dopo pranzo, come nella Proposta 3 · In sella, mangiate prima a Norcia.
+        it: Dipende da quando partite.
       opzioni:
-      - r-ida
-      - r-sienti
+      - quando:
+          it: 'Se partite la mattina, come nella giornata in più «Giro in moto n. 3»: a Castelluccio, nell''ultima parte del giro, dopo Forca di Presta.'
+        ristoranti:
+        - r-ida
+        - r-taverna
+      - quando:
+          it: 'Se partite dopo pranzo, come nella Proposta 3 · In sella, giorno 2: prima di partire, a Norcia, sul corso.'
+        ristoranti:
+        - r-sienti
       nota:
-        it: 'Mamma Ida è aperta solo a pranzo; tutti e due chiudono il {{chiuso:r-ida}}: quel giorno, a Norcia, il tagliere da Brancaleone.'
+        it: 'Mamma Ida è aperta solo a pranzo. Il {{chiuso:r-ida}} sono chiusi sia Mamma Ida sia Sienti''n può: la mattina c''è la Taverna Castelluccio (fuori stagione chiamate prima), a Norcia il tagliere
+          da Brancaleone.'
     genere: natura
   giro-4:
     tipo: giro_in_moto
@@ -5607,6 +5615,12 @@ registro_modifiche:
     borgo); l''icona scritta a mano nel compositore non c''è più; Forca di Presta e il Lago di Fiastra hanno 🌿 invece di 🏛️ anche nelle schede e in «Quando andare». Forca di Presta: «La storia» anche nelle
     due giornate che ci si fermano (Proposta 4 giorno 3, giro in moto n. 1).'
   perche: Richiesta di Claudio del 20/12, versione B (senza 🍝, che sarebbe in tutte le 22 giornate). Le icone erano scritte a mano in due posti diversi e non coincidevano.
+  fonte: curatore
+- codice: V14
+  data: '2026-12-20'
+  cosa: 'Giro in moto n. 3, sosta pranzo: due gruppi, «se partite la mattina» (Castelluccio: Mamma Ida o la Taverna, come la giornata in più) e «se partite dopo pranzo» (Norcia: Sienti''n può, come la Proposta
+    3). Prima Mamma Ida e Sienti''n può sembravano alternative e la Taverna mancava.'
+  perche: 'Claudio, 20/12: la scheda del giro proponeva Sienti''n può, la giornata la Taverna Castelluccio. Il ragionamento era giusto ma non si leggeva.'
   fonte: curatore
 - codice: T1
   data: '2026-12-19'

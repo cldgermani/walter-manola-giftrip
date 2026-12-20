@@ -241,7 +241,7 @@ def legacy(doc):
     pd = doc['presentazione']['per_domani']
     out['DMN'] = OrderedDict([('need', OrderedDict((k, G[k]['per_domani']) for k in pd['ordine_need'])), ('where', OrderedDict((k, t(G[k]['dove_comprare'])) for k in pd['ordine_where'] + [c for c in G if G[c].get('dove_comprare') and c not in pd['ordine_where']])), ('norcia', pd['norcia'])])
     out['TL'] = OrderedDict((c[3:], [s['pranzo']['forma'], t(s['pranzo']['testo']), [x[2:] for x in s['pranzo']['dove_comprare']], t(s['pranzo']['dopo'])]) for c, s in S.items() if s.get('pranzo'))
-    out['LU'] = OrderedDict((c[5:], [t(s['sosta_pranzo']['testo']), [x[2:] for x in s['sosta_pranzo']['opzioni']], t(s['sosta_pranzo']['nota'])]) for c, s in S.items() if s.get('sosta_pranzo'))
+    out['LU'] = OrderedDict((c[5:], [t(s['sosta_pranzo']['testo']), [x[2:] if isinstance(x, str) else [t(x['quando']), [r[2:] for r in x['ristoranti']]] for x in s['sosta_pranzo']['opzioni']], t(s['sosta_pranzo']['nota'])]) for c, s in S.items() if s.get('sosta_pranzo'))
     out['ALIAS'] = doc['presentazione']['alias_giornate']
     return out
 

@@ -276,6 +276,15 @@ doc['presentazione']['icone_giornata'] = OrderedDict([
                 OrderedDict([('icona', '🌿'), ('nome', 'sosta nella natura')]), OrderedDict([('icona', '🏛️'), ('nome', 'borgo da visitare')])])])
 REG.append(OrderedDict([('codice', 'V13'), ('data', '2026-12-20'), ('cosa', "Iconcine accanto ai titoli delle giornate, calcolate dai momenti: 🏍️ giro in moto, 🥾 a piedi, 🛶 rafting, 🌿 sosta nella natura, 🏛️ borgo da visitare. I luoghi e i giri hanno un genere (natura o borgo); l'icona scritta a mano nel compositore non c'è più; Forca di Presta e il Lago di Fiastra hanno 🌿 invece di 🏛️ anche nelle schede e in «Quando andare». Forca di Presta: «La storia» anche nelle due giornate che ci si fermano (Proposta 4 giorno 3, giro in moto n. 1)."),
     ('perche', "Richiesta di Claudio del 20/12, versione B (senza 🍝, che sarebbe in tutte le 22 giornate). Le icone erano scritte a mano in due posti diversi e non coincidevano."), ('fonte', 'curatore')]))
+# ---------- V14: giro 3, la sosta pranzo divisa per ora di partenza, con tutti i ristoranti delle due giornate
+sp = S['giro-3']['sosta_pranzo']; assert sp['opzioni'] == ['r-ida', 'r-sienti']
+ch = {f['di']: f['valore']['chiuso'] for f in doc['fatti_nel_tempo'] if f['forma'] == 'ricorrenza_settimanale'}; assert ch['r-ida'] == ch['r-sienti']
+sp['testo'] = {'it': 'Dipende da quando partite.'}
+sp['opzioni'] = [OrderedDict([('quando', {'it': "Se partite la mattina, come nella giornata in più «Giro in moto n. 3»: a Castelluccio, nell'ultima parte del giro, dopo Forca di Presta."}), ('ristoranti', ['r-ida', 'r-taverna'])]),
+                 OrderedDict([('quando', {'it': 'Se partite dopo pranzo, come nella Proposta 3 · In sella, giorno 2: prima di partire, a Norcia, sul corso.'}), ('ristoranti', ['r-sienti'])])]
+sp['nota'] = {'it': "Mamma Ida è aperta solo a pranzo. Il {{chiuso:r-ida}} sono chiusi sia Mamma Ida sia Sienti'n può: la mattina c'è la Taverna Castelluccio (fuori stagione chiamate prima), a Norcia il tagliere da Brancaleone."}
+REG.append(OrderedDict([('codice', 'V14'), ('data', '2026-12-20'), ('cosa', "Giro in moto n. 3, sosta pranzo: due gruppi, «se partite la mattina» (Castelluccio: Mamma Ida o la Taverna, come la giornata in più) e «se partite dopo pranzo» (Norcia: Sienti'n può, come la Proposta 3). Prima Mamma Ida e Sienti'n può sembravano alternative e la Taverna mancava."),
+    ('perche', "Claudio, 20/12: la scheda del giro proponeva Sienti'n può, la giornata la Taverna Castelluccio. Il ragionamento era giusto ma non si leggeva."), ('fonte', 'curatore')]))
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")
