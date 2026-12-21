@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21d (21/12/2026, thread «Copiare il registro decisioni sul PC»: registro delle decisioni in attesa; decisioni dimenticate e domande a Claudio). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21e (21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -8,6 +8,9 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo repository (D-xx); il `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio è l'archivio del 18/12.
 
 ## 0. Avvio e registri
+
+- 21/12/2026 · **Regola numero due: coerenza con Claudio.** Se non sono in grado di garantire quello che Claudio si aspetta, mi fermo e glielo dico subito. Non lo porto a spasso, mai: niente giri a vuoto, niente tentativi che costano crediti senza dirgli prima cosa rischiano di non dare. · Claudio, 21/12 17:31
+- 21/12/2026 · **Le prove si fanno come le farebbe chi usa il sito, non a centinaia.** Il problema non sono le prove, è come si fanno. Si guardano davvero le schermate del telefono e del PC: si vede, si tocca, si capisce, non c'è niente coperto. Ogni bug trovato da Claudio diventa una prova fissa. Non si ripetono a ogni tentativo centinaia di controlli che non hanno mai trovato i bug che vede lui. Prima di lanciare un collaudo lungo si dice quanto dura e cosa costa. · Claudio, 21/12 17:46–17:47 (un collaudo da 20 minuti fermato da 5 test scritti per il copilota sul telefono, che non c'è più)
 
 **Dove va ogni cosa**
 
