@@ -1,6 +1,12 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21i (21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+## REGOLA ZERO, prima di tutto il resto
+
+> Far rispettare le regole. Una regola che nessuno controlla è solo una speranza. (1) Le regole che contano diventano passaggi obbligati, non buona volontà. (2) Ogni "fatto" dice: cosa, dove (percorso e riga, o schermata del risultato vero alle misure vere) e come è stato verificato. Senza i tre elementi è "dichiarato", non "fatto". Mai "fatto" per una cosa che succederà dopo. Nel registro "consolidata" solo con percorso e sezione verificati; altrimenti "dichiarata dal thread". (3) Verifiche a campione da fuori: Claudio o Deus Ex aprono 3 voci a caso e controllano; ogni regola saltata si registra.
+
+21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
+
+Versione: 2026-12-21j (21/12 sera: regola zero in testa, D-45; 21/12 19:50: 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).

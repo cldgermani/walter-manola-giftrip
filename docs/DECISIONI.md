@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-21c (D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-21d (D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -54,6 +54,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-42 | 21/12/2026 | Link esterni in una scheda nuova, il sito resta aperto | Decisa (da applicare il 24/12) |
 | D-43 | 21/12/2026 | Metodo MANENT in sei punti | Decisa |
 | D-44 | 21/12/2026 | Pausa fino al «go» del 24/12, poi tre thread in parallelo | Decisa |
+| D-45 | 21/12/2026 | Regola zero: far rispettare le regole | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -296,6 +297,13 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Scelta:** pausa fino al «go» di Claudio, il 24/12 dalle 12:05. Al «go» partono tre thread divisi per file: A regalo (l'unico che tocca il sito), B modello, C dati. Dettagli in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md).
 - **Scartate:** 12 thread, per evitare conflitti sullo stesso file.
 - **Fonte:** Claudio, chat 21/12 19:45 («Metti in pausa, consolidi tutto, parallelizzi dove serve ... giovedì alle 12:05 ... ti dico go») e 19:46 («Era provocatorio 12 thread. Ne bastano 3? Me lo dici tu.»); registro D-20261221-52.
+
+### D-45 · Regola zero: far rispettare le regole
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Contesto:** 38 voci del registro erano date per consolidate, ma il coordinatore ne aveva ricontrollate 3 aprendo il file.
+- **Scelta:** la regola sta in testa a REGOLE e alle istruzioni del progetto, prima di tutto il resto (testo di Claudio parola per parola in [REGOLE.md](REGOLE.md)). Nel registro «consolidata» vale solo con percorso e sezione verificati; le altre 35 voci diventano «dichiarata dal thread».
+- **Fonte:** Claudio, chat 21/12 19:51; registro D-20261221-53.
 
 ## La piattaforma Giftrip
 
