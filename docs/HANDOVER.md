@@ -12,6 +12,12 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 - Regalo da consegnare a Natale (24/12). Volantino da stampare: `/mnt/project-files/da_stampare/Volantino_Walter_Manola_DA_STAMPARE.pdf`, QR verso il sito vero.
 - Aperti: refuso sul voucher di FonteAntica («valido dal 31/12/2027», «cene incluse»), Claudio ha chiesto conferma il 19/12, esito non scritto (I-02); codice del rafting da far rigenerare a Gaia, se Claudio lo decide (I-01).
 
+## Domande aperte e lavoro fuori da main (aggiunto il 21/12 sera)
+
+- Il thread «Collaudare il sito come Walter e Manola» aspetta Claudio dal 20/12 su quattro punti: i filtri del compositore, il link «Quando andare?», il «Meglio di no» per i paesi, e Cascia o Abuzzago come piano B quando Vettore e Bove sono in due giorni di fila. I filtri forse sono già risolti dalla regola del 20/12 in REGOLE §4 («filtri viola senza bussola»): da verificare nel thread prima di chiedere. Per le domande vale REGOLE §0: si propone la risposta consigliata, al massimo 2 per volta.
+- La PR 1 (ramo `claude/project-thread-tc618u`) è aperta: contiene le idee sulla piattaforma del 20/12 sera, che non sono su main. In main ne sono entrate solo una parte (D-25, I-07, I-08). Va unita o riportata in IDEE_SVILUPPO.md.
+- I materiali della piattaforma (requisiti, modello logico) stanno nei file del progetto (`/mnt/project-files/piattaforma/`) e su Claude Docs, non nel repository: una sessione che vede solo il repository non li trova.
+
 ## Pulizia della storia git
 
 - Il repository è pubblico. I due voucher in chiaro e il codice del rafting non sono più nel sito né nei file attuali, ma restano nella storia di git.
