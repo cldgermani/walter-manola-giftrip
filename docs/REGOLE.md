@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-21j (21/12 sera: regola zero in testa, D-45; 21/12 19:50: 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21j (21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
