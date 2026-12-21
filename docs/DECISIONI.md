@@ -263,7 +263,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 ### D-40 · Obiettivo: un modello matematico riapplicabile, base di Giftrip
 - **Data:** 21/12/2026
 - **Stato:** Decisa (obiettivo del progetto)
-- **Scelta:** si costruisce un modello matematico, logico e funzionale (strutture dati, teoria dei grafi, quello che serve), riapplicabile. Prende come casi di riferimento tutti i problemi avuti sul sito dei Sibillini, li impedisce per costruzione e fa da base per il progetto finale, Giftrip. Il 24/12 si fa l'ultima passata sul sito per consolidare quello che è scritto in HANDOVER; il modello si sviluppa dopo. Stato: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §6 (livelli) e §7 (casi di riferimento, con i problemi non ancora coperti).
+- **Scelta:** si costruisce un modello matematico, logico e funzionale (strutture dati, teoria dei grafi, quello che serve), riapplicabile. Prende come casi di riferimento tutti i problemi avuti sul sito dei Sibillini, li impedisce per costruzione e fa da base per il progetto finale, Giftrip. Il 24/12 si fa l'ultima passata sul sito per consolidare quello che è scritto in HANDOVER; il modello si sviluppa dopo. Stato: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §5 (livelli) e §6 (casi di riferimento, con i problemi non ancora coperti).
 - **Fonte:** Claudio, chat 21/12 19:31.
 
 ## La piattaforma Giftrip

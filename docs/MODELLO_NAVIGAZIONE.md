@@ -1,6 +1,6 @@
 # Modello logico di Giftrip: navigazione, dati e regole (v1, 21/12/2026)
 
-**Obiettivo (Claudio, 21/12 19:31, D-40).** Un modello matematico, logico e funzionale, riapplicabile, che mescola strutture dati e teoria dei grafi. Prende come casi di riferimento **tutti i problemi avuti sul sito dei Sibillini**, li impedisce per costruzione e fa da base per Giftrip. Il sito dei Sibillini è il primo caso a cui si applica. La sezione 7 dice, problema per problema, quale regola lo impedisce e quale problema nessuna regola copre ancora.
+**Obiettivo (Claudio, 21/12 19:31, D-40).** Un modello matematico, logico e funzionale, riapplicabile, che mescola strutture dati e teoria dei grafi. Prende come casi di riferimento **tutti i problemi avuti sul sito dei Sibillini**, li impedisce per costruzione e fa da base per Giftrip. Il sito dei Sibillini è il primo caso a cui si applica. La sezione 6 dice, problema per problema, quale regola lo impedisce e quale problema nessuna regola copre ancora.
 
 Vale per il sito di Walter e Manola e, dopo Natale, per la piattaforma Giftrip (D-38, D-39).
 La navigazione è un **grafo orientato G = (N, A)** con radice **r = «Il regalo»**, la vista che si vede dopo l'apertura.
@@ -47,7 +47,7 @@ Siano d(u, v) la distanza minima in clic e Pila la sequenza delle schede aperte.
 
 Visita in ampiezza da r (R1, R2), visita all'indietro verso r (R3), componenti fortemente connesse (R3), nodi V/S con uscita 0 (R4), archi verso E con apertura «sostituisce» (R4), cose con più di una scheda (R5), entrate non dichiarate (R6), nodi senza indirizzo (R7), nodi raggiungibili da un solo punto (fragili: se si toglie quel link, spariscono).
 
-## 6. Gli altri livelli del modello (oltre la navigazione)
+## 5. Gli altri livelli del modello (oltre la navigazione)
 
 La navigazione (§1–3) è un livello. Gli altri livelli servono perché molti problemi avuti non erano di collegamenti.
 
@@ -72,7 +72,7 @@ La navigazione (§1–3) è un livello. Gli altri livelli servono perché molti 
   - **Dev1:** quell'arco porta σ e arriva sull'altro dispositivo, senza giri che riportano al primo.
   - **Dev2:** su ogni dispositivo valgono R1–R9.
 
-## 7. Casi di riferimento: i problemi avuti e la regola che li impedisce
+## 6. Casi di riferimento: i problemi avuti e la regola che li impedisce
 
 Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 segnalazioni, n. 1–60) e [REGOLE.md](REGOLE.md) §6.
 
@@ -103,7 +103,7 @@ Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 s
 | Refusi e frasi (lettera, «ve lo siate goduto», n. 40) | **Non coperto:** rilettura |
 | Errori di metodo: sostituzioni troppo larghe, due thread sullo stesso file, collaudi sulla proposta 1 (§6) | **Non coperto dal modello:** sono regole di lavoro, già in REGOLE §2 e §6 |
 
-## 5. Scaletta (I-36)
+## 7. Scaletta (I-36)
 
 1. Regole del grafo (questo file). **Fatto il 21/12.**
 2. Cos'è un nodo, cos'è una scheda, foglie statiche e dinamiche (§1). **Fatto il 21/12.**
