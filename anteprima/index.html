@@ -3531,7 +3531,7 @@ html.pp6 .pp6leg b{display:block;color:light-dark(#16412f,#8fd6a6)}
 html.pp6 .pp6leg span{display:block;color:var(--mut);font-size:.92em;margin-top:2px}
 html.pp6 .pp6leg .pp6n{grid-column:1/-1;font-size:.86em;color:var(--mut)}
 @media (max-width:760px){html.pp6 .pp6leg{grid-template-columns:1fr;gap:8px}}
-html:not(.pp6) .pp6leg{display:none} html:not(.pp6) .pp6cp{display:none} html.pp6 .pp6cp{margin:52px 0 18px} html.pp6 .pp6cp .pp6leg{margin:12px 0 0;padding:0;background:none;border:0;gap:10px 14px} html.pp6 .pp6cp .pp6leg>p:not(.pp6n){padding:10px 12px;border-radius:14px;background:light-dark(#fff,#221c2b);border:1.5px solid light-dark(#e3d3f1,#4a3a5e)} html.pp6 .pp6cp .pp6leg b{color:light-dark(#5a2f80,#e0c8f6)} html.pp6 .pp6cp .pp6leg .pp6n{padding:0 4px}
+html:not(.pp6) .pp6leg{display:none} html:not(.pp6) .pp6cp{display:none} html:not(.pp6) .pp6line{display:none} html.pp6 .pp6line{margin:-6px 0 16px;font-size:calc(14.5px*var(--fz,1));line-height:1.55;color:var(--ink)} html.pp6 .pp6line b{color:light-dark(#16412f,#8fd6a6)} html.pp6 .pp6line span{color:var(--mut)} html.pp6 .pp6line small{display:block;color:var(--mut);font-size:.88em;margin-top:2px} html.pp6 .pp6cp{margin:52px 0 18px} html.pp6 .pp6cp .pp6leg{margin:12px 0 0;padding:0;background:none;border:0;gap:10px 14px} html.pp6 .pp6cp .pp6leg>p:not(.pp6n){padding:10px 12px;border-radius:14px;background:light-dark(#fff,#221c2b);border:1.5px solid light-dark(#e3d3f1,#4a3a5e)} html.pp6 .pp6cp .pp6leg b{color:light-dark(#5a2f80,#e0c8f6)} html.pp6 .pp6cp .pp6leg .pp6n{padding:0 4px}
 
 /* ====== P8 — PC: i quattro sentieri migliori in due righe da due (niente scheda orfana) ====== */
 @media (min-width:1280px){
@@ -3585,7 +3585,7 @@ html.pp9 .gt-mnr button{font:600 calc(14px*var(--fz,1))/1 Outfit,system-ui,sans-
         });
         var ge = w.querySelector('.pge>small');
         if (ge) d.appendChild(el('p', 'pp6n', ge.textContent.trim()));
-        var cz = el('div', 'cpz pp6cp'); var hd = el('div', 'cpz-h'); var ca = el('span', 'cpz-a', '🧭'); ca.setAttribute('aria-hidden', 'true'); hd.appendChild(ca); var sy = el('div', 'cpz-say'); sy.appendChild(el('small', null, 'Il vostro copilota')); sy.appendChild(el('p', null, 'Come si usano le quattro proposte: aprite un giorno per leggerlo, poi scegliete se prenderla così o partire da lì.')); hd.appendChild(sy); cz.appendChild(hd); cz.appendChild(d); w.parentNode.insertBefore(cz, w);
+        var dpm = document.querySelector('#programma .dpm'); var lead = dpm && dpm.previousElementSibling && dpm.previousElementSibling.matches('p.lead') ? dpm.previousElementSibling : null; var ln = el('p', 'pp6line'); ln.appendChild(el('b', null, (k > 0 ? t0.slice(0, k) : t0) + ':')); ln.appendChild(document.createTextNode(' ' + (k > 0 ? t0.slice(k + 1).trim() : '') + ' ')); if (ic) ln.appendChild(el('span', null, ic.textContent.trim())); if (ge) ln.appendChild(el('small', null, ge.textContent.trim())); if (lead) lead.after(ln);
       }
     }
   });

@@ -5,7 +5,7 @@ for(const [nm,vp] of [['pc',{viewport:{width:1366,height:900}}],['tel',{viewport
  await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open'].forEach(k=>localStorage.setItem(k,'1'))});await p.reload();await p.waitForTimeout(2000);
  await p.click('#regalo .rt button[data-t="2"]');await p.waitForTimeout(400);
  const H=sel=>p.evaluate(s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().height):-1},sel);
- for(const [k,sel] of [['cu','.cpz-cu'],['s','.cpz-s'],['pp6','.pp6cp']]){
+ for(const [k,sel] of [['cu','.cpz-cu'],['s','.cpz-s']]){
   const h0=await H(sel);const has=await p.evaluate(s=>!!document.querySelector(s+'>.cz-tg'),sel);ok(has,`${nm} ${k}: c'è «Riduci»`);
   await p.evaluate(s=>{document.querySelector(s).scrollIntoView({block:'center'})},sel);await p.waitForTimeout(300);
   await p.click(sel+'>.cpz-h>.cpz-a');await p.waitForTimeout(400);const h1=await H(sel);
@@ -15,17 +15,18 @@ for(const [nm,vp] of [['pc',{viewport:{width:1366,height:900}}],['tel',{viewport
   await p.click(sel+'>.cz-tg');await p.waitForTimeout(400);const h2=await H(sel);ok(Math.abs(h2-h0)<4,`${nm} ${k}: «Apri la guida» la riapre (${h2}px)`);
   await p.click(sel+'>.cz-tg');await p.waitForTimeout(300);}
  await p.reload();await p.waitForTimeout(2000);await p.click('#regalo .rt button[data-t="2"]').catch(()=>{});await p.waitForTimeout(400);
- const after=await p.evaluate(()=>['.cpz-cu','.cpz-s','.pp6cp'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().height)));ok(after.every(h=>h<200),`${nm} dopo il refresh restano chiusi ${after}`);
+ const after=await p.evaluate(()=>['.cpz-cu','.cpz-s'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().height)));ok(after.every(h=>h<200),`${nm} dopo il refresh restano chiusi ${after}`);
  // il riquadro «Come si usa» viene ridisegnato quando si sceglie un giorno e poi si torna vuoti: resta chiuso
  await p.evaluate(()=>{__CMP.load(['classico:0',null,null,null],'')});await p.waitForTimeout(600);await p.evaluate(()=>{__CMP.load([null,null,null,null],'')});await p.waitForTimeout(800);
  const cu=await H('.cpz-cu');ok(cu>0&&cu<200,`${nm} cu ridisegnato: resta chiuso (${cu}px)`);
  // tastiera
- await p.focus('.pp6cp>.cpz-h>.cpz-a');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok(await H('.pp6cp')>200,`${nm} tastiera: Invio sulla bussola riapre`);
+ await p.focus('.cpz-cu>.cpz-h>.cpz-a');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok(await H('.cpz-cu')>200,`${nm} tastiera: Invio sulla bussola riapre`);
+ {const l=await p.evaluate(()=>{const x=document.querySelectorAll('.pp6line');const d=document.querySelector('#programma .dpm');return {n:x.length,cp:document.querySelectorAll('.pp6cp').length,ok:!!x[0]&&!!d&&x[0].nextElementSibling===d&&x[0].previousElementSibling.matches('p.lead')&&/Toccate un giorno/.test(x[0].textContent)&&/TripAdvisor/.test(x[0].textContent)}});ok(l.n===1&&l.cp===0&&l.ok,`${nm} quattro proposte: niente guida viola, una riga con legenda e voti sotto il testo ${JSON.stringify(l)}`)}
  ok(!pe.length,`${nm} nessun errore ${JSON.stringify(pe)}`);await c.close()}
 // pulsazione: prime 3 visite sì, poi no; con riduci animazioni mai
 {const c=await b.newContext({viewport:{width:1366,height:900}});const p=await c.newPage();await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open','rg-min'].forEach(k=>localStorage.setItem(k,'1'))});
- const res=[];for(let i=0;i<4;i++){await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.pp6cp').scrollIntoView({block:'center'}));await p.waitForTimeout(600);res.push(await p.evaluate(()=>document.querySelector('.pp6cp .cpz-a').classList.contains('cz-pulse')))}
+ const res=[];for(let i=0;i<4;i++){await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.cpz-cu .cpz-a').scrollIntoView({block:'center'}));await p.waitForTimeout(600);res.push(await p.evaluate(()=>document.querySelector('.cpz-cu .cpz-a').classList.contains('cz-pulse')))}
  ok(JSON.stringify(res)==='[true,true,true,false]',`pulsazione nelle prime 3 visite e non dopo ${JSON.stringify(res)}`);await c.close()}
-{const c=await b.newContext({viewport:{width:1366,height:900},reducedMotion:'reduce'});const p=await c.newPage();await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open','rg-min'].forEach(k=>localStorage.setItem(k,'1'))});await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.pp6cp').scrollIntoView({block:'center'}));await p.waitForTimeout(600);
- ok(!(await p.evaluate(()=>document.querySelector('.pp6cp .cpz-a').classList.contains('cz-pulse'))),'con «riduci animazioni» niente pulsazione');await c.close()}
+{const c=await b.newContext({viewport:{width:1366,height:900},reducedMotion:'reduce'});const p=await c.newPage();await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open','rg-min'].forEach(k=>localStorage.setItem(k,'1'))});await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelector('.cpz-cu .cpz-a').scrollIntoView({block:'center'}));await p.waitForTimeout(600);
+ ok(!(await p.evaluate(()=>document.querySelector('.cpz-cu .cpz-a').classList.contains('cz-pulse'))),'con «riduci animazioni» niente pulsazione');await c.close()}
 console.log('errori',JSON.stringify(err));await b.close();process.exit(err.length?1:0)})();
