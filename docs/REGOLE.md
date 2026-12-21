@@ -27,7 +27,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 21/12/2026 · **Una scelta non è un ok.** Quando Claudio sceglie una variante, si chiede «Lo implemento?» prima di farlo. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Si consolida lo stesso giorno.** È una decisione ogni volta che Claudio sceglie tra opzioni, dice sì o no, o dà un vincolo: va lo stesso giorno nei file letti all'avvio, anche se piccola. Le idee buttate lì («magari…») vanno nel backlog come riga «da ragionare», anche se non sono decise. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Il coordinatore chiude la giornata.** A fine giornata confronta la chat del progetto con HANDOVER, DECISIONI e IDEE e segnala quello che manca, perché nessun thread vede le decisioni rimaste solo in chat (il punto debole che ammette anche MANENT). · Claudio, 21/12
-- 21/12/2026 · **Revisione settimanale, il venerdì** (proposta: il giorno lo sceglie Claudio): si cercano doppioni e contraddizioni tra i file, regole e decisioni superate ma ancora citate, documenti con il contesto non aggiornato. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Revisione settimanale, il venerdì** (giorno confermato da Claudio il 21/12): si cercano doppioni e contraddizioni tra i file, regole e decisioni superate ma ancora citate, documenti con il contesto non aggiornato. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
 
 
