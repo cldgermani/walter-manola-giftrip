@@ -212,7 +212,7 @@ def legacy(doc):
                 elif 'posizione' in c: acts.append(['p', c['posizione'][4:]])
                 elif 'link' in c: acts.append(['a', c['link'], c['testo']])
                 else: acts.append(c['grezzo'])
-            res.append([m['orario'], t(m['titolo']), t(m['testo']), acts])
+            res.append([m['orario'], t(m['titolo']), t(m['testo']), acts] + ([m['mezzo']] if m.get('mezzo') else []))  # il mezzo (V18), solo se c'è
         return res
     PRG = []
     for pid, p in doc['proposte'].items():

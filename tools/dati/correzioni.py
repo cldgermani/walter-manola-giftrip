@@ -303,6 +303,58 @@ REG.append(OrderedDict([('codice', 'V15'), ('data', '2026-12-20'), ('cosa', "Il 
 # ---------- tecnico: l'elenco delle giornate che passano da Norcia è un'espressione regolare nel sito; nella base dati si scrive come {'@re': ...}
 doc['presentazione']['per_domani']['norcia'] = {'@re': '^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$'}
 reg('T1', "Il blocco «per domani» del sito ha un'espressione regolare (giornate che passano da Norcia): ora è nella base dati e la prova di identità la confronta.", "Nella versione 1 si era persa: la prova di identità la vedeva come oggetto vuoto. Errore mio, trovato scrivendo il sito dalla base dati.")
+# ---------- V16: il pomeriggio dopo il pranzo a Castelluccio, nelle due giornate che salivano da Forca di Presta e poi passavano direttamente alla cena
+for g in ('classico:2', 'extra:3'):
+    mm = G[g]['momenti']; assert [m['orario'] for m in mm] == ['7:00', '8:00', '13:15' if g == 'extra:3' else '13:20', '13:45', '20:00'], g
+    mm.insert(4, OrderedDict([('orario', '15:00'), ('titolo', {'it': 'Di nuovo in moto: a casa, sauna e vasca calda'}),
+        ('testo', {'it': "Da Castelluccio a FonteAntica sono {{km0:pos-cast}}, {{minuti:pos-cast}}: a casa verso le 16. Il resto del pomeriggio è riposo, dopo la salita ve lo siete meritato. La sauna si paga a parte: chiedete prezzo e orari quando prenotate."}),
+        ('cosa', [OrderedDict([('posizione', 'pos-casa')])])]))
+REG.append(OrderedDict([('codice', 'V16'), ('data', '2026-12-21'), ('cosa', "Monte Vettore (Proposta 1, giorno 3) e Cima del Lago (giornata in più): dopo il pranzo a Castelluccio c'è il momento delle 15:00, «Di nuovo in moto: a casa, sauna e vasca calda», con la strada Castelluccio-FonteAntica (tratta verificata, 40 km, 52 minuti)."),
+    ('perche', "Claudio, 21/12: «Il pomeriggio non è chiaro qual è la proposta del giorno»: dopo il pranzo si passava direttamente alla cena."), ('fonte', 'curatore')]))
+# ---------- V17: la sosta a Forca di Presta nel giro in moto n. 1 in giornata: da dove si parte e cosa si fa
+m = G['extra:1']['momenti'][2]; assert T(m['titolo']) == 'Forca di Presta e la discesa su Norcia'
+m['titolo'] = {'it': 'Di nuovo in moto: sosta a Forca di Presta'}
+sost(m, 'testo', '{{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}, fino al valico sotto il Vettore, poi giù verso Norcia e casa',
+     'Da Castelluccio al valico sotto il Vettore sono {{km0:pos-presta>pos-cast}} e {{minuti:pos-presta>pos-cast}} di moto: fermatevi per la foto con la moto e il Vettore dietro. Poi giù verso Norcia e casa')
+REG.append(OrderedDict([('codice', 'V17'), ('data', '2026-12-21'), ('cosa', "Giro in moto n. 1 in giornata, 14:30: «Di nuovo in moto: sosta a Forca di Presta», con il punto di partenza scritto (da Castelluccio, 7 km e 9 minuti) e cosa si fa (la foto con il Vettore dietro)."),
+    ('perche', "Claudio, 21/12: «7 km 9 minuti, quindi è moto, no? Lo deduco»: non era scritto da dove si partiva né se era una sosta o un cammino, e la scheda dice «Da FonteAntica: 45 km»."), ('fonte', 'curatore')]))
+# ---------- V18: il mezzo di ogni momento (moto, sentiero, a piedi in paese, rafting), scritto momento per momento; pasti e riposo non ce l'hanno
+MZ = {'classico:0': 'MM--', 'classico:1': 'R-P-', 'classico:2': 'MSM-M-', 'classico:3': '-MS-',
+      'cime:0': 'MM-', 'cime:1': 'R-P-', 'cime:2': 'MS-M-', 'cime:3': '-MSM',
+      'moto:0': 'MM-', 'moto:1': 'R-M-', 'moto:2': 'MM--', 'moto:3': 'MPM-',
+      'lento:0': 'MM-', 'lento:1': 'R-P-', 'lento:2': 'MS-M-', 'lento:3': '-M-',
+      'extra:0': 'M-M-', 'extra:1': 'M-M--', 'extra:2': 'M-M-', 'extra:3': 'MSM-M-', 'extra:4': 'MSM-P-', 'extra:5': 'MMSM-'}
+assert set(MZ) == {c for c in G if 'momenti' in G[c]}, set(MZ) ^ {c for c in G if 'momenti' in G[c]}
+NOMI = {'M': 'moto', 'S': 'sentiero', 'P': 'paese', 'R': 'rafting'}
+for g, cod in MZ.items():
+    mm = G[g]['momenti']; assert len(mm) == len(cod), (g, len(mm), cod)
+    for m, c in zip(mm, cod):
+        if c == '-': continue
+        tt = T(m['titolo'])
+        if c == 'S': assert tt.startswith('A piedi: '), (g, tt)
+        if c == 'R': assert 'Rafting' in tt, (g, tt)
+        if c == 'P': assert any(x in tt for x in ('Norcia', 'Scoglio')), (g, tt)
+        if c == 'M': assert any(x in tt for x in ('In moto', 'in moto', 'Arrivo', 'Rientro', 'rientro', 'Sosta', 'Basilica', 'Abbazia')), (g, tt)
+        nm = OrderedDict()
+        for k, v in m.items():
+            nm[k] = v
+            if k == 'orario': nm['mezzo'] = NOMI[c]
+        m.clear(); m.update(nm)
+REG.append(OrderedDict([('codice', 'V18'), ('data', '2026-12-21'), ('cosa', "Ogni momento dice come vi muovete: 🏍️ in moto, 🥾 trekking (sentiero), 🚶 a piedi (in paese), 🛶 rafting. Il sito lo mostra sotto l'orario. Pasti, riposo e avvisi non hanno il mezzo."),
+    ('perche', "Claudio, 21/12: «Mettiamo l'icona della moto dove serve, del trekking pure»: alle 14:30 del giro n. 1 non si capiva se si era in moto o a piedi."), ('fonte', 'curatore')]))
+# ---------- V19: i luoghi rimandano a tutti i giri in moto che ci passano (dal percorso scritto nella scheda del giro)
+AGG = {'pl-presta': ['giro-1'], 'pl-norcia': ['giro-1', 'giro-3'], 'pl-visso': ['giro-4'], 'pl-castelluccio': ['giro-3']}
+for pl, gg in AGG.items():
+    cs = S[pl]['collegamenti_scritti']; nome = T(S[pl]['nome']).split(' e il ')[0]
+    for g in gg:
+        assert nome in S[g]['per_chi']['percorso'] if 'percorso' in S[g].get('per_chi', {}) else nome in str(S[g]), (pl, g)
+        assert not any(x['a'] == '#' + g for x in cs), (pl, g)
+        n = S[g]['parte_del_tipo']['numero']
+        last = max([i for i, x in enumerate(cs) if x['a'].startswith('#giro-') and int(x['a'][6:]) < n] or [-1])
+        if last < 0: last = min([i for i, x in enumerate(cs) if x['a'].startswith('#giro-')] or [len(cs)]) - 1   # prima degli altri giri
+        cs.insert(last + 1, OrderedDict([('a', '#' + g), ('testo', {'it': f'Giro in moto n. {n}'})]))
+REG.append(OrderedDict([('codice', 'V19'), ('data', '2026-12-21'), ('cosa', "Forca di Presta, Norcia, Visso e Castelluccio rimandano a tutti i giri in moto che ci passano: aggiunti il giro 1 a Forca di Presta e Norcia, il giro 3 a Norcia e Castelluccio, il giro 4 a Visso (dal percorso scritto nella scheda di ogni giro)."),
+    ('perche', "Claudio, 21/12, sulla scheda di Forca di Presta aperta da un giorno in moto: si vedevano solo i trekking. Il giro n. 1, quello della giornata, mancava."), ('fonte', 'curatore')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')

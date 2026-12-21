@@ -13,6 +13,36 @@ for(const [w,h,min,max] of [[1366,768,370,400],[1536,864,400,430],[1920,1080,500
   return {sw:Math.round(s.width),top:Math.round(d.top),pl:parseFloat(getComputedStyle(document.body).paddingLeft),aw:Math.round(a.width)}});
  ok(`PC ${w}×${h} · colonna del copilota ${r.sw}px (pagina da ${r.pl}px), copilota a ${r.top}px dall'alto, bussola ${r.aw}px`,r.sw>=min&&r.sw<=max&&Math.abs(r.pl-r.sw)<2&&r.top<h*0.55&&r.aw>=60);
  await c.close()}
+// ── note del 21/12: il mezzo di ogni momento, il pomeriggio dopo il pranzo, Prenotazioni in alto, giornata larga sul PC, giri nelle schede dei luoghi
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{...devices['Pixel 7']}]]){const {c,p}=await nuova(dev,opt);try{
+ await p.evaluate(()=>showDay(1,'extra:1'));await p.waitForTimeout(1000);
+ const g=await p.evaluate(()=>{const d=document.getElementById('cmpdlg');const L=[...d.querySelectorAll('.cdb li')].filter(l=>l.querySelector(':scope>.gt-t'));
+  return {w:Math.round(d.getBoundingClientRect().width),m:L.map(l=>{const t=l.querySelector('.gt-t');return t.textContent.trim()+'='+(t.dataset.mz||'')}),
+   pill:(()=>{const t=L.find(l=>/sosta a Forca di Presta/.test(l.textContent));return t?getComputedStyle(t.querySelector('.gt-t'),'::before').content:''})(),
+   tx:(L.find(l=>/sosta a Forca di Presta/.test(l.textContent))||{}).textContent||''}});
+ ok(`${dev} · giornata «Giro in moto n. 1»: ogni momento in moto ha 🏍️ sotto l'orario, i pasti no ${g.m.join(' ')}`,g.m.join(' ')==='10:00=moto 12:30= 14:30=moto 17:00= 20:00='&&/🏍️ in moto/.test(g.pill));
+ ok(`${dev} · 14:30: si legge che è una sosta in moto partendo da Castelluccio`,/Di nuovo in moto: sosta a Forca di Presta/.test(g.tx)&&/Da Castelluccio al valico sotto il Vettore sono 7 km e 9 minuti di moto/.test(g.tx));
+ if(dev==='PC')ok(`PC · la giornata è larga ${g.w}px su 1366 (prima 720)`,g.w>=1000);
+ await p.keyboard.press('Escape');await p.waitForTimeout(500);
+ for(const k of ['classico:2','extra:3']){await p.evaluate(k=>showDay(1,k),k);await p.waitForTimeout(900);
+  const m=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cdb li>.gt-t')].map(t=>t.textContent.trim()+'='+(t.dataset.mz||'')+'·'+(t.nextElementSibling.querySelector('b')||{}).textContent).join(' | '));
+  ok(`${dev} · ${k}: dopo il pranzo c'è il pomeriggio (15:00, di nuovo in moto, a casa) prima della cena`,/13:45=·Pranzo da Mamma Ida \| 15:00=moto·Di nuovo in moto: a casa, sauna e vasca calda \| 20:00=·Cena/.test(m)&&/=sentiero·A piedi/.test(m));
+  await p.keyboard.press('Escape');await p.waitForTimeout(500)}
+ // le icone in tutte le giornate: rafting, trekking, a piedi
+ const all=await p.evaluate(()=>{const C=__CMP,o={};C.OPT.forEach(x=>{const {p,d}=C.src(x.k);(p.dev[d]||[]).forEach(e=>{if(e[4])o[e[4]]=(o[e[4]]||0)+1})});return o});
+ ok(`${dev} · il mezzo c'è nelle giornate: ${JSON.stringify(all)}`,all.moto>=20&&all.sentiero>=8&&all.rafting>=3&&all.paese>=4);
+ // la scheda di Forca di Presta: prima i giri in moto che ci passano (anche il n. 1), poi i trekking
+ const rel=await p.evaluate(()=>{const h=__relHTML('pl-presta');const d=document.createElement('div');d.innerHTML=h;return [...d.querySelectorAll('.gt-relk,.gt-rr')].map(x=>x.classList.contains('gt-relk')?'['+x.textContent+']':(x.getAttribute('href')||'')).join(' ')});
+ ok(`${dev} · scheda di Forca di Presta: ${rel}`,/^\[🏍️ I giri in moto che ci passano\] #giro-1 #giro-3 #giro-4 \[🥾 A piedi, qui intorno\] #tk-/.test(rel));
+ // Prenotazioni in alto nel programma, il cassetto si apre dentro il riquadro
+ await p.evaluate(()=>{localStorage.setItem('wm_viaggio',JSON.stringify({s:['classico:0','classico:1','classico:2','extra:1']}))});await p.reload();await p.waitForTimeout(2000);
+ await p.evaluate(()=>{const b=document.querySelector('#cpd .cpdBk')||document.getElementById('cmpgo');b.click()});await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#pov .bktTop').click());await p.waitForTimeout(800);
+ const bk=await p.evaluate(()=>{const o=document.getElementById('pov'),s=o.querySelector('.ovside').getBoundingClientRect(),w=o.querySelector('.ovw').getBoundingClientRect(),t=o.querySelector('.bktTop').getBoundingClientRect();
+  return {on:o.classList.contains('bk-on'),dentro:s.left>=w.left-1&&s.right<=w.right+1,top:Math.round(t.top),n:o.querySelector('.bktTop b').textContent}});
+ ok(`${dev} · programma: «Prenotazioni» in alto (${bk.n}) apre il cassetto dentro il riquadro`,bk.on&&bk.dentro&&bk.top<120&&+bk.n>0);
+ await p.keyboard.press('Escape');await p.waitForTimeout(500);
+}catch(e){ok(`${dev} · note del 21/12 · ERRORE: ${e.message.split('\n')[0].slice(0,160)}`,false)}await c.close()}
 for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
  // ── stato visibile: finestre aperte (dall'alto), titolo della scheda in primo piano, pagina del viaggio, posizione
  const S=p=>p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className.split(' ')[0]);const pk=document.getElementById('peek');
