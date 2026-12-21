@@ -49,6 +49,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-37 | 21/12/2026 | Volantino: il meglio al computer | Decisa |
 | D-38 | 21/12/2026 | La navigazione è un grafo orientato con regole | Decisa |
 | D-39 | 21/12/2026 | La scheda è la foglia, una sola, statica o dinamica | Decisa |
+| D-40 | 21/12/2026 | Obiettivo: un modello riapplicabile, base di Giftrip | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -258,6 +259,12 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** la scheda (finestra) di una cosa è la foglia di contenuto ed è una sola, uguale ovunque. Se cambia secondo il punto da cui ci si arriva, è dinamica: si elencano i punti di entrata e per ognuno le parti che cambiano e dove riporta «Indietro». I link esterni sono il secondo tipo di foglia e si aprono a parte. Precisazione di Claude, accettata: dalla scheda si può passare a un'altra scheda (arco laterale), e «Indietro» ripercorre la pila. Ogni scheda che oggi esiste in più versioni è un doppione da segnalare.
 - **Fonte:** Claudio, chat 21/12 19:23 («Per me la finestra è la foglia… o sbaglio?»).
+
+### D-40 · Obiettivo: un modello matematico riapplicabile, base di Giftrip
+- **Data:** 21/12/2026
+- **Stato:** Decisa (obiettivo del progetto)
+- **Scelta:** si costruisce un modello matematico, logico e funzionale (strutture dati, teoria dei grafi, quello che serve), riapplicabile. Prende come casi di riferimento tutti i problemi avuti sul sito dei Sibillini, li impedisce per costruzione e fa da base per il progetto finale, Giftrip. Il 24/12 si fa l'ultima passata sul sito per consolidare quello che è scritto in HANDOVER; il modello si sviluppa dopo. Stato: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §6 (livelli) e §7 (casi di riferimento, con i problemi non ancora coperti).
+- **Fonte:** Claudio, chat 21/12 19:31.
 
 ## La piattaforma Giftrip
 
