@@ -1,20 +1,21 @@
 # Handover: dove siamo
 
-Aggiornato: 21/12/2026, 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 21/12/2026, 18:00 (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
 ## Sito di Walter e Manola
 
-- Pubblicato su https://cldgermani.github.io/walter-manola-giftrip/ (commit 45f5997 del 21/12, collaudo completo e verifica online passati). L'anteprima è in `/anteprima/`.
-- In anteprima, non ancora in radice al momento di questo aggiornamento: guide del copilota e «Quando andare» richiudibili, quattro proposte senza guida doppia (commit 8cb53c7, 547140b). Claudio ha dato l'ok a pubblicarle il 21/12 alle 15:11; la pubblicazione la fa il thread «Rendere coerente tutto il sito dei Sibillini». Chi riprende controlli in RECAP §3e e nel log di main se è fatta.
+- Pubblicato su https://cldgermani.github.io/walter-manola-giftrip/ il 21/12 alle 17:40 circa (commit 621a117): guide del copilota e «Quando andare» richiudibili, quattro proposte senza guida doppia. Collaudo completo su anteprima e radice, poi online: schede, casi d'uso 191/191 con i link vecchi, lettera, salvare, torna, guide, «Quando andare». Anteprima e radice sono identiche (cambia solo l'indirizzo). Tag locale `pub-20261221-guide-richiudibili` (GitHub da qui rifiuta i tag); copia in `/mnt/project-files/pubblicazione_19dic/versione_pubblicata_621a117/`.
+- **Telefono, 21/12 sera: Claudio dal suo telefono lo trova «un disastro»** (foto nel thread «Rendere coerente tutto il sito dei Sibillini»). Rifatto su un telefono emulato a 411 px, sul sito vero: il copilota aperto occupa il 42% dello schermo, resta aperto mentre si scorre e copre i bottoni; nella finestra della giornata ci sono il riquadro del copilota (fino a un quarto della finestra) e dietro il bordo della barra; «Come si usa» chiuso è un riquadro mezzo vuoto; il saluto «Ciao! Sono il vostro copilota…» ripete «Come si usa». Il collaudo non lo vede: controlla che le cose funzionino, non come stanno sullo schermo. Le correzioni puntuali sono state fermate (copia in `/tmp`, non entrate da nessuna parte): il lavoro sul telefono passa a un thread nuovo, con una linea guida unica. Proposta del coordinatore come base: sul telefono il copilota è solo una barra sottile in fondo, non si apre mai da solo, toccata apre un foglio a tutto schermo con «Chiudi»; niente riquadri del copilota dentro pagine e finestre; guide su una riga.
+- Bussola: si muove sempre solo quella della barra del copilota (animazione `cpb`); quelle delle guide oscillano 3 volte e solo nelle prime 3 visite (scelta mia, non di Claudio). Claudio il 21/12 alle 16:59: «lascia perdere la bussola», quindi resta così per ora.
 - Dopo questo rilascio il sito è chiuso: si tocca solo se qualcosa si rompe (D-16).
 - Regalo da consegnare a Natale (24/12). Volantino da stampare: `/mnt/project-files/da_stampare/Volantino_Walter_Manola_DA_STAMPARE.pdf`, QR verso il sito vero.
 - Aperti: refuso sul voucher di FonteAntica («valido dal 31/12/2027», «cene incluse»), Claudio ha chiesto conferma il 19/12, esito non scritto (I-02); codice del rafting da far rigenerare a Gaia, se Claudio lo decide (I-01).
 
 ## Domande aperte e lavoro fuori da main (aggiunto il 21/12 sera)
 
-- Il thread «Collaudare il sito come Walter e Manola» aspetta Claudio dal 20/12 su quattro punti: i filtri del compositore, il link «Quando andare?», il «Meglio di no» per i paesi, e Cascia o Abuzzago come piano B quando Vettore e Bove sono in due giorni di fila. I filtri forse sono già risolti dalla regola del 20/12 in REGOLE §4 («filtri viola senza bussola»): da verificare nel thread prima di chiedere. Per le domande vale REGOLE §0: si propone la risposta consigliata, al massimo 2 per volta.
+- I quattro punti del collaudo del 20/12 (filtri, «Quando andare?», «Meglio di no», Cascia/Abuzzago) sono decisi il 21/12: D-20261221-12…16 in DECISIONI_IN_ATTESA.md.
 - La PR 1 (ramo `claude/project-thread-tc618u`) è aperta: contiene le idee sulla piattaforma del 20/12 sera, che non sono su main. In main ne sono entrate solo una parte (D-25, I-07, I-08). Va unita o riportata in IDEE_SVILUPPO.md.
 - I materiali della piattaforma (requisiti, modello logico) stanno nei file del progetto (`/mnt/project-files/piattaforma/`) e su Claude Docs, non nel repository: una sessione che vede solo il repository non li trova.
 
