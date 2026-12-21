@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-21a. Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-21b (consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -36,6 +36,17 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-24 | 19/12/2026 | Da 1 a N persone, versione business | Decisa |
 | D-25 | 20/12/2026 | Modello di business, come base | Decisa come base, da rivedere |
 | D-26 | 19/12/2026 | Questione legale rimandata | Decisa |
+| D-27 | 21/12/2026 | Proposte senza guida doppia, legenda in una riga | Decisa |
+| D-28 | 21/12/2026 | Filtri del compositore spenti all'inizio | Decisa |
+| D-29 | 21/12/2026 | «Quando andare» si riapre da ogni rimando | Decisa |
+| D-30 | 21/12/2026 | Paesi aperti tutto l'anno senza «Meglio di no» | Decisa |
+| D-31 | 21/12/2026 | Proposta 2: Cascia e Abuzzago restano così | Decisa |
+| D-32 | 21/12/2026 | In «Quando andare» i nomi restano testo | Decisa |
+| D-33 | 18/12/2026 | Sant'Eutizio in restauro | Decisa |
+| D-34 | 18/12/2026 | Rafting: partenze alle 10, 13 e 16 | Decisa |
+| D-35 | 18/12/2026 | «Quando andare»: cosa fare e cosa evitare per periodo | Decisa |
+| D-36 | 21/12/2026 | Telefono = versione ridotta del PC | Decisa |
+| D-37 | 21/12/2026 | Volantino: il meglio al computer | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -166,6 +177,72 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** il repository non si rende privato né si rinomina e l'account GitHub non si cancella: con un account gratuito spegnerebbe il sito e romperebbe il QR del volantino. Su `github.io` non c'è niente da rinnovare.
 - **Fonte:** chat 21/12 09:25.
+
+### D-27 · Proposte senza guida doppia, legenda in una riga
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Tolta la guida viola «Come si usano le quattro proposte», che ripeteva il testo sopra; la legenda delle icone sta in una riga sotto il testo.
+- **Fonte:** chat 21/12 (cmsg_…X6xSVZgE, cmsg_…5dcZgyv1: «Sì, procedi, sono d'accordo»); anteprima 547140b, pubblicata con 621a117.
+
+### D-28 · Filtri del compositore spenti all'inizio
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** I filtri partono tutti spenti e si vede tutto; toccare «🏍️ In moto» mostra solo le giornate in moto, ritoccarlo mostra di nuovo tutto.
+- **Fonte:** Claudio, chat 21/12 15:52; verificato su PC e telefono (giorno 1: da 3 giornate a 1 e ritorno).
+
+### D-29 · «Quando andare» si riapre da ogni rimando
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Chiusa resta chiusa, ma il menu, il bottone «Quando andare?» sotto il titolo, i link nel testo e l'indirizzo …#quando la aprono e ci portano. Completa D-08.
+- **Fonte:** Claudio, chat 21/12 15:52; prova fissa `tools/collaudo_quando.js`.
+
+### D-30 · Paesi aperti tutto l'anno senza «Meglio di no»
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Norcia, Cascia, Visso, Fiastra: solo «Il periodo giusto: tutto l'anno».
+- **Fonte:** Claudio, chat 21/12 15:53 («confermo»); test 276 del 20/12.
+
+### D-31 · Proposta 2: Cascia e Abuzzago restano così
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Con Vettore al giorno 3 e Bove al giorno 4 il copilota suggerisce Cascia, mentre il piano B scritto del Bove è il Monte Abuzzago: piccola incongruenza accettata.
+- **Fonte:** Claudio, chat 21/12 16:06 («sopravviveranno pure senza»).
+
+### D-32 · In «Quando andare» i nomi restano testo
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Il collegamento è l'icona accanto al nome, non il nome.
+- **Fonte:** test 31 del 20/12; proposta del coordinatore 21/12 15:51, valida salvo un no di Claudio (REGOLE §0).
+
+### D-33 · Sant'Eutizio in restauro
+- **Data:** 18/12/2026
+- **Stato:** Decisa
+- **Scelta:** «In restauro, chiedete prima», con un'alternativa nella giornata.
+- **Fonte:** GIFTRIP\docs\DECISIONI.md sul PC (archivio 18/12); chat 18/12 14:19 e 16:34.
+
+### D-34 · Rafting: partenze alle 10, 13 e 16
+- **Data:** 18/12/2026
+- **Stato:** Decisa
+- **Scelta:** Da aprile a ottobre, scritte nella scheda e nelle giornate.
+- **Fonte:** GIFTRIP\docs\DECISIONI.md sul PC; chat 18/12 15:36.
+
+### D-35 · «Quando andare»: cosa fare e cosa evitare per periodo
+- **Data:** 18/12/2026
+- **Stato:** Decisa
+- **Scelta:** Per ogni periodo attività adatte e da evitare, solo con schede già nel sito; niente consigli di stagione sui ristoranti.
+- **Fonte:** GIFTRIP\docs\DECISIONI.md sul PC.
+
+### D-36 · Telefono = versione ridotta del PC
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Sul telefono (≤760 px) lo stesso aspetto del PC, ma solo per scartare il regalo, leggere le quattro proposte giorno per giorno, mappe e prenotazioni. Il copilota sul telefono non c'è. Comporre e modificare stanno dietro «💻 Lo fate meglio dal PC», con l'elenco di cosa c'è sul PC (copilota in evidenza, sei giornate in più, il vostro viaggio, le vostre attività) e il solo invio per email più l'indirizzo da scrivere (niente Condividi/WhatsApp, che riportava al telefono). Il PC non cambia. Supera, per il telefono, REGOLE §4 «copilota compatto sul telefono» e I-28.
+- **Fonte:** Claudio, chat 21/12 17:00–17:53; pubblicato il 21/12 (commit 1f39602). Da fare il 24: «Copia il link» come riserva, test da adattare (HANDOVER).
+
+### D-37 · Volantino: il meglio al computer
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** Nel riquadro verde: «Si scarta col telefono, ma dà il meglio di sé al computer» e, sotto le istruzioni, «Poi, con calma, riapritelo dal computer: lì vi aspetta il copilota, per comporre il viaggio a modo vostro».
+- **Fonte:** Claudio, chat 21/12 17:28 e 17:33; PDF in /mnt/project-files/da_stampare/ (backup .bak_20261221), componente allineato.
 
 ## La piattaforma Giftrip
 

@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21e (21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21f (consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -94,6 +94,8 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · Schede senza riquadri dentro riquadri, niente ripetizioni. · Claudio, proposte grafiche approvate (5 e 6)
 - 19/12/2026 · Un componente consolidato si scrive una volta e si riusa ovunque abbia senso; ciò che non è all'altezza si nasconde finché non lo è. · Claudio, istruzioni del progetto
 
+- 18/12/2026 · Consigli sui sentieri solo da fonti certificate (CAI) e solo dove servono: i 4 sentieri lunghi ed esposti. · GIFTRIP\docs\DECISIONI.md sul PC, 18/12
+
 ## 4. Telefono e PC
 
 - 18/12/2026 · Sul telefono un menu in alto a scorrimento orizzontale, non una barra fissa in basso. · DECISIONI 18/12
@@ -116,6 +118,8 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 sera · Collegamenti tra pagine e copilota nei due sensi: dal copilota si aprono le schede (i nomi nei suoi consigli sono link), dalle schede si torna al copilota («🧭 Apri il copilota»), dalla finestra di una proposta si passa al viaggio («✓ Facciamo questo viaggio»). · Claudio, 19/12
 - 19/12/2026 · La pagina del viaggio si porta con sé: QR, link, email e WhatsApp come bozze, date nel calendario, salvarla sul telefono anche senza rete. · Claudio, 19/12 («pensa ai casi d'uso»)
 - 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
+
+- 21/12/2026 · **Sul telefono il copilota non c'è** (D-36): il telefono è la versione ridotta del PC, per scartare il regalo, leggere le proposte, mappe e prenotazioni; per comporre si rimanda al PC con «Lo fate meglio dal PC» (email e indirizzo). Le righe sopra sul copilota e le funzioni del copilota in §5 valgono solo sul PC. · Claudio, 21/12 17:00–17:53
 
 ## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)
 

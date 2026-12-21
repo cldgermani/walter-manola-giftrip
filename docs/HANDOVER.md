@@ -13,6 +13,11 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 3. **Collaudo leggero**, con il metodo nuovo (REGOLE §0): le prove su quello che è cambiato, più un giro delle pagine a misura di telefono e di PC, guardato davvero. Si dice prima quanto dura.
 4. **Volantino coerente con il sito.** Il volantino nuovo («Si scarta col telefono, ma dà il meglio di sé al computer» e «riapritelo dal computer: lì vi aspetta il copilota») è già in `/mnt/project-files/da_stampare/`, con il backup .bak_20261221. Sorgente in `/mnt/project-files/telefono_ridotto_21dic/volantino/` (JSON v3, PDF, JPG; QR verificato: 4 risoluzioni OK, 20/20 foto). JSON, PDF e JPG del componente `piattaforma/componenti/volantino_invito/` allineati il 21/12 (backup accanto, con data 20261221). Il sito vero dice la stessa cosa solo dopo la pubblicazione del punto 2.
 5. **Nota scherzosa sul sito**, con un'ammissione di colpa simpatica: «può darsi che troviate qualche intoppo nella navigazione, dal telefono o dal PC, ma orari, strade e informazioni delle giornate sono verificati». **Prima di scriverla** si fa l'elenco onesto dei dati NON rimisurati o ancora aperti (per esempio i 10 minuti del Castoro, il voucher di FonteAntica «valido dal 31/12/2027», I-02) e si promette solo quello che è verificato.
+6. **Prima di spendere: 10-15 prove da utente** (telefono e PC: scartare il regalo, aprire un giorno, mappe, prenotazioni, mandarsi il link, comporre sul PC…), scritte e mostrate a Claudio prima di lanciarle (REGOLE §0). Dentro anche le prove fisse dei bug di Claudio.
+7. **Pulizia della storia del repository**: aspetta ancora il «vai» di Claudio (D-15); prima il backup completo. Vedi la sezione «Pulizia della storia git».
+8. **PR 1** (ramo `claude/project-thread-tc618u`, idee della piattaforma del 20/12 sera): ancora aperta, da unire o riportare in IDEE_SVILUPPO.md.
+9. **Domande del collaudo del 20/12**: decise il 21/12 (D-28…D-32); il thread «Collaudare il sito come Walter e Manola» si può chiudere.
+10. **RECAP.md**: ha ancora parti vecchie (copilota sul telefono, letture d'avvio di §2) da allineare a D-36 e a REGOLE §0.
 
 ## Sito di Walter e Manola
 
