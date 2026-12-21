@@ -1,0 +1,32 @@
+# Handover: dove siamo
+
+Aggiornato: 21/12/2026, 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
+Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
+
+## Sito di Walter e Manola
+
+- Pubblicato su https://cldgermani.github.io/walter-manola-giftrip/ (commit 45f5997 del 21/12, collaudo completo e verifica online passati). L'anteprima è in `/anteprima/`.
+- In anteprima, non ancora in radice al momento di questo aggiornamento: guide del copilota e «Quando andare» richiudibili, quattro proposte senza guida doppia (commit 8cb53c7, 547140b). Claudio ha dato l'ok a pubblicarle il 21/12 alle 15:11; la pubblicazione la fa il thread «Rendere coerente tutto il sito dei Sibillini». Chi riprende controlli in RECAP §3e e nel log di main se è fatta.
+- Dopo questo rilascio il sito è chiuso: si tocca solo se qualcosa si rompe (D-16).
+- Regalo da consegnare a Natale (24/12). Volantino da stampare: `/mnt/project-files/da_stampare/Volantino_Walter_Manola_DA_STAMPARE.pdf`, QR verso il sito vero.
+- Aperti: refuso sul voucher di FonteAntica («valido dal 31/12/2027», «cene incluse»), Claudio ha chiesto conferma il 19/12, esito non scritto (I-02); codice del rafting da far rigenerare a Gaia, se Claudio lo decide (I-01).
+
+## Pulizia della storia git
+
+- Il repository è pubblico. I due voucher in chiaro e il codice del rafting non sono più nel sito né nei file attuali, ma restano nella storia di git.
+- Script pronto e provato due volte su copie: `/mnt/project-files/pulizia_storia/pulizia.sh` (backup mirror, filter-repo, controlli, push forzato). Riscrive gli identificativi di tutte le versioni, anche dei rami aperti e della PR n. 1.
+- **Aspetta il «vai» esplicito di Claudio** (21/12, 15:11). Va fatta quando nessun altro lavoro è in corso sul repository. Se GitHub rifiuta il push forzato da qui, lo lancia Claudio dal suo PC.
+- Il codice del rafting è in chiaro anche in due file del progetto (non nel repository): `CONTROLLO_FINALE.md` e `pulizia_storia/pulizia.sh`. La pulizia non li tocca.
+
+## Piattaforma Giftrip
+
+- Fase di idee e modello, nessuna riga di codice. Riferimenti: `/mnt/project-files/piattaforma/requisiti_motore.md` (requisiti, sezioni 0–18), documento «Giftrip: il modello logico» su Claude Docs (copie in `piattaforma/modello_logico_backup/`), PR n. 1 aperta con le idee del 20/12 sera.
+- Decisioni già prese: D-19…D-26. Idee: I-03 e seguenti.
+- Prossimo passo (quando Claudio riparte, dopo Natale): reverse engineering dal sito dei Sibillini verso il modello dati, con la piattaforma che non rallenta mai il regalo.
+- Da allineare: la cartella GIFTRIP sul PC di Claudio ha un CLAUDE.md e dei docs/ fermi al 18/12 (hosting su Cloudflare, sito «congelato»): sono superati da questi file. Vale quello che c'è qui.
+
+## Registri del progetto (questo lavoro)
+
+- 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21a, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
+- Resta a Claudio: aggiornare le istruzioni del progetto perché puntino a `docs/HANDOVER.md` e `docs/REGOLE.md` (oggi puntano a `regole/REGOLE.md`, che non esiste).

@@ -1,8 +1,20 @@
 # Registro delle regole di Giftrip
 
+Versione: 2026-12-21a (21/12/2026, thread «Raccogliere le regole e le decisioni di Giftrip»). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
-Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e fonte. Non si cancella niente: una regola superata si barra e si scrive quella che la sostituisce.
+Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e fonte. Non si cancella niente: una regola superata si barra e si scrive quella che la sostituisce. Quando una regola cambia, si aggiorna la riga di versione in cima.
+Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo repository (D-xx); il `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio è l'archivio del 18/12.
+
+## 0. Avvio e registri
+
+- 21/12/2026 · **All'avvio si leggono [HANDOVER.md](HANDOVER.md) e questo file.** [DECISIONI.md](DECISIONI.md), [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) e [RECAP.md](RECAP.md) solo nelle parti che servono al compito. · Claudio, 21/12 (metodo MANENT; «Come lavoriamo»)
+- 21/12/2026 · **Se non riesci a leggere HANDOVER.md o REGOLE.md, fermati e avvisa Claudio.** Non si lavora a memoria. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Le decisioni si scrivono lo stesso giorno**, anche le piccole: in DECISIONI.md con numero D-xx, data, contesto, scelta, alternative scartate e fonte. Le idee nuove vanno in IDEE_SVILUPPO.md come righe I-xx, non restano in chat. · Claudio, 21/12 (Supabase, link vecchi e voucher nominativo erano rimasti solo in chat)
+- 21/12/2026 · **Una scelta non è un ok.** Quando Claudio sceglie una variante, si chiede «Lo implemento?» prima di farlo. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
+
 
 ## 1. La costituzione
 
@@ -20,6 +32,8 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 - 18/12/2026 · Sito e volantino dicono la stessa cosa: se cambia un dato, si avvisa Claudio e si aggiorna anche il volantino (e il riepilogo in PDF). · CLAUDE.md, regola 9
 - 18/12/2026 · Sicurezza: mai digitare password o credenziali; mai mandare messaggi a nome di Claudio, solo bozze. · CLAUDE.md, regola 10
 - 18/12/2026 · Leggibile e chiaro prima che completo: chi legge capisce cosa fare, dove e quando, senza studiare. · RECAP §2, regola 8
+- 18/12/2026 · Si risponde in italiano e si dà del tu a Claudio. · CLAUDE.md
+- 19/12/2026 · **L'utente non deve mai essere abbandonato a se stesso**: ogni schermata e ogni bottone dicono cosa succede e qual è il passo dopo; niente vicoli ciechi. Tutto è circolare: da ogni stato si torna indietro o si riparte. · Claudio, 19/12 12:19–12:20 («regola commerciale fondamentale per un buon prodotto»)
 
 ## 2. Come si lavora
 
@@ -42,6 +56,10 @@ Per aggiungere una regola: una riga nuova, in fondo alla sua sezione, con data e
 - 19/12/2026 · I dati del sito si cambiano solo in trips/sibillini/trip.yaml, con una correzione registrata (codice, cosa, perché, fonte) in tools/dati/correzioni.py; il sito si rigenera e il collaudo controlla che sia uguale alla base dati. · Claudio, 19/12 («fai un cazzo di database»)
 - 19/12/2026 · Km e tempi dei giri si misurano su Google Maps con gli stessi punti del file GPX, e il link «Mappa del giro» usa quei punti: quello che si legge, quello che si naviga e quello che si apre in Maps devono coincidere. · questo thread, 19/12
 - 19/12/2026 · Ogni versione pubblicata ha un tag `pub-AAAAMMGG-nome` su GitHub, per tornare indietro su un punto preciso; dopo la pubblicazione si rilancia il collaudo delle schede sul sito online. · Claudio, 19/12 («consolida e pubblica»)
+- 21/12/2026 · Nota sui tag: da questo ambiente GitHub rifiuta push e creazione dei tag, e su GitHub oggi non ce n'è nessuno (controllato il 21/12). Finché non si risolve, per tornare indietro si usano i commit di main citati in RECAP. · controllo del 21/12
+- 19/12/2026 · **Ogni esempio vale come regola**: quando Claudio segnala un caso, si applica lo stesso ragionamento a tutte le schede e a tutte le combinazioni, non solo a quel punto. · Claudio, 19/12 08:44; requisiti_motore §0
+- 20/12/2026 · Test a due livelli: a ogni modifica si prova a fondo solo quello che è cambiato (il delta); il collaudo completo si fa prima di pubblicare. · Claudio, 20/12 16:56 («quello che non abbiamo toccato è inutile ritestarlo ogni volta»)
+- 21/12/2026 · **Come lavoriamo (per non sprecare).** Domande, spiegazioni e decisioni: risposta in chat, senza aprire o riaprire thread; thread solo per lavoro su file o codice. Un thread = un obiettivo: finito l'obiettivo aggiorna HANDOVER.md e si chiude; il lavoro nuovo parte in un thread nuovo con un brief corto. Letture d'avvio leggere (§0). Prove a due livelli (riga sopra). Le note sparse di Claudio si raccolgono e si lavorano in un solo giro. · Claudio, 21/12 15:03 («Sì, sì, procedi»)
 
 ## 3. Le schede
 

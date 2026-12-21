@@ -1,0 +1,161 @@
+# Registro delle decisioni
+
+Versione: 2026-12-21a. Si legge quando serve al compito, non a ogni avvio.
+Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
+Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
+Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
+
+## Il regalo di Walter e Manola
+
+### D-01 · Sito statico su GitHub Pages
+- **Data:** 19/12/2026
+- **Contesto:** il sito stava in un artifact di claude.ai: GPX non scaricabili, viaggio non condivisibile, tasto indietro del telefono che usciva.
+- **Scelta:** repository pubblico `cldgermani/walter-manola-giftrip`, pubblicato da GitHub Pages su https://cldgermani.github.io/walter-manola-giftrip/. Il QR del volantino punta lì.
+- **Scartate:** restare su claude.ai; Cloudflare Pages con token in `.env` (deciso il 18/12, mai fatto); Netlify.
+- **Fonte:** chat 19/12 07:24–07:28 e 11:27; RECAP §1.
+
+### D-02 · Il viaggio sta nel link
+- **Data:** 18/12/2026
+- **Contesto:** il salvataggio nel browser non passava da Chrome a Edge né dal PC al telefono.
+- **Scelta:** giornate, data e ⭐ codificate nell'indirizzo (`#wm…`); il browser tiene solo la lista «I vostri viaggi». Il link è una fotografia: dopo una modifica va rimandato.
+- **Scartate:** solo `localStorage`; codice da incollare a mano (tolto dalla vista).
+- **Fonte:** chat 18/12 14:49–15:02; DECISIONI sul PC 18/12.
+
+### D-03 · Un link solo, quello della pagina del viaggio
+- **Data:** 21/12/2026
+- **Contesto:** due link (per comporre e per la vacanza) confondevano.
+- **Scelta:** si mostra e si manda solo `#viaggio-wm…`; da lì «✏️ Modificate il viaggio» riapre la composizione. Consiglio a chi lo usa: mandarselo per mail e salvarlo tra i preferiti, in una cartella «Sibillini». I `#wm…` già mandati si aprono come prima.
+- **Scartate:** due link separati (proposta A).
+- **Fonte:** chat 21/12 10:02–10:06 e 09:59; RECAP 3e.
+
+### D-04 · Niente backend per il regalo
+- **Data:** 21/12/2026
+- **Contesto:** proposta di FIR di salvare i viaggi su un servizio online.
+- **Scelta:** il regalo resta statico, con il viaggio nel link: non dipende da nessun servizio, non va in pausa, non scade per tutto l'anno dei voucher.
+- **Scartate:** Cloudflare Worker + KV; Supabase; Firebase; un'API sul progetto FIR (che non ha un servizio sempre acceso).
+- **Fonte:** chat 21/12 09:16–09:24.
+
+### D-05 · Una sola base dati
+- **Data:** 19/12/2026
+- **Contesto:** lo stesso dato scritto a mano in più punti divergeva.
+- **Scelta:** i dati si cambiano solo in `trips/sibillini/trip.yaml`, con una correzione registrata in `tools/dati/correzioni.py`; il sito si rigenera e il collaudo controlla che sia uguale alla base dati.
+- **Scartate:** correzioni a mano nell'HTML.
+- **Fonte:** Claudio 19/12 («fai un cazzo di database»); REGOLE §2.
+
+### D-06 · Voucher sotto password
+- **Data:** 20/12/2026 (immagini aggiunte il 21/12)
+- **Contesto:** il repository è pubblico e i voucher erano in chiaro.
+- **Scelta:** un pannello «🔒 I vostri voucher», file `voucher.bin` cifrato (AES-GCM, chiave PBKDF2), decifrato nel browser con la password di Claudio. La password non sta nel repository.
+- **Scartate:** voucher in chiaro; solo frasi generiche senza voucher; repository privato (su un account gratuito spegne il sito).
+- **Fonte:** chat 20/12 13:48–13:58; REGOLE §4.
+
+### D-07 · Una spunta sola per pacco e lettera
+- **Data:** 21/12/2026
+- **Scelta:** «Non mostrare più questa apertura» vale per pacco e lettera; dalle volte dopo «Il regalo» è una barra chiusa con i tre bottoni (💌 Il regalo · 🧭 Come si usa · 🔒 Voucher) che la aprono e richiudono. La scelta vale per dispositivo.
+- **Scartate:** due spunte separate.
+- **Fonte:** chat 21/12 09:40–09:44.
+
+### D-08 · Guide e «Quando andare» richiudibili
+- **Data:** 21/12/2026
+- **Scelta:** le guide del copilota e «Quando andare» si chiudono toccando la bussola o «Riduci»; la bussola pulsa solo nelle prime 3 visite e mai con «riduci animazioni». Il menu e i link riaprono «Quando andare» da soli.
+- **Fonte:** chat 21/12 11:47–12:02; RECAP 3e. Ok alla pubblicazione: 21/12 15:11.
+
+### D-09 · «Dove siete» resta in fondo, aperto
+- **Data:** 21/12/2026
+- **Contesto:** proposta di Claudio di spostarlo dopo il regalo e renderlo richiudibile.
+- **Scelta:** resta in fondo e aperto: serve quando sono già lì, deve stare a un tocco.
+- **Scartate:** spostarlo dopo il regalo; renderlo richiudibile.
+- **Fonte:** chat 21/12 12:01–12:02 («Ok, sono d'accordo con te»).
+
+### D-10 · Niente tema scuro
+- **Data:** 19/12/2026
+- **Scelta:** sito, volantino e PDF sempre chiari, anche sui telefoni in modalità scura. Il tema scuro è un punto della roadmap della piattaforma.
+- **Fonte:** chat 19/12 14:33.
+
+### D-11 · Niente uso senza rete
+- **Data:** 20/12/2026
+- **Scelta:** il sito non funziona senza rete e lo dice; per l'offline c'è il PDF del viaggio. Service worker rinviato.
+- **Fonte:** chat 20/12 10:12–10:22 («va bene così per ora»); RECAP 3d.
+
+### D-12 · Prima il portatile
+- **Data:** 20/12/2026
+- **Scelta:** il PC è ottimizzato per il portatile (Walter e Manola usano quello); gli schermi grandi 16:9 sono rinviati (I-11).
+- **Fonte:** chat 20/12 17:01 e 21:34.
+
+### D-13 · Voucher di FonteAntica nominativo a Walter
+- **Data:** 21/12/2026
+- **Contesto:** rischio che qualcuno usi il voucher letto nella storia di git.
+- **Scelta:** confermato da Claudio al telefono con la struttura: il voucher è intestato a Walter e al check-in serve il suo documento. **Sul sito non si scrive**; Claudio lo dice a voce. Claudio tiene la chat con la struttura fino a dopo la vacanza.
+- **Scartate:** scriverlo in «Come si usa», nella scheda della casa e nel promemoria.
+- **Fonte:** chat 21/12 14:18–14:20.
+
+### D-14 · Rafting: rischio accettato
+- **Data:** 21/12/2026
+- **Scelta:** il codice del rafting è rimasto nella storia pubblica; il rischio (circa 70 €) è accettato. Prima la pulizia della storia, poi eventualmente un codice nuovo da Gaia (I-01).
+- **Fonte:** chat 21/12 13:20 e 14:22.
+
+### D-15 · Pulizia della storia git, solo con il «vai»
+- **Data:** 21/12/2026
+- **Scelta:** dopo la pubblicazione in corso, con backup completo prima; lo script è `/mnt/project-files/pulizia_storia/pulizia.sh`. **Stato: aspetta il «vai» esplicito di Claudio.**
+- **Scartate:** repository privato (spegne il sito).
+- **Fonte:** chat 21/12 13:11–13:20 e 15:11.
+
+### D-16 · Sito chiuso dopo il rilascio del 21/12
+- **Data:** 21/12/2026
+- **Scelta:** dopo le guide richiudibili il sito del regalo si tocca solo se qualcosa si rompe. Le idee nuove vanno nel backlog della piattaforma.
+- **Fonte:** chat 21/12 12:02; chat 20/12 17:24 («io non lo tocco più sto sito loro»).
+
+### D-17 · I link vecchi si aprono sempre
+- **Data:** 21/12/2026
+- **Scelta:** finché i voucher sono validi (31/12/2027), ogni pubblicazione passa la prova fissa dei link vecchi (`#wm…` della versione del 20/12) prima di andare online. Il formato dei link non si cambia senza migrazione.
+- **Fonte:** chat 21/12 09:24; prova in `tools/casi_uso.js`.
+
+### D-18 · Il repository resta pubblico e con lo stesso nome
+- **Data:** 21/12/2026
+- **Scelta:** il repository non si rende privato né si rinomina e l'account GitHub non si cancella: con un account gratuito spegnerebbe il sito e romperebbe il QR del volantino. Su `github.io` non c'è niente da rinnovare.
+- **Fonte:** chat 21/12 09:25.
+
+## La piattaforma Giftrip
+
+### D-19 · Supabase con il viaggio anche nel link
+- **Data:** 21/12/2026
+- **Contesto:** per la piattaforma servono un link stabile, la modifica in due e una lista dei viaggi che non sparisce.
+- **Scelta:** Supabase, in regione UE (con il DPA per il GDPR). Link ibrido `#<id>.<viaggio-codificato>`: l'id stabile conta, la parte codificata è una fotografia con numero di versione. All'apertura si mostra la fotografia e si chiede la versione aggiornata (timeout 2–3 s); se il servizio è giù si può guardare, non modificare, con l'avviso della data. Attenzione: il piano gratuito va in pausa dopo circa una settimana senza attività (da verificare), il Pro costa circa 25 USD al mese. Stima 1–2 giorni con il collaudo.
+- **Scartate:** Cloudflare Worker + KV (niente login e permessi); Firebase.
+- **Fonte:** chat 21/12 09:22–09:24 (risposta di FIR incollata da Claudio, che non ha obiettato). I numeri del piano gratuito non sono verificati.
+
+### D-20 · Modello dati: variante B
+- **Data:** 18/12/2026
+- **Scelta:** catalogo per zona, ogni scheda con fonte e scadenza; tre alternative per ogni tappa sostituibile (giorni di chiusura e paesi diversi); il viaggio consegnato è una fotografia da cui escono sito, volantino, PDF e GPX; base OSM, Overture o Foursquare OS, non Google Places. Modello estendibile (tipi aperti, collegamenti come dati, codici stabili, tempo strutturato, versione dello schema).
+- **Scartate:** il modello pesante di MANENT; Google Places come base (termini d'uso nello SEE).
+- **Fonte:** DECISIONI sul PC 18/12; `piattaforma/requisiti_motore.md` §1.
+
+### D-21 · Tempi, distanze e voti
+- **Data:** 19/12/2026
+- **Scelta:** tempi e distanze salvati da OpenStreetMap; Google Maps per la verifica a mano, i link «Portami lì» e il tempo reale. Sulla piattaforma un nostro voto come media delle fonti lette, al posto del numero di Google (metodo da definire). Il sito dei Sibillini resta com'è (Google Maps e voti delle schede).
+- **Fonte:** chat 19/12 14:11; requisiti §18.
+
+### D-22 · Il copilota è il principio fondante
+- **Data:** 19/12/2026
+- **Scelta:** sempre presente (si riduce, non si chiude), si aggiorna in tempo reale, uno solo, accompagna anche in vacanza con riepilogo e promemoria generati da regole sui dati verificati, senza IA e senza dati inventati. L'utente non è mai lasciato solo e tutto è circolare.
+- **Fonte:** chat 19/12 12:14–12:20; requisiti §13 (dove «non sposta mai la pagina» è superato dalla regola del 20/12 in REGOLE §4).
+
+### D-23 · Temi per occasione
+- **Data:** 19/12/2026
+- **Scelta:** il regalo ha un'occasione (Natale, compleanno, anniversario, nessun motivo) che cambia il tema di sito e volantino, con sottotemi a scelta del cliente.
+- **Fonte:** chat 19/12 08:58; requisiti §6b.
+
+### D-24 · Da 1 a N persone, versione business
+- **Data:** 19/12/2026
+- **Scelta:** salvataggio centrale allineato tra i dispositivi, promemoria con notifiche vere, condivisione senza link da rimandare, viaggi per una persona, una coppia o un gruppo.
+- **Fonte:** chat 19/12 12:21–12:25; requisiti §14.
+
+### D-25 · Modello di business, come base
+- **Data:** 20/12/2026
+- **Scelta (da rivedere e consolidare):** la versione gratuita è una brochure che accattiva; lo sviluppo del viaggio si paga (registrazione e carta). Vale anche come regalo a sé stessi; il profilo di viaggio è di chi parte. Se una richiesta non si può coprire bene, si dice subito e si propongono alternative.
+- **Fonte:** chat 20/12 21:00–21:07.
+
+### D-26 · Questione legale rimandata
+- **Data:** 19/12/2026
+- **Scelta:** cosa vende Giftrip (pacchetto turistico o sola guida) si chiarisce con un legale prima di vendere.
+- **Fonte:** requisiti §17–18.
