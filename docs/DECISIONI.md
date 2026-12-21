@@ -47,6 +47,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-35 | 18/12/2026 | «Quando andare»: cosa fare e cosa evitare per periodo | Decisa |
 | D-36 | 21/12/2026 | Telefono = versione ridotta del PC | Decisa |
 | D-37 | 21/12/2026 | Volantino: il meglio al computer | Decisa |
+| D-38 | 21/12/2026 | La navigazione è un grafo orientato con regole | Decisa |
+| D-39 | 21/12/2026 | La scheda è la foglia, una sola, statica o dinamica | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -243,6 +245,19 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** Nel riquadro verde: «Si scarta col telefono, ma dà il meglio di sé al computer» e, sotto le istruzioni, «Poi, con calma, riapritelo dal computer: lì vi aspetta il copilota, per comporre il viaggio a modo vostro».
 - **Fonte:** Claudio, chat 21/12 17:28 e 17:33; PDF in /mnt/project-files/da_stampare/ (backup .bak_20261221), componente allineato.
+
+### D-38 · La navigazione è un grafo orientato con regole
+- **Data:** 21/12/2026
+- **Stato:** Decisa (modello v1); applicazione al sito giovedì 24, dopo le priorità del regalo
+- **Scelta:** la navigazione del sito e, dopo, della piattaforma si modella come grafo orientato con radice «Il regalo», scritto come dati (JSON di nodi e archi), e deve rispettare le regole R1–R9 di [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md): tutto raggiungibile in al massimo 3 clic, ritorno sempre possibile, «Indietro» che riporta all'origine, link esterni come uniche foglie e aperti a parte, una sola scheda per ogni cosa, ogni nodo con un indirizzo. Le regole si scrivono prima e il sito si misura contro di esse. Il grafo affianca le prove da utente, non le sostituisce.
+- **Alternative scartate:** grafo dedotto solo dal codice, senza regole scritte prima; ogni stato del sito come nodo (grafo illeggibile).
+- **Fonte:** Claudio, chat 21/12 19:16–19:24 («applichiamo le teorie dei grafi… diventerà pure il modello per il sito business»; «oggi mostrami il modello logico… giovedì lo applichiamo»).
+
+### D-39 · La scheda è la foglia: una sola, statica o dinamica
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** la scheda (finestra) di una cosa è la foglia di contenuto ed è una sola, uguale ovunque. Se cambia secondo il punto da cui ci si arriva, è dinamica: si elencano i punti di entrata e per ognuno le parti che cambiano e dove riporta «Indietro». I link esterni sono il secondo tipo di foglia e si aprono a parte. Precisazione di Claude, accettata: dalla scheda si può passare a un'altra scheda (arco laterale), e «Indietro» ripercorre la pila. Ogni scheda che oggi esiste in più versioni è un doppione da segnalare.
+- **Fonte:** Claudio, chat 21/12 19:23 («Per me la finestra è la foglia… o sbaglio?»).
 
 ## La piattaforma Giftrip
 

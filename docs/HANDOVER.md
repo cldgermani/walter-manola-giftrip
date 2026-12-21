@@ -1,6 +1,6 @@
 # Handover: dove siamo
 
-Aggiornato: 21/12/2026, 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 21/12/2026, 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
@@ -18,6 +18,8 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 8. **PR 1** (ramo `claude/project-thread-tc618u`, idee della piattaforma del 20/12 sera): ancora aperta, da unire o riportare in IDEE_SVILUPPO.md.
 9. **Domande del collaudo del 20/12**: decise il 21/12 (D-28…D-32); il thread «Collaudare il sito come Walter e Manola» si può chiudere.
 10. **RECAP.md**: ha ancora parti vecchie (copilota sul telefono, letture d'avvio di §2) da allineare a D-36 e a REGOLE §0.
+11. **Link dentro le schede** (Claudio, 21/12 19:11, con foto; prima in `/mnt/project-files/NOTE_PER_GIOVEDI_24.md`): aprire un link («Collegati, nel sito»: Forca di Presta, Brancaleone, Da Mamma Ida…, Komoot, CAI) NON deve chiudere la scheda aperta. I link esterni si aprono a parte (nuova scheda o finestra), la scheda resta dov'era. Misurato il 21/12: **219 link esterni su 255 sostituiscono il sito** (problema 1 di `/mnt/project-files/mappa_sito_21dic/problemi.md`).
+12. **Mappa di navigazione (D-38, D-39, I-36)**: applicare il modello di [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) al sito, dopo i punti 1–6. I problemi trovati sono in `/mnt/project-files/mappa_sito_21dic/problemi.md`, con quelli utili per il 24 in cima. Si corregge solo quello che Claudio sceglie.
 
 ## Sito di Walter e Manola
 
@@ -33,6 +35,13 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - I quattro punti del collaudo del 20/12 (filtri, «Quando andare?», «Meglio di no», Cascia/Abuzzago) sono decisi il 21/12: D-20261221-12…16 in DECISIONI_IN_ATTESA.md.
 - La PR 1 (ramo `claude/project-thread-tc618u`) è aperta: contiene le idee sulla piattaforma del 20/12 sera, che non sono su main. In main ne sono entrate solo una parte (D-25, I-07, I-08). Va unita o riportata in IDEE_SVILUPPO.md.
 - I materiali della piattaforma (requisiti, modello logico) stanno nei file del progetto (`/mnt/project-files/piattaforma/`) e su Claude Docs, non nel repository: una sessione che vede solo il repository non li trova.
+
+## Mappa di navigazione (thread «Mappare la navigazione del sito desktop», 21/12 sera)
+
+- Fatto: modello logico con le regole R1–R9 in forma matematica ([MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md)), esempio disegnato, grafo del sito PC di oggi (JSON con link a ogni punto del sito, SVG/PNG, misure) e tabella dei problemi. Tutto in `/mnt/project-files/mappa_sito_21dic/`.
+- Come è stato misurato: index.html di main in locale, PC 1440×900, 55 clic veri più il conteggio di tutti i link esterni. Il sito online e il telefono non sono stati toccati.
+- Esito: R1, R2 (3 clic al massimo) e R3 rispettate. Non rispettate: R4 (219 link esterni sostituiscono il sito), R5 (luogo in due finestre, proposta in tre forme, «Quando andare» anche come finestra, nomi diversi per la stessa vista) e R7 (le schede non hanno un indirizzo).
+- Resta: passo 5 (10 archi sul sito online) e applicazione giovedì; il passo 7 (modello per la piattaforma) dopo Natale.
 
 ## Pulizia della storia git
 
