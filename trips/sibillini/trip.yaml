@@ -3480,12 +3480,14 @@ giornate:
       - link: '#giro-1'
         testo: Giro e GPX
     - orario: '18:00'
+      mezzo: casa
       titolo:
         it: 'Di nuovo a FonteAntica: sauna e vasca calda'
       testo:
         it: 'A sciogliere le gambe. La sauna si paga a parte: chiedete prezzo e orari quando prenotate.'
       cosa: []
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -3524,6 +3526,7 @@ giornate:
       - link: '#gift-rafting'
         testo: Voucher
     - orario: Pranzo
+      mezzo: tavola
       titolo:
         it: Tagliere da Brancaleone
       testo:
@@ -3541,6 +3544,7 @@ giornate:
       - link: '#pl-norcia'
         testo: La storia
     - orario: '19:30'
+      mezzo: tavola
       titolo:
         it: Cena al Granaro del Monte
       testo:
@@ -3596,6 +3600,7 @@ giornate:
       cosa:
       - posizione: pos-cast
     - orario: '13:45'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida
       testo:
@@ -3619,6 +3624,7 @@ giornate:
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Castoro
       testo:
@@ -3661,6 +3667,7 @@ giornate:
       it: Due ore e mezza sui Piani, pranzo a Castelluccio
     momenti:
     - orario: '8:00'
+      mezzo: casa
       titolo:
         it: Lasciate la camera
       testo:
@@ -3684,6 +3691,7 @@ giornate:
       - link: '#tk-C'
         testo: Il trekking
     - orario: '12:30'
+      mezzo: tavola
       titolo:
         it: Pranzo e strada di casa
       testo:
@@ -3737,7 +3745,15 @@ giornate:
       cosa:
       - link: '#giro-1'
         testo: Giro e GPX
+    - cosa: []
+      orario: '18:00'
+      mezzo: casa
+      testo:
+        it: 'A sciogliere le gambe. La sauna si paga a parte: chiedete prezzo e orari quando prenotate.'
+      titolo:
+        it: 'Di nuovo a FonteAntica: sauna e vasca calda'
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -3761,6 +3777,7 @@ giornate:
       - link: '#gift-rafting'
         testo: Voucher
     - orario: '13:00'
+      mezzo: tavola
       titolo:
         it: Pranzo a Norcia
       testo:
@@ -3778,6 +3795,7 @@ giornate:
       - link: '#pl-norcia'
         testo: La storia
     - orario: '19:30'
+      mezzo: tavola
       titolo:
         it: Cena al Castoro
       testo:
@@ -3832,20 +3850,29 @@ giornate:
       - link: '#tk-1'
         testo: Il trekking
     - orario: Attenzione
+      mezzo: avviso
       titolo:
         it: Le Roccette e il lago
       testo:
         it: Con neve non scendete alle Roccette. Al lago non si tocca l'acqua e non si esce dal sentiero.
+      cosa: []
+    - orario: Pranzo
+      mezzo: sacco
+      titolo:
+        it: Pranzo al sacco, sul sentiero
+      testo:
+        it: 'Lassù non c''è niente, né rifugi aperti né fontane: panini per due soste, frutta secca e due litri d''acqua a testa. I panini si comprano il giorno prima.'
       cosa: []
     - orario: '16:45'
       mezzo: moto
       titolo:
         it: Fine del cammino, di nuovo in moto
       testo:
-        it: 'Siete tornati al parcheggio: un''ora di strada fino a FonteAntica.'
+        it: 'Siete tornati al parcheggio: un''ora di strada fino a FonteAntica. A casa verso le 17:45: sauna e vasca calda (la sauna si paga a parte).'
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -3881,6 +3908,7 @@ giornate:
       it: Camosci, poi merenda a Visso
     momenti:
     - orario: La sera prima
+      mezzo: casa
       titolo:
         it: 'Prima di partire: il cantiere del Bove'
       testo:
@@ -3908,6 +3936,13 @@ giornate:
       cosa:
       - link: '#tk-3'
         testo: Il trekking
+    - orario: Pranzo
+      mezzo: sacco
+      titolo:
+        it: Pranzo al sacco, sul sentiero
+      testo:
+        it: 'Lungo il giro c''è solo una fontana, ai Trocchi: panini e frutta secca per quasi 6 ore di cammino. I panini si comprano il giorno prima.'
+      cosa: []
     - orario: '15:00'
       mezzo: moto
       titolo:
@@ -3961,7 +3996,15 @@ giornate:
       cosa:
       - link: '#giro-1'
         testo: Giro e GPX
+    - cosa: []
+      orario: '18:00'
+      mezzo: casa
+      testo:
+        it: 'A sciogliere le gambe. La sauna si paga a parte: chiedete prezzo e orari quando prenotate.'
+      titolo:
+        it: 'Di nuovo a FonteAntica: sauna e vasca calda'
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -3985,6 +4028,7 @@ giornate:
       - link: '#gift-rafting'
         testo: Voucher
     - orario: '13:00'
+      mezzo: tavola
       titolo:
         it: Pranzo a Norcia
       testo:
@@ -4002,6 +4046,7 @@ giornate:
       - link: '#giro-3'
         testo: Giro e GPX
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Castoro
       testo:
@@ -4060,13 +4105,25 @@ giornate:
       - link: '#pl-fiastra'
         testo: La storia
     - orario: '13:00'
+      mezzo: tavola
       titolo:
         it: Pranzo alle Casette
       testo:
-        it: 'A Campobonomo, a {{minuti:pos-fiastra>pos-r-casette}} dal lago. Prenotate: nel weekend si riempie. Dopo pranzo il resto del giro, Bolognola, Sassotetto, Sarnano: a casa verso le 17:30.'
+        it: 'A Campobonomo, a {{minuti:pos-fiastra>pos-r-casette}} dal lago. Prenotate: nel weekend si riempie.'
       cosa:
       - scheda: r-casette
+    - orario: '14:30'
+      mezzo: moto
+      titolo:
+        it: 'Di nuovo in moto: il resto del giro n. 2'
+      testo:
+        it: 'Dalle Casette si sale a Bolognola e sulla strada di Sassotetto fino ai Piani di Ragnolo, con la vista che arriva all''Adriatico. Poi le curve fino a Sarnano e il rientro per Caldarola e la
+          Valnerina: a casa verso le 17:30.'
+      cosa:
+      - link: '#giro-2'
+        testo: Giro e GPX
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Granaro del Monte
       testo:
@@ -4123,6 +4180,7 @@ giornate:
       cosa:
       - posizione: pos-cascia
     - orario: '13:00'
+      mezzo: tavola
       titolo:
         it: Pranzo e strada di casa
       testo:
@@ -4165,6 +4223,7 @@ giornate:
       - link: '#pl-eutizio'
         testo: La storia
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -4198,6 +4257,7 @@ giornate:
       - link: '#gift-rafting'
         testo: Voucher
     - orario: Pranzo
+      mezzo: tavola
       titolo:
         it: Tagliere da Brancaleone
       testo:
@@ -4215,6 +4275,7 @@ giornate:
       - link: '#pl-norcia'
         testo: La storia
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Granaro del Monte
       testo:
@@ -4249,6 +4310,7 @@ giornate:
       - link: '#pl-castelluccio'
         testo: La storia
     - orario: '13:45'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida
       testo:
@@ -4273,6 +4335,7 @@ giornate:
       - link: '#pl-presta'
         testo: La storia
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Castoro
       testo:
@@ -4312,6 +4375,7 @@ giornate:
       it: L'Infinito scritto a mano, pranzo alla Filanda
     momenti:
     - orario: '9:30'
+      mezzo: casa
       titolo:
         it: Colazione lenta
       testo:
@@ -4328,6 +4392,7 @@ giornate:
       - link: '#pl-visso'
         testo: La storia
     - orario: '12:45'
+      mezzo: tavola
       titolo:
         it: Pranzo e strada di casa
       testo:
@@ -4367,6 +4432,7 @@ giornate:
       - link: '#giro-4'
         testo: Giro e GPX
     - orario: '12:30'
+      mezzo: tavola
       titolo:
         it: Pranzo alla Tavernetta, a Montemonaco
       testo:
@@ -4383,6 +4449,7 @@ giornate:
       - link: '#giro-4'
         testo: Giro e GPX
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -4421,6 +4488,7 @@ giornate:
       - link: '#giro-1'
         testo: Giro e GPX
     - orario: '12:30'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida, a Castelluccio
       testo:
@@ -4446,6 +4514,7 @@ giornate:
       - link: '#pl-presta'
         testo: La storia
     - orario: '17:00'
+      mezzo: casa
       titolo:
         it: Sauna e vasca calda
       testo:
@@ -4453,6 +4522,7 @@ giornate:
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Castoro
       testo:
@@ -4496,6 +4566,7 @@ giornate:
       - link: '#giro-3'
         testo: Giro e GPX
     - orario: '12:30'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida, a Castelluccio
       testo:
@@ -4518,6 +4589,7 @@ giornate:
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Granaro del Monte
       testo:
@@ -4570,6 +4642,7 @@ giornate:
       cosa:
       - posizione: pos-cast
     - orario: '13:45'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida
       testo:
@@ -4593,6 +4666,7 @@ giornate:
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -4653,6 +4727,7 @@ giornate:
       cosa:
       - posizione: pos-cast
     - orario: '13:45'
+      mezzo: tavola
       titolo:
         it: Pranzo da Mamma Ida
       testo:
@@ -4677,6 +4752,7 @@ giornate:
       - link: '#pl-norcia'
         testo: La storia
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena al Granaro del Monte
       testo:
@@ -4741,6 +4817,7 @@ giornate:
         it: '{{minuti:pl-castelluccio}} di strada: a casa verso le 19.'
       cosa: []
     - orario: '20:00'
+      mezzo: tavola
       titolo:
         it: Cena da Guaita
       testo:
@@ -5741,4 +5818,25 @@ registro_modifiche:
   cosa: 'Forca di Presta, Norcia, Visso e Castelluccio rimandano a tutti i giri in moto che ci passano: aggiunti il giro 1 a Forca di Presta e Norcia, il giro 3 a Norcia e Castelluccio, il giro 4 a Visso
     (dal percorso scritto nella scheda di ogni giro).'
   perche: 'Claudio, 21/12, sulla scheda di Forca di Presta aperta da un giorno in moto: si vedevano solo i trekking. Il giro n. 1, quello della giornata, mancava.'
+  fonte: curatore
+- codice: V20
+  data: '2026-12-21'
+  cosa: 'Giro n. 2 in giornata (Proposta 3, giorno 3): alle 14:30 «Di nuovo in moto: il resto del giro n. 2», con le tappe dopo pranzo (Bolognola, Sassotetto e i Piani di Ragnolo, Sarnano, Caldarola e la
+    Valnerina) prese dalla scheda del giro. Prima erano mezza riga nel testo del pranzo.'
+  perche: 'Claudio, 21/12: «dopo pranzo prosegue il giro in moto, no? Con le tappe che mancherebbero […] un po'' di continuità nella scheda andrebbe messa».'
+  fonte: curatore
+- codice: V21
+  data: '2026-12-21'
+  cosa: 'Proposte 2 e 3, giorno 1: dopo il giro n. 1 (rientro verso le 18) c''è «Di nuovo a FonteAntica: sauna e vasca calda», come nella Proposta 1. Prima si passava dalle 14:30 alla cena.'
+  perche: 'Passata del 21/12 su tutte le giornate: ogni giornata si legge dalla mattina alla sera, senza buchi.'
+  fonte: curatore
+- codice: V22
+  data: '2026-12-21'
+  cosa: 'Lago di Pilato e Monte Bove: nella giornata c''è il momento «Pranzo al sacco, sul sentiero», con lo stesso testo di «Per domani». Lago di Pilato: dopo le 16:45, a casa verso le 17:45 e sauna.'
+  perche: 'Claudio, 21/12: «Qui perché si dice che il pranzo è al sacco»: lo diceva solo «Per domani», non la giornata.'
+  fonte: curatore
+- codice: V23
+  data: '2026-12-21'
+  cosa: 'Ogni momento ha la sua icona sotto l''orario: oltre a 🏍️ in moto, 🥾 trekking, 🚶 a piedi, 🛶 rafting, anche 🍽️ a tavola, 🥪 al sacco, 🏡 a FonteAntica e ⚠️ attenzione.'
+  perche: 'Claudio, 21/12: «alcune schede ci sono le icone, su altre no»: pasti e riposo non l''avevano e sembrava una dimenticanza.'
   fonte: curatore

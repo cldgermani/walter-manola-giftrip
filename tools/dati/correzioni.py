@@ -355,6 +355,48 @@ for pl, gg in AGG.items():
         cs.insert(last + 1, OrderedDict([('a', '#' + g), ('testo', {'it': f'Giro in moto n. {n}'})]))
 REG.append(OrderedDict([('codice', 'V19'), ('data', '2026-12-21'), ('cosa', "Forca di Presta, Norcia, Visso e Castelluccio rimandano a tutti i giri in moto che ci passano: aggiunti il giro 1 a Forca di Presta e Norcia, il giro 3 a Norcia e Castelluccio, il giro 4 a Visso (dal percorso scritto nella scheda di ogni giro)."),
     ('perche', "Claudio, 21/12, sulla scheda di Forca di Presta aperta da un giorno in moto: si vedevano solo i trekking. Il giro n. 1, quello della giornata, mancava."), ('fonte', 'curatore')]))
+# ---------- V20: giro n. 2 (Proposta 3, giorno 3): dopo il pranzo il giro riprende in un momento suo, con le tappe che mancano
+mm = G['moto:2']['momenti']; assert [m['orario'] for m in mm] == ['9:00', '10:15', '13:00', '20:00']
+sost(mm[2], 'testo', ' Dopo pranzo il resto del giro, Bolognola, Sassotetto, Sarnano: a casa verso le 17:30.', '')
+mm.insert(3, OrderedDict([('orario', '14:30'), ('mezzo', 'moto'), ('titolo', {'it': 'Di nuovo in moto: il resto del giro n. 2'}),
+    ('testo', {'it': "Dalle Casette si sale a Bolognola e sulla strada di Sassotetto fino ai Piani di Ragnolo, con la vista che arriva all'Adriatico. Poi le curve fino a Sarnano e il rientro per Caldarola e la Valnerina: a casa verso le 17:30."}),
+    ('cosa', [OrderedDict([('link', '#giro-2'), ('testo', 'Giro e GPX')])])]))
+REG.append(OrderedDict([('codice', 'V20'), ('data', '2026-12-21'), ('cosa', "Giro n. 2 in giornata (Proposta 3, giorno 3): alle 14:30 «Di nuovo in moto: il resto del giro n. 2», con le tappe dopo pranzo (Bolognola, Sassotetto e i Piani di Ragnolo, Sarnano, Caldarola e la Valnerina) prese dalla scheda del giro. Prima erano mezza riga nel testo del pranzo."),
+    ('perche', "Claudio, 21/12: «dopo pranzo prosegue il giro in moto, no? Con le tappe che mancherebbero […] un po' di continuità nella scheda andrebbe messa»."), ('fonte', 'curatore')]))
+# ---------- V21: arrivo con il giro n. 1 il pomeriggio: anche nelle Proposte 2 e 3 il rientro delle 18 ha la sua sauna, come nella Proposta 1
+c0 = [m for m in G['classico:0']['momenti'] if m['orario'] == '18:00'][0]
+for g in ('cime:0', 'moto:0'):
+    mm = G[g]['momenti']; assert [m['orario'] for m in mm] == ['Entro le 14', '14:30', '20:00'], g
+    mm.insert(2, yaml.safe_load(yaml.dump(c0, Dumper=D)))
+REG.append(OrderedDict([('codice', 'V21'), ('data', '2026-12-21'), ('cosa', "Proposte 2 e 3, giorno 1: dopo il giro n. 1 (rientro verso le 18) c'è «Di nuovo a FonteAntica: sauna e vasca calda», come nella Proposta 1. Prima si passava dalle 14:30 alla cena."),
+    ('perche', "Passata del 21/12 su tutte le giornate: ogni giornata si legge dalla mattina alla sera, senza buchi."), ('fonte', 'curatore')]))
+# ---------- V22: i due trekking lunghi (Lago di Pilato, Monte Bove) hanno il pranzo al sacco scritto nella giornata, come in «Per domani»
+for g, h, dopo in (('cime:2', 'Pranzo al sacco, obbligatorio.', 'Attenzione'), ('cime:3', 'Pranzo al sacco.', '8:00')):
+    assert G[g]['per_domani']['h'] == h, G[g]['per_domani']
+    mm = G[g]['momenti']; i = [m['orario'] for m in mm].index(dopo)
+    mm.insert(i + 1, OrderedDict([('orario', 'Pranzo'), ('mezzo', 'sacco'), ('titolo', {'it': 'Pranzo al sacco, sul sentiero'}),
+        ('testo', {'it': G[g]['per_domani']['txt'] + ' I panini si comprano il giorno prima.'}), ('cosa', [])]))
+m = [m for m in G['cime:2']['momenti'] if m['orario'] == '16:45'][0]
+sost(m, 'testo', "un'ora di strada fino a FonteAntica.", "un'ora di strada fino a FonteAntica. A casa verso le 17:45: sauna e vasca calda (la sauna si paga a parte).")
+REG.append(OrderedDict([('codice', 'V22'), ('data', '2026-12-21'), ('cosa', "Lago di Pilato e Monte Bove: nella giornata c'è il momento «Pranzo al sacco, sul sentiero», con lo stesso testo di «Per domani». Lago di Pilato: dopo le 16:45, a casa verso le 17:45 e sauna."),
+    ('perche', "Claudio, 21/12: «Qui perché si dice che il pranzo è al sacco»: lo diceva solo «Per domani», non la giornata."), ('fonte', 'curatore')]))
+# ---------- V23: un'icona su ogni momento: oltre al mezzo, a tavola, al sacco, a FonteAntica, attenzione
+CASA = []
+for g, gg in G.items():
+    for m in gg.get('momenti', []):
+        if m.get('mezzo'): continue
+        tt = T(m['titolo'])
+        if m['orario'] == 'Attenzione': k = 'avviso'
+        elif m.get('tappa') or any('scheda' in x and x['scheda'].startswith('r-') for x in m['cosa']) or re.match(r'(Pranzo|Cena)', tt): k = 'tavola'
+        else: k = 'casa'; CASA.append((g, tt))
+        nm = OrderedDict()
+        for kk, v in m.items():
+            nm[kk] = v
+            if kk == 'orario': nm['mezzo'] = k
+        m.clear(); m.update(nm)
+assert sorted(set(t for _, t in CASA)) == sorted(['Di nuovo a FonteAntica: sauna e vasca calda', 'Lasciate la camera', 'Prima di partire: il cantiere del Bove', 'Sauna e vasca calda', 'Colazione lenta']), sorted(set(t for _, t in CASA))
+REG.append(OrderedDict([('codice', 'V23'), ('data', '2026-12-21'), ('cosa', "Ogni momento ha la sua icona sotto l'orario: oltre a 🏍️ in moto, 🥾 trekking, 🚶 a piedi, 🛶 rafting, anche 🍽️ a tavola, 🥪 al sacco, 🏡 a FonteAntica e ⚠️ attenzione."),
+    ('perche', "Claudio, 21/12: «alcune schede ci sono le icone, su altre no»: pasti e riposo non l'avevano e sembrava una dimenticanza."), ('fonte', 'curatore')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')

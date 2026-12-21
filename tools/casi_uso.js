@@ -13,6 +13,21 @@ for(const [w,h,min,max] of [[1366,768,370,400],[1536,864,400,430],[1920,1080,500
   return {sw:Math.round(s.width),top:Math.round(d.top),pl:parseFloat(getComputedStyle(document.body).paddingLeft),aw:Math.round(a.width)}});
  ok(`PC ${w}×${h} · colonna del copilota ${r.sw}px (pagina da ${r.pl}px), copilota a ${r.top}px dall'alto, bussola ${r.aw}px`,r.sw>=min&&r.sw<=max&&Math.abs(r.pl-r.sw)<2&&r.top<h*0.55&&r.aw>=60);
  await c.close()}
+// ── 21/12, domanda di Claudio: il link di un viaggio si apre uguale da un altro PC (browser pulito, senza memoria), anche se creato con la versione precedente
+{const S=['classico:0','moto:1','extra:4','lento:3'];const {c,p}=await nuova('PC',{viewport:{width:1366,height:768}});
+ await p.evaluate(s=>localStorage.setItem('wm_viaggio',JSON.stringify({s,d:'2027-06-10'})),S);await p.reload();await p.waitForTimeout(2000);
+ await p.evaluate(()=>__shareTrip());await p.waitForTimeout(800);
+ const L=await p.evaluate(()=>{const d=document.querySelector('dialog.pdlg[open]');const m=decodeURIComponent((d.querySelector('[data-sp="mail"]')||{}).href||'');return {comp:([...d.querySelectorAll('code')].map(c=>c.textContent).find(x=>/#viaggio-wm/i.test(x))||'').replace(/^[^#]*/,''),vg:(m.match(/#viaggio-[\w-]+/)||[''])[0]}});
+ await c.close();
+ // link scritti con la versione pubblicata il 20/12 (anteprima 692d5a5): devono restare validi
+ ok(`link unico (21/12): la finestra mostra un link solo, quello della pagina del viaggio, uguale a quello dell'email ${L.comp}`,!!L.comp&&L.comp===L.vg);
+ for(let [nome,h] of [['link mostrato, poi «Modificate il viaggio»',L.comp],['pagina del viaggio',L.vg],['composizione, link del 20/12','#wm16ej-270610'],['pagina del viaggio, link del 20/12','#viaggio-wm16ej-270610']]){
+  const c2=await b.newContext({viewport:{width:1366,height:768}});const q=await c2.newPage();q.on('pageerror',e=>errs.push('link: '+e.message));
+  await q.goto(U.replace(/#.*$/,'')+h);await q.waitForTimeout(2500);
+  if(/Modificate/.test(nome)){await q.click('#gt-v [data-v="back"] >> visible=true >> nth=0');await q.waitForTimeout(1500);h='#wm-riaperto'}
+  const r=await q.evaluate(()=>({sel:__CMP.sel(),d:__CMP.date?__CMP.date():'',vm:document.documentElement.classList.contains('gt-vm'),g:[...document.querySelectorAll('#gt-v .gt-vd h2')].map(x=>x.dataset.k+'|'+x.textContent)}));
+  const giusto=/viaggio/.test(h)?r.vm&&JSON.stringify(r.g.map(x=>x.split('|')[0]))===JSON.stringify(S)&&/10/.test(r.g[0]||''):JSON.stringify(r.sel)===JSON.stringify(S)&&r.d==='2027-06-10';
+  ok(`un altro PC, browser pulito · ${nome} ${h}: stesse giornate${/viaggio/.test(h)?' e stessa data':' e data'} ${JSON.stringify(/viaggio/.test(h)?r.g.map(x=>x.slice(0,40)):r.sel)}`,!!h&&giusto);await c2.close()}}
 // ── note del 21/12: il mezzo di ogni momento, il pomeriggio dopo il pranzo, Prenotazioni in alto, giornata larga sul PC, giri nelle schede dei luoghi
 for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{...devices['Pixel 7']}]]){const {c,p}=await nuova(dev,opt);try{
  await p.evaluate(()=>showDay(1,'extra:1'));await p.waitForTimeout(1000);
@@ -20,13 +35,13 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{.
   return {w:Math.round(d.getBoundingClientRect().width),m:L.map(l=>{const t=l.querySelector('.gt-t');return t.textContent.trim()+'='+(t.dataset.mz||'')}),
    pill:(()=>{const t=L.find(l=>/sosta a Forca di Presta/.test(l.textContent));return t?getComputedStyle(t.querySelector('.gt-t'),'::before').content:''})(),
    tx:(L.find(l=>/sosta a Forca di Presta/.test(l.textContent))||{}).textContent||''}});
- ok(`${dev} · giornata «Giro in moto n. 1»: ogni momento in moto ha 🏍️ sotto l'orario, i pasti no ${g.m.join(' ')}`,g.m.join(' ')==='10:00=moto 12:30= 14:30=moto 17:00= 20:00='&&/🏍️ in moto/.test(g.pill));
+ ok(`${dev} · giornata «Giro in moto n. 1»: ogni momento ha la sua icona sotto l'orario (🏍️ in moto, 🍽️ a tavola, 🏡 a casa) ${g.m.join(' ')}`,g.m.join(' ')==='10:00=moto 12:30=tavola 14:30=moto 17:00=casa 20:00=tavola'&&/🏍️ in moto/.test(g.pill));
  ok(`${dev} · 14:30: si legge che è una sosta in moto partendo da Castelluccio`,/Di nuovo in moto: sosta a Forca di Presta/.test(g.tx)&&/Da Castelluccio al valico sotto il Vettore sono 7 km e 9 minuti di moto/.test(g.tx));
  if(dev==='PC')ok(`PC · la giornata è larga ${g.w}px su 1366 (prima 720)`,g.w>=1000);
  await p.keyboard.press('Escape');await p.waitForTimeout(500);
  for(const k of ['classico:2','extra:3']){await p.evaluate(k=>showDay(1,k),k);await p.waitForTimeout(900);
   const m=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cdb li>.gt-t')].map(t=>t.textContent.trim()+'='+(t.dataset.mz||'')+'·'+(t.nextElementSibling.querySelector('b')||{}).textContent).join(' | '));
-  ok(`${dev} · ${k}: dopo il pranzo c'è il pomeriggio (15:00, di nuovo in moto, a casa) prima della cena`,/13:45=·Pranzo da Mamma Ida \| 15:00=moto·Di nuovo in moto: a casa, sauna e vasca calda \| 20:00=·Cena/.test(m)&&/=sentiero·A piedi/.test(m));
+  ok(`${dev} · ${k}: dopo il pranzo c'è il pomeriggio (15:00, di nuovo in moto, a casa) prima della cena`,/13:45=tavola·Pranzo da Mamma Ida \| 15:00=moto·Di nuovo in moto: a casa, sauna e vasca calda \| 20:00=tavola·Cena/.test(m)&&/=sentiero·A piedi/.test(m));
   await p.keyboard.press('Escape');await p.waitForTimeout(500)}
  // le icone in tutte le giornate: rafting, trekking, a piedi
  const all=await p.evaluate(()=>{const C=__CMP,o={};C.OPT.forEach(x=>{const {p,d}=C.src(x.k);(p.dev[d]||[]).forEach(e=>{if(e[4])o[e[4]]=(o[e[4]]||0)+1})});return o});
@@ -205,12 +220,11 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
   await p.evaluate(()=>document.querySelector('#cpd .cpdSh').click());await p.waitForTimeout(700);
   await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sc]')].pop().click());await p.waitForTimeout(400);const l1=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));
-  await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sp="copy"]')].pop().click());await p.waitForTimeout(400);const l2=await p.evaluate(()=>navigator.clipboard.readText().catch(()=>''));
-  const code=await p.evaluate(()=>location.href)&&l1.split('#')[1];
-  ok(`${dev} · Condividete: link «insieme» #${code} e link della pagina #${(l2.split('#')[1]||'')}`,/^wm/.test(code||'')&&l2.endsWith('#viaggio-'+code));
-  {const c2=await b.newContext(opt);const p2=await c2.newPage();await p2.goto(U.split('#')[0]+'#'+code);await p2.waitForTimeout(2800);
+  const code=(l1.split('#viaggio-')[1]||'');const nl=await p.evaluate(()=>[...document.querySelectorAll('dialog[open] code')].length);
+  ok(`${dev} · Condividete: un link solo, quello della pagina del viaggio #viaggio-${code}`,/^wm/.test(code)&&nl===1);
+  {const c2=await b.newContext(opt);const p2=await c2.newPage();await p2.goto(U.split('#')[0]+'#viaggio-'+code);await p2.waitForTimeout(2800);await p2.click('#gt-v [data-v="back"] >> visible=true >> nth=0');await p2.waitForTimeout(1500);
    const a=await p.evaluate(()=>JSON.stringify(window.__CMP.sel())),a2=await p2.evaluate(()=>JSON.stringify(window.__CMP.sel()));const m2=await p2.evaluate(()=>localStorage.getItem('wm_segnati'));
-   ok(`${dev} · il link «insieme» aperto su un altro telefono ritrova lo stesso viaggio e le segnate (${a2}, ${m2})`,a===a2&&/giro-1/.test(m2||''));await c2.close()}
+   ok(`${dev} · il link aperto su un altro telefono, con «Modificate il viaggio», ritrova lo stesso viaggio e le segnate (${a2}, ${m2})`,a===a2&&/giro-1/.test(m2||''));await c2.close()}
   await p.evaluate(()=>[...document.querySelectorAll('dialog[open] [data-sp="open"]')].pop().click());await p.waitForTimeout(2200);
   const pg=await S(p);ok(`${dev} · «Apritela»: si apre la pagina del viaggio e resta aperta`,pg.vm&&pg.d.length===0);
   await p.goBack();await p.waitForTimeout(1200);const pg2=await S(p);ok(`${dev} · dalla pagina del viaggio, Indietro del browser torna al sito`,!pg2.vm&&pg2.url===new URL(U).pathname);

@@ -30,3 +30,19 @@ Qui sono già fatte sul sito dei Sibillini; per il portale vanno scritte una vol
 - **Proporzioni per schermo.** Prima il portatile (chi riceve il regalo usa quello), poi 16:9 e ultra-wide: colonna del copilota proporzionale (circa 27%, con minimo e massimo), caratteri del copilota un po' più grandi del resto, menu compatto se lo schermo è basso.
 - **Telefono = consultazione, PC = composizione.** Sul telefono non si insegue il layout del PC: le cose si impilano e, se una parte della composizione non regge, si semplifica e si rimanda al PC («per comporre un nuovo viaggio andate sul PC»). Sul telefono contano il viaggio salvato (o la lista dei viaggi salvati), la pagina della vacanza e il copilota sul momento. Vale anche per il portale. Claudio, 20/12: «non si può correre appresso ai mulini a vento… il mobile diventa utile per quello dove vediamo che è utile».
 - **Casi d'uso su tutte le strade.** Per ogni funzione si provano le due strade (attività / giornata o proposta) e i loro incroci, non solo il caso trovato da chi prova (Claudio: «se troviamo sempre il caso d'uso per il problema che sollevo io… i bug saranno sempre infiniti»).
+
+## Dal 21/12/2026: perché ogni correzione ne faceva uscire altre tre, e come si chiude nel modello logico
+
+Claudio, 21/12: «Manca un livello astratto tra i dati e la pagina? Come si risolve definitivamente, a livello di modello logico?». Il sito dei Sibillini resta statico e si sistema con toppe; questo è il modello da valutare per la piattaforma, ed eventualmente per migrare più avanti anche questo viaggio.
+
+Le tre cause viste il 21/12:
+1. **Dati che dicono poco.** Il momento della giornata era orario + titolo + testo libero. Mancavano mezzo, partenza e arrivo, tappe che restano del giro, tipo di pasto. Da qui «7 km da dove?», il pomeriggio vuoto, il giro che dopo pranzo spariva, il pranzo al sacco scritto solo in «Per domani».
+2. **Pagina cresciuta a strati.** Una trentina di modifiche applicate in fila sulla pagina fatta a mano: ogni strato non sa degli altri. Da qui il link dei voucher che non funzionava nella pagina del viaggio e «GPX per il navigatore» che sembrava un bottone e non lo era.
+3. **Controlli che vedono solo quello che si è previsto.** Nessun controllo guardava scritte sovrapposte, bottoni introvabili, link che non fanno nulla.
+
+Proposta per il modello:
+- **Momento tipizzato.** Campi: inizio e fine, tipo (spostamento, attività, pasto, riposo, avviso), mezzo, da → a (tratta verificata), riferimento alla scheda (giro, sentiero, ristorante, luogo), tappe coperte del giro. Il testo si genera dai campi più una frase libera di colore; le distanze non si scrivono mai a mano.
+- **Regole sulla giornata, controllate in automatico.** Copre mattina-sera senza buchi; ogni spostamento ha la sua tratta; un giro diviso dal pranzo riprende con le tappe che mancano; ogni giro e sentiero ha GPX o mappa; i pasti dicono dove o «al sacco».
+- **Componenti unici.** Momento, scheda compatta e scheda completa scritti una volta, con le azioni decise dal tipo (giro → mappa e GPX, ristorante → telefono e recensioni); tutte le viste (giornata, programma, pagina del viaggio, stampa) li usano. Il sito si genera tutto dai dati, non a strati.
+- **Collaudo come lo vede una persona.** Già cominciato con `tools/collaudo_visivo.js`: clic su ogni link interno da ogni punto d'ingresso, niente scritte sovrapposte a più larghezze, ogni GPX scaricato davvero, un'icona per ogni momento. Nel portale va esteso a ogni vista e generato dall'elenco dei componenti.
+- **Versione visibile.** L'anteprima mostra la data della versione (Claudio il 21/12 guardava una versione vecchia senza saperlo).

@@ -11,7 +11,7 @@ await open();
 ok('vuoto: Salva disabilitato',await p.$eval(D+'[data-hs="save"]',b=>b.disabled));
 await p.evaluate(()=>window.__pUse(0,'go'));await p.waitForTimeout(600);await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
 await open();ok('pieno: Salva attivo',!(await p.$eval(D+'[data-hs="save"]',b=>b.disabled)));
-await clk('[data-hs="save"]');ok('salvato: 1 in lista',await H()===1);ok('messaggio salvato',await p.$eval(D+'.hs-ok',x=>/Salvato/.test(x.textContent)).catch(()=>false));
+await clk('[data-hs="save"]');ok('salvato: 1 in lista',await H()===1);ok('messaggio salvato (dal 21/12: «Salvato qui», con Email, WhatsApp e Copia il link)',await p.$eval(D+'.hs-snd',x=>/Salvato/.test(x.textContent)&&x.querySelectorAll('a,button').length===3).catch(()=>false));
 ok('bottone «Già salvato»',await p.$eval(D+'[data-hs="save"]',b=>b.disabled&&/Già salvato/.test(b.textContent)));
 const y0=await p.evaluate(()=>scrollY);
 await clk('[data-hs="new"]');ok('Nuovo: finestra aperta',await p.evaluate(()=>document.getElementById('hsdlg').open));
