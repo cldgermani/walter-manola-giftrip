@@ -4,7 +4,7 @@ Sito del regalo di Claudio a Walter e Manola nei Sibillini, pubblicato su GitHub
 Rispondi in italiano e dai del tu a Claudio.
 
 **Prima di toccare qualunque cosa leggi [docs/HANDOVER.md](docs/HANDOVER.md)** (dove siamo, un paragrafo per filone, e cosa aspetta Claudio) **e [docs/REGOLE.md](docs/REGOLE.md)** (le regole del progetto, con data e fonte, e l'elenco delle funzioni da conservare). Se non riesci a leggerli, fermati e avvisa Claudio.
-All'avvio leggi [docs/DECISIONI_IN_ATTESA.md](docs/DECISIONI_IN_ATTESA.md), consolida le voci del tuo filone e segnale come consolidate con il percorso completo.
+All'avvio leggi `/mnt/project-files/DECISIONI_IN_ATTESA.md` (file condivisi del progetto: lì stanno le decisioni in attesa), consolida su main le voci del tuo filone, registrale con il percorso completo in [docs/DECISIONI_IN_ATTESA.md](docs/DECISIONI_IN_ATTESA.md) (solo lo storico delle consolidate) e toglile dal file condiviso. Se non riesci a leggerlo, dillo a Claudio.
 [docs/DECISIONI.md](docs/DECISIONI.md), [docs/IDEE_SVILUPPO.md](docs/IDEE_SVILUPPO.md) e [docs/RECAP.md](docs/RECAP.md) (com'è fatto il sito, il metodo passo per passo, gli errori da non ripetere) solo nelle parti che servono al compito, come dice REGOLE §0.
 
 - `index.html` (radice) è il sito vero; `anteprima/index.html` è la copia su cui si lavora e si mostra a Claudio.
