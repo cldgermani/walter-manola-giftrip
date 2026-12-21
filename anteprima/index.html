@@ -1778,8 +1778,7 @@ try{
 <form class="vlf" action="#voucher-lock" method="post"><input class="vlu" type="text" name="username" autocomplete="username" value="Walter e Manola" readonly tabindex="-1" aria-hidden="true"><label for="vpw">Password</label><input id="vpw" name="password" type="password" autocomplete="current-password" spellcheck="false"><button type="submit" class="btn">Apri i voucher</button></form>
 <p class="vlmsg" aria-live="polite"></p>
 <div class="vlok" hidden><dl class="kv"><dt>Codice del rafting</dt><dd><span class="code vlcode"></span></dd></dl>
-<div class="row"><a class="btn o vlf1" download="Voucher_FonteAntica.pdf">📄 Voucher FonteAntica</a><a class="btn o vlf2" download="Voucher_rafting.pdf">📄 Voucher del rafting</a></div>
-<img class="vlimg" alt="Il coupon del rafting"><p class="vlfg"><button type="button" class="vlfgb">Dimentica la password su questo dispositivo</button></p></div></div>
+<div class="vlg"><figure class="vlc"><a class="btn o vlf1" download="Voucher_FonteAntica.pdf">📄 Voucher FonteAntica</a><a class="vli vli1" download="Voucher_FonteAntica.pdf" hidden><img class="vlimg1" alt="Il voucher di FonteAntica"></a></figure><figure class="vlc"><a class="btn o vlf2" download="Voucher_rafting.pdf">📄 Voucher del rafting</a><a class="vli vli2" download="Voucher_rafting.pdf"><img class="vlimg" alt="Il coupon del rafting"></a></figure></div><p class="vlfg"><button type="button" class="vlfgb">Dimentica la password su questo dispositivo</button></p></div></div>
 <p class="note" style="margin-top:16px">Confermate sempre date e condizioni con l'agriturismo e con Gaia prima di partire.</p>
 
 <div class="rnav"><button type="button" class="rgo o" data-to="2">‹ Come si usa</button></div></div>
@@ -3532,7 +3531,7 @@ html.pp6 .pp6leg b{display:block;color:light-dark(#16412f,#8fd6a6)}
 html.pp6 .pp6leg span{display:block;color:var(--mut);font-size:.92em;margin-top:2px}
 html.pp6 .pp6leg .pp6n{grid-column:1/-1;font-size:.86em;color:var(--mut)}
 @media (max-width:760px){html.pp6 .pp6leg{grid-template-columns:1fr;gap:8px}}
-html:not(.pp6) .pp6leg{display:none}
+html:not(.pp6) .pp6leg{display:none} html:not(.pp6) .pp6cp{display:none} html.pp6 .pp6cp{margin:52px 0 18px} html.pp6 .pp6cp .pp6leg{margin:12px 0 0;padding:0;background:none;border:0;gap:10px 14px} html.pp6 .pp6cp .pp6leg>p:not(.pp6n){padding:10px 12px;border-radius:14px;background:light-dark(#fff,#221c2b);border:1.5px solid light-dark(#e3d3f1,#4a3a5e)} html.pp6 .pp6cp .pp6leg b{color:light-dark(#5a2f80,#e0c8f6)} html.pp6 .pp6cp .pp6leg .pp6n{padding:0 4px}
 
 /* ====== P8 — PC: i quattro sentieri migliori in due righe da due (niente scheda orfana) ====== */
 @media (min-width:1280px){
@@ -3586,7 +3585,7 @@ html.pp9 .gt-mnr button{font:600 calc(14px*var(--fz,1))/1 Outfit,system-ui,sans-
         });
         var ge = w.querySelector('.pge>small');
         if (ge) d.appendChild(el('p', 'pp6n', ge.textContent.trim()));
-        w.parentNode.insertBefore(d, w);
+        var cz = el('div', 'cpz pp6cp'); var hd = el('div', 'cpz-h'); var ca = el('span', 'cpz-a', '🧭'); ca.setAttribute('aria-hidden', 'true'); hd.appendChild(ca); var sy = el('div', 'cpz-say'); sy.appendChild(el('small', null, 'Il vostro copilota')); sy.appendChild(el('p', null, 'Come si usano le quattro proposte: aprite un giorno per leggerlo, poi scegliete se prenderla così o partire da lì.')); hd.appendChild(sy); cz.appendChild(hd); cz.appendChild(d); w.parentNode.insertBefore(cz, w);
       }
     }
   });
@@ -4012,9 +4011,9 @@ h2[data-k] .tic,.pv-h .tic{font-size:.72em}
  const load=async()=>{if(bin)return bin;const r=await fetch('voucher.bin');if(!r.ok)throw 0;const a=new Uint8Array(await r.arrayBuffer());if(String.fromCharCode(...a.slice(0,4))!=='WMV1')throw 0;return bin=a};
  const tag=a=>b64(a.slice(4,20));
  const show=d=>{urls.forEach(URL.revokeObjectURL);urls=[];const url=(b,t)=>{const x=URL.createObjectURL(new Blob([u8(b)],{type:t}));urls.push(x);return x};
-  box.querySelector('.vlcode').textContent=d.code;box.querySelector('.vlf1').href=url(d.fonte,'application/pdf');box.querySelector('.vlf2').href=url(d.rafting,'application/pdf');box.querySelector('.vlimg').src=url(d.coupon,'image/jpeg');
+  box.querySelector('.vlcode').textContent=d.code;box.querySelector('.vlf1').href=url(d.fonte,'application/pdf');box.querySelector('.vlf2').href=url(d.rafting,'application/pdf');box.querySelector('.vlimg').src=url(d.coupon,'image/jpeg');box.querySelector('.vli2').href=box.querySelector('.vlf2').href;{const a1=box.querySelector('.vli1');if(d.fonteimg){a1.querySelector('img').src=url(d.fonteimg,'image/jpeg');a1.href=box.querySelector('.vlf1').href;a1.hidden=false}else a1.hidden=true}
   ok.hidden=false;f.hidden=true;box.classList.add('vl-on');m.textContent='Aperti. Scaricateli sul telefono: così li avete anche senza rete.'};
- const lock=msg=>{urls.forEach(URL.revokeObjectURL);urls=[];ok.hidden=true;f.hidden=false;box.classList.remove('vl-on');box.querySelector('.vlcode').textContent='';box.querySelector('.vlimg').removeAttribute('src');pwi.value='';m.textContent=msg||''};
+ const lock=msg=>{urls.forEach(URL.revokeObjectURL);urls=[];ok.hidden=true;f.hidden=false;box.classList.remove('vl-on');box.querySelector('.vlcode').textContent='';box.querySelector('.vlimg').removeAttribute('src');box.querySelector('.vlimg1').removeAttribute('src');box.querySelector('.vli1').hidden=true;pwi.value='';m.textContent=msg||''};
  const dec=async(k,a)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(20,32)},k,a.slice(32))));
  // all'apertura del blocco: se il dispositivo ricorda la chiave, apre tutto da solo
  window.__vlOpen=async()=>{if(busy||box.classList.contains('vl-on'))return;let st;try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!st)return;busy=true;m.textContent='Apro…';
@@ -4038,7 +4037,7 @@ h2[data-k] .tic,.pv-h .tic{font-size:.72em}
 .vlu{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.vlk{position:relative}.vlfg{margin:10px 0 0}.vlfgb{background:none;border:0;padding:6px 0;font:inherit;font-size:calc(13px*var(--fz,1));color:var(--muted,#6b6b6b);text-decoration:underline;cursor:pointer}
 .vc-shut .gx-all{display:none!important}
 .gx-all{margin-top:14px;padding:clamp(10px,2.4vw,20px);border:2px solid #e9c46a;border-radius:24px;background:light-dark(#fdf6ea,#22302a)}.gx-all>.note{margin:14px 4px 2px!important}.gx-all .vlk{margin-top:clamp(10px,2.4vw,20px)}
-.vlmsg{min-height:1.2em;margin:4px 0;font-size:calc(14px*var(--fz,1))}.vlimg{display:block;max-width:min(100%,420px);margin-top:12px;border-radius:10px;border:1px solid var(--line)}</style>
+.vlmsg{min-height:1.2em;margin:4px 0;font-size:calc(14px*var(--fz,1))}.vlimg{display:block;max-width:min(100%,420px);margin-top:12px;border-radius:10px;border:1px solid var(--line)}.vlg{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:12px 0 4px}.vlc{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.vlc .btn{margin:0}.vli{display:block;line-height:0}.vli[hidden]{display:none}.vlg .vlimg,.vlg .vlimg1{display:block;margin:0;height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);background:#fff}@media (max-width:620px){.vlg{flex-direction:column;align-items:stretch}.vlc{align-items:stretch}.vlc .btn{justify-content:center}.vlg .vlimg,.vlg .vlimg1{height:auto;width:100%}}</style>
 <style id="mock3-css">.cu-det{margin-top:10px;border-top:1px dashed var(--line,#e6dccb);padding-top:8px}.cu-det>summary{cursor:pointer;font-weight:700;color:#b3201f;list-style:none;padding:6px 0}.cu-det>summary::-webkit-details-marker{display:none}.cu-det>summary::after{content:" ▾"}.cu-det[open]>summary::after{content:" ▴"}.cu-det .box{margin-top:10px}
 .vlh{margin:0 0 6px;font-size:clamp(24px,5vw,32px)}.rg-hide{display:flex;justify-content:flex-end;margin:12px 0 0}.rg-hide button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line,#e6dccb);background:light-dark(#fff,#1d2a24);color:inherit;font:600 calc(14px*var(--fz,1)) Outfit,sans-serif;cursor:pointer}
 #regalo .letter{margin:0 0 22px}
