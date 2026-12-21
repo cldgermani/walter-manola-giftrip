@@ -20,6 +20,8 @@ run "come lo vede una persona (21/12): link che non fanno nulla, scritte sovrapp
 run "una spunta sola per pacco e lettera (21/12): con e senza spunta, refresh, i tre bottoni aprono e richiudono, link della pagina del viaggio" nonno node tools/collaudo_lettera.js "$U"
 run "salvare e mandarsi il viaggio (21/12): il copilota propone il link, browser vuoto, preferiti, finestra di condivisione" nonno node tools/collaudo_salva.js "$U"
 run "dalla pagina del viaggio «Torna alla pagina completa» (21/12): chiede se c'è già un altro viaggio" nonno node tools/collaudo_torna.js "$U"
+run "guide del copilota richiudibili (21/12): bussola e «Riduci», refresh, ridisegno, tastiera, pulsazione solo le prime volte" nonno node tools/collaudo_guide.js "$U"
+run "«Quando andare» richiudibile (21/12): menu, bottone della prima schermata, link nel testo e indirizzo la riaprono" nonno node tools/collaudo_quando.js "$U"
 run "stampa della pagina del viaggio (max 5 pagine)" node tools/stampa_viaggio.js "$U"
 run "dati del sito = base dati (trips/sibillini/trip.yaml)" bash -c "python3 tools/dati/genera.py trips/sibillini/trip.yaml --json $T/gen.json >/dev/null && node tools/dati/scrivi.js $DIR/index.html $T/gen.json --controlla"
 run "coerenza dalla base dati: link, copilota sul momento, chiusure e data, frasi doppie, nomi dei giri, Dove mangerete" node tools/controlli_dati.js "$U"
