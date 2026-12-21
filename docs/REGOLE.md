@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21a (21/12/2026, thread «Raccogliere le regole e le decisioni di Giftrip»). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21b (21/12/2026, thread «Raccogliere le regole e le decisioni di Giftrip»). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -9,10 +9,25 @@ Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo rep
 
 ## 0. Avvio e registri
 
+**Dove va ogni cosa**
+
+| Cosa | File | Si legge all'avvio? |
+|---|---|---|
+| Stato attuale, un paragrafo per filone | [HANDOVER.md](HANDOVER.md) | sì |
+| Regole di lavoro | REGOLE.md (questo file) | sì |
+| Decisioni (D-xx, con stato) | [DECISIONI.md](DECISIONI.md) | solo le parti che servono |
+| Idee e lavoro da fare (I-xx), anche «da ragionare» | [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) | solo le parti che servono |
+| Racconto tecnico, metodo, errori | [RECAP.md](RECAP.md) | solo le parti che servono |
+
+Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere la chat.** Se non è così, manca qualcosa nei file.
+
 - 21/12/2026 · **All'avvio si leggono [HANDOVER.md](HANDOVER.md) e questo file.** [DECISIONI.md](DECISIONI.md), [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) e [RECAP.md](RECAP.md) solo nelle parti che servono al compito. · Claudio, 21/12 (metodo MANENT; «Come lavoriamo»)
 - 21/12/2026 · **Se non riesci a leggere HANDOVER.md o REGOLE.md, fermati e avvisa Claudio.** Non si lavora a memoria. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Le decisioni si scrivono lo stesso giorno**, anche le piccole: in DECISIONI.md con numero D-xx, data, contesto, scelta, alternative scartate e fonte. Le idee nuove vanno in IDEE_SVILUPPO.md come righe I-xx, non restano in chat. · Claudio, 21/12 (Supabase, link vecchi e voucher nominativo erano rimasti solo in chat)
 - 21/12/2026 · **Una scelta non è un ok.** Quando Claudio sceglie una variante, si chiede «Lo implemento?» prima di farlo. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Si consolida lo stesso giorno.** È una decisione ogni volta che Claudio sceglie tra opzioni, dice sì o no, o dà un vincolo: va lo stesso giorno nei file letti all'avvio, anche se piccola. Le idee buttate lì («magari…») vanno nel backlog come riga «da ragionare», anche se non sono decise. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Il coordinatore chiude la giornata.** A fine giornata confronta la chat del progetto con HANDOVER, DECISIONI e IDEE e segnala quello che manca, perché nessun thread vede le decisioni rimaste solo in chat (il punto debole che ammette anche MANENT). · Claudio, 21/12
+- 21/12/2026 · **Revisione settimanale, il venerdì** (proposta: il giorno lo sceglie Claudio): si cercano doppioni e contraddizioni tra i file, regole e decisioni superate ma ancora citate, documenti con il contesto non aggiornato. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
 
 

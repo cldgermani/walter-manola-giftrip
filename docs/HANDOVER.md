@@ -28,5 +28,5 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 
 ## Registri del progetto (questo lavoro)
 
-- 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21a, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
+- 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21b, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
 - Resta a Claudio: aggiornare le istruzioni del progetto perché puntino a `docs/HANDOVER.md` e `docs/REGOLE.md` (oggi puntano a `regole/REGOLE.md`, che non esiste).
