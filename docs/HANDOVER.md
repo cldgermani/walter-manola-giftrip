@@ -1,8 +1,17 @@
 # Handover: dove siamo
 
-Aggiornato: 21/12/2026, 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
+
+## IN PAUSA FINO AL «GO» DI CLAUDIO (24/12, dalle 12:05; D-44)
+
+Fino al «go» non parte nessun lavoro. Al «go» partono tre thread in parallelo, divisi per file (brief in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md), «Il go del 24/12»):
+- **A, regalo:** l'unico che tocca il sito; fa il risultato minimo della fase 1.
+- **B, modello:** solo `docs/`.
+- **C, dati:** sola lettura; consegna ad A la lista «verificato / non verificato» per la nota scherzosa.
+
+Da Claudio, subito al «go»: i 3-4 bug che ha trovato.
 
 ## PIANO DI LAVORO (approvato da Claudio il 21/12 alle 19:36, D-41): leggere [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md)
 
@@ -30,7 +39,7 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 8. **PR 1** (ramo `claude/project-thread-tc618u`, idee della piattaforma del 20/12 sera): ancora aperta, da unire o riportare in IDEE_SVILUPPO.md.
 9. **Domande del collaudo del 20/12**: decise il 21/12 (D-28…D-32); il thread «Collaudare il sito come Walter e Manola» si può chiudere.
 10. **RECAP.md**: ha ancora parti vecchie (copilota sul telefono, letture d'avvio di §2) da allineare a D-36 e a REGOLE §0.
-11. **Link dentro le schede** (Claudio, 21/12 19:11, con foto; prima in `/mnt/project-files/NOTE_PER_GIOVEDI_24.md`): aprire un link («Collegati, nel sito»: Forca di Presta, Brancaleone, Da Mamma Ida…, Komoot, CAI) NON deve chiudere la scheda aperta. I link esterni si aprono a parte (nuova scheda o finestra), la scheda resta dov'era. Misurato il 21/12: **219 link esterni su 255 sostituiscono il sito** (problema 1 di `/mnt/project-files/mappa_sito_21dic/problemi.md`).
+11. **Link dentro le schede** (Claudio, 21/12 19:11, con foto; prima in `/mnt/project-files/NOTE_PER_GIOVEDI_24.md`): aprire un link («Collegati, nel sito»: Forca di Presta, Brancaleone, Da Mamma Ida…, Komoot, CAI) NON deve chiudere la scheda aperta. I link esterni si aprono a parte (nuova scheda o finestra), la scheda resta dov'era. Misurato il 21/12: **219 link esterni su 255 sostituiscono il sito** (problema 1 di `/mnt/project-files/mappa_sito_21dic/problemi.md`). **Confermato da Claudio alle 19:43 (D-42): è il primo lavoro del thread A.**
 12. **Mappa di navigazione (D-38, D-39, I-36)**: applicare il modello di [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) al sito, dopo i punti 1–6. I problemi trovati sono in `/mnt/project-files/mappa_sito_21dic/problemi.md`, con quelli utili per il 24 in cima. Si corregge solo quello che Claudio sceglie.
 
 ## Sito di Walter e Manola
@@ -73,5 +82,5 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 
 - 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21b, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
 - Fatto: le istruzioni del progetto puntano a `docs/HANDOVER.md` e `docs/REGOLE.md` (verificato il 21/12 alle 15:45).
-- 21/12 sera: registro delle decisioni in attesa in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, letto all'avvio (REGOLE §0, CLAUDE.md). Le copie nei file del progetto e in GIFTRIP\docs sul PC sono solo rimandi.
+- 21/12, 19:50: le decisioni in attesa stanno in `/mnt/project-files/DECISIONI_IN_ATTESA.md`; su main, in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), resta la storia di quelle consolidate (D-43, supera il «solo su main» delle 15:41). La copia in GIFTRIP\docs sul PC è solo un rimando. I sei punti del metodo MANENT sono in REGOLE §0.
 - 21/12 sera, PC di Claudio: le copie di backup di DECISIONI.md e IDEE_SVILUPPO.md e il doppione `GIFTRIP\IDEE_SVILUPPO.md` sono in `GIFTRIP\archivio\20261221_copie_vecchie_decisioni_idee\` (con LEGGIMI.md). `GIFTRIP\docs\DECISIONI.md`, `GIFTRIP\docs\IDEE_SVILUPPO.md` e `GIFTRIP\CLAUDE.md` sono rimasti al loro posto e sono fermi al 18–20/12 (I-09).

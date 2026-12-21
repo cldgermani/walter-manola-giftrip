@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-21b (consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-21c (D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -51,6 +51,9 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-39 | 21/12/2026 | La scheda è la foglia, una sola, statica o dinamica | Decisa |
 | D-40 | 21/12/2026 | Obiettivo: un modello riapplicabile, base di Giftrip | Decisa |
 | D-41 | 21/12/2026 | Piano di lavoro in tre fasi | Decisa |
+| D-42 | 21/12/2026 | Link esterni in una scheda nuova, il sito resta aperto | Decisa (da applicare il 24/12) |
+| D-43 | 21/12/2026 | Metodo MANENT in sei punti | Decisa |
+| D-44 | 21/12/2026 | Pausa fino al «go» del 24/12, poi tre thread in parallelo | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -272,6 +275,27 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** fase 1 il 24/12, solo il risultato minimo; fase 2 dal 26/12, il modello vero, con ogni regola riportata anche su Walter e Manola (backup, test, prima e dopo, ok, pubblicazione); fase 3 man mano, le scelte su persistenza, consistenza e struttura dati, proposte da Claude e decise da Claudio. Dettagli in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md).
 - **Fonte:** Claudio, chat 21/12 19:36.
+
+### D-42 · Link esterni in una scheda nuova, il sito resta aperto
+- **Data:** 21/12/2026
+- **Stato:** Decisa, da applicare il 24/12
+- **Contesto:** 219 link esterni su 255 oggi sostituiscono il sito, e la scheda aperta si perde.
+- **Scelta:** ogni link esterno si apre in una scheda nuova del browser; il sito resta aperto dov'era. Regola in REGOLE §4.
+- **Fonte:** Claudio, chat 21/12 19:11 («quando apro un link che sia su ogni scheda, la pagina non deve chiudere quella che è aperta, apre un nuovo link») e 19:43 («Sì, i link esterni vanno su una scheda, un tab esterno. Il sito rimane in focus, cioè rimane aperto»); registro D-20261221-50.
+
+### D-43 · Metodo MANENT in sei punti
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** decisioni scritte subito nel registro condiviso; conferma in una riga per quelle che cambiano il prodotto; «fatto» solo con una prova ricontrollabile; collaudo corto di 10-15 prove d'uso; un thread per un solo risultato, con stima dei costi in dollari; proposte di struttura fatte da Claude con 2-3 varianti. Testo completo in REGOLE §0.
+- **Supera:** la decisione delle 15:41 dello stesso giorno (registro solo su main, D-20261221-10): le voci in attesa stanno nel file condiviso, su main resta la storia di quelle consolidate.
+- **Fonte:** Claudio, chat 21/12 19:39 («vai»); registro D-20261221-51.
+
+### D-44 · Pausa fino al «go» del 24/12, poi tre thread in parallelo
+- **Data:** 21/12/2026
+- **Stato:** Decisa
+- **Scelta:** pausa fino al «go» di Claudio, il 24/12 dalle 12:05. Al «go» partono tre thread divisi per file: A regalo (l'unico che tocca il sito), B modello, C dati. Dettagli in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md).
+- **Scartate:** 12 thread, per evitare conflitti sullo stesso file.
+- **Fonte:** Claudio, chat 21/12 19:45 («Metti in pausa, consolidi tutto, parallelizzi dove serve ... giovedì alle 12:05 ... ti dico go») e 19:46 («Era provocatorio 12 thread. Ne bastano 3? Me lo dici tu.»); registro D-20261221-52.
 
 ## La piattaforma Giftrip
 

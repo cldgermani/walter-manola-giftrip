@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21h (21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21i (21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -23,7 +23,8 @@ Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo rep
 | Decisioni (D-xx, con stato) | [DECISIONI.md](DECISIONI.md) | solo le parti che servono |
 | Idee e lavoro da fare (I-xx), anche «da ragionare» | [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) | solo le parti che servono |
 | Racconto tecnico, metodo, errori | [RECAP.md](RECAP.md) | solo le parti che servono |
-| Decisioni prese in chat e non ancora consolidate | [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md) | sì, e si consolidano le voci del proprio filone |
+| Decisioni prese in chat e non ancora consolidate | `/mnt/project-files/DECISIONI_IN_ATTESA.md` (file condivisi del progetto, non nel repository) | sì, e si consolidano le voci del proprio filone |
+| Storia delle decisioni consolidate | [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md) | solo le parti che servono |
 
 Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere la chat.** Se non è così, manca qualcosa nei file.
 
@@ -35,8 +36,17 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 21/12/2026 · **Il coordinatore chiude la giornata.** A fine giornata confronta la chat del progetto con HANDOVER, DECISIONI e IDEE e segnala quello che manca, perché nessun thread vede le decisioni rimaste solo in chat (il punto debole che ammette anche MANENT). · Claudio, 21/12
 - 21/12/2026 · **Revisione settimanale, il venerdì** (giorno confermato da Claudio il 21/12): si cercano doppioni e contraddizioni tra i file, regole e decisioni superate ma ancora citate, documenti con il contesto non aggiornato. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
-- 21/12/2026 · **Registro delle decisioni in attesa.** Il coordinatore scrive ogni decisione presa in chat in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, prima di fare altro. Ogni thread all'avvio lo legge, consolida le voci del suo filone nel file giusto (DECISIONI, REGOLE, IDEE_SVILUPPO, HANDOVER) e le sposta in «Consolidate» con il percorso completo di dove sono finite. La copia di riferimento è quella in docs/ su main; le copie nei file del progetto e sul PC sono solo rimandi. Una voce in attesa da più di un giorno si segnala a Claudio. · Claudio, 21/12 15:28 e 15:41
+- ~~21/12/2026 · **Registro delle decisioni in attesa.** Il coordinatore scrive ogni decisione presa in chat in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, prima di fare altro. Ogni thread all'avvio lo legge, consolida le voci del suo filone nel file giusto (DECISIONI, REGOLE, IDEE_SVILUPPO, HANDOVER) e le sposta in «Consolidate» con il percorso completo di dove sono finite. La copia di riferimento è quella in docs/ su main; le copie nei file del progetto e sul PC sono solo rimandi. Una voce in attesa da più di un giorno si segnala a Claudio. · Claudio, 21/12 15:28 e 15:41~~ Superata dal punto 1 del metodo MANENT, qui sotto (D-43).
 - 21/12/2026 · **Quando Claudio non ricorda una decisione, non gliela si chiede a vuoto.** Si propone la risposta più sensata, con il perché in una riga (per esempio: tra due decisioni in contrasto vale quella venuta dopo), e la si applica se Claudio non dice di no. A Claudio si fanno domande solo su cose che solo lui può sapere, al massimo 2 per volta, ognuna con la risposta consigliata. · Claudio, 21/12 15:49
+
+**Il metodo MANENT in sei punti** (21/12/2026 · Claudio, 21/12 19:39: «vai»; D-43)
+
+1. **Le decisioni si scrivono subito.** Prima di fare altro, il coordinatore scrive ogni decisione presa in chat in `/mnt/project-files/DECISIONI_IN_ATTESA.md` (file condivisi del progetto), sezione «In attesa»: le parole di Claudio tra virgolette e, separata, l'interpretazione. Ogni thread all'avvio legge quel file, porta le voci del suo filone nei file definitivi su main, le registra come consolidate, con il percorso completo, in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md) su main e le toglie dal file condiviso. Una voce in attesa da più di un giorno si segnala a Claudio.
+2. **Conferma in una riga.** Per ogni decisione che cambia il prodotto, il coordinatore la ripete a Claudio in una riga e aspetta il suo sì prima di segnarla «confermata».
+3. **«Fatto» solo con una prova ricontrollabile**: file e riga, esito di una prova nominata, schermata alle misure vere per ogni voce che Claudio vede. L'elenco di cosa copre il «fatto» si scrive prima.
+4. **Collaudo corto: 10-15 prove d'uso**, fatte come una persona vera, su telefono e PC. Ogni bug trovato da Claudio diventa una prova fissa.
+5. **Un thread = un solo risultato consegnabile**, poi si chiude; il lavoro dopo riparte in un thread nuovo con un brief di 10 righe. Prima di partire si stimano i costi in dollari; se si superano, ci si ferma e si chiede.
+6. **Le proposte di struttura le fa Claude**, con 2-3 varianti e quella consigliata. Claudio decide.
 
 
 ## 1. La costituzione
@@ -122,6 +132,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
 
 - 21/12/2026 · **Sul telefono il copilota non c'è** (D-36): il telefono è la versione ridotta del PC, per scartare il regalo, leggere le proposte, mappe e prenotazioni; per comporre si rimanda al PC con «Lo fate meglio dal PC» (email e indirizzo). Le righe sopra sul copilota e le funzioni del copilota in §5 valgono solo sul PC. · Claudio, 21/12 17:00–17:53
+- 21/12/2026 · **I link esterni si aprono in una scheda nuova del browser; il sito resta aperto dov'era**, con la scheda che si stava leggendo. Vale per ogni link esterno, in ogni scheda. Regola decisa, **non ancora applicata al sito**: il 21/12 219 link esterni su 255 lo sostituiscono; si corregge il 24/12 (D-42). · Claudio, 21/12 19:11 e 19:43 («Il sito rimane in focus, cioè rimane aperto»)
 
 ## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)
 
