@@ -29,4 +29,6 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 ## Registri del progetto (questo lavoro)
 
 - 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21b, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
-- Resta a Claudio: aggiornare le istruzioni del progetto perché puntino a `docs/HANDOVER.md` e `docs/REGOLE.md` (oggi puntano a `regole/REGOLE.md`, che non esiste).
+- Fatto: le istruzioni del progetto puntano a `docs/HANDOVER.md` e `docs/REGOLE.md` (verificato il 21/12 alle 15:45).
+- 21/12 sera: registro delle decisioni in attesa in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, letto all'avvio (REGOLE §0, CLAUDE.md). Le copie nei file del progetto e in GIFTRIP\docs sul PC sono solo rimandi.
+- 21/12 sera, PC di Claudio: le copie di backup di DECISIONI.md e IDEE_SVILUPPO.md e il doppione `GIFTRIP\IDEE_SVILUPPO.md` sono in `GIFTRIP\archivio\20261221_copie_vecchie_decisioni_idee\` (con LEGGIMI.md). `GIFTRIP\docs\DECISIONI.md`, `GIFTRIP\docs\IDEE_SVILUPPO.md` e `GIFTRIP\CLAUDE.md` sono rimasti al loro posto e sono fermi al 18–20/12 (I-09).

@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21b (21/12/2026, thread «Raccogliere le regole e le decisioni di Giftrip»). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21c (21/12/2026, thread «Copiare il registro decisioni sul PC»: registro delle decisioni in attesa). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -18,6 +18,7 @@ Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo rep
 | Decisioni (D-xx, con stato) | [DECISIONI.md](DECISIONI.md) | solo le parti che servono |
 | Idee e lavoro da fare (I-xx), anche «da ragionare» | [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) | solo le parti che servono |
 | Racconto tecnico, metodo, errori | [RECAP.md](RECAP.md) | solo le parti che servono |
+| Decisioni prese in chat e non ancora consolidate | [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md) | sì, e si consolidano le voci del proprio filone |
 
 Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere la chat.** Se non è così, manca qualcosa nei file.
 
@@ -29,6 +30,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 21/12/2026 · **Il coordinatore chiude la giornata.** A fine giornata confronta la chat del progetto con HANDOVER, DECISIONI e IDEE e segnala quello che manca, perché nessun thread vede le decisioni rimaste solo in chat (il punto debole che ammette anche MANENT). · Claudio, 21/12
 - 21/12/2026 · **Revisione settimanale, il venerdì** (giorno confermato da Claudio il 21/12): si cercano doppioni e contraddizioni tra i file, regole e decisioni superate ma ancora citate, documenti con il contesto non aggiornato. · Claudio, 21/12 (metodo MANENT)
 - 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
+- 21/12/2026 · **Registro delle decisioni in attesa.** Il coordinatore scrive ogni decisione presa in chat in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, prima di fare altro. Ogni thread all'avvio lo legge, consolida le voci del suo filone nel file giusto (DECISIONI, REGOLE, IDEE_SVILUPPO, HANDOVER) e le sposta in «Consolidate» con il percorso completo di dove sono finite. La copia di riferimento è quella in docs/ su main; le copie nei file del progetto e sul PC sono solo rimandi. Una voce in attesa da più di un giorno si segnala a Claudio. · Claudio, 21/12 15:28 e 15:41
 
 
 ## 1. La costituzione

@@ -4,6 +4,7 @@ Sito del regalo di Claudio a Walter e Manola nei Sibillini, pubblicato su GitHub
 Rispondi in italiano e dai del tu a Claudio.
 
 **Prima di toccare qualunque cosa leggi [docs/REGOLE.md](docs/REGOLE.md)**: le regole del progetto, con data e fonte, e l'elenco delle funzioni da conservare.
+All'avvio leggi [docs/DECISIONI_IN_ATTESA.md](docs/DECISIONI_IN_ATTESA.md), consolida le voci del tuo filone e segnale come consolidate con il percorso completo.
 Poi leggi [docs/RECAP.md](docs/RECAP.md): com'è fatto il sito, il metodo passo per passo, il lavoro fatto e gli errori da non ripetere.
 
 - `index.html` (radice) è il sito vero; `anteprima/index.html` è la copia su cui si lavora e si mostra a Claudio.
