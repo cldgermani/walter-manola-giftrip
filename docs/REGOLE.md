@@ -1,6 +1,6 @@
 # Registro delle regole di Giftrip
 
-Versione: 2026-12-21g (21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-21h (21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -12,6 +12,7 @@ Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo rep
 - 21/12/2026 · **Regola numero due: coerenza con Claudio.** Se non sono in grado di garantire quello che Claudio si aspetta, mi fermo e glielo dico subito. Non lo porto a spasso, mai: niente giri a vuoto, niente tentativi che costano crediti senza dirgli prima cosa rischiano di non dare. · Claudio, 21/12 17:31
 - 21/12/2026 · **Le prove si fanno come le farebbe chi usa il sito, non a centinaia.** Il problema non sono le prove, è come si fanno. Si guardano davvero le schermate del telefono e del PC: si vede, si tocca, si capisce, non c'è niente coperto. Ogni bug trovato da Claudio diventa una prova fissa. Non si ripetono a ogni tentativo centinaia di controlli che non hanno mai trovato i bug che vede lui. Prima di lanciare un collaudo lungo si dice quanto dura e cosa costa. · Claudio, 21/12 17:46–17:47 (un collaudo da 20 minuti fermato da 5 test scritti per il copilota sul telefono, che non c'è più)
 - 21/12/2026 · **Prima la struttura, poi si costruisce.** Prima di costruire qualsiasi pezzo nuovo del sito o della piattaforma, Claude propone la struttura (nodi, collegamenti, regole del modello logico di [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md)); si costruisce solo dopo l'ok di Claudio. Tocca a Claude proporlo, non a Claudio ricordarlo. · Proposta del coordinatore, valida salvo un no di Claudio; Claudio, 21/12 19:25 («io mi aspetto che sia tu a dirmi queste cose»)
+- 21/12/2026 · **Le proposte strutturali e il troubleshooting li fa Claude, non Claudio.** Sulla base di quello che è scritto nel progetto (PIANO_DI_LAVORO, MODELLO_NAVIGAZIONE, DECISIONI), Claude propone, con alternative e una raccomandazione; Claudio decide. Se Claude non è convinto della direzione lo dice subito e non si va avanti a vuoto. · Claudio, 21/12 19:36 («Mi aspetto di non doverlo fare più io… Se non sei convinto… me lo dici»)
 
 **Dove va ogni cosa**
 

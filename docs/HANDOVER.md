@@ -1,8 +1,20 @@
 # Handover: dove siamo
 
-Aggiornato: 21/12/2026, 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 21/12/2026, 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
+
+## PIANO DI LAVORO (approvato da Claudio il 21/12 alle 19:36, D-41): leggere [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md)
+
+- **Fase 1, 24/12:** solo il risultato minimo:
+  - link esterni aperti a parte;
+  - «Copia il link» sul telefono;
+  - i 3-4 bug di Claudio;
+  - verifica dei dati aperti, poi la nota scherzosa;
+  - i 5 test da adattare.
+  Del resto della lista qui sotto, i punti 7–12 passano alla fase 2.
+- **Fase 2, dal 26/12:** il modello vero (MODELLO_NAVIGAZIONE.md), con ogni regola riportata anche sul sito di Walter e Manola: backup, test, prima e dopo, ok, pubblicazione.
+- **Fase 3, man mano:** scelte su persistenza, consistenza e struttura dati, proposte da Claude, decise da Claudio.
 
 ## DA FARE IL 24/12 POMERIGGIO (scritto il 21/12 sera, su richiesta di Claudio: «se te lo scordi mi incazzo»)
 

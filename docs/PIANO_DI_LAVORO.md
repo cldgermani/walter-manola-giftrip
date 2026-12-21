@@ -1,0 +1,38 @@
+# Piano di lavoro (approvato da Claudio il 21/12/2026 alle 19:36)
+
+Fonte: Claudio, chat 21/12 19:36 («fai un bel piano di lavoro… il 24 portiamo a casa il risultato minimo… dal 26 si lavora al modello vero»). Decisione D-41. Si legge insieme a [HANDOVER.md](HANDOVER.md).
+
+## Fase 1 · 24/12: il risultato minimo, per salvare la faccia
+
+Solo questo, niente di più (è festa: Walter e Manola la sera non verificano bug):
+1. I link esterni si aprono a parte e non chiudono la scheda (R4; 219 link su 255, vedi `/mnt/project-files/mappa_sito_21dic/problemi.md`). Costa poco e cambia molto.
+2. «Copia il link» nel riquadro «Lo fate meglio dal PC» del telefono (HANDOVER punto 2b).
+3. I 3-4 bug di Claudio, da raccogliere da lui. Non si conoscono ancora: è il rischio principale.
+4. La verifica dei dati ancora aperti, poi la nota scherzosa (HANDOVER punto 5).
+5. I 5 test da adattare al telefono senza copilota.
+
+Il metodo è quello di sempre: backup, prove da utente, prima e dopo, ok di Claudio, pubblicazione.
+
+## Fase 2 · dal 26/12 (o dal primo collegamento): il modello vero
+
+- Il modello è concettuale e riapplicabile: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md), con D-38, D-39 e D-40.
+- **Ogni regola del modello si riporta anche sul sito di Walter e Manola**, con backup, test, prima e dopo e pubblicazione solo con l'ok di Claudio.
+- I primi casi sono le voci rimandate dal 24:
+  - le schede doppie (Norcia in due finestre, la proposta in tre forme, «Quando andare» anche come finestra);
+  - gli indirizzi delle schede (R7);
+  - la pulizia della storia del repository (D-15, con il «vai»);
+  - la PR 1;
+  - RECAP.md;
+  - il modello per la piattaforma.
+
+## Fase 3 · man mano: persistenza, consistenza, struttura dati
+
+- Le scelte su persistenza e consistenza dei dati, e sull'eventuale struttura dati del modello finale, le propone Claude: alternative, una raccomandazione e il perché. Claudio decide.
+- Per Walter e Manola si cerca ogni volta un compromesso che non rompa il regalo.
+- La struttura dati del modello finale per ora resta da parte (Claudio, 21/12).
+
+## Chi fa cosa
+
+- Le proposte strutturali e il troubleshooting li fa Claude, non Claudio (REGOLE §0).
+- Se Claude non è convinto della direzione, lo dice subito.
+- Ogni giorno si salva quello che serve (HANDOVER, DECISIONI, IDEE_SVILUPPO, registro) e si porta avanti il piano fino in fondo.
