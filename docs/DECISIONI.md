@@ -125,6 +125,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Data:** 20/12/2026
 - **Stato:** Decisa
 - **Scelta:** il PC è ottimizzato per il portatile (Walter e Manola usano quello); gli schermi grandi 16:9 sono rinviati (I-11).
+- **Supera:** la decisione del 18/12 «sul PC contenuto fino a 1600 px (1900 sopra i 2200), griglie a 2–4 colonne» (archivio GIFTRIP\docs\DECISIONI.md sul PC): vale «Prima il portatile» perché è venuta dopo (20/12). Scelta del 21/12 secondo REGOLE §0, Claudio può dire di no.
 - **Fonte:** chat 20/12 17:01 e 21:34.
 
 ### D-13 · Voucher di FonteAntica nominativo a Walter
