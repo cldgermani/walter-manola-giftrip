@@ -4224,7 +4224,11 @@ const dl=document.getElementById('autodlg');dl&&dl.addEventListener('close',()=>
  .tr-pcl li.tr-cop{background:#7a4b9e;color:#fff;padding:12px;font-size:1.05em;border:2px solid #5e3480}
  .tr-pcb{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;padding:13px 14px;border-radius:999px;background:#1f3d2f;color:#fff;font-weight:600;font-size:1.02em}
  .tr-pcb:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
- .tr-pc .gt-pc[hidden]{display:none!important}
+ .tr-pc .gt-pc{display:none!important}
+ .tr-px{margin-top:12px;padding:14px;border-radius:12px;background:#f6f1e7;line-height:1.5}
+ .tr-px[hidden]{display:none}
+ .tr-pxm{display:block;text-align:center;padding:12px;border-radius:999px;background:#fff;border:1.5px solid #1f3d2f;color:#1f3d2f;font-weight:600;text-decoration:none}
+ .tr-pxa{display:block;margin-top:8px;font-weight:700;font-size:1.05em;word-break:break-all;user-select:all}
  body{padding-bottom:0}
 }
 </style>
@@ -4233,12 +4237,13 @@ const dl=document.getElementById('autodlg');dl&&dl.addEventListener('close',()=>
 (function(){const mq=matchMedia('(max-width:760px)');
  const set=()=>{const cz=document.getElementById('componi'),pc=document.querySelector('.gt-pc');if(!cz||!pc)return;
   let c=document.querySelector('.tr-pc');
-  if(!c){c=document.createElement('div');c.className='tr-pc';c.innerHTML='<h3>🧩 Un viaggio tutto vostro</h3><p>Qui sopra avete le quattro proposte, già pronte, da leggere giorno per giorno. Aprite il sito sul PC e trovate molto di più:</p><ul class="tr-pcl"><li class="tr-cop"><b>🧭 Il vostro copilota</b>: vi accompagna mentre componete, vi propone le giornate e vi dice se il viaggio torna</li><li><b>➕ Sei giornate in più</b> rispetto alle quattro proposte</li><li><b>🧩 Il vostro viaggio</b>, giorno per giorno, mescolando le giornate come volete</li><li><b>⭐ Le vostre attività</b>: segnate sentieri, giri, ristoranti e luoghi, e ve li mettiamo nel viaggio</li></ul><button type="button" class="tr-pcb" aria-expanded="false">💻 Lo fate meglio dal PC</button>';
+  if(!c){c=document.createElement('div');c.className='tr-pc';c.innerHTML='<h3>🧩 Un viaggio tutto vostro</h3><p>Qui sopra avete le quattro proposte, già pronte, da leggere giorno per giorno. Aprite il sito sul PC e trovate molto di più:</p><ul class="tr-pcl"><li class="tr-cop"><b>🧭 Il vostro copilota</b>: vi accompagna mentre componete, vi propone le giornate e vi dice se il viaggio torna</li><li><b>➕ Sei giornate in più</b> rispetto alle quattro proposte</li><li><b>🧩 Il vostro viaggio</b>, giorno per giorno, mescolando le giornate come volete</li><li><b>⭐ Le vostre attività</b>: segnate sentieri, giri, ristoranti e luoghi, e ve li mettiamo nel viaggio</li></ul><button type="button" class="tr-pcb" aria-expanded="false">💻 Lo fate meglio dal PC</button><div class="tr-px" hidden><a class="tr-pxm" href="#">✉️ Mandatevelo per email</a><p style="margin:12px 0 0">Oppure, sul PC, scrivete nel browser:<span class="tr-pxa"></span></p></div>';
+   {const u=(typeof SITE==='string'&&SITE)||location.href.split(/[?#]/)[0];c.querySelector('.tr-pxa').textContent=u.replace(/^https?:\/\//,'').replace(/\/(index\.html)?$/,'');c.querySelector('.tr-pxm').href='mailto:?subject='+encodeURIComponent('Il nostro regalo nei Sibillini, da aprire sul PC')+'&body='+encodeURIComponent('Apritelo sul computer: '+u)}
    cz.before(c);c.__home=pc.parentNode;c.__next=pc.nextSibling;
-   c.querySelector('.tr-pcb').addEventListener('click',e=>{const open=pc.parentNode===c&&!pc.hidden;pc.hidden=open;e.currentTarget.setAttribute('aria-expanded',String(!open));if(!open)pc.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+   c.querySelector('.tr-pcb').addEventListener('click',e=>{const px=c.querySelector('.tr-px'),open=!px.hidden;px.hidden=open;e.currentTarget.setAttribute('aria-expanded',String(!open));if(!open)px.scrollIntoView({block:'nearest',behavior:'smooth'})})}
   if(mq.matches){if(pc.parentNode!==c){c.append(pc);pc.hidden=true}}
   else if(pc.parentNode===c){pc.hidden=false;c.__home.insertBefore(pc,c.__next&&c.__next.parentNode===c.__home?c.__next:null)}};
- document.addEventListener('click',e=>{if(!mq.matches||!e.target.closest||!e.target.closest('.gt-mnav [data-m="pc"]'))return;const pc=document.querySelector('.tr-pc .gt-pc'),bt=document.querySelector('.tr-pcb');if(pc){pc.hidden=false;if(bt)bt.setAttribute('aria-expanded','true')}},true);
+ document.addEventListener('click',e=>{if(!mq.matches||!e.target.closest||!e.target.closest('.gt-mnav [data-m="pc"]'))return;const c=document.querySelector('.tr-pc');if(!c)return;e.stopPropagation();const px=c.querySelector('.tr-px'),bt=c.querySelector('.tr-pcb');px.hidden=false;bt.setAttribute('aria-expanded','true');c.scrollIntoView({block:'start',behavior:'smooth'})},true);
  /* testi che parlano dei bottoni di composizione: sul telefono la versione corta */
  const TX=[[/qui sotto quattro proposte già pronte, oppure le giornate da comporre a modo vostro\./,'qui sotto quattro proposte già pronte, da leggere giorno per giorno.'],[/ ?Scegliete quello che vi somiglia:[\s\S]*$/,'']];
  const cu=()=>{const t=document.querySelector('.cu-p3 .cu-t');if(t&&!document.querySelector('.tr-cu')){const p=document.createElement('p');p.className='tr-cu';p.innerHTML='Qui sotto, in «Come completare il viaggio», trovate quattro proposte già pronte: toccate un giorno e lo leggete ora per ora, con mappe e prenotazioni. <a href="#programma">Andate alle proposte ↓</a>';t.after(p)}};
