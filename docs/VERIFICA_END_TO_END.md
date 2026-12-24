@@ -1,6 +1,6 @@
 # Verifica del modello logico, da capo a fondo (24/12/2026 sera)
 
-Richiesta di Claudio, 24/12 18:40 (D-20261224-18): impostare il lavoro con un occhio al traguardo, così le fasi dopo chiedono aggiustamenti e non stravolgimenti. **Stato: proposta, aspetta il sì di Claudio.** Il sito del regalo non è stato toccato.
+Richiesta di Claudio, 24/12 18:40 (D-20261224-18): impostare il lavoro con un occhio al traguardo, così le fasi dopo chiedono aggiustamenti e non stravolgimenti. **Stato: approvata da Claudio il 24/12 alle 20:02 (D-54).** Il sito del regalo non è stato toccato.
 
 ## 1. Esito
 

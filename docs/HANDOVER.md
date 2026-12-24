@@ -95,7 +95,7 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 
 - **Fatto:** [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md): la struttura regge, i contatti fra i pezzi vanno fissati prima della giornata. Prove in `modello/verifica/` (`node modello/verifica/prove.js`, 18 su 18; `node modello/verifica/segui_viaggio.js`). Pagine del sito non toccate.
 - **Non fatto:** la giornata (I-30, I-31); solo un giorno su 22 è passato per la catena.
-- **Aspetta Claudio:** l'ok ai contatti di §4 e all'unione su main.
+- **Approvata da Claudio alle 20:02** (D-54), su main.
 
 ## Pulizia della storia git
 

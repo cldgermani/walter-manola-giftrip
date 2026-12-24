@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-24c (D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-24d (D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -63,6 +63,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-51 | 24/12/2026 | Via la stima dei costi in dollari prima di partire | Decisa |
 | D-52 | 24/12/2026 | Si anticipa il modello: prima il grafo di navigazione, poi la giornata | Decisa |
 | D-53 | 24/12/2026 | Due regole nuove nel modello di navigazione, e il modello su main | Decisa |
+| D-54 | 24/12/2026 | I contatti fra i pezzi del modello, poi la giornata | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -376,6 +377,15 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Motivo:** due difetti veri che nessuna regola copriva (MODELLO_NAVIGAZIONE §6).
 - **Come si torna indietro:** togliere R10 e R11 da MODELLO_NAVIGAZIONE §3 e da `modello/navigazione/controlla.js`; per l'unione, `git revert`.
 - **Fonte:** Claudio, chat 24/12 18:20 («Sì.», alle due domande delle 18:14); registro D-20261224-17.
+
+### D-54 · I contatti fra i pezzi del modello, poi la giornata
+- **Data:** 24/12/2026
+- **Stato:** Decisa
+- **Contesto:** Claudio alle 18:40 chiede di impostare il lavoro guardando al traguardo, con una verifica da capo a fondo, perché le fasi dopo chiedano aggiustamenti e non stravolgimenti.
+- **Scelta:** valgono i contatti e le correzioni di [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md) §3 e §4 (orari calcolati, regole persona per persona, codici nel link, livello V fra i giorni); documento e prove su main; poi si costruisce la giornata sui Sibillini. Il sito non cambia.
+- **Alternative scartate:** fermarsi ai contatti; parlarne prima. Costruire la giornata com'era in MODELLO_NAVIGAZIONE §8.1: 7 errori falsi sul viaggio di prova.
+- **Come si torna indietro:** `git revert` del commit di unione; niente del sito ne dipende.
+- **Fonte:** Claudio, chat 24/12 18:40, e scheda delle 20:02 («Sì, e costruisci la giornata»); registro D-20261224-18 e -19.
 
 ## La piattaforma Giftrip
 

@@ -23,7 +23,8 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 
 ## Fase 2 · dal 26/12 (o dal primo collegamento): il modello vero
 
-- **Anticipato al 24/12 sera (D-52):** il modello di navigazione riapplicabile, in `modello/navigazione/`. Il prossimo pezzo è la giornata tipizzata (I-30, I-31).
+- **Anticipato al 24/12 sera (D-52):** il modello di navigazione riapplicabile, in `modello/navigazione/`. Il prossimo pezzo è la giornata tipizzata (I-30, I-31), in corso dal 24/12 sera.
+- **Le fasi fino al traguardo**, con cosa ognuna lascia fermo: [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md) §6 (D-54).
 - Il modello è concettuale e riapplicabile: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md), con D-38, D-39 e D-40.
 - **Ogni regola del modello si riporta anche sul sito di Walter e Manola**, con backup, test, prima e dopo e pubblicazione solo con l'ok di Claudio.
 - I primi casi sono le voci rimandate dal 24:
