@@ -25,7 +25,7 @@ Come è stato verificato:
 | Dati → orari dei ristoranti | Solo il giorno di chiusura è un dato (5 ristoranti). A che ora aprono è testo: nessuna regola lo legge | **No** |
 | Dati → PDF e volantino | Il PDF si corregge sostituendo testi (RECAP), il volantino ha il suo file: non nascono dalla stessa fonte | **No** |
 
-I quattro «No» del sito non sono guasti da correggere: il sito è fermo, il suo elenco di giornate non cresce e i link funzionano. Contano per il modello.
+I cinque «No» del sito non sono guasti da correggere: il sito è fermo, il suo elenco di giornate non cresce e i link funzionano. Contano per il modello.
 
 ## 3. Dove i due documenti si contraddicono, e cosa propongo
 
@@ -39,8 +39,8 @@ I quattro «No» del sito non sono guasti da correggere: il sito è fermo, il su
 
 **Campi che mancavano in tutti e due:**
 - le **soste** (il Vettore è 4 h 20 di cammino più un'ora ferma: senza, tutto il pomeriggio slitta);
-- **«stesso paese»** per i posti a due passi, altrimenti servono 19 tratte inutili;
-- l'**orario di apertura dentro la regola dei pasti**: con le regole di §8.1 una cena alle 16:55 passava. Se l'orario manca, l'esito è «non verificabile», mai «va bene».
+- **«stesso paese»** per i posti a due passi, altrimenti serve una tratta anche fra Castelluccio e Mamma Ida (oggi mancano 19 coppie, molte così);
+- l'**orario di apertura dentro la regola dei pasti**: le regole di §8.1 non lo guardano, e una cena alle 15:05 è passata (§5). Se l'orario manca, l'esito è «non verificabile», mai «va bene».
 
 ## 4. I contatti da fissare
 
@@ -59,7 +59,7 @@ Un contatto è quello che un pezzo consegna al successivo. Se resta fermo, ogni 
 
 ## 5. Un viaggio molto diverso
 
-Inventato apposta (`modello/verifica/viaggio_diverso.json`): niente regalo, cinque persone in due gruppi, due alloggi, traghetto con i suoi orari, concerto fino alle 24:40, notte in treno, niente moto.
+Inventato apposta (`modello/verifica/viaggio_diverso.json`): niente regalo, due gruppi, due alloggi, traghetto con i suoi orari, concerto fino alle 24:40, notte in treno, niente moto.
 
 - Con le regole di §8.1 alla lettera: **7 errori falsi**.
 - Con i contatti di §4: nessun errore, e la navigazione generata rispetta R1–R11.
@@ -84,7 +84,7 @@ Il giorno del Vettore, calcolato: partenza 7:01 (sito 7:00), moto alle 13:20 (ug
 ## 7. Limiti
 
 - `catena.js` è una prova, non il pezzo «giornata». Dei Sibillini ci è passato un giorno su 22; i campi che la base dati non ha (soste, durata di pranzo e cena, riposo) li ho scritti a mano in `sibillini.js`, con da dove vengono.
-- Non coperti: fusi orari, soste in un viaggio con più di una notte in transito, prezzi, meteo, il viaggio modificato da due persone insieme.
+- Non coperti: fusi orari, prezzi, meteo, il viaggio modificato da due persone insieme.
 - Il telefono come grafo non è mai stato misurato. Il giro del link è stato provato in locale su `index.html`, con un telefono emulato.
 - Il documento del 19/12 è stato letto dalla copia nei file del progetto, non da Claude Docs.
 
