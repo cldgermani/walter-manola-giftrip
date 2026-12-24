@@ -5,12 +5,12 @@ const copia = x => JSON.parse(JSON.stringify(x)); let n = 0, ko = 0;
 const prova = (nome, ok, x) => { n++; if (!ok) ko++; console.log(`${ok ? 'OK' : 'NO'}  ${nome}${x !== undefined ? '\n      ' + (typeof x === 'string' ? x : JSON.stringify(x)) : ''}`); };
 let c0; const orario = g => g.momenti.map(m => `${C.ora(m.inizio)}–${C.ora(m.fine)} ${m.id}`).join(' · '), ha = (e, r) => e.some(x => x.regola === r);
 
-console.log('Viaggio vero: Monte Vettore'); const sib = require('./sibillini');
+console.log('Viaggio vero: Monte Vettore'); const S0 = require('../giornata/sibillini'), sib = { ...S0, viaggio: { codice: 'wm-sibillini', nome: 'Sibillini, giorno del Vettore', arrivo: '2027-06-24', giorni: [S0.piano('classico:2')] } };
 let r = C.fotografia(sib.catalogo, sib.viaggio), g = r.foto.giorni[0]; prova('la giornata si calcola senza errori', !r.errori.length, r.errori); console.log('      ' + orario(g)); console.log('      non verificabile: ' + r.nonSo.map(x => x.cosa).join(' · '));
 const sito = Object.fromEntries(sib.d.giornate['classico:2'].momenti.map(m => [m.titolo.it, m.orario])), M = id => C.ora(g.momenti.find(m => m.id === id).inizio);
 console.log('      sul sito: ' + Object.entries(sito).map(([t, o]) => `${o} ${t}`).join(' · '));
 prova('di giovedì il Castoro è chiuso: esce Guaita da sola', g.momenti.find(m => m.id === 'cena').cosa === 'r-guaita');
-let c = copia(sib.catalogo); c.giornate.vettore.momenti.splice(2, 1); prova('bug vero: senza il pomeriggio il buco si trova', ha(C.fotografia(c, sib.viaggio).errori, 'G1'), C.fotografia(c, sib.viaggio).errori);
+let c = copia(sib.catalogo); c.giornate['classico:2'].momenti.splice(2, 1); prova('bug vero: senza il pomeriggio il buco si trova', ha(C.fotografia(c, sib.viaggio).errori, 'G1'), C.fotografia(c, sib.viaggio).errori);
 c = copia(sib.catalogo); c.schede['r-taverna'].chiuso = ['mercoledì']; prova('le due opzioni chiuse lo stesso giorno: si trova anche senza data', ha(C.fotografia(c, { ...sib.viaggio, arrivo: null }).errori, 'G5'));
 c = copia(sib.catalogo); c.tratte = c.tratte.filter(t => !(t.da === 'pos-presta' && t.a === 'pos-cast')); prova('una tratta che manca si trova', ha(C.fotografia(c, sib.viaggio).errori, 'G3'));
 

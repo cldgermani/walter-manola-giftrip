@@ -1,53 +1,13 @@
 // Prova dei contatti fra i pezzi del modello: catalogo → giornata → viaggio → fotografia → navigazione → link.
-// È una prova, non il pezzo «giornata»: serve a vedere se la forma dei contatti regge su viaggi molto diversi.
+// È una prova: serve a vedere se la forma dei contatti regge su viaggi molto diversi. La giornata è quella vera, in ../giornata.
 // Le regole e il perché: docs/VERIFICA_END_TO_END.md. Uso: node prove.js
 'use strict';
-const min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };              // «24:40» è ammesso: è dopo mezzanotte, stessa giornata
-const ora = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const { calcola, ora, min } = require('../giornata/giornata');
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const dataDi = (v, n) => { if (!v.arrivo) return null; const d = new Date(v.arrivo + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d; };
-
-const tratta = (c, da, a) => c.tratte.find(t => t.da === da && t.a === a) || c.tratte.find(t => t.da === a && t.a === da && !t.solo_andata);
-const dove = (c, k) => c.schede[k] && c.schede[k].posizione;
-
-// Contatto 2: la giornata del catalogo ha durate e vincoli; gli orari escono da qui, e solo da qui.
-function risolvi(c, v, n) {
-  const g = v.giorni[n], mod = c.giornate[g.giornata], gruppi = v.gruppi || ['tutti'], data = dataDi(v, n), wd = data && GIORNI[data.getUTCDay()];
-  const errori = [], nonSo = [], momenti = [], ko = (regola, m, cosa) => errori.push({ regola, giorno: n + 1, momento: m && m.id, cosa });
-  const qui = Object.fromEntries(gruppi.map(x => [x, { pos: g.da, t: null }]));
-  for (const m of mod.momenti) {
-    const chi = m.chi || gruppi; let cosa = m.cosa || null;
-    if (m.opzioni) { const scelta = (g.scelte || {})[m.id], fila = scelta ? [scelta, ...m.opzioni.filter(x => x !== scelta)] : m.opzioni;
-      cosa = fila.find(k => !(c.schede[k].chiuso || []).includes(wd)); if (!cosa) { ko('G5', m, `tutto chiuso di ${wd}`); cosa = fila[0]; }
-      if (!wd) { const sempre = c.schede[m.opzioni[0]].chiuso || []; const insieme = sempre.filter(x => m.opzioni.every(k => (c.schede[k].chiuso || []).includes(x))); if (insieme.length) ko('G5', m, `le opzioni chiudono tutte di ${insieme.join(', ')}`); } }
-    if (m.cosa && wd && (c.schede[m.cosa].chiuso || []).includes(wd)) ko('G8', m, `${c.schede[m.cosa].nome} è chiuso di ${wd}`);
-    const da = m.da || dove(c, cosa) || null, a = m.a || da;
-    let pronto = 0, partiti = false;
-    for (const x of chi) { const q = qui[x], meta = da || q.pos;                                   // la strada non si scrive: si aggiunge da sola fra due posti
-      if (q.pos !== meta) { const t = tratta(c, q.pos, meta);
-        if (!t) ko('G3', m, `manca la tratta ${q.pos} → ${meta}`);
-        else { const s = q.t == null ? min(m.quando ? m.quando.alle || m.quando.tra[0] : '9:00') - t.minuti : q.t;
-          const gemello = momenti.find(y => y.calcolato && y.inizio === s && y.da === q.pos && y.a === meta); if (gemello) gemello.chi.push(x); else momenti.push({ id: `${m.id}/strada`, tipo: 'spostamento', calcolato: true, mezzo: t.mezzo, da: q.pos, a: meta, inizio: s, fine: s + t.minuti, chi: [x] });
-          q.t = s + t.minuti; } q.pos = meta; }
-      if (q.t != null) { pronto = Math.max(pronto, q.t); partiti = true; } }
-    const w = m.quando; let inizio = partiti ? pronto : min(w ? w.alle || w.tra[0] : '9:00');
-    if (w && w.alle) { if (partiti && pronto > min(w.alle)) ko('G1', m, `si arriva alle ${ora(pronto)}, ma comincia alle ${w.alle} (${w.perche})`); inizio = min(w.alle); }
-    if (w && w.tra) { const ok = w.tra.find(h => min(h) >= pronto); if (!ok) ko('G8', m, `si arriva alle ${ora(pronto)}, le partenze sono ${w.tra.join(', ')}`); inizio = min(ok || w.tra[w.tra.length - 1]); }
-    for (const x of chi) { const q = qui[x]; if (q.t != null && inizio - q.t > c.soglie.buco) ko('G1', m, `${ora(q.t)}–${ora(inizio)} senza niente${gruppi.length > 1 ? ` per «${x}»` : ''}`); }
-    if (m.durata == null) ko('G1', m, 'manca la durata');
-    if (m.tipo === 'pasto' && cosa) { const o = c.schede[cosa].orari;                             // un orario che manca non è un orario che va bene
-      if (!o) nonSo.push({ regola: 'G5', giorno: n + 1, momento: m.id, cosa: `non è scritto a che ore è aperto ${c.schede[cosa].nome}` });
-      else if (!o.some(([x, y]) => min(x) <= inizio && inizio + (m.durata || 0) <= min(y))) ko('G5', m, `${c.schede[cosa].nome} alle ${ora(inizio)}: aperto ${o.map(x => x.join('–')).join(' e ')}`); }
-    const fine = inizio + (m.durata || 0) + (m.soste || 0);
-    momenti.push({ id: m.id, tipo: m.tipo, cosa, da: da || qui[chi[0]].pos, a: a || qui[chi[0]].pos, inizio, fine, mezzo: m.mezzo, chi: [...chi] });
-    for (const x of chi) qui[x] = { pos: a || qui[x].pos, t: fine };
-  }
-  if (g.notte !== 'in viaggio') for (const x of gruppi) if (qui[x].pos !== g.notte) { const t = tratta(c, qui[x].pos, g.notte);
-    if (!t) ko('G3', null, `manca la tratta ${qui[x].pos} → ${g.notte}`); else { momenti.push({ id: 'rientro/' + x, tipo: 'spostamento', calcolato: true, mezzo: t.mezzo, da: qui[x].pos, a: g.notte, inizio: qui[x].t, fine: qui[x].t + t.minuti, chi: [x] }); qui[x] = { pos: g.notte, t: qui[x].t + t.minuti }; } }
-  if (g.pasti !== 'non serve') for (const x of gruppi) { const p = momenti.filter(m => m.tipo === 'pasto' && m.chi.includes(x)).length, attesi = mod.pasti == null ? 2 : mod.pasti; if (p < attesi) ko('G5', null, `${p} pasti su ${attesi} per «${x}»`); }
-  momenti.sort((x, y) => x.inizio - y.inizio);
-  return { n: n + 1, giornata: g.giornata, data: data && data.toISOString().slice(0, 10), da: g.da, notte: g.notte, momenti, errori, nonSo, dove_finisce: Object.fromEntries(Object.entries(qui).map(([k, q]) => [k, q.pos])), fine: Math.max(...momenti.map(m => m.fine)) };
-}
+// Contatto 2: il giorno del viaggio dà data, gruppi e notte; gli orari li calcola modello/giornata.
+function risolvi(c, v, n) { const data = dataDi(v, n), r = calcola(c, v.giorni[n], { giorno: data && GIORNI[data.getUTCDay()], gruppi: v.gruppi }), g = x => ({ ...x, giorno: n + 1 });
+  return { ...r, n: n + 1, data: data && data.toISOString().slice(0, 10), errori: r.errori.map(g), nonSo: r.nonSo.map(g) }; }
 
 // Contatto 4: tutto quello che serve alle uscite, fermo. Niente segreti, niente nomi di persone.
 function fotografia(c, v) {

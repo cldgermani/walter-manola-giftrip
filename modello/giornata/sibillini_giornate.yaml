@@ -1,0 +1,170 @@
+# Le 22 giornate dei Sibillini nella forma del modello: durate, soste e vincoli. Gli orari li calcola giornata.js.
+# È un'aggiunta a trips/sibillini/trip.yaml, che non è toccato. «sito» = numero del momento in trip.yaml; «strada_sito» = momento che sul sito racconta la strada.
+# Durate dei sentieri e guida dei giri interi vengono dalle schede. Tutto il resto viene dal testo della giornata sul sito: accanto c'è come.
+# «ricavata: true» = durata o soste calcolate all'indietro dagli orari del sito: lì il confronto con il sito non prova niente.
+# Se il testo non dice quanto dura una cosa, qui non è scritto: il calcolo lo segnala.
+
+paesi:          # posti a due passi l'uno dall'altro, come dicono i testi del sito
+  Norcia: [pos-norcia, pos-r-granaro, pos-r-sienti, pos-r-branca]
+  Castelluccio: [pos-cast, pos-r-ida, pos-r-taverna]
+  Sant'Eutizio: [pos-eutizio, pos-r-guaita]        # «proprio lì accanto»
+  Visso: [pos-visso, pos-r-laghetto]
+  Cascia: [pos-cascia, pos-r-tipico]
+  Roccaporena: [pos-scoglio, pos-pl-roccaporena]
+
+orari:          # scritti nei testi del sito, mai come dato
+  r-branca: [["8:00", "19:30"]]
+  pl-roccaporena: [["6:00", "21:00"]]              # lo Scoglio; la basilica chiude prima, vedi moto:3
+serve:
+  r-guaita: [pranzo, cena]
+  r-ida: [pranzo]
+
+giornate:
+  classico:0:
+    pasti: 1
+    notte: pos-casa
+    momenti:
+      - {id: arrivo, sito: 0, tipo: riposo, da: pos-casa, quando: {entro: "14:00", perche: arrivo}, durata: 30, ricavata: true}
+      - {id: giro, sito: 1, tipo: attività, cosa: giro-1, soste: 59}                      # «con le soste 3 ore e mezza»
+      - {id: vasca, sito: 2, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  classico:1:
+    notte: pos-casa
+    momenti:
+      - {id: rafting, sito: 0, tipo: attività, cosa: gift-rafting, anticipo: 30, durata: 120, quando: {tra: ["10:00", "13:00", "16:00"], perche: partenze di Gaia}}
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-branca]}
+      - {id: norcia, sito: 2, tipo: attività, cosa: pl-norcia}
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "19:30", perche: prenotazione}}
+  classico:2:
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-2, soste: 60, quando: {alle: "8:00", perche: si sale presto}}
+      - {id: pranzo, sito: 3, strada_sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 75, quando: {alle: "13:45", perche: prenotazione}, ricavata: true}   # 13:45-15:00
+      - {id: vasca, strada_sito: 4, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  classico:3:
+    pasti: 1
+    notte: null
+    momenti:
+      - {id: camera, sito: 0, tipo: riposo, da: pos-casa, quando: {alle: "8:00", perche: partenza}, durata: 30, ricavata: true}
+      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-C, soste: 30}
+      - {id: pranzo, sito: 3, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna]}
+  cime:0: {come: "classico:0"}
+  cime:1:
+    notte: pos-casa
+    momenti:
+      - {id: rafting, tipo: attività, cosa: gift-rafting, anticipo: 30, durata: 120, quando: {tra: ["10:00", "13:00", "16:00"], perche: partenze di Gaia}}
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-sienti], quando: {alle: "13:00", perche: prenotazione}}
+      - {id: norcia, sito: 2, tipo: attività, cosa: pl-norcia}
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "19:30", perche: prenotazione}}
+  cime:2:
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-1, soste: 80, comprende_pasto: al sacco, quando: {alle: "7:30", perche: si sale presto}}   # «un'ora e venti di soste»
+      - {id: vasca, strada_sito: 4, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  cime:3:
+    pasti: 1
+    notte: null
+    momenti:
+      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-3, soste: 60, comprende_pasto: al sacco, quando: {alle: "8:00", perche: si sale presto}}
+      - {id: merenda, strada_sito: 4, tipo: riposo, cosa: r-laghetto}
+  moto:0: {come: "classico:0"}
+  moto:1:
+    notte: pos-casa
+    momenti:
+      - {id: rafting, tipo: attività, cosa: gift-rafting, anticipo: 30, durata: 120, quando: {tra: ["10:00", "13:00", "16:00"], perche: partenze di Gaia}}
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-sienti], durata: 120, quando: {alle: "13:00", perche: prenotazione}, ricavata: true}      # 13:00-15:00
+      - {id: giro, sito: 2, tipo: attività, cosa: giro-3, da: pos-norcia, a: pos-casa, tratto: [Norcia, FonteAntica], ridotto: si parte da Norcia, durata: 165, soste: 45, ricavata: true}   # «2 h 45 di guida: a casa verso le 18:30»
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  moto:2:
+    notte: pos-casa
+    momenti:
+      - {id: giro, sito: 0, tipo: attività, cosa: giro-2, a: pos-fiastra, tratto: [FonteAntica, Lago di Fiastra], durata: 60, soste: 15, quando: {alle: "9:00", perche: partenza}, ricavata: true}   # la tratta casa-Fiastra
+      - {id: lago, sito: 1, tipo: attività, cosa: pl-fiastra, fino_al_prossimo: true}      # «restate al lago fino a pranzo»
+      - {id: pranzo, sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-casette], durata: 90, quando: {alle: "13:00", perche: prenotazione}, ricavata: true}      # 13:00-14:30
+      - {id: resto, sito: 3, tipo: attività, cosa: giro-2, da: pos-r-casette, a: pos-casa, tratto: [Lago di Fiastra, FonteAntica], durata: 130, soste: 50, ricavata: true}   # il resto della guida; «a casa verso le 17:30»
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
+  moto:3:
+    pasti: 1
+    notte: null
+    momenti:
+      - {id: scoglio, sito: 1, strada_sito: 0, tipo: attività, cosa: pl-roccaporena, da: pos-scoglio, quando: {alle: "10:00", perche: ora del sito}}
+      - {id: basilica, sito: 2, tipo: attività, da: pos-cascia, quando: {alle: "11:30", perche: ora del sito}}      # aperta 6:45-18:30: non ha una scheda sua
+      - {id: pranzo, sito: 3, tipo: pasto, quale: pranzo, opzioni: [r-tipico], quando: {alle: "13:00", perche: prenotazione}}
+  lento:0:
+    pasti: 1
+    notte: pos-casa
+    momenti:
+      - {id: arrivo, tipo: riposo, da: pos-casa, quando: {entro: "14:00", ipotesi: true}}      # sul sito: «Pomeriggio»
+      - {id: abbazia, sito: 1, tipo: attività, cosa: pl-eutizio, da: pos-eutizio, quando: {alle: "18:30", perche: ora del sito}}
+      - {id: cena, sito: 2, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  lento:1:
+    notte: pos-casa
+    momenti:
+      - {id: rafting, sito: 0, tipo: attività, cosa: gift-rafting, anticipo: 30, durata: 120, quando: {tra: ["10:00", "13:00", "16:00"], perche: partenze di Gaia}}
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-branca]}
+      - {id: norcia, sito: 2, tipo: attività, cosa: pl-norcia}
+      - {id: vasca, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
+  lento:2:
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-B, soste: 30, quando: {alle: "9:25", perche: ora del sito}}
+      - {id: pranzo, sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 105, quando: {alle: "13:45", perche: prenotazione}, ricavata: true}      # 13:45-15:30
+      - {id: foto, strada_sito: 3, tipo: attività, cosa: pl-presta}
+      - {id: casa, tipo: riposo, da: pos-casa, durata: 0}      # «poi 59 minuti fino a FonteAntica»: del riposo non si parla
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  lento:3:
+    pasti: 1
+    notte: null
+    momenti:
+      - {id: colazione, sito: 0, tipo: riposo, da: pos-casa, quando: {alle: "9:30", perche: con calma}, durata: 60, ricavata: true}      # 9:30-10:30
+      - {id: visso, strada_sito: 1, tipo: attività, cosa: pl-visso}
+      - {id: pranzo, sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-filanda, r-laghetto], quando: {alle: "12:45", perche: prenotazione}}
+  extra:0:
+    notte: pos-casa
+    momenti:
+      - {id: giro, sito: 0, tipo: attività, cosa: giro-4, a: pos-r-tavernetta, tratto: [FonteAntica, Montemonaco], durata: 120, soste: 60, quando: {alle: "9:30", perche: partenza}, ricavata: true}      # «circa due ore di guida, più le soste»
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-tavernetta], durata: 90, quando: {alle: "12:30", perche: prenotazione}}
+      - {id: resto, sito: 2, tipo: attività, cosa: giro-4, da: pos-r-tavernetta, a: pos-casa, tratto: [Montemonaco, FonteAntica], durata: 120, soste: 60, ricavata: true}      # «circa due ore, a casa verso le 17»
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  extra:1:
+    notte: pos-casa
+    momenti:
+      - {id: giro, sito: 0, tipo: attività, cosa: giro-1, a: pos-cast, tratto: [FonteAntica, Castelluccio], durata: 60, soste: 90, quando: {alle: "10:00", perche: partenza}, ricavata: true}      # «circa un'ora di guida», poi il Pian Grande con calma
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 120, quando: {alle: "12:30", perche: prenotazione}}
+      - {id: resto, sito: 2, tipo: attività, cosa: giro-1, da: pos-cast, a: pos-casa, tratto: [Castelluccio, FonteAntica], durata: 68, soste: 52, ricavata: true}      # le due tratte, 9 + 59; «a FonteAntica verso le 16:30»
+      - {id: vasca, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  extra:2:
+    notte: pos-casa
+    momenti:
+      - {id: giro, sito: 0, tipo: attività, cosa: giro-3, a: pos-cast, tratto: [FonteAntica, Castelluccio], durata: 130, soste: 50, quando: {alle: "9:30", perche: partenza}, ricavata: true}      # «poco più di due ore di guida»
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 120, quando: {alle: "12:30", perche: prenotazione}}
+      - {id: resto, sito: 2, tipo: attività, cosa: giro-3, da: pos-cast, a: pos-casa, tratto: [Castelluccio, FonteAntica], durata: 52}      # la tratta
+      - {id: libero, tipo: riposo, da: pos-casa}      # «con il pomeriggio libero»
+      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
+  extra:3:
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-4, soste: 60, quando: {alle: "8:00", perche: si sale presto}}
+      - {id: pranzo, sito: 3, strada_sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 75, quando: {alle: "13:45", perche: prenotazione}}
+      - {id: vasca, strada_sito: 4, tipo: riposo, da: pos-casa}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  extra:4:
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-A, soste: 45, quando: {alle: "9:30", perche: ora del sito}, ricavata: true}      # 9:30-13:15, meno 3 ore di cammino
+      - {id: pranzo, sito: 3, strada_sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], quando: {alle: "13:45", perche: prenotazione}}
+      - {id: norcia, tipo: attività, cosa: pl-norcia}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
+  extra:5:
+    pasti: 2
+    notte: pos-casa
+    momenti:
+      - {id: arrivo, sito: 0, tipo: riposo, da: pos-casa, quando: {entro: "12:00", perche: arrivo}, durata: 30, ricavata: true}
+      - {id: pranzo, tipo: pasto, quale: pranzo}      # «poi un pranzo veloce»: non dice dove
+      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-C, soste: 30, quando: {alle: "15:00", perche: ora del sito}}
+      - {id: casa, strada_sito: 3, tipo: riposo, da: pos-casa, durata: 0}
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}

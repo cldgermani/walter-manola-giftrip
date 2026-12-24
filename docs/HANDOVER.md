@@ -94,7 +94,9 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 ## Verifica del modello da capo a fondo (thread «Verificare il modello logico end to end», 24/12 sera)
 
 - **Fatto:** [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md): la struttura regge, i contatti fra i pezzi vanno fissati prima della giornata. Prove in `modello/verifica/` (`node modello/verifica/prove.js`, 18 su 18; `node modello/verifica/segui_viaggio.js`). Pagine del sito non toccate.
-- **Non fatto:** la giornata (I-30, I-31); solo un giorno su 22 è passato per la catena.
+- **La giornata è costruita** ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md), `modello/giornata/`, prove 23 su 23): le 22 giornate si calcolano, G1–G6 e G8 si controllano. G7 (testi generati) no.
+- **Trovato sul sito, non corretto:** quattro pomeriggi vuoti, i 39 km del giro n. 1 da rimisurare, tre pranzi del mercoledì senza alternativa cliccabile.
+- **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
 
 ## Pulizia della storia git

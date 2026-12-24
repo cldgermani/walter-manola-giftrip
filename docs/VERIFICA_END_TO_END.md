@@ -83,7 +83,7 @@ Il giorno del Vettore, calcolato: partenza 7:01 (sito 7:00), moto alle 13:20 (ug
 
 ## 7. Limiti
 
-- `catena.js` è una prova, non il pezzo «giornata». Dei Sibillini ci è passato un giorno su 22; i campi che la base dati non ha (soste, durata di pranzo e cena, riposo) li ho scritti a mano in `sibillini.js`, con da dove vengono.
+- Al momento della verifica dei Sibillini era passato un giorno su 22. La giornata vera è venuta dopo ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md)) e `catena.js` ora usa quella; per questo rilanciando le prove gli orari del Vettore hanno il pranzo prenotato alle 13:45, e gli errori falsi di §8.1 sono 8 invece di 7 (i momenti escono in un altro ordine).
 - Non coperti: fusi orari, prezzi, meteo, il viaggio modificato da due persone insieme.
 - Il telefono come grafo non è mai stato misurato. Il giro del link è stato provato in locale su `index.html`, con un telefono emulato.
 - Il documento del 19/12 è stato letto dalla copia nei file del progetto, non da Claude Docs.
