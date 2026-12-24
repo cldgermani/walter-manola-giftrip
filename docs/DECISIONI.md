@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-24a (D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-24b (D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -51,11 +51,14 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-39 | 21/12/2026 | La scheda è la foglia, una sola, statica o dinamica | Decisa |
 | D-40 | 21/12/2026 | Obiettivo: un modello riapplicabile, base di Giftrip | Decisa |
 | D-41 | 21/12/2026 | Piano di lavoro in tre fasi | Decisa |
-| D-42 | 21/12/2026 | Link esterni in una scheda nuova, il sito resta aperto | Decisa (da applicare il 24/12) |
+| D-42 | 21/12/2026 | Link esterni in una scheda nuova, il sito resta aperto | Decisa, applicata e online il 24/12 |
 | D-43 | 21/12/2026 | Metodo MANENT in sei punti | Decisa |
 | D-44 | 21/12/2026 | Pausa fino al «go» del 24/12, poi tre thread in parallelo | Decisa |
 | D-45 | 21/12/2026 | Regola zero: far rispettare le regole | Decisa |
 | D-46 | 24/12/2026 | «Go» alla scaletta del 24/12, nessuna decisione di Claude | Decisa |
+| D-47 | 24/12/2026 | FonteAntica: foto della vasca al posto del borgo; voucher senza voti, con frasi vere degli ospiti | Decisa, online |
+| D-48 | 24/12/2026 | Nota scherzosa, quattro testi corretti e strada sterrata | Decisa, online |
+| D-49 | 24/12/2026 | Collaudo corto prima di questa pubblicazione, e ok a pubblicare | Decisa, solo per questa volta |
 
 
 ## Il regalo di Walter e Manola
@@ -280,7 +283,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-42 · Link esterni in una scheda nuova, il sito resta aperto
 - **Data:** 21/12/2026
-- **Stato:** Decisa, da applicare il 24/12
+- **Stato:** Decisa, applicata e online il 24/12 (commit c1ea22e)
 - **Contesto:** 219 link esterni su 255 oggi sostituiscono il sito, e la scheda aperta si perde.
 - **Scelta:** ogni link esterno si apre in una scheda nuova del browser; il sito resta aperto dov'era. Regola in REGOLE §4.
 - **Fonte:** Claudio, chat 21/12 19:11 («quando apro un link che sia su ogni scheda, la pagina non deve chiudere quella che è aperta, apre un nuovo link») e 19:43 («Sì, i link esterni vanno su una scheda, un tab esterno. Il sito rimane in focus, cioè rimane aperto»); registro D-20261221-50.
@@ -313,6 +316,26 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Scelta:** «Vai, procedi pure, fai le cose fatte bene, per dubbi o domande chiedi, nn prendere decisioni tue». Chiude la pausa di D-44.
 - **Da chiarire con Claudio prima della pulizia della storia:** D-15 chiede un «vai» suo e separato, perché non si torna indietro. La scaletta approvata la contiene, ma non è scritto se questo «vai» basta: glielo si chiede.
 - **Fonte:** Claudio, chat 24/12 11:12, in risposta al messaggio delle 11:08; registro D-20261224-03 e D-20261224-04.
+
+### D-47 · FonteAntica: foto della vasca; voucher senza voti
+- **Data:** 24/12/2026
+- **Stato:** Decisa, online (commit c1ea22e)
+- **Scelta:** la foto dell'agriturismo di sera con la vasca calda sostituisce il borgo, con «Foto: FonteAntica» (scartata: le due affiancate). Nelle schede dei voucher via i voti; restano i link alle recensioni e tre frasi per struttura, ritrovate alla fonte (tolte «Carolina», non trovata, e Marjorie, tradotta liberamente). Stessi voti tolti dal riepilogo PDF.
+- **Rischio annotato:** la foto è quella principale di FonteAntica su Booking; fotografo e licenza non sono indicati e non c'è un permesso. Claudio è stato avvisato e ha deciso di usarla; il messaggio a Paolo per il permesso è pronto e lo manda lui.
+- **Fonte:** Claudio, chat 24/12 11:08, 11:16 («le foto poi sì, non credo che è un problema») e scheda delle 11:23; registro D-20261224-01, -02, -06, -08; `/mnt/project-files/verifica_24dic/VERIFICA_DATI_24DIC.md` §5–6.
+
+### D-48 · Nota scherzosa, quattro testi corretti, strada sterrata
+- **Data:** 24/12/2026
+- **Stato:** Decisa, online (commit c1ea22e per la nota, 0c30922 per i testi)
+- **Scelta:** nota in fondo a «Come si usa». Via il percorso Kneipp (senza fonte); sauna a parte e solo su prenotazione, prezzo da chiedere; Monte Bove con le notizie di novembre 2026, «chiedete prima» e piano B restano; Mamma Ida su Google Maps è «Ristorante Da Mamma Ida»; la strada per FonteAntica è sterrata, attribuito a un ospite.
+- **Fonte:** Claudio, chat 24/12 11:55 («Ah sì, sì, mettila») e scheda delle 11:58 («Sì, più la strada sterrata»); registro D-20261224-09 e -11.
+
+### D-49 · Collaudo corto e ok a pubblicare
+- **Data:** 24/12/2026
+- **Stato:** Decisa, solo per questa pubblicazione
+- **Scelta:** 12 prove d'uso su telefono e PC più i controlli sulle parti toccate, al posto dei due collaudi completi di `tools/pubblica.sh`. Ok a pubblicare alle 11:58, «Sì, con la nota scherzosa».
+- **Aperto:** `tools/pubblica.sh` e CLAUDE.md chiedono ancora il collaudo completo, REGOLE §0 quello corto: da allineare con Claudio.
+- **Fonte:** Claudio, schede del 24/12 11:16 e 11:58; registro D-20261224-05, -07, -10.
 
 ## La piattaforma Giftrip
 

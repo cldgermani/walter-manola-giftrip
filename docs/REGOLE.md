@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-24a (24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-24b (24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -139,7 +139,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
 
 - 21/12/2026 · **Sul telefono il copilota non c'è** (D-36): il telefono è la versione ridotta del PC, per scartare il regalo, leggere le proposte, mappe e prenotazioni; per comporre si rimanda al PC con «Lo fate meglio dal PC» (email e indirizzo). Le righe sopra sul copilota e le funzioni del copilota in §5 valgono solo sul PC. · Claudio, 21/12 17:00–17:53
-- 21/12/2026 · **I link esterni si aprono in una scheda nuova del browser; il sito resta aperto dov'era**, con la scheda che si stava leggendo. Vale per ogni link esterno, in ogni scheda. Regola decisa, **non ancora applicata al sito**: il 21/12 219 link esterni su 255 lo sostituiscono; si corregge il 24/12 (D-42). · Claudio, 21/12 19:11 e 19:43 («Il sito rimane in focus, cioè rimane aperto»)
+- 21/12/2026 · **I link esterni si aprono in una scheda nuova del browser; il sito resta aperto dov'era**, con la scheda che si stava leggendo. Vale per ogni link esterno, in ogni scheda. Applicata al sito il 24/12 (D-42): la fa rispettare lo script `link-esterni-js` in fondo a index.html, anche per i link scritti dopo, e la controlla `tools/prove_natale.js`. · Claudio, 21/12 19:11 e 19:43 («Il sito rimane in focus, cioè rimane aperto»)
 
 ## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)
 
