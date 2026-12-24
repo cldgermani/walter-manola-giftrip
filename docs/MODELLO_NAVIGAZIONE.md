@@ -54,8 +54,8 @@ Siano d(u, v) la distanza minima in clic e Pila la sequenza delle schede aperte.
   *Precedenza (24/12):* R3 vuole che Indietro torni a chi ha aperto la scheda, R8 che una scheda già aperta non si riapra. Se Pila = (…, s, …, u) e da u si va a s, vince R8: la pila si accorcia fino a s, e dopo Indietro(s) resta quello di prima.
 - **R9 Copie in linea.** Se una cosa è anche scritta per intero dentro una vista (per esempio i giri a fisarmonica in «In moto»), quella copia è generata dalla stessa fonte della scheda: un testo, due presentazioni.
 
-- **R10 Effetto** (proposta del 24/12). Ogni arco, percorso, cambia qualcosa che si vede. Un clic senza effetto è un errore anche se il link è giusto.
-- **R11 Legami nei due sensi** (proposta del 24/12). Se la scheda di una cosa a rimanda a una cosa b di genere diverso, anche b rimanda ad a. Il legame si scrive una volta nei dati e le due schede lo leggono. Tra cose dello stesso genere (un ristorante e la sua alternativa) il senso unico è ammesso.
+- **R10 Effetto** (approvata da Claudio il 24/12, D-53). Ogni arco, percorso, cambia qualcosa che si vede. Un clic senza effetto è un errore anche se il link è giusto.
+- **R11 Legami nei due sensi** (approvata da Claudio il 24/12, D-53). Se la scheda di una cosa a rimanda a una cosa b di genere diverso, anche b rimanda ad a. Il legame si scrive una volta nei dati e le due schede lo leggono. Tra cose dello stesso genere (un ristorante e la sua alternativa) il senso unico è ammesso.
 
 **«Foglia» (precisazione).** §1 chiama la scheda «foglia di contenuto», ma una scheda ha uscite. Nel grafo le foglie vere, con grado di uscita 0, sono solo i nodi E.
 
@@ -248,7 +248,7 @@ Un database a grafo l'ho scartato: con poche centinaia di nodi il grafo si costr
 
 ## 10. Scelte del modello di navigazione (24/12/2026 sera, thread «Costruire il modello di navigazione a grafo»)
 
-Scelte di Claude, da approvare. Si torna indietro senza toccare il sito, perché niente di questo è collegato al sito.
+Scelte tecniche di Claude. Claudio ha approvato le due regole nuove, R10 e R11 (D-53); sulle altre righe non si è espresso. Si torna indietro senza toccare il sito, perché niente di questo è collegato al sito.
 
 | Scelta | Alternative scartate | Perché | Come si torna indietro |
 |---|---|---|---|

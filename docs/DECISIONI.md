@@ -62,6 +62,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-50 | 24/12/2026 | Ogni scelta di progetto si scrive con alternative, motivo e come si torna indietro | Decisa |
 | D-51 | 24/12/2026 | Via la stima dei costi in dollari prima di partire | Decisa |
 | D-52 | 24/12/2026 | Si anticipa il modello: prima il grafo di navigazione, poi la giornata | Decisa |
+| D-53 | 24/12/2026 | Due regole nuove nel modello di navigazione, e il modello su main | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -364,8 +365,17 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** un primo pezzo della fase 2 si anticipa al 24/12 sera, senza toccare il sito né main: il modello di navigazione riapplicabile (I-36, passo 7).
 - **Alternative scartate:** la giornata tipizzata (I-30, I-31), che resta dopo.
-- **Come si torna indietro:** il lavoro sta solo nel ramo `claude/project-thread-4tuuif`: basta non unirlo.
+- **Come si torna indietro:** si annulla con `git revert` il commit di unione del 24/12 (D-53); le pagine del sito non ne dipendono.
 - **Fonte:** Claudio, chat 24/12 18:02 e 18:03 («stavamo lavorando all'alberatura a grafi, no?»); registro D-20261224-14.
+
+### D-53 · Due regole nuove nel modello, e il modello su main
+- **Data:** 24/12/2026
+- **Stato:** Decisa
+- **Scelta:** R10, ogni clic deve far vedere qualcosa; R11, i collegamenti tra schede valgono nei due sensi. Il ramo del modello si unisce a main: solo documenti e strumenti. Non copre modifiche alle pagine del sito.
+- **Alternative scartate:** lasciare i due casi al collaudo a occhio; tenere il lavoro nel ramo, dove i prossimi thread non lo trovano.
+- **Motivo:** due difetti veri che nessuna regola copriva (MODELLO_NAVIGAZIONE §6).
+- **Come si torna indietro:** togliere R10 e R11 da MODELLO_NAVIGAZIONE §3 e da `modello/navigazione/controlla.js`; per l'unione, `git revert`.
+- **Fonte:** Claudio, chat 24/12 18:20 («Sì.», alle due domande delle 18:14); registro D-20261224-17.
 
 ## La piattaforma Giftrip
 
