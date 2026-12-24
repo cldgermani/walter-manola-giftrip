@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-24c (24/12: mai push da copie vecchie del repository, §2; prima, 2026-12-24b, 24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-24d (24/12 sera: ogni scelta con alternative, motivo e ritorno, D-50, e via la stima in dollari, D-51, §0; prima, 2026-12-24c, 24/12: mai push da copie vecchie del repository, §2; prima, 2026-12-24b, 24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -45,6 +45,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - ~~21/12/2026 · **Registro delle decisioni in attesa.** Il coordinatore scrive ogni decisione presa in chat in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, prima di fare altro. Ogni thread all'avvio lo legge, consolida le voci del suo filone nel file giusto (DECISIONI, REGOLE, IDEE_SVILUPPO, HANDOVER) e le sposta in «Consolidate» con il percorso completo di dove sono finite. La copia di riferimento è quella in docs/ su main; le copie nei file del progetto e sul PC sono solo rimandi. Una voce in attesa da più di un giorno si segnala a Claudio. · Claudio, 21/12 15:28 e 15:41~~ Superata dal punto 1 del metodo MANENT, qui sotto (D-43).
 - 21/12/2026 · **Quando Claudio non ricorda una decisione, non gliela si chiede a vuoto.** Si propone la risposta più sensata, con il perché in una riga (per esempio: tra due decisioni in contrasto vale quella venuta dopo), e la si applica se Claudio non dice di no. A Claudio si fanno domande solo su cose che solo lui può sapere, al massimo 2 per volta, ognuna con la risposta consigliata. · Claudio, 21/12 15:49
 - 24/12/2026 · **Nel dubbio si chiede, non si decide da soli.** «Vai, procedi pure, fai le cose fatte bene, per dubbi o domande chiedi, nn prendere decisioni tue». Claude propone e consiglia, sceglie Claudio. · Claudio, 24/12 11:12 (D-46)
+- 24/12/2026 · **Ogni scelta di progetto si scrive con le alternative scartate, il motivo e come si torna indietro.** Vale per le scelte di Claudio (in DECISIONI.md) e per quelle tecniche di Claude (nel documento del pezzo che si sta costruendo). · Claudio, 24/12 18:04 (D-50)
 
 **Il metodo MANENT in sei punti** (21/12/2026 · Claudio, 21/12 19:39: «vai»; D-43)
 
@@ -52,7 +53,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 2. **Conferma in una riga.** Per ogni decisione che cambia il prodotto, il coordinatore la ripete a Claudio in una riga e aspetta il suo sì prima di segnarla «confermata».
 3. **«Fatto» solo con una prova ricontrollabile**: file e riga, esito di una prova nominata, schermata alle misure vere per ogni voce che Claudio vede. L'elenco di cosa copre il «fatto» si scrive prima.
 4. **Collaudo corto: 10-15 prove d'uso**, fatte come una persona vera, su telefono e PC. Ogni bug trovato da Claudio diventa una prova fissa.
-5. **Un thread = un solo risultato consegnabile**, poi si chiude; il lavoro dopo riparte in un thread nuovo con un brief di 10 righe. Prima di partire si stimano i costi in dollari; se si superano, ci si ferma e si chiede.
+5. **Un thread = un solo risultato consegnabile**, poi si chiude; il lavoro dopo riparte in un thread nuovo con un brief di 10 righe. ~~Prima di partire si stimano i costi in dollari; se si superano, ci si ferma e si chiede.~~ Tolta il 24/12 da Claudio (D-51).
 6. **Le proposte di struttura le fa Claude**, con 2-3 varianti e quella consigliata. Claudio decide.
 
 

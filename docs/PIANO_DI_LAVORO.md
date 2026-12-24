@@ -15,7 +15,7 @@ Il metodo è quello di sempre: backup, prove da utente, prima e dopo, ok di Clau
 
 ### Il «go» del 24/12: tre thread in parallelo (D-44)
 
-Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread sono divisi per file, per non pestarsi i piedi. Ognuno legge HANDOVER, REGOLE e `/mnt/project-files/DECISIONI_IN_ATTESA.md`, stima i costi prima di partire, consegna un solo risultato e chiude. Il primo che parte consolida le voci in attesa.
+Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread sono divisi per file, per non pestarsi i piedi. Ognuno legge HANDOVER, REGOLE e `/mnt/project-files/DECISIONI_IN_ATTESA.md`, consegna un solo risultato e chiude. Il primo che parte consolida le voci in attesa.
 
 - **Thread A, il regalo (l'unico che tocca il sito).** I cinque punti qui sopra, in quest'ordine: link esterni (D-42), «Copia il link», i 3-4 bug (da chiedere a Claudio subito al «go», in un messaggio solo), i 5 test; la nota scherzosa per ultima, solo dopo il risultato del thread C. Backup, 10-15 prove d'uso su telefono e PC con schermate, prima e dopo, pubblicazione solo con l'ok di Claudio.
 - **Thread B, il modello (solo `docs/`).** Parte da [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) e da `/mnt/project-files/mappa_sito_21dic/`. Aggiunge i livelli mancanti (giornata I-31, dati con una sola fonte, spazio e niente coperto) e propone la struttura dati con 2-3 varianti e quella consigliata. L'applicazione al sito resta in fase 2.
@@ -23,6 +23,7 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 
 ## Fase 2 · dal 26/12 (o dal primo collegamento): il modello vero
 
+- **Anticipato al 24/12 sera (D-52):** il modello di navigazione riapplicabile, in `modello/navigazione/`. Il prossimo pezzo è la giornata tipizzata (I-30, I-31).
 - Il modello è concettuale e riapplicabile: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md), con D-38, D-39 e D-40.
 - **Ogni regola del modello si riporta anche sul sito di Walter e Manola**, con backup, test, prima e dopo e pubblicazione solo con l'ok di Claudio.
 - I primi casi sono le voci rimandate dal 24:
