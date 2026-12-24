@@ -52,6 +52,13 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - Regalo da consegnare a Natale (24/12). Volantino da stampare: `/mnt/project-files/da_stampare/Volantino_Walter_Manola_DA_STAMPARE.pdf`, QR verso il sito vero.
 - Aperti: refuso sul voucher di FonteAntica («valido dal 31/12/2027», «cene incluse»), Claudio ha chiesto conferma il 19/12, esito non scritto (I-02); codice del rafting da far rigenerare a Gaia, se Claudio lo decide (I-01).
 
+## Verifica dei dati (thread «Verificare i dati e le recensioni del regalo», 24/12)
+
+- Fatto: verifica in sola lettura di dati aperti, recensioni e foto di FonteAntica. Esito, fonti e frasi: `/mnt/project-files/verifica_24dic/VERIFICA_DATI_24DIC.md`. Il sito non è stato toccato.
+- Da correggere sul sito, se Claudio dice sì: percorso Kneipp senza fonte; prezzo della sauna («piccolo extra», ma un'ospite scrive 50 €); avviso del Monte Bove vecchio (lavori quasi conclusi, impianto previsto in primavera 2027); nome di Mamma Ida su Google Maps.
+- Non verificato: stagione del rafting «aprile–ottobre» (il sito di Gaia non la indica); 15 tratte su 22, 10 ristoranti, giri e sentieri non ricontrollati oggi (letti il 19/12); 30 schede su 34 ancora «da_riverificare».
+- I-02 (refuso del voucher): superato, vedi IDEE_SVILUPPO.
+
 ## Domande aperte e lavoro fuori da main (aggiunto il 21/12 sera)
 
 - I quattro punti del collaudo del 20/12 (filtri, «Quando andare?», «Meglio di no», Cascia/Abuzzago) sono decisi il 21/12: D-20261221-12…16 in DECISIONI_IN_ATTESA.md.
