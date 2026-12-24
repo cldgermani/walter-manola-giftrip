@@ -1,0 +1,9 @@
+{ "viaggio": "Viaggio di prova, inventato", "viste": [
+  {"id":"inizio","nome":"Inizio","elenca":[]}, {"id":"mare","nome":"Al mare","elenca":["spiaggia","gita"]}, {"id":"tavola","nome":"A tavola","elenca":["ristorante"]}, {"id":"giorni","nome":"I giorni","elenca":["giornata"]}],
+ "cose": {
+  "cala":{"nome":"La cala","genere":"spiaggia","legami":["trattoria","barca"],"fuori":["mappe"]},
+  "barca":{"nome":"Gita in barca","genere":"gita","legami":[],"fuori":["telefono"]},
+  "trattoria":{"nome":"La trattoria del porto","genere":"ristorante","legami":[],"fuori":["mappe","telefono"]},
+  "giorno-1":{"nome":"Giorno 1","genere":"giornata","legami":["cala","trattoria"]},
+  "giorno-2":{"nome":"Giorno 2","genere":"giornata","legami":["barca"]}},
+ "uscite": {"mappe":"Mappe","telefono":"Telefono"} }

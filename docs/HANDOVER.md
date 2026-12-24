@@ -84,6 +84,13 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Aspetta Claudio:** quale struttura dati (consiglio la B) e le soglie di §8; se chiudere la PR 1.
 - **Resta:** la riga dei 20 minuti in CLAUDE.md (I-10), fuori da `docs/`. Il rimando `GIFTRIP\docs\DECISIONI_IN_ATTESA.md` sul PC dice ancora che il registro sta solo su main: superato da D-43.
 
+## Modello di navigazione (thread «Costruire il modello di navigazione a grafo», 24/12 sera) · nel ramo `claude/project-thread-4tuuif`, da unire
+
+- **Fatto:** formato generico, controllo di R1–R11, generatore e 25 prove, in `modello/navigazione/` (si parte da LEGGIMI.md). Analisi rivista in [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §6, scelte in §10. Il sito e main non sono stati toccati.
+- **Sul sito online, PC, 24/12:** R1–R4 rispettate; violate R5 (12), R6 (15), R7 (32), R8, R10 (1), R11 (20); R9 non verificabile per le 4 proposte. Elenco: `node modello/navigazione/controlla.js modello/navigazione/sibillini_pc.json --tutto`.
+- **Non fatto:** il telefono; il generatore fa il grafo, non le pagine; nessuna correzione al sito.
+- **Aspetta Claudio:** l'ok a R10 e R11 e alle scelte di §10; se unire il ramo; quali problemi correggere sul sito.
+
 ## Pulizia della storia git
 
 - **Fatta il 24/12** (D-15, scelta di Claudio alle 12:15: «Repository nuovo, il vecchio privato»). Il repository `walter-manola-giftrip` di oggi è **nuovo**: stessi file, stesso indirizzo del sito, storia riscritta senza i voucher in chiaro e senza il codice del rafting. Il vecchio si chiama `walter-manola-giftrip-archivio` ed è **privato**: è il backup, non si cancella e non si rende pubblico.

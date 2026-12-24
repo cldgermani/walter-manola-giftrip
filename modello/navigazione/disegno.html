@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa di navigazione Giftrip</title>
+<meta name="claude:search" content="Spiegazione interattiva del modello di navigazione di un sito di viaggio: viste, schede e uscite collegate da frecce, con il tasto Indietro. Si toccano i riquadri per muoversi e si vede la strada fatta. Sotto, undici regole con il risultato del controllo sul sito dei Sibillini.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15131a);--ink:light-dark(#17141d,#f2eff7);--dim:light-dark(#5c5766,#b3adbf);--line:light-dark(#d9d5e0,#3a3644);--v:light-dark(#1d6b3a,#7fd3a0);--vb:light-dark(#e3f3e8,#163323);--s:light-dark(#5b35b5,#bca2ff);--sb:light-dark(#eee8fb,#2a2144);--e:light-dark(#4c4a52,#c2bfc9);--eb:light-dark(#efeef1,#26242c);--no:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:clamp(24px,4vw,48px) max(16px,4vw)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}h2{font-size:26px;line-height:1.2;font-weight:800;margin:56px 0 8px}p{max-width:68ch;margin:0 0 14px}
+#map{position:relative;margin-top:24px;display:grid;gap:58px}#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lane h3{position:relative;z-index:1;width:fit-content;background:var(--bg);padding-right:8px;margin:0 0 14px;font-size:15px;font-weight:700}.lane h3 span{font-weight:500;color:var(--dim)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,3vw,36px)}
+.n{position:relative;font:700 15px/1.25 Manrope,system-ui,sans-serif;min-height:60px;padding:8px;border-radius:10px;border:2px solid var(--c);background:var(--b);color:var(--ink);cursor:pointer}
+.V{--c:var(--v);--b:var(--vb)}.S{--c:var(--s);--b:var(--sb)}.E{--c:var(--e);--b:var(--eb);border-style:dashed}
+.n:disabled{opacity:.42;cursor:default}.n.qui{background:var(--c);color:var(--bg);opacity:1}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stato{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;min-height:52px}#ind{font:700 16px Manrope,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}#ind:disabled{opacity:.35;cursor:default}
+#msg{color:var(--dim);margin:0;flex:1 1 320px;min-height:3.1em}
+ol{list-style:none;margin:20px 0 0;padding:0}ol li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 28px;padding:14px 0;border-top:1px solid var(--line)}li b{font-weight:700}li span{color:var(--dim)}li i{font-style:normal;font-weight:700;display:block;color:var(--v)}li.no i{color:var(--no)}li.bo i{color:var(--ink)}
+@media(min-width:641px){.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}.lane h3{margin:0}.lane h3 span{display:block}}
+@media(max-width:640px){ol li{grid-template-columns:minmax(0,1fr)}.n{font-size:13px;padding:6px 4px;overflow-wrap:anywhere}}
+</style></head><body><main>
+<h1>Dove si va, e come si torna indietro</h1>
+<p>Un sito di viaggio è fatto di tre tipi di riquadri e delle frecce che li collegano. Tocca un riquadro acceso per muoverti: è un pezzetto dei Sibillini, con le regole del modello applicate.</p>
+<div id="map"><svg aria-hidden="true"></svg>
+<div class="lane"><h3>Le pagine <span>nel menu, a un clic l'una dall'altra</span></h3><div class="row" id="LV"></div></div>
+<div class="lane"><h3>Le schede <span>si aprono sopra, una sola per ogni cosa</span></h3><div class="row" id="LS"></div></div>
+<div class="lane"><h3>Le uscite <span>fuori dal sito, che resta aperto</span></h3><div class="row" id="LE"></div></div></div>
+<div id="stato"><button id="ind" type="button">← Indietro</button><p id="msg" aria-live="polite"></p></div>
+<h2>Le regole, e il sito dei Sibillini oggi</h2>
+<p>Il controllo legge la mappa e giudica da solo. Questi sono i risultati sul sito online del 24 dicembre, visto dal PC. Il telefono non è ancora stato misurato.</p>
+<ol id="reg"></ol>
+</main><script>{
+const N={regalo:['V','Il regalo'],moto:['V','In moto'],luoghi:['V','Luoghi'],tavola:['V','A tavola'],giro:['S','Giro n. 1'],norcia:['S','Norcia'],cast:['S','Castel\u00ADluccio'],ida:['S','Da Mamma Ida'],mappe:['E','Google Maps'],tel:['E','Telefono']};
+const V=['regalo','moto','luoghi','tavola'],L={regalo:[],moto:['giro'],luoghi:['norcia','cast'],tavola:['ida'],giro:['norcia','cast','ida','mappe'],norcia:['giro','mappe'],cast:['giro','ida','mappe'],ida:['giro','cast','mappe','tel']};
+const $=i=>document.getElementById(i),nm=i=>'«'+N[i][1]+'»';let pila=['moto'],msg='Sei in «In moto». Apri il Giro n. 1, poi Castelluccio, poi torna indietro.';
+for(const [i,[t,n]] of Object.entries(N))$('L'+t).insertAdjacentHTML('beforeend',`<button type="button" class="n ${t}" id="n-${i}">${n}</button>`);
+const qui=()=>pila[pila.length-1],svg=document.querySelector('#map svg');
+const draw=()=>{const q=qui(),m=$('map').getBoundingClientRect(),c=i=>{const r=$('n-'+i).getBoundingClientRect();return{x:r.left+r.width/2-m.left,t:r.top-m.top,b:r.bottom-m.top}};let s='<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>';
+ const fatte=new Set(pila.slice(1).map((x,i)=>pila[i]+'>'+x));
+ const freccia=(a,b,cl,w,o)=>{const A=c(a),B=c(b);let d;if(Math.abs(A.t-B.t)<5){const y=A.b,k=y+30;d=`M${A.x} ${y}C${A.x} ${k} ${B.x} ${k} ${B.x} ${y+2}`}else{const y1=A.b,y2=B.t-2;d=`M${A.x} ${y1}C${A.x} ${y1+26} ${B.x} ${y2-26} ${B.x} ${y2}`}s+=`<path d="${d}" fill="none" stroke="var(--${cl})" stroke-width="${w}" opacity="${o}" marker-end="url(#f)"/>`};
+ for(const b of L[q])if(!pila.includes(b))freccia(q,b,N[b][0]==='E'?'e':'s',2,.75);
+ for(const p of fatte){const [a,b]=p.split('>');freccia(a,b,'ink',3.5,1)}svg.innerHTML=s};
+const show=()=>{const q=qui();for(const i in N){const b=$('n-'+i);b.classList.toggle('qui',i===q);b.disabled=i!==q&&!(L[q].includes(i)||(V.includes(i)&&pila.length===1));if(i===q)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}
+ $('ind').disabled=pila.length<2;$('msg').textContent=msg;draw()};
+document.querySelectorAll('.n').forEach(b=>b.addEventListener('click',()=>{const i=b.id.slice(2),q=qui();if(i===q)return;const k=pila.indexOf(i);
+ if(N[i][0]==='E')msg=`${nm(i)} si apre a parte. Qui non cambia niente: sei ancora in ${nm(q)}.`;
+ else if(V.includes(i)&&pila.length===1){pila=[i];msg=`Dal menu sei in ${nm(i)}.`}
+ else if(k>=0){pila=pila.slice(0,k+1);msg=`${nm(i)} era già aperta: ci torni, non se ne apre una seconda sopra.`}
+ else{pila.push(i);msg=`${nm(i)} si apre sopra. Indietro riporta a ${nm(q)}.`}show()}));
+$('ind').addEventListener('click',()=>{const d=pila.pop();msg=`Chiusa ${nm(d)}, sei di nuovo in ${nm(qui())}.`;show()});
+const R=[['ok','Tutto si raggiunge dalla prima pagina','Rispettata','14 pagine e 54 finestre, tutte raggiungibili.'],
+['ok','Al massimo tre clic','Rispettata','La strada più lunga è di 3 clic.'],
+['ok','Indietro riporta da dove si veniva','Rispettata','Provata a campione oggi sul sito online, e il 21 dicembre con 55 clic.'],
+['ok','Uscendo dal sito, il sito resta aperto','Rispettata','Tutti i 241 link esterni si aprono a parte. Il 21 dicembre 219 su 255 sostituivano il sito.'],
+['no','Una cosa, una scheda, un nome','Violata in 12 casi','I sette luoghi hanno due finestre, una delle quali si apre solo da «Dove siete». Doppie anche «Quando andare», la proposta «In sella» e il viaggio composto. Due pagine hanno più di un nome.'],
+['no','Se una scheda cambia secondo l\'entrata, è scritto come','Violata in 15 casi','Dalla pagina del viaggio le schede nascondono alcuni bottoni, ma quella differenza sta solo nel codice.'],
+['no','Ogni posto ha il suo indirizzo','Violata in 32 casi','Il link diretto a un ristorante, a una festa o ai voucher apre la prima pagina. Le quattro proposte invece si aprono bene.'],
+['no','Una scheda già aperta non si riapre sopra se stessa','Violata','Mamma Ida, Taverna, di nuovo Mamma Ida: per uscire servono tre Indietro invece di uno.'],
+['bo','Le copie in pagina vengono dalla stessa fonte','Non verificabile per le 4 proposte','Giri, sentieri, luoghi e ristoranti sono a posto. Delle proposte manca il dato.'],
+['no','Ogni clic fa vedere qualcosa','Violata in 1 caso','«Dove prenotare: tutti i contatti» sul PC non cambia niente, perché il riquadro è già aperto. Misurato il 21 dicembre.'],
+['no','I legami valgono nei due sensi','Violata in 20 casi','In 10 casi è Mamma Ida: giri, sentieri e feste portano lì, ma dalla sua scheda si va solo alla Taverna.']];
+$('reg').innerHTML=R.map(([c,t,e,d])=>`<li class="${c}"><b>${t}</b><span><i>${e}</i>${d}</span></li>`).join('');
+const ro=new ResizeObserver(draw);ro.observe($('map'));show();document.fonts&&document.fonts.ready.then(draw)}
+</script></body></html>

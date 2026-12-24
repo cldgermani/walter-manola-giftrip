@@ -59,6 +59,9 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-47 | 24/12/2026 | FonteAntica: foto della vasca al posto del borgo; voucher senza voti, con frasi vere degli ospiti | Decisa, online |
 | D-48 | 24/12/2026 | Nota scherzosa, quattro testi corretti e strada sterrata | Decisa, online |
 | D-49 | 24/12/2026 | Collaudo corto prima di questa pubblicazione, e ok a pubblicare | Decisa, solo per questa volta |
+| D-50 | 24/12/2026 | Ogni scelta di progetto si scrive con alternative, motivo e come si torna indietro | Decisa |
+| D-51 | 24/12/2026 | Via la stima dei costi in dollari prima di partire | Decisa |
+| D-52 | 24/12/2026 | Si anticipa il modello: prima il grafo di navigazione, poi la giornata | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -294,7 +297,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 ### D-43 · Metodo MANENT in sei punti
 - **Data:** 21/12/2026
 - **Stato:** Decisa
-- **Scelta:** decisioni scritte subito nel registro condiviso; conferma in una riga per quelle che cambiano il prodotto; «fatto» solo con una prova ricontrollabile; collaudo corto di 10-15 prove d'uso; un thread per un solo risultato, con stima dei costi in dollari; proposte di struttura fatte da Claude con 2-3 varianti. Testo completo in REGOLE §0.
+- **Scelta:** decisioni scritte subito nel registro condiviso; conferma in una riga per quelle che cambiano il prodotto; «fatto» solo con una prova ricontrollabile; collaudo corto di 10-15 prove d'uso; un thread per un solo risultato, ~~con stima dei costi in dollari~~ (tolta, D-51); proposte di struttura fatte da Claude con 2-3 varianti. Testo completo in REGOLE §0.
 - **Supera:** la decisione delle 15:41 dello stesso giorno (registro solo su main, D-20261221-10): le voci in attesa stanno nel file condiviso, su main resta la storia di quelle consolidate.
 - **Fonte:** Claudio, chat 21/12 19:39 («vai»); registro D-20261221-51.
 
@@ -339,6 +342,30 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Scelta:** 12 prove d'uso su telefono e PC più i controlli sulle parti toccate, al posto dei due collaudi completi di `tools/pubblica.sh`. Ok a pubblicare alle 11:58, «Sì, con la nota scherzosa».
 - **Aperto:** `tools/pubblica.sh` e CLAUDE.md chiedono ancora il collaudo completo, REGOLE §0 quello corto: da allineare con Claudio.
 - **Fonte:** Claudio, schede del 24/12 11:16 e 11:58; registro D-20261224-05, -07, -10.
+
+### D-50 · Ogni scelta di progetto è documentata e reversibile
+- **Data:** 24/12/2026
+- **Stato:** Decisa
+- **Scelta:** ogni scelta si scrive con le alternative scartate, il motivo e come si torna indietro. Regola in REGOLE §0; primo esempio in MODELLO_NAVIGAZIONE §10.
+- **Alternative scartate:** scrivere solo la scelta, come in molte voci qui sopra: si sa cosa, non come disfarla.
+- **Come si torna indietro:** barrare la riga in REGOLE §0.
+- **Fonte:** Claudio, chat 24/12 18:04 («Prendi sempre tutte le scelte documentate, in modo che poi se dobbiamo ripercorrerle ci possiamo tornare indietro»); registro D-20261224-15.
+
+### D-51 · Via la stima dei costi in dollari
+- **Data:** 24/12/2026
+- **Stato:** Decisa; supera la parte sui costi di D-43
+- **Scelta:** un thread non deve più stimare i costi in dollari prima di partire, né fermarsi per quello. Restano un thread per un solo risultato, il collaudo corto e il dire quanto dura un collaudo lungo.
+- **Motivo:** era nata quando i crediti erano finiti.
+- **Come si torna indietro:** rimettere la frase in REGOLE §0 (metodo MANENT, punto 5) e nelle istruzioni del progetto, punto «Thread».
+- **Fonte:** Claudio, chat 24/12 18:05; registro D-20261224-16.
+
+### D-52 · Prima il grafo di navigazione, poi la giornata
+- **Data:** 24/12/2026
+- **Stato:** Decisa
+- **Scelta:** un primo pezzo della fase 2 si anticipa al 24/12 sera, senza toccare il sito né main: il modello di navigazione riapplicabile (I-36, passo 7).
+- **Alternative scartate:** la giornata tipizzata (I-30, I-31), che resta dopo.
+- **Come si torna indietro:** il lavoro sta solo nel ramo `claude/project-thread-4tuuif`: basta non unirlo.
+- **Fonte:** Claudio, chat 24/12 18:02 e 18:03 («stavamo lavorando all'alberatura a grafi, no?»); registro D-20261224-14.
 
 ## La piattaforma Giftrip
 

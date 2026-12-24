@@ -1,0 +1,1461 @@
+{
+ "sito": "https://cldgermani.github.io/walter-manola-giftrip/index.html",
+ "misurato_il": "2026-12-24",
+ "schermo": "PC 1440x900",
+ "viste": {
+  "_ordine": [
+   "regalo:SECTION",
+   "quando:SECTION",
+   "programma:SECTION",
+   "componi:DIV",
+   "dove-prenotare:ASIDE",
+   "moto:SECTION",
+   "trekking:SECTION",
+   "mangiare:SECTION",
+   "luoghi:SECTION",
+   "dove:SECTION"
+  ],
+  "regalo": {
+   "schede": {
+    "gift-fonte": 1,
+    "gift-rafting": 1
+   },
+   "viste": {
+    "": 1,
+    "programma": 3,
+    "quando": 1,
+    "voucher-lock": 5
+   },
+   "proposte": {},
+   "secondaFinestra": [],
+   "fuori": {
+    "file": 1,
+    "telefono": 18,
+    "altri siti": 9,
+    "mappe": 8
+   }
+  },
+  "quando": {
+   "schede": {
+    "gift-rafting": 5,
+    "pl-norcia": 3,
+    "pl-roccaporena": 2,
+    "pl-visso": 2,
+    "tk-2": 2,
+    "tk-1": 2,
+    "tk-B": 1,
+    "giro-1": 1,
+    "pl-castelluccio": 2,
+    "tk-4": 1,
+    "pl-fiastra": 1,
+    "giro-2": 1,
+    "giro-4": 1
+   },
+   "viste": {
+    "trekking": 1,
+    "moto": 1
+   },
+   "proposte": {},
+   "secondaFinestra": [],
+   "fuori": {
+    "altri siti": 11
+   }
+  },
+  "programma": {
+   "schede": {
+    "r-ida": 3,
+    "r-guaita": 4,
+    "r-branca": 2,
+    "r-granaro": 3,
+    "r-castoro": 4,
+    "r-sienti": 2,
+    "r-laghetto": 1,
+    "r-casette": 1,
+    "r-tipico": 1,
+    "r-filanda": 1
+   },
+   "viste": {
+    "componi": 1
+   },
+   "proposte": {
+    "0": 4,
+    "1": 4,
+    "2": 4,
+    "3": 4
+   },
+   "secondaFinestra": [],
+   "fuori": {
+    "telefono": 1
+   }
+  },
+  "componi": {
+   "schede": {
+    "r-guaita": 1,
+    "r-branca": 2,
+    "r-granaro": 2,
+    "r-ida": 2,
+    "r-filanda": 1
+   },
+   "viste": {},
+   "proposte": {},
+   "secondaFinestra": [],
+   "fuori": {
+    "altri siti": 1,
+    "telefono": 1
+   }
+  },
+  "dove-prenotare": {
+   "schede": {
+    "r-guaita": 2,
+    "r-castoro": 1,
+    "r-granaro": 1,
+    "r-branca": 1,
+    "r-ida": 2,
+    "r-taverna": 1,
+    "r-sienti": 1,
+    "r-laghetto": 1,
+    "r-casette": 1,
+    "r-tipico": 1,
+    "r-filanda": 1
+   },
+   "viste": {},
+   "proposte": {},
+   "secondaFinestra": [],
+   "fuori": {
+    "telefono": 14,
+    "altri siti": 17,
+    "mappe": 11
+   }
+  },
+  "moto": {
+   "schede": {
+    "r-ida": 13,
+    "r-taverna": 9,
+    "ev-fior": 3,
+    "ev-lent": 1,
+    "pl-norcia": 2,
+    "pl-castelluccio": 3,
+    "pl-presta": 3,
+    "pl-visso": 3,
+    "r-casette": 4,
+    "ev-fol": 2,
+    "pl-fiastra": 1,
+    "r-sienti": 5,
+    "r-branca": 1,
+    "r-tavernetta": 4
+   },
+   "viste": {},
+   "proposte": {
+    "0": 1,
+    "1": 1,
+    "2": 3
+   },
+   "secondaFinestra": [],
+   "fuori": {
+    "file": 12,
+    "mappe": 28,
+    "altri siti": 8,
+    "telefono": 7
+   }
+  },
+  "trekking": {
+   "schede": {
+    "tk-1": 3,
+    "tk-2": 3,
+    "tk-3": 3,
+    "tk-4": 4,
+    "tk-A": 3,
+    "tk-B": 3,
+    "tk-C": 3,
+    "r-branca": 5,
+    "pl-presta": 4,
+    "r-ida": 31,
+    "r-taverna": 25,
+    "r-laghetto": 6,
+    "pl-visso": 1,
+    "ev-fior": 2,
+    "ev-lent": 1,
+    "pl-castelluccio": 2
+   },
+   "viste": {
+    "quando": 4
+   },
+   "proposte": {
+    "0": 2,
+    "1": 2,
+    "3": 1
+   },
+   "secondaFinestra": [],
+   "fuori": {
+    "altri siti": 23,
+    "mappe": 38,
+    "telefono": 12,
+    "komoot": 21
+   }
+  },
+  "mangiare": {
+   "schede": {
+    "r-guaita": 1,
+    "r-granaro": 1,
+    "r-sienti": 2,
+    "r-branca": 2,
+    "r-taverna": 1,
+    "pl-fiastra": 1,
+    "giro-2": 1,
+    "ev-rita": 1,
+    "pl-roccaporena": 1,
+    "ev-fior": 1,
+    "pl-castelluccio": 1,
+    "tk-2": 1,
+    "tk-4": 1,
+    "tk-A": 1,
+    "tk-B": 1,
+    "tk-C": 1,
+    "giro-1": 1,
+    "r-ida": 1,
+    "pl-norcia": 2,
+    "giro-3": 1,
+    "ev-bened": 1,
+    "tk-1": 1,
+    "pl-visso": 2,
+    "giro-4": 1,
+    "tk-3": 1
+   },
+   "viste": {},
+   "proposte": {
+    "0": 5,
+    "1": 4,
+    "2": 6,
+    "3": 6
+   },
+   "secondaFinestra": [],
+   "fuori": {
+    "telefono": 12,
+    "altri siti": 16,
+    "mappe": 24
+   }
+  },
+  "luoghi": {
+   "schede": {
+    "r-branca": 2,
+    "r-sienti": 2,
+    "r-granaro": 2,
+    "giro-1": 8,
+    "giro-3": 6,
+    "ev-bened": 1,
+    "ev-nero": 1,
+    "tk-B": 2,
+    "tk-C": 2,
+    "r-ida": 2,
+    "r-taverna": 2,
+    "giro-4": 6,
+    "ev-fior": 1,
+    "ev-lent": 1,
+    "tk-2": 2,
+    "tk-1": 2,
+    "tk-4": 2,
+    "tk-A": 2,
+    "r-guaita": 3,
+    "r-castoro": 2,
+    "prg-moto": 1,
+    "r-tipico": 2,
+    "ev-rita": 1,
+    "giro-2": 4,
+    "tk-3": 2,
+    "r-filanda": 2,
+    "r-laghetto": 2,
+    "ev-fol": 1,
+    "r-casette": 2
+   },
+   "viste": {},
+   "proposte": {
+    "0": 4,
+    "1": 4,
+    "2": 6,
+    "3": 5
+   },
+   "secondaFinestra": [],
+   "fuori": {
+    "altri siti": 8,
+    "mappe": 15
+   }
+  },
+  "dove": {
+   "schede": {
+    "gift-rafting": 1
+   },
+   "viste": {
+    "moto": 1,
+    "trekking": 1,
+    "luoghi": 1,
+    "mangiare": 1,
+    "programma": 1
+   },
+   "proposte": {},
+   "secondaFinestra": [
+    "norcia",
+    "castelluccio",
+    "presta",
+    "eutizio",
+    "roccaporena",
+    "visso",
+    "fiastra"
+   ],
+   "fuori": {
+    "file": 1,
+    "mappe": 3
+   }
+  }
+ },
+ "schede": {
+  "gift-fonte": {
+   "aperta": true,
+   "titolo": "Tre notti a FonteAntica",
+   "link": [
+    "voucher-lock"
+   ],
+   "proposte": [],
+   "fuori": [
+    "telefono",
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "gift-rafting": {
+   "aperta": true,
+   "titolo": "Rafting sul fiume Corno",
+   "link": [
+    "voucher-lock"
+   ],
+   "proposte": [],
+   "fuori": [
+    "telefono",
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "pl-norcia": {
+   "aperta": true,
+   "titolo": "Norcia",
+   "link": [
+    "r-branca",
+    "r-sienti",
+    "r-granaro",
+    "giro-1",
+    "giro-3",
+    "ev-bened",
+    "ev-nero"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "pl-roccaporena": {
+   "aperta": true,
+   "titolo": "Cascia e Roccaporena",
+   "link": [
+    "prg-moto",
+    "r-tipico",
+    "ev-rita"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "pl-visso": {
+   "aperta": true,
+   "titolo": "Visso",
+   "link": [
+    "giro-1",
+    "giro-2",
+    "giro-4",
+    "tk-3",
+    "r-filanda",
+    "r-laghetto",
+    "ev-fol"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "tk-2": {
+   "aperta": true,
+   "titolo": "Monte Vettore",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "pl-presta",
+    "quando",
+    "pl-castelluccio"
+   ],
+   "proposte": [
+    0
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "tk-1": {
+   "aperta": true,
+   "titolo": "Lago di Pilato e anello di cresta",
+   "link": [
+    "r-branca",
+    "pl-presta",
+    "tk-4",
+    "quando"
+   ],
+   "proposte": [
+    1
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "tk-B": {
+   "aperta": true,
+   "titolo": "Anello del Pian Grande",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "ev-fior",
+    "ev-lent",
+    "pl-castelluccio"
+   ],
+   "proposte": [
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "giro-1": {
+   "aperta": true,
+   "titolo": "Il grande anello dei Piani",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "ev-fior",
+    "ev-lent",
+    "pl-norcia",
+    "pl-castelluccio",
+    "pl-presta",
+    "pl-visso"
+   ],
+   "proposte": [
+    0,
+    1,
+    2
+   ],
+   "fuori": [
+    "mappe",
+    "altri siti",
+    "telefono"
+   ],
+   "gpx": true
+  },
+  "pl-castelluccio": {
+   "aperta": true,
+   "titolo": "Castelluccio e il Pian Grande",
+   "link": [
+    "tk-B",
+    "tk-C",
+    "r-ida",
+    "r-taverna",
+    "giro-1",
+    "giro-3",
+    "giro-4",
+    "ev-fior",
+    "ev-lent"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "tk-4": {
+   "aperta": true,
+   "titolo": "Cima del Lago",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "pl-presta",
+    "quando",
+    "pl-castelluccio"
+   ],
+   "proposte": [],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "pl-fiastra": {
+   "aperta": true,
+   "titolo": "Lago di Fiastra",
+   "link": [
+    "giro-2",
+    "r-casette"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "giro-2": {
+   "aperta": true,
+   "titolo": "Fiastra, Sassotetto e Sarnano",
+   "link": [
+    "r-casette",
+    "ev-fol",
+    "pl-visso",
+    "pl-fiastra"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "mappe",
+    "telefono",
+    "altri siti"
+   ],
+   "gpx": true
+  },
+  "giro-4": {
+   "aperta": true,
+   "titolo": "Il versante marchigiano: Montegallo, Montemonaco e Amandola",
+   "link": [
+    "r-tavernetta",
+    "ev-fior",
+    "ev-fol",
+    "pl-castelluccio",
+    "pl-presta",
+    "pl-visso"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti",
+    "telefono"
+   ],
+   "gpx": true
+  },
+  "r-ida": {
+   "aperta": true,
+   "titolo": "Da Mamma Ida",
+   "link": [
+    "r-taverna"
+   ],
+   "proposte": [
+    0,
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-guaita": {
+   "aperta": true,
+   "titolo": "Ristorante Guaita",
+   "link": [
+    "r-sienti"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-branca": {
+   "aperta": true,
+   "titolo": "Brancaleone da Norcia",
+   "link": [
+    "ev-bened",
+    "pl-norcia",
+    "tk-1",
+    "r-sienti"
+   ],
+   "proposte": [
+    0,
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-granaro": {
+   "aperta": true,
+   "titolo": "Granaro del Monte",
+   "link": [
+    "r-branca"
+   ],
+   "proposte": [
+    0,
+    2,
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-castoro": {
+   "aperta": true,
+   "titolo": "Ristorante Il Castoro",
+   "link": [
+    "r-guaita",
+    "r-granaro"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-sienti": {
+   "aperta": true,
+   "titolo": "Osteria Sienti'n può",
+   "link": [
+    "pl-norcia",
+    "giro-3",
+    "r-branca"
+   ],
+   "proposte": [
+    1,
+    2
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-laghetto": {
+   "aperta": true,
+   "titolo": "Il Laghetto",
+   "link": [
+    "pl-visso",
+    "tk-3"
+   ],
+   "proposte": [
+    1
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-casette": {
+   "aperta": true,
+   "titolo": "Agriturismo Le Casette",
+   "link": [
+    "pl-fiastra",
+    "giro-2"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-tipico": {
+   "aperta": true,
+   "titolo": "Ristorante Tipico",
+   "link": [
+    "ev-rita",
+    "pl-roccaporena"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-filanda": {
+   "aperta": true,
+   "titolo": "Ristorante La Filanda",
+   "link": [
+    "pl-visso"
+   ],
+   "proposte": [
+    3
+   ],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "r-taverna": {
+   "aperta": true,
+   "titolo": "Taverna Castelluccio",
+   "link": [
+    "ev-fior",
+    "pl-castelluccio",
+    "tk-2",
+    "tk-4",
+    "tk-A",
+    "tk-B",
+    "tk-C",
+    "giro-1",
+    "r-ida"
+   ],
+   "proposte": [],
+   "fuori": [
+    "telefono",
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "ev-fior": {
+   "aperta": true,
+   "titolo": "🌸 La fioritura di Castelluccio",
+   "link": [
+    "q-fioritura",
+    "pl-castelluccio",
+    "tk-B",
+    "tk-C",
+    "giro-1",
+    "giro-3",
+    "giro-4",
+    "r-ida",
+    "r-taverna"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "ev-lent": {
+   "aperta": true,
+   "titolo": "🌾 La raccolta della lenticchia",
+   "link": [
+    "q-agosto",
+    "pl-castelluccio",
+    "tk-B",
+    "giro-1",
+    "r-ida"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "pl-presta": {
+   "aperta": true,
+   "titolo": "Forca di Presta",
+   "link": [
+    "tk-2",
+    "tk-1",
+    "tk-4",
+    "tk-A",
+    "giro-1",
+    "giro-3",
+    "giro-4"
+   ],
+   "proposte": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "ev-fol": {
+   "aperta": true,
+   "titolo": "🍂 Il foliage nei boschi",
+   "link": [
+    "q-autunno",
+    "giro-2",
+    "giro-4",
+    "pl-visso"
+   ],
+   "proposte": [],
+   "fuori": [],
+   "gpx": false
+  },
+  "r-tavernetta": {
+   "aperta": true,
+   "titolo": "Ristorante La Tavernetta",
+   "link": [
+    "giro-4"
+   ],
+   "proposte": [],
+   "fuori": [
+    "telefono",
+    "mappe"
+   ],
+   "gpx": false
+  },
+  "tk-3": {
+   "aperta": true,
+   "titolo": "Monte Bove, anello da Frontignano",
+   "link": [
+    "r-laghetto",
+    "pl-visso",
+    "quando"
+   ],
+   "proposte": [
+    1
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "tk-A": {
+   "aperta": true,
+   "titolo": "Monte Macchialta e il Belvedere",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "pl-presta",
+    "pl-castelluccio"
+   ],
+   "proposte": [],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "tk-C": {
+   "aperta": true,
+   "titolo": "Monte Abuzzago",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "ev-fior",
+    "pl-castelluccio"
+   ],
+   "proposte": [
+    0
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe",
+    "telefono",
+    "komoot"
+   ],
+   "gpx": false
+  },
+  "ev-rita": {
+   "aperta": true,
+   "titolo": "🎉 Festa di Santa Rita, Cascia",
+   "link": [
+    "q-primavera",
+    "pl-roccaporena",
+    "r-tipico"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "giro-3": {
+   "aperta": true,
+   "titolo": "Forca Canapine, Arquata e Forca di Presta",
+   "link": [
+    "r-ida",
+    "r-taverna",
+    "r-sienti",
+    "r-branca",
+    "ev-fior",
+    "pl-norcia",
+    "pl-castelluccio",
+    "pl-presta"
+   ],
+   "proposte": [
+    2
+   ],
+   "fuori": [
+    "mappe",
+    "telefono",
+    "altri siti"
+   ],
+   "gpx": true
+  },
+  "ev-bened": {
+   "aperta": true,
+   "titolo": "🎉 San Benedetto, Norcia",
+   "link": [
+    "q-fioritura",
+    "pl-norcia",
+    "r-granaro",
+    "r-branca"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "ev-nero": {
+   "aperta": true,
+   "titolo": "🍄 Nero Norcia",
+   "link": [
+    "q-inverno",
+    "pl-norcia",
+    "r-castoro"
+   ],
+   "proposte": [],
+   "fuori": [
+    "mappe",
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "prg-moto": {
+   "aperta": true,
+   "titolo": "Più curve, meno scarponi",
+   "link": [
+    "r-guaita",
+    "r-sienti",
+    "r-castoro",
+    "r-casette",
+    "r-granaro",
+    "r-tipico"
+   ],
+   "proposte": [],
+   "fuori": [],
+   "gpx": false
+  },
+  "quando": {
+   "aperta": true,
+   "titolo": "Quando andare",
+   "link": [
+    "gift-rafting",
+    "pl-norcia",
+    "pl-roccaporena",
+    "pl-visso",
+    "tk-2",
+    "tk-1",
+    "tk-B",
+    "giro-1",
+    "pl-castelluccio",
+    "tk-4",
+    "pl-fiastra",
+    "giro-2",
+    "giro-4",
+    "trekking",
+    "moto"
+   ],
+   "proposte": [],
+   "fuori": [
+    "altri siti"
+   ],
+   "gpx": false
+  },
+  "pl-eutizio": {
+   "aperta": true,
+   "titolo": "Preci e Sant'Eutizio",
+   "link": [
+    "r-guaita",
+    "r-castoro"
+   ],
+   "proposte": [
+    3
+   ],
+   "fuori": [
+    "altri siti",
+    "mappe"
+   ],
+   "gpx": false
+  }
+ },
+ "proposte": {
+  "0": [
+   "r-guaita",
+   "gift-fonte",
+   "giro-1",
+   "pl-eutizio",
+   "tk-1",
+   "pl-presta",
+   "pl-norcia",
+   "r-branca",
+   "tk-2",
+   "tk-4",
+   "r-tavernetta",
+   "r-casette",
+   "r-granaro",
+   "r-ida",
+   "r-castoro",
+   "gift-rafting",
+   "pl-castelluccio",
+   "r-taverna",
+   "tk-3",
+   "tk-C"
+  ],
+  "1": [
+   "r-guaita",
+   "gift-fonte",
+   "giro-1",
+   "pl-eutizio",
+   "tk-1",
+   "pl-presta",
+   "pl-norcia",
+   "r-branca",
+   "tk-2",
+   "tk-4",
+   "r-tavernetta",
+   "r-casette",
+   "r-sienti",
+   "r-castoro",
+   "r-laghetto",
+   "gift-rafting",
+   "tk-C",
+   "pl-castelluccio",
+   "tk-3",
+   "pl-visso"
+  ],
+  "2": [
+   "r-guaita",
+   "gift-fonte",
+   "giro-1",
+   "pl-eutizio",
+   "tk-1",
+   "pl-presta",
+   "pl-norcia",
+   "r-branca",
+   "tk-2",
+   "tk-4",
+   "r-tavernetta",
+   "r-casette",
+   "r-sienti",
+   "r-castoro",
+   "r-granaro",
+   "r-tipico",
+   "gift-rafting",
+   "pl-castelluccio",
+   "giro-3",
+   "pl-fiastra",
+   "pl-visso",
+   "giro-2",
+   "tk-3",
+   "pl-roccaporena"
+  ],
+  "3": [
+   "gift-fonte",
+   "pl-eutizio",
+   "r-guaita",
+   "tk-1",
+   "pl-norcia",
+   "r-branca",
+   "tk-2",
+   "tk-4",
+   "r-tavernetta",
+   "r-casette",
+   "r-granaro",
+   "r-ida",
+   "r-castoro",
+   "r-filanda",
+   "gift-rafting",
+   "pl-castelluccio",
+   "tk-B",
+   "r-taverna",
+   "pl-presta",
+   "tk-3",
+   "giro-1",
+   "pl-visso",
+   "r-laghetto"
+  ]
+ },
+ "pagina_viaggio": [
+  "r-guaita",
+  "r-branca",
+  "r-granaro",
+  "tk-2",
+  "r-ida",
+  "r-castoro",
+  "tk-C",
+  "gift-fonte",
+  "giro-1",
+  "pl-eutizio",
+  "pl-norcia",
+  "gift-rafting",
+  "pl-castelluccio",
+  "pl-presta",
+  "r-taverna",
+  "voucher-lock",
+  "moto",
+  "trekking",
+  "luoghi",
+  "mangiare",
+  "programma"
+ ],
+ "indirizzi": {
+  "pl-norcia": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 31796
+  },
+  "gift-rafting": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "gift-fonte": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "pl-roccaporena": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 35061
+  },
+  "tk-2": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 19569
+  },
+  "pl-visso": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 35061
+  },
+  "tk-1": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 19569
+  },
+  "tk-B": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 22843
+  },
+  "giro-1": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 14838
+  },
+  "pl-castelluccio": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 31796
+  },
+  "tk-4": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 21170
+  },
+  "pl-fiastra": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 36723
+  },
+  "giro-2": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 14838
+  },
+  "giro-4": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 16617
+  },
+  "r-ida": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-guaita": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-granaro": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-branca": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-castoro": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-sienti": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-laghetto": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-casette": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-tipico": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-filanda": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-taverna": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "ev-fior": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "ev-lent": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "pl-presta": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 33427
+  },
+  "ev-fol": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "r-tavernetta": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "tk-3": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 21170
+  },
+  "tk-A": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 22843
+  },
+  "tk-C": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 24064
+  },
+  "ev-rita": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "giro-3": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 16617
+  },
+  "ev-bened": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "ev-nero": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "prg-moto": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 5548
+  },
+  "pl-eutizio": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 33427
+  },
+  "apri-classico": {
+   "finestra": "proposta",
+   "in_vista": false,
+   "y": 0
+  },
+  "apri-cime": {
+   "finestra": "proposta",
+   "in_vista": false,
+   "y": 0
+  },
+  "apri-moto": {
+   "finestra": "proposta",
+   "in_vista": false,
+   "y": 0
+  },
+  "apri-lento": {
+   "finestra": "proposta",
+   "in_vista": false,
+   "y": 0
+  },
+  "quando": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 966
+  },
+  "programma": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 3210
+  },
+  "componi": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 7414
+  },
+  "dove-prenotare": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 12299
+  },
+  "moto": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 14377
+  },
+  "trekking": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 18717
+  },
+  "mangiare": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 26903
+  },
+  "luoghi": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 31576
+  },
+  "dove": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 38011
+  },
+  "regalo": {
+   "finestra": null,
+   "in_vista": true,
+   "y": 725
+  },
+  "come-usare": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  },
+  "voucher-lock": {
+   "finestra": null,
+   "in_vista": false,
+   "y": 0
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# Modello logico di Giftrip: navigazione, dati e regole (v1, 21/12/2026; §8 e §9 aggiunti il 24/12/2026, da approvare)
+# Modello logico di Giftrip: navigazione, dati e regole (v1, 21/12/2026; §8 e §9 aggiunti il 24/12/2026, da approvare; revisione e controllo automatico la sera del 24/12, §2, §3, §4, §6, §10)
 
 **Obiettivo (Claudio, 21/12 19:31, D-40).** Un modello matematico, logico e funzionale, riapplicabile, che mescola strutture dati e teoria dei grafi. Prende come casi di riferimento **tutti i problemi avuti sul sito dei Sibillini**, li impedisce per costruzione e fa da base per Giftrip. Il sito dei Sibillini è il primo caso a cui si applica. La sezione 6 dice, problema per problema, quale regola lo impedisce e quale problema nessuna regola copre ancora.
 
@@ -29,6 +29,16 @@ I **comandi** («Scegli», «☆ Segna», «Facciamo questo viaggio», i filtri)
 | **laterale** | S → S | «← Indietro» torna alla scheda di prima (pila) |
 | **a parte** | V/S → E | nessuno: E si apre in una scheda nuova del browser, il sito resta com'era (scheda aperta compresa) |
 
+**Revisione del 24/12.** Mancavano due archi e una definizione, e senza di loro il controllo automatico non può giudicare:
+
+| Arco | Da → a | Cosa si deve scrivere |
+|---|---|---|
+| **va** | V/S → V | un link nel testo che porta a una vista fuori dal menu (per esempio dal compositore alla pagina del viaggio) |
+| **comando** | V/S → V | un bottone che cambia il viaggio o chiude la scheda («Facciamo questo viaggio», «Apri il copilota»): dove porta la vista e se si vede un effetto |
+
+«A parte» vuol dire **il sito resta com'era**, non per forza «scheda nuova»: telefono, email e file scaricati non aprono una scheda e vanno bene lo stesso.
+Una **conferma** (Svuota, Annulla) è una finestra di passaggio, non una scheda: non parla di una cosa e non ha un indirizzo.
+
 ## 3. Regole (forma matematica)
 
 Siano d(u, v) la distanza minima in clic e Pila la sequenza delle schede aperte.
@@ -41,9 +51,17 @@ Siano d(u, v) la distanza minima in clic e Pila la sequenza delle schede aperte.
 - **R6 Entrate dichiarate.** Per ogni scheda dinamica Entrate(k) è un elenco chiuso, e per ogni e ∈ Entrate(k) è scritto cosa cambia in P(k, e). Se un'entrata non è nell'elenco, è un errore.
 - **R7 Indirizzo.** Ogni V e ogni S ha un indirizzo che, aperto da fuori (link, QR, email), mostra quel nodo. Così ogni nodo del grafo corrisponde uno a uno a un punto del sito.
 - **R8 Niente giri a vuoto.** Un arco laterale verso una scheda che è già nella Pila non la riapre sopra: si torna a quella.
+  *Precedenza (24/12):* R3 vuole che Indietro torni a chi ha aperto la scheda, R8 che una scheda già aperta non si riapra. Se Pila = (…, s, …, u) e da u si va a s, vince R8: la pila si accorcia fino a s, e dopo Indietro(s) resta quello di prima.
 - **R9 Copie in linea.** Se una cosa è anche scritta per intero dentro una vista (per esempio i giri a fisarmonica in «In moto»), quella copia è generata dalla stessa fonte della scheda: un testo, due presentazioni.
 
+- **R10 Effetto** (proposta del 24/12). Ogni arco, percorso, cambia qualcosa che si vede. Un clic senza effetto è un errore anche se il link è giusto.
+- **R11 Legami nei due sensi** (proposta del 24/12). Se la scheda di una cosa a rimanda a una cosa b di genere diverso, anche b rimanda ad a. Il legame si scrive una volta nei dati e le due schede lo leggono. Tra cose dello stesso genere (un ristorante e la sua alternativa) il senso unico è ammesso.
+
+**«Foglia» (precisazione).** §1 chiama la scheda «foglia di contenuto», ma una scheda ha uscite. Nel grafo le foglie vere, con grado di uscita 0, sono solo i nodi E.
+
 ## 4. Misure da calcolare (script sul JSON)
+
+**Dal 24/12 le calcola `modello/navigazione/controlla.js`**, su qualunque grafo scritto nel formato di `modello/navigazione/LEGGIMI.md`. Dà tre esiti: rispettata, violata, non verificabile (manca il dato). L'ultimo non vale mai come «rispettata».
 
 Visita in ampiezza da r (R1, R2), visita all'indietro verso r (R3), componenti fortemente connesse (R3), nodi V/S con uscita 0 (R4), archi verso E con apertura «sostituisce» (R4), cose con più di una scheda (R5), entrate non dichiarate (R6), nodi senza indirizzo (R7), nodi raggiungibili da un solo punto (fragili: se si toglie quel link, spariscono).
 
@@ -99,9 +117,31 @@ Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 s
 | «Partiamo da questo» che accende tutto (n. 48); comandi che non dicono dove portano | T (comando = σ → σ′ con vista dichiarata) |
 | QR che dà 404 (n. 33); telefono con la versione vecchia (n. 10, 42) | R7 sul QR come indirizzo; per la versione serve I-34 (versione visibile): **solo in parte coperto** |
 | «Anche senza rete» promesso e non vero (§6) | D7 (§8.2, proposta del 24/12): ogni promessa è un'asserzione legata a una prova |
+| **Dal 21 al 24/12** | |
+| «Collegati» che mancano: Forca di Presta non rimandava al giro n. 1 (V19); oggi Mamma Ida non rimanda a giri, sentieri e feste che la citano | R11 (nuova). Prima nessuna regola lo copriva |
+| «Dove prenotare ↓» che sul PC non fa niente | R10 (nuova) |
+| Mamma Ida → Taverna → Mamma Ida: servono tre Indietro (misurato il 24/12) | R8, con la precedenza su R3 |
+| Guida viola che ripeteva l'introduzione delle quattro proposte | R5, letta anche dentro una vista: il controllo non lo vede, serve l'occhio |
+| Pranzo al sacco scritto solo in «Per domani»; giro che spariva dopo pranzo | G5 e G4 (§8.1) |
+| Percorso Kneipp senza fonte; frase di «Carolina» non trovata; «nessuna scadenza» del rafting non scritta sul coupon | D4 |
+| Cantiere del Bove, nome di Mamma Ida su Google Maps: veri a suo tempo, poi cambiati | D5, estesa ai nomi scritti da altri |
+| Sauna «piccolo extra», strada sterrata taciuta | **Non coperto:** D4 controlla quello che c'è scritto, non quello che manca. Serve un elenco di domande per tipo di scheda (alloggio: prezzo degli extra, strada d'arrivo) |
+| Foto di FonteAntica senza permesso | **Coperto a metà:** serve che «permesso» sia un campo del fatto-foto, obbligatorio come la fonte |
+| Tempi in auto presentati «in moto» | D3 non basta: la tratta deve dire anche il mezzo con cui è stata misurata |
+| Voucher e codice del rafting leggibili nella storia del repository | D8, estesa: vale per tutta la storia, non solo per l'ultima versione |
+| `correzioni.py` che non riparte più | **Non coperto:** serve una regola «la base dati si ricostruisce da zero, e il collaudo lo prova» |
+| Cinque test fermi perché cercavano il copilota sul telefono | F1: i test si leggono dallo stesso elenco delle funzioni, per dispositivo. Oggi l'elenco non dice il dispositivo |
+| Tabella del 21/12: «`#apri-…` non apre nulla». Il 24/12 online apre le quattro proposte, anche alla prima visita | **Errore di misura, o cambiato nel frattempo: non lo so.** Ogni misura porta data, dispositivo e modo, e si rifà prima di usarla |
 | Schede «asettiche», pagina ibrida, rosa invece di rosso, PDF brutto (n. 18, 21, 32, 35, 46) | **Non coperto:** sono giudizi di gusto. Il modello può solo imporre un controllo con gli occhi (REGOLE §0) |
 | Refusi e frasi (lettera, «ve lo siate goduto», n. 40) | **Non coperto:** rilettura |
 | Errori di metodo: sostituzioni troppo larghe, due thread sullo stesso file, collaudi sulla proposta 1 (§6) | **Non coperto dal modello:** sono regole di lavoro, già in REGOLE §2 e §6 |
+
+### Esito della revisione (24/12 sera)
+
+- **Reggono:** R1, R2, R4, R5, R6, R7, R9 e i livelli T, P, Σ. Nessun bug dal 21 al 24/12 le smentisce.
+- **Si contraddicevano:** R3 e R8 (ora c'è la precedenza); «foglia» in §1 e in R4; «a parte» intesa come scheda nuova, che avrebbe condannato telefono e file.
+- **Mancavano:** R10 e R11, aggiunte; per i dati, le quattro voci segnate sopra (omissioni, permesso delle foto, mezzo della misura, ricostruibilità), **non ancora scritte come regole**.
+- **Limite:** il grafo vede collegamenti, non testi né gusto. E il telefono è un secondo grafo (Dev2), mai misurato.
 
 ## 7. Scaletta (I-36)
 
@@ -109,9 +149,9 @@ Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 s
 2. Cos'è un nodo, cos'è una scheda, foglie statiche e dinamiche (§1). **Fatto il 21/12.**
 3. JSON del sito di oggi, dai clic veri. **Prima versione il 21/12**, a livello di famiglie (ristoranti ×12…).
 4. Misure. **Prima versione il 21/12** (`misure.txt`).
-5. 10 archi rivisti a mano. Il 21/12 ne sono stati cliccati davvero 55 in locale, non sul sito online: sul sito online, giovedì.
+5. 10 archi rivisti a mano. Il 21/12 ne sono stati cliccati davvero 55 in locale, non sul sito online: sul sito online, giovedì. **Fatto il 24/12 sera, solo guardando:** tutte le 38 schede aperte, 55 indirizzi, 241 link esterni contati, Indietro provato su 8 percorsi (`modello/navigazione/misura/`).
 6. Problemi per il 24 (`problemi.md`). **Fatto il 21/12**; si correggono solo se Claudio lo decide, dopo le priorità del regalo.
-7. Modello per la piattaforma: **proposta scritta il 24/12** (§8 livelli mancanti, §9 struttura dati); aspetta la scelta di Claudio.
+7. Modello per la piattaforma: **proposta scritta il 24/12** (§8 livelli mancanti, §9 struttura dati); aspetta la scelta di Claudio. **Navigazione: fatta il 24/12 sera** in `modello/navigazione/` (formato, controllo, generatore, prove).
 
 ## 8. I tre livelli che mancavano (24/12/2026) · PROPOSTA, aspetta l'ok di Claudio
 
@@ -205,3 +245,21 @@ Un database a grafo l'ho scartato: con poche centinaia di nodi il grafo si costr
 
 1. La struttura dati: A, B o C (consiglio B).
 2. Le soglie: buco massimo 60 minuti, zona da toccare 44 px, elementi fissi al 15% dello schermo.
+
+## 10. Scelte del modello di navigazione (24/12/2026 sera, thread «Costruire il modello di navigazione a grafo»)
+
+Scelte di Claude, da approvare. Si torna indietro senza toccare il sito, perché niente di questo è collegato al sito.
+
+| Scelta | Alternative scartate | Perché | Come si torna indietro |
+|---|---|---|---|
+| Un grafo solo per dispositivo, con ogni scheda come nodo | Famiglie («ristoranti ×12») come il 21/12; ogni stato del sito come nodo | Con le famiglie i legami mancanti di Mamma Ida non si vedevano; con gli stati il grafo è illeggibile | Il grafo a famiglie è ancora in `/mnt/project-files/mappa_sito_21dic/` |
+| «Cosa» separata dalla scheda | Riconoscere i doppioni dal nome o dal testo | Due finestre con nomi diversi parlano della stessa cosa: va scritto, non indovinato | Togliere il campo `cosa`; R5, R9 e R11 smettono di funzionare |
+| Il menu è un elenco; le frecce si calcolano | 110 frecce scritte a mano, come il 21/12 | Un fatto, una fonte (D1) | Scriverle come archi «va» |
+| Tre esiti, con «non verificabile» | Sì o no | Un dato che manca non è una regola rispettata | Una riga in `controlla.js` |
+| R8 vince su R3 | Riaprire sopra, come fa il sito oggi | Con la pila che cresce, chi gira tra due schede non esce più | `scheda_gia_aperta: "si riapre sopra"` e togliere R8 |
+| R10 e R11 nuove | Lasciarle al collaudo a occhio | Due bug veri che nessuna regola copriva | Toglierle da `controlla.js` e da §3 |
+| R11 solo tra generi diversi | Sempre; mai | L'alternativa di un ristorante può essere a senso unico (sono i legami `alternativa_di` di `trip.yaml`) | Togliere il confronto sul genere |
+| Il controllo riceve un oggetto, non un file | Leggere `trip.yaml`; interrogare un database | Vale con A, B e C di §9, che Claudio non ha ancora scelto | Non serve |
+| JavaScript senza librerie | Python; una libreria per grafi | È la lingua dei test del sito; bastano visite in ampiezza su poche centinaia di frecce | Riscrivere un file di 110 righe |
+| Un generatore, oltre al controllo | Solo il controllo | «Per costruzione» (D-40): il grafo nasce giusto. Non genera ancora pagine | Cancellare `genera.js` |
+
