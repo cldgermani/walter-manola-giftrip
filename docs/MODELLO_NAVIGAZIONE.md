@@ -159,6 +159,8 @@ Sono il dettaglio dei livelli D e P di §5 e il livello nuovo G. Le misure vengo
 
 ### 8.1 G · La giornata (I-30, I-31)
 
+> **24/12 sera:** la verifica da capo a fondo propone di correggere questa sezione prima di costruirla (orari calcolati, regole persona per persona, più basi, orari di apertura): [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md) §3 e §4. Aspetta il sì di Claudio.
+
 Una giornata è una sequenza ordinata di momenti g = (m₁ … mₙ). Un momento è
 
 **m = (inizio, fine, tipo, mezzo, da, a, rif, tappe)**

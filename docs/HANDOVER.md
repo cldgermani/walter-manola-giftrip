@@ -91,6 +91,12 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Non fatto:** il telefono; il generatore fa il grafo, non le pagine; nessuna correzione al sito.
 - **Aspetta Claudio:** quali problemi correggere sul sito. R10, R11 e l'unione su main approvate alle 18:20 (D-53).
 
+## Verifica del modello da capo a fondo (thread «Verificare il modello logico end to end», 24/12 sera)
+
+- **Fatto:** [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md): la struttura regge, i contatti fra i pezzi vanno fissati prima della giornata. Prove in `modello/verifica/` (`node modello/verifica/prove.js`, 18 su 18; `node modello/verifica/segui_viaggio.js`). Pagine del sito non toccate.
+- **Non fatto:** la giornata (I-30, I-31); solo un giorno su 22 è passato per la catena.
+- **Aspetta Claudio:** l'ok ai contatti di §4 e all'unione su main.
+
 ## Pulizia della storia git
 
 - **Fatta il 24/12** (D-15, scelta di Claudio alle 12:15: «Repository nuovo, il vecchio privato»). Il repository `walter-manola-giftrip` di oggi è **nuovo**: stessi file, stesso indirizzo del sito, storia riscritta senza i voucher in chiaro e senza il codice del rafting. Il vecchio si chiama `walter-manola-giftrip-archivio` ed è **privato**: è il backup, non si cancella e non si rende pubblico.
