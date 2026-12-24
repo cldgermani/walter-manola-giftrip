@@ -64,6 +64,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-52 | 24/12/2026 | Si anticipa il modello: prima il grafo di navigazione, poi la giornata | Decisa |
 | D-53 | 24/12/2026 | Due regole nuove nel modello di navigazione, e il modello su main | Decisa |
 | D-54 | 24/12/2026 | I contatti fra i pezzi del modello, poi la giornata | Decisa |
+| D-55 | 24/12/2026 | La giornata su main, e una proposta di correzioni al sito | Decisa (le correzioni no) |
 
 
 ## Il regalo di Walter e Manola
@@ -386,6 +387,15 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Alternative scartate:** fermarsi ai contatti; parlarne prima. Costruire la giornata com'era in MODELLO_NAVIGAZIONE §8.1: 7 errori falsi sul viaggio di prova.
 - **Come si torna indietro:** `git revert` del commit di unione; niente del sito ne dipende.
 - **Fonte:** Claudio, chat 24/12 18:40, e scheda delle 20:02 («Sì, e costruisci la giornata»); registro D-20261224-18 e -19.
+
+### D-55 · La giornata su main, e una proposta di correzioni al sito
+- **Data:** 24/12/2026
+- **Stato:** Decisa. Le correzioni al sito sono solo proposte: aspettano l'ok di Claudio.
+- **Contesto:** la giornata è costruita e ha trovato alcune cose da guardare sul sito ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md) §2).
+- **Scelta:** codice, prove e documento della giornata su main; Claude prepara le correzioni, prima e dopo, senza pubblicare: [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md).
+- **Alternative scartate:** mettere su main senza preparare le correzioni; tenere tutto da parte finché Claudio non ha letto.
+- **Come si torna indietro:** `git revert 39616b5`; niente del sito ne dipende.
+- **Fonte:** Claudio, scheda del 24/12 alle 23:26 UTC («Sì, e prepara le correzioni al sito»); registro D-20261224-20.
 
 ## La piattaforma Giftrip
 

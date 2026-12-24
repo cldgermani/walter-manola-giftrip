@@ -25,13 +25,13 @@ Un dato che manca esce come «manca il dato», mai come «va bene».
 
 **Orari.** 75 confrontati con il sito: 46 sono vincoli scritti, 11 vengono da durate ricavate dal sito stesso e non provano niente. **I 18 calcolati davvero tornano:** 16 entro 5 minuti, gli altri due a 10 e 15.
 
-**Da guardare sul sito.** Niente di questo impedisce di usare il regalo.
+**Da guardare sul sito.** Niente di questo impedisce di usare il regalo. Le correzioni proposte: [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md).
 
 | Cosa | Dove |
 |---|---|
 | Pomeriggio senza niente di scritto fino a cena | Fiastra (17:30–19:41), Castelluccio e Forca di Presta (16:38–19:50), Giro n. 4 (17:00–19:52), Rafting e Forca Canapine (18:30–19:50) |
 | Giro n. 1: «fino a Castelluccio sono 39 km, circa un'ora» non torna con il giro intero di 108 km e 2 h 31. Tolto il ritorno (7 + 45,4 km, 9 + 59 minuti) resterebbero circa 56 km e 1 h 23 | Giornata «Giro in moto n. 1». **Quale dei due numeri è sbagliato non lo so:** va rimisurato su Google Maps |
-| Mercoledì a pranzo una sola scheda, ed è chiusa. Il testo rimedia (Brancaleone; «chiedete a FonteAntica») | Sienti'n può in due giornate, Ristorante Tipico in una |
+| Mercoledì a pranzo una sola scheda, ed è chiusa. **Corretto dopo una prova sul sito:** per Sienti'n può, con la data messa, il promemoria del viaggio manda già da Brancaleone, con telefono e «Portami lì». Resta il Tipico: il promemoria dice «è chiuso» e basta | Ristorante Tipico, in «Cascia, Roccaporena e casa» |
 | «Poi un pranzo veloce»: non dice dove | Arrivo e Monte Abuzzago |
 
 **Dati che mancano nella base dati** (non errori del sito):
