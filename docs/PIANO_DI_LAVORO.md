@@ -29,8 +29,8 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
   - le schede doppie (Norcia in due finestre, la proposta in tre forme, «Quando andare» anche come finestra);
   - gli indirizzi delle schede (R7);
   - la pulizia della storia del repository (D-15, con il «vai»);
-  - la PR 1;
-  - RECAP.md;
+  - ~~la PR 1~~ (riportata in IDEE_SVILUPPO.md il 24/12);
+  - ~~RECAP.md~~ (allineato il 24/12);
   - il modello per la piattaforma.
 
 ## Fase 3 · man mano: persistenza, consistenza, struttura dati

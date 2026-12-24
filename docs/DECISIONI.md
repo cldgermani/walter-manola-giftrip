@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-21d (D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-24a (D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -55,6 +55,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-43 | 21/12/2026 | Metodo MANENT in sei punti | Decisa |
 | D-44 | 21/12/2026 | Pausa fino al «go» del 24/12, poi tre thread in parallelo | Decisa |
 | D-45 | 21/12/2026 | Regola zero: far rispettare le regole | Decisa |
+| D-46 | 24/12/2026 | «Go» alla scaletta del 24/12, nessuna decisione di Claude | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -304,6 +305,14 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Contesto:** 38 voci del registro erano date per consolidate, ma il coordinatore ne aveva ricontrollate 3 aprendo il file.
 - **Scelta:** la regola sta in testa a REGOLE e alle istruzioni del progetto, prima di tutto il resto (testo di Claudio parola per parola in [REGOLE.md](REGOLE.md)). Nel registro «consolidata» vale solo con percorso e sezione verificati; le altre 35 voci diventano «dichiarata dal thread».
 - **Fonte:** Claudio, chat 21/12 19:51; registro D-20261221-53.
+
+### D-46 · «Go» alla scaletta del 24/12, nessuna decisione di Claude
+- **Data:** 24/12/2026
+- **Stato:** Decisa
+- **Contesto:** alle 11:08 il coordinatore ha mandato a Claudio la scaletta: thread A il sito, thread C le verifiche, thread B i documenti; la sicurezza (pulizia della storia git, poi i segreti nei file del progetto) dopo A, perché riscrive il repository. Claudio l'aveva chiesta così: «Dobbiamo anche anonimizzare, mettere in sicurezza i voucher su GitHub ... fammi tu scaletta e poi io ti do il go».
+- **Scelta:** «Vai, procedi pure, fai le cose fatte bene, per dubbi o domande chiedi, nn prendere decisioni tue». Chiude la pausa di D-44.
+- **Da chiarire con Claudio prima della pulizia della storia:** D-15 chiede un «vai» suo e separato, perché non si torna indietro. La scaletta approvata la contiene, ma non è scritto se questo «vai» basta: glielo si chiede.
+- **Fonte:** Claudio, chat 24/12 11:12, in risposta al messaggio delle 11:08; registro D-20261224-03 e D-20261224-04.
 
 ## La piattaforma Giftrip
 

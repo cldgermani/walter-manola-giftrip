@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-21j (21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-24a (24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -44,6 +44,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 21/12/2026 · **Prima di chiudere, ogni thread aggiorna il suo paragrafo in HANDOVER.md**: dove è arrivato, cosa resta, cosa aspetta da Claudio. Così chi riparte non ha bisogno della chat. · Claudio, 21/12 (metodo MANENT)
 - ~~21/12/2026 · **Registro delle decisioni in attesa.** Il coordinatore scrive ogni decisione presa in chat in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), su main, prima di fare altro. Ogni thread all'avvio lo legge, consolida le voci del suo filone nel file giusto (DECISIONI, REGOLE, IDEE_SVILUPPO, HANDOVER) e le sposta in «Consolidate» con il percorso completo di dove sono finite. La copia di riferimento è quella in docs/ su main; le copie nei file del progetto e sul PC sono solo rimandi. Una voce in attesa da più di un giorno si segnala a Claudio. · Claudio, 21/12 15:28 e 15:41~~ Superata dal punto 1 del metodo MANENT, qui sotto (D-43).
 - 21/12/2026 · **Quando Claudio non ricorda una decisione, non gliela si chiede a vuoto.** Si propone la risposta più sensata, con il perché in una riga (per esempio: tra due decisioni in contrasto vale quella venuta dopo), e la si applica se Claudio non dice di no. A Claudio si fanno domande solo su cose che solo lui può sapere, al massimo 2 per volta, ognuna con la risposta consigliata. · Claudio, 21/12 15:49
+- 24/12/2026 · **Nel dubbio si chiede, non si decide da soli.** «Vai, procedi pure, fai le cose fatte bene, per dubbi o domande chiedi, nn prendere decisioni tue». Claude propone e consiglia, sceglie Claudio. · Claudio, 24/12 11:12 (D-46)
 
 **Il metodo MANENT in sei punti** (21/12/2026 · Claudio, 21/12 19:39: «vai»; D-43)
 
