@@ -190,6 +190,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Data:** 21/12/2026
 - **Stato:** Decisa
 - **Scelta:** il repository non si rende privato né si rinomina e l'account GitHub non si cancella: con un account gratuito spegnerebbe il sito e romperebbe il QR del volantino. Su `github.io` non c'è niente da rinnovare.
+- **Aggiornata il 24/12 (D-15):** vale ancora per il repository del sito, pubblico e con lo stesso nome, che da oggi è quello nuovo. Il vecchio è stato rinominato e reso privato solo dopo che il nuovo era pronto a prenderne il posto; il QR funziona.
 - **Fonte:** chat 21/12 09:25.
 
 ### D-27 · Proposte senza guida doppia, legenda in una riga
