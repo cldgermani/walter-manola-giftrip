@@ -11,6 +11,10 @@ await p.reload();await p.waitForTimeout(3000);
 ok('regalo si mostra anche a chi l\'aveva già scartato',await p.evaluate(()=>!!document.getElementById('gs')));
 const tap=async s=>{if(nm==='tel')await p.tap(s);else await p.click(s)};
 await tap('#gs .gs-btn');await p.waitForTimeout(6500);ok('il regalo si scarta',await p.evaluate(()=>!document.getElementById('gs')));
+/* D-36 (21/12): sul telefono il copilota non c'è: qui si controlla che NON si veda; sul PC le prove restano come sono */
+if(nm==='tel'){for(const s of ['regalo','luoghi','trekking','mangiare']){await p.evaluate(s=>document.getElementById(s).scrollIntoView(),s);await p.waitForTimeout(700);const v=await p.evaluate(()=>[...document.querySelectorAll('#cpd,.cpr,.mkb,#componi,#cmpbar')].filter(e=>e.getClientRects().length).map(e=>e.id||e.className));ok('telefono, in «'+s+'»: niente copilota '+v,!v.length)}
+const c2=await b.newContext(opt);const p2=await c2.newPage();await p2.goto(U);await p2.waitForTimeout(1200);ok('prima visita: giorni vuoti',await p2.evaluate(()=>__CMP.sel().every(x=>!x)));await c2.close();
+console.log('==',nm);console.log(R.join('\n'));console.log('errori',e);await c.close();continue}
 // in mezzo alla pagina (luoghi)
 await p.evaluate(()=>{document.getElementById('luoghi').scrollIntoView()});await p.waitForTimeout(900);
 const Y=()=>p.evaluate(()=>scrollY<5?0:-Math.round(document.getElementById('luoghi').getBoundingClientRect().top)); /* àncora visiva: le immagini lazy sopra spostano scrollY senza muovere ciò che si vede */const st=()=>p.evaluate(()=>document.getElementById('cpd').className);

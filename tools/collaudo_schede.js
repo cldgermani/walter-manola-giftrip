@@ -50,11 +50,11 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
     const src=/^#r-/.test(h)?document.querySelector('.rcx[data-rk="'+h.slice(3)+'"]:not(.gt-peekr)'):document.getElementById(h.slice(1));return {open:!!(pk&&pk.open),got:c?c.outerHTML:'',want:src?src.outerHTML:''}},h);
    if(!res.open){F(dev,ctx,h,'non apre la scheda');continue}
    if(norm(res.got)!==norm(res.want))F(dev,ctx,h,'apre una scheda diversa da quella unica');
-   await p.waitForTimeout(40);if(!await p.evaluate(()=>{const c=document.querySelector('#peek>.cpr');return !!(c&&c.getClientRects().length&&/copilota/i.test(c.textContent))}))F(dev,ctx,h,'scheda aperta senza la riga del copilota');
+   await p.waitForTimeout(40);if(await p.evaluate(()=>{const c=document.querySelector('#peek>.cpr');return !!(c&&c.getClientRects().length&&/copilota/i.test(c.textContent))})===(dev==='telefono'))F(dev,ctx,h,dev==='telefono'?'scheda con la riga del copilota: sul telefono non ci deve essere':'scheda aperta senza la riga del copilota');
    await p.evaluate(()=>document.querySelector('#peek .dlx').click());await p.waitForTimeout(60);
    const st=await p.evaluate(()=>({open:document.getElementById('peek').open,y:scrollY}));if(st.open)F(dev,ctx,h,'«Indietro» non chiude');if(Math.abs(st.y-y0)>3)F(dev,ctx,h,'dopo «Indietro» la pagina non è dove era ('+y0+' → '+st.y+')')}};
  await tryLinks('pagina');
- for(let i=0;i<NP;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(120);if(!await p.evaluate(()=>{const c=document.querySelector('#pov .cpr');return !!(c&&c.getClientRects().length)}))F(dev,`proposta ${i+1} giorno ${d}`,'finestra della proposta senza la riga del copilota');await scan(`proposta ${i+1} giorno ${d}`);await tryLinks(`proposta ${i+1} giorno ${d}`);await p.evaluate(()=>{typeof closeP==='function'&&closeP()})}
+ for(let i=0;i<NP;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(120);if(await p.evaluate(()=>{const c=document.querySelector('#pov .cpr');return !!(c&&c.getClientRects().length)})===(dev==='telefono'))F(dev,`proposta ${i+1} giorno ${d}`,dev==='telefono'?'finestra della proposta con la riga del copilota: sul telefono non ci deve essere':'finestra della proposta senza la riga del copilota');await scan(`proposta ${i+1} giorno ${d}`);await tryLinks(`proposta ${i+1} giorno ${d}`);await p.evaluate(()=>{typeof closeP==='function'&&closeP()})}
  /* 3. il circolo: da una scheda all'alternativa e indietro */
  const circ=await p.evaluate(async()=>{const a=document.querySelector('#cibo a[href="#r-ida"]')||document.querySelector('a[href="#r-ida"]');if(!a)return 'manca il link a Mamma Ida';a.click();const pk=document.getElementById('peek');
   const alt=pk.querySelector('.tva a[href^="#r-"]');if(!alt)return 'nella scheda di Mamma Ida manca l\'alternativa cliccabile';alt.click();await new Promise(r=>setTimeout(r,30));
@@ -75,6 +75,7 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   if(!sh)F(dev,'pagina del viaggio',i+1,'senza «Portatela con voi»');else Object.entries(sh).forEach(([k,v])=>{if(!v)F(dev,'pagina del viaggio',i+1,'«Portatela con voi» senza',k)});
   await scan(`pagina del viaggio ${i+1}`);await tryLinks(`viaggio ${i+1}`);
   await p.evaluate(()=>{location.hash='#collaudo'});await p.waitForTimeout(300)}
+ if(dev!=='telefono'){/* D-36 (21/12): sul telefono il copilota non c'è: qui si controlla che NON si veda; sul PC le prove restano come sono */
  /* 6. il copilota: viola, e dalla scheda si torna a lui */
  {const v=await p.evaluate(()=>{const V='rgb(122, 75, 158)';const pg=document.querySelector('.pgy');const mk=document.querySelector('.mkb:not(.on)');return {pgy:pg&&getComputedStyle(pg).backgroundColor===V,mkb:mk&&getComputedStyle(mk).borderTopColor===V}});
   Object.entries(v).forEach(([k,x])=>{if(!x)F(dev,'copilota: il bottone',k,'non è viola')});
@@ -96,6 +97,8 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
    const c=document.querySelector('#peek>.cpr');if(!c)return 'nella scheda manca la riga del copilota';const A=c.firstElementChild;if(!A||!A.classList.contains('cprA'))return 'la riga del copilota non comincia con la bussola';
    const r=c.getBoundingClientRect(),q=A.getBoundingClientRect();document.getElementById('peek').close();return q.top-r.top<=24&&q.left-r.left<=24?'':'la bussola della riga non è in alto a sinistra ('+Math.round(q.top-r.top)+','+Math.round(q.left-r.left)+')'});
   if(pos)F(dev,'bussola:',pos)}
+ }
+ if(dev==='telefono'&&await p.evaluate(()=>{const d=document.getElementById('cpd');return !!(d&&d.getClientRects().length)}))F(dev,'il copilota si vede: sul telefono non ci deve essere (D-36)');
  /* 8. giro completo (19/12 sera): bussola su ogni comando viola, nomi delle proposte, stagioni uguali tra schede dello stesso tipo, nomi uguali tra «Quando andare» e le schede */
  {const VIOLA=()=>{const isP=c=>{const m=c&&c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);if(!m)return false;if(m[4]!==undefined&&+m[4]<.5)return false;const [r,g,b]=[+m[1]/255,+m[2]/255,+m[3]/255];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.15)return false;let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;return h>=255&&h<=310};
    const SKIP='.cprMore,.cprDay,.cpdMin,.pp3o,.dlx,.ovx,.cft';/* .cft: i filtri del compositore restano viola ma senza bussola (Claudio, 20/12) */const out=[];document.querySelectorAll('button,a,summary,[role=button]').forEach(e=>{if(!e.getClientRects().length||e.matches(SKIP))return;const cs=getComputedStyle(e);
@@ -124,16 +127,16 @@ for(const [dev,opt] of [['PC 1280',{viewport:{width:1280,height:900}}],['telefon
   const bd=await p.evaluate(async()=>{const isP=c=>{const m=c&&c.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);if(!m)return false;if(m[4]!==undefined&&+m[4]<.5)return false;const [r,g,b]=[+m[1]/255,+m[2]/255,+m[3]/255];const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.15)return false;let h;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;return h>=255&&h<=310};
    [...document.querySelectorAll('.mkb:not(.on)')].filter(b=>b.getClientRects().length).slice(0,2).forEach(b=>b.click());await new Promise(r=>setTimeout(r,400));
    const bad=[];document.querySelectorAll('body *').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);['Top','Right','Bottom','Left'].forEach(sd=>{const w=parseFloat(cs['border'+sd+'Width']);if(w>0&&cs['border'+sd+'Style']!=='none'&&isP(cs['border'+sd+'Color'])&&w<2.5)bad.push('bordo viola sottile ('+w+' px): '+(e.id||e.className||e.tagName))})});
-   const mk=[...document.querySelectorAll('.cmo.mk')].filter(e=>e.getClientRects().length);if(!mk.length)bad.push('nessuna giornata con cose segnate da controllare');
+   const mk=[...document.querySelectorAll('.cmo.mk')].filter(e=>e.getClientRects().length);if(!mk.length&&innerWidth>760)bad.push('nessuna giornata con cose segnate da controllare');
    mk.forEach(e=>{const cs=getComputedStyle(e);if(!isP(cs.borderTopColor)||parseFloat(cs.borderTopWidth)<2.5)bad.push('giornata con cose segnate senza bordo viola del copilota')});
    document.querySelectorAll('.cmk,.cpR,.mkf').forEach(e=>{if(!e.getClientRects().length)return;const cs=getComputedStyle(e);if(/rgb\((2[0-5]\d), (1[5-9]\d|2[0-4]\d), (\d{1,2}|1[0-4]\d)\)/.test(cs.backgroundColor+cs.borderTopColor)&&!isP(cs.borderTopColor)&&!isP(cs.color))bad.push('segnate ancora in giallo: '+e.className)});
    return [...new Set(bad)]});
   bd.forEach(x=>F(dev,'bordi:',x))}
  /* 5. il passaggio dal telefono al PC non si perde: voce nel menu, riquadro «Mandatevi il link», riquadro nella pagina del viaggio */
- if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.gt-pc [data-pc="mail"]')&&!!document.querySelector('.gt-pc [data-pc="copy"]')}));
+ if(dev==='telefono'){const pc=await p.evaluate(()=>({menu:!!document.querySelector('.gt-mnav [data-m="pc"]'),box:!!document.querySelector('.tr-pc .tr-pxm[href^="mailto:"]')&&!!document.querySelector('.tr-pc .tr-pxc')}));
   if(!pc.menu)F(dev,'manca «💻 Al PC» nel menu');if(!pc.box)F(dev,'manca il riquadro «Mandatevi il link» (email e copia)');
   if(pc.menu){await p.evaluate(()=>scrollTo(0,20000));await p.click('.gt-mnav [data-m="pc"]');await p.waitForTimeout(1000);
-   const r=await p.evaluate(()=>{const b=document.querySelector('.gt-pc').getBoundingClientRect(),n=document.querySelector('.gt-mnav').getBoundingClientRect();return b.top>=n.bottom-2&&b.top<innerHeight});if(!r)F(dev,'«Al PC» non porta al riquadro «Mandatevi il link» in vista')}
+   const r=await p.evaluate(()=>{const b=document.querySelector('.tr-px').getBoundingClientRect(),n=document.querySelector('.gt-mnav').getBoundingClientRect();return b.height>0&&b.top>=n.bottom-2&&b.top<innerHeight});if(!r)F(dev,'«Al PC» non porta al riquadro «Mandatevi il link» in vista')}
   if(!vpc)F(dev,'pagina del viaggio senza «Dal telefono al PC»')}
  errs.forEach(e=>F(dev,'errore JavaScript:',e));
  console.log(`${dev}: ${cards.length} schede ristorante, ${clicks.length} aperture di schede provate`);

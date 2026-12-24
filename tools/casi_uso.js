@@ -1,6 +1,6 @@
 // Casi d'uso reali (20/12/2026): tutto quello che Claudio ha toccato il 20/12, provato come lo userebbero Walter e Manola.
 // Per ogni caso: PC (1366×641, lo schermo visibile di un portatile) e telefono (Pixel 7).
-// Uso: node tools/casi_uso.js http://127.0.0.1:8791/index.html   → righe «ok»/«NO» e «errori [...]»
+// Uso: [DEV=PC|telefono] node tools/casi_uso.js http://127.0.0.1:8791/index.html   → righe «ok»/«NO» e «errori [...]»
 const {chromium,devices}=require('playwright');
 const U=process.argv[2]||'http://localhost:8767/anteprima/rel3.html';
 (async()=>{const b=await chromium.launch();const R=[];const ok=(n,c)=>{const l=(c?'ok  ':'NO  ')+n;R.push(l);if(process.env.V)console.error(l)};const errs=[];
@@ -29,7 +29,7 @@ for(const [w,h,min,max] of [[1366,768,370,400],[1536,864,400,430],[1920,1080,500
   const giusto=/viaggio/.test(h)?r.vm&&JSON.stringify(r.g.map(x=>x.split('|')[0]))===JSON.stringify(S)&&/10/.test(r.g[0]||''):JSON.stringify(r.sel)===JSON.stringify(S)&&r.d==='2027-06-10';
   ok(`un altro PC, browser pulito · ${nome} ${h}: stesse giornate${/viaggio/.test(h)?' e stessa data':' e data'} ${JSON.stringify(/viaggio/.test(h)?r.g.map(x=>x.slice(0,40)):r.sel)}`,!!h&&giusto);await c2.close()}}
 // ── note del 21/12: il mezzo di ogni momento, il pomeriggio dopo il pranzo, Prenotazioni in alto, giornata larga sul PC, giri nelle schede dei luoghi
-for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{...devices['Pixel 7']}]]){const {c,p}=await nuova(dev,opt);try{
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{...devices['Pixel 7']}]].filter(([d])=>!process.env.DEV||d===process.env.DEV)){const {c,p}=await nuova(dev,opt);try{
  await p.evaluate(()=>showDay(1,'extra:1'));await p.waitForTimeout(1000);
  const g=await p.evaluate(()=>{const d=document.getElementById('cmpdlg');const L=[...d.querySelectorAll('.cdb li')].filter(l=>l.querySelector(':scope>.gt-t'));
   return {w:Math.round(d.getBoundingClientRect().width),m:L.map(l=>{const t=l.querySelector('.gt-t');return t.textContent.trim()+'='+(t.dataset.mz||'')}),
@@ -58,7 +58,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{.
  ok(`${dev} · programma: «Prenotazioni» in alto (${bk.n}) apre il cassetto dentro il riquadro`,bk.on&&bk.dentro&&bk.top<120&&+bk.n>0);
  await p.keyboard.press('Escape');await p.waitForTimeout(500);
 }catch(e){ok(`${dev} · note del 21/12 · ERRORE: ${e.message.split('\n')[0].slice(0,160)}`,false)}await c.close()}
-for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]].filter(([d])=>!process.env.DEV||d===process.env.DEV)){
  // ── stato visibile: finestre aperte (dall'alto), titolo della scheda in primo piano, pagina del viaggio, posizione
  const S=p=>p.evaluate(()=>{const d=[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className.split(' ')[0]);const pk=document.getElementById('peek');
   const pt=pk&&pk.open?((pk.querySelector('.dlb h2,.dlb h3')||{}).textContent||'').trim().slice(0,40):'';const pov=document.getElementById('pov');
@@ -122,7 +122,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   ok(`${dev} · orari con mattina/pomeriggio/sera giusti (${fasce.map(f=>f.join('→')).join(', ')})`,fasce.length>3&&fasce.every(f=>f[1]===atteso(f[0])));
   // ⭐ dell'attività principale nella riga del copilota della giornata
   const st=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cpr .cprMk')].map(b=>b.dataset.a+'|'+!!b.getClientRects().length));
-  ok(`${dev} · giornata del Vettore: nel copilota «☆ Segnate: Monte Vettore» ${JSON.stringify(st)}`,JSON.stringify(st)==='["tk-2|true"]');
+  ok(`${dev} · giornata del Vettore: ${dev==='PC'?'nel copilota «☆ Segnate: Monte Vettore»':'sul telefono la riga del copilota non si vede (D-36)'} ${JSON.stringify(st)}`,JSON.stringify(st)===(dev==='PC'?'["tk-2|true"]':'["tk-2|false"]'));
   await p.evaluate(()=>document.querySelector('#cmpdlg .cpr .cprMk').click());await p.waitForTimeout(500);
   const sg=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));ok(`${dev} · segnato dalla giornata: lo ritrovo tra le segnate ${JSON.stringify(sg)}`,sg.includes('tk-2'));
   await p.keyboard.press('Escape');await p.waitForTimeout(500);
@@ -177,7 +177,10 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   await p.goBack().catch(()=>{});await p.waitForTimeout(1000)}
   await c.close()}
  // ── la zona del copilota (20/12 sera): nel regalo, passo 3, e i bottoni di «Come si usa» funzionano
- {const {c,p}=await nuova(dev,opt);
+ if(dev==='telefono'){/* D-36 (21/12): sul telefono il copilota non c'è: qui si controlla che NON si veda; sul PC le prove restano come sono */
+  const {c,p}=await nuova(dev,opt);const v=await p.evaluate(()=>[...document.querySelectorAll('.cpz,#componi,#cpd')].filter(e=>e.getClientRects().length).map(e=>e.id||e.className));ok(`telefono · niente zona del copilota né compositore ${JSON.stringify(v)}`,!v.length);
+  ok('telefono · regalo, passo 3: porta alle quattro proposte',await p.evaluate(()=>!!document.querySelector('.tr-cu a[href="#programma"]')));await c.close()}
+ else {const {c,p}=await nuova(dev,opt);
   const inV=sel=>p.evaluate(s=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0},sel);
   await p.evaluate(()=>[...document.querySelectorAll('.rt button')].find(x=>x.dataset.t=='2').click());await p.waitForTimeout(600);
   ok(`${dev} · regalo, passo 3: la zona del copilota con bussola e due bande`,await p.evaluate(()=>{const z=document.querySelector('.cpz-s');return !!z&&!!z.getClientRects().length&&z.querySelectorAll('.cpz-band').length===2&&!!z.querySelector('.cpz-a').getClientRects().length}));
@@ -189,7 +192,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   ok(`${dev} · «Componete il vostro viaggio» porta al compositore`,await inV('#componi'));
   await c.close()}
  // ── l'esempio di «Come si usa», rifatto davvero: le frasi dell'esempio sono quelle che il copilota dice
- {const {c,p}=await nuova(dev,opt);
+ if(dev==='PC'){const {c,p}=await nuova(dev,opt);
   const ex=await p.evaluate(()=>[...document.querySelectorAll('.cpz-cu .gt-bub')].map(x=>x.textContent));
   ok(`${dev} · «Come si usa» è del copilota: riquadro viola con la bussola, due bande parallele di 3 passi e il passo 4 comune, con 4 esempi del copilota`,await p.evaluate(()=>{const z=document.querySelector('.cpz-cu');const v=x=>!!x&&!!x.getClientRects().length;return v(z)&&v(z.querySelector('.cpz-a'))&&getComputedStyle(z).borderTopColor==='rgb(122, 75, 158)'&&[...z.querySelectorAll('.cpz-band')].filter(v).length===2&&z.querySelectorAll('.cpz-ba .cpz-row>li').length===3&&z.querySelectorAll('.cpz-bb .cpz-row>li').length===3&&v(z.querySelector('.cpz-fin'))&&v(z.querySelector('[data-g="prop"]'))&&v(z.querySelector('[data-g="edit"]'))})&&ex.length===4);
   if(dev==='telefono'){const fs=await p.evaluate(async()=>{localStorage.setItem('wm_cpd','min');const d=document.getElementById('cpd');const w=ms=>new Promise(r=>setTimeout(r,ms));
@@ -231,7 +234,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   await c.close()}
 }
 // ── strade incrociate: parto da una proposta, poi cambio con le ⭐; dal programma alle schede e ritorno
-for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]]){
+for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{...devices['Pixel 7']}]].filter(([d])=>!process.env.DEV||d===process.env.DEV)){
  const {c,p}=await nuova(dev,opt);try{
  const sel=()=>p.evaluate(()=>JSON.stringify(window.__CMP.sel()));
  const conf=async()=>{for(let i=0;i<3;i++){const d=await p.evaluate(()=>{const x=[...document.querySelectorAll('dialog[open]')].pop();if(!x)return 0;const b=x.querySelector('[data-x="ok"],[data-si],[data-hq="save"]');if(b){b.click();return 1}return 0});if(!d)break;await p.waitForTimeout(600)}};

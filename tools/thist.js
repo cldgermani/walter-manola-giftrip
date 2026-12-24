@@ -7,6 +7,10 @@ const D='#cpd ';const sel=()=>p.evaluate(()=>__CMP.sel().filter(Boolean).length)
 const open=async()=>{if(await p.$('#cpd.cpd-min')){await p.click('#cpd .cpdOpen');await p.waitForTimeout(400)} /* pp3: sul telefono il copilota è una riga; «Apri ▴» lo apre tutto */ if(await p.evaluate(()=>{const o=document.querySelector('#cpd .pp3o');return !!(o&&o.offsetParent&&!document.documentElement.classList.contains('pp3-open'))})){await p.click('#cpd .pp3o');await p.waitForTimeout(400)}};
 const clk=async s=>{await open();const el=await p.$(D+s);if(!el)throw new Error('manca '+s);await el.scrollIntoViewIfNeeded();await el.click();await p.waitForTimeout(500)};
 const dq=async q=>{await p.click(`#hsdlg [data-hq="${q}"]`);await p.waitForTimeout(600)};
+/* D-36 (21/12): sul telefono il copilota non c'è: qui si controlla che NON si veda; sul PC le prove restano come sono */
+if(nm==='tel'){const v=()=>p.evaluate(()=>[...document.querySelectorAll('#cpd,.cpr,.mkb,#componi,#cmpbar')].filter(e=>e.getClientRects().length).map(e=>e.id||e.className));ok('telefono: niente copilota né compositore in pagina '+await v(),!(await v()).length);
+await p.evaluate(()=>window.__pUse(0,'go'));await p.waitForTimeout(700);ok('telefono: niente copilota neanche con un viaggio caricato',!(await p.evaluate(()=>[...document.querySelectorAll('#cpd,.cpr,.mkb,#componi,#cmpbar')].filter(e=>e.getClientRects().length).map(e=>e.id||e.className))).length&&await sel()===4);
+console.log('==',nm);console.log(R.join('\n'));console.log('errori',e);await c.close();continue}
 await open();
 ok('vuoto: Salva disabilitato',await p.$eval(D+'[data-hs="save"]',b=>b.disabled));
 await p.evaluate(()=>window.__pUse(0,'go'));await p.waitForTimeout(600);await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));

@@ -7,6 +7,11 @@ for(const [nm,vp] of [['pc',{viewport:{width:1366,height:768}}],['tel',{viewport
  const prep=async s=>{await p.goto(U);await p.evaluate(s=>{localStorage.clear();['gs-mai','gx-open','rg-min'].forEach(k=>localStorage.setItem(k,'1'));if(s)localStorage.setItem('wm_viaggio',JSON.stringify({s,d:'2027-06-10'}))},s);await p.reload();await p.waitForTimeout(2000)};
  const openCp=async()=>{if(nm==='tel'){await p.tap('#cpd');await p.waitForTimeout(1000);const o=await p.$('#cpd .pp3o >> visible=true');if(o){await o.tap();await p.waitForTimeout(900)}}};
  const shotCpd=async f=>{const h=await p.evaluate(()=>{const d=document.getElementById('cpd');d.style.maxHeight='none';d.style.overflow='visible';return d.scrollHeight});await p.setViewportSize({width:vp.viewport.width,height:Math.max(vp.viewport.height,h+140)});await p.waitForTimeout(500);await (await p.$('#cpd')).screenshot({path:f});await p.setViewportSize(vp.viewport);await p.evaluate(()=>{const d=document.getElementById('cpd');d.style.maxHeight='';d.style.overflow=''})};
+ // D-36 (21/12): sul telefono il copilota non c'è; restano la finestra di condivisione e la pagina del viaggio
+ if(nm==='tel'){await prep(['classico:0','moto:1','extra:4','lento:3']);ok(await p.evaluate(()=>!document.getElementById('cpd').getClientRects().length),'tel il copilota non si vede');
+  await p.evaluate(()=>__shareTrip());await p.waitForTimeout(700);ok(await p.evaluate(()=>!!document.querySelector('dialog[open] .hs-rule')),'tel finestra: la regola in cima');await p.keyboard.press('Escape');
+  await p.goto(U+'#viaggio-wm16ej-270610');await p.waitForTimeout(2500);ok(await p.evaluate(()=>/preferiti/.test((document.querySelector('#gt-v .vshs')||{}).textContent||'')),'tel pagina del viaggio: preferiti in «Salvatela sul telefono»');
+  ok(!pe.length,'tel nessun errore nella pagina '+JSON.stringify(pe));await c.close();continue}
  // browser vuoto
  await prep(null);await openCp();
  ok(await p.evaluate(()=>!!document.querySelector('#cpd .hs-vuoto')),nm+' browser vuoto: il copilota ricorda il link');await shotCpd(`${T}_${nm}_vuoto.png`);
