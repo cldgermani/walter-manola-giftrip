@@ -1,4 +1,4 @@
-# Modello logico di Giftrip: navigazione, dati e regole (v1, 21/12/2026)
+# Modello logico di Giftrip: navigazione, dati e regole (v1, 21/12/2026; §8 e §9 aggiunti il 24/12/2026, da approvare)
 
 **Obiettivo (Claudio, 21/12 19:31, D-40).** Un modello matematico, logico e funzionale, riapplicabile, che mescola strutture dati e teoria dei grafi. Prende come casi di riferimento **tutti i problemi avuti sul sito dei Sibillini**, li impedisce per costruzione e fa da base per Giftrip. Il sito dei Sibillini è il primo caso a cui si applica. La sezione 6 dice, problema per problema, quale regola lo impedisce e quale problema nessuna regola copre ancora.
 
@@ -95,10 +95,10 @@ Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 s
 | «Mandatevi il link» con logica diversa dalla pagina del viaggio (n. 4); WhatsApp dal PC che non funziona (n. 45); il giro di WhatsApp che riportava al telefono (D-36) | Dev1: un solo arco tra dispositivi, che porta σ |
 | Avvisi (Sant'Eutizio, Bove) assenti, piccoli o contraddittori; copilota che parla di un ristorante non in giornata (n. 13, 37, 60, §6) | D2: l'avviso è un dato della cosa, mostrato ovunque la cosa compare |
 | Km e minuti che non tornano tra mappa, tabella e GPX (§6) | D3 + D1 |
-| Giornate con buchi tra pranzo e cena, distanze senza punto di partenza (§6) | Regole sulla giornata (I-31): un livello del modello ancora da scrivere |
+| Giornate con buchi tra pranzo e cena, distanze senza punto di partenza (§6) | G1 + G2 + G3 (§8.1, proposta del 24/12) |
 | «Partiamo da questo» che accende tutto (n. 48); comandi che non dicono dove portano | T (comando = σ → σ′ con vista dichiarata) |
 | QR che dà 404 (n. 33); telefono con la versione vecchia (n. 10, 42) | R7 sul QR come indirizzo; per la versione serve I-34 (versione visibile): **solo in parte coperto** |
-| «Anche senza rete» promesso e non vero (§6) | **Non coperto.** Serve una regola nuova: ogni promessa scritta nel sito è un'asserzione da provare |
+| «Anche senza rete» promesso e non vero (§6) | D7 (§8.2, proposta del 24/12): ogni promessa è un'asserzione legata a una prova |
 | Schede «asettiche», pagina ibrida, rosa invece di rosso, PDF brutto (n. 18, 21, 32, 35, 46) | **Non coperto:** sono giudizi di gusto. Il modello può solo imporre un controllo con gli occhi (REGOLE §0) |
 | Refusi e frasi (lettera, «ve lo siate goduto», n. 40) | **Non coperto:** rilettura |
 | Errori di metodo: sostituzioni troppo larghe, due thread sullo stesso file, collaudi sulla proposta 1 (§6) | **Non coperto dal modello:** sono regole di lavoro, già in REGOLE §2 e §6 |
@@ -111,4 +111,97 @@ Fonti: `/mnt/project-files/controllo_giro1/ERRORI_SEGNALATI_DA_CLAUDIO.md` (60 s
 4. Misure. **Prima versione il 21/12** (`misure.txt`).
 5. 10 archi rivisti a mano. Il 21/12 ne sono stati cliccati davvero 55 in locale, non sul sito online: sul sito online, giovedì.
 6. Problemi per il 24 (`problemi.md`). **Fatto il 21/12**; si correggono solo se Claudio lo decide, dopo le priorità del regalo.
-7. Modello per la piattaforma: dopo Natale.
+7. Modello per la piattaforma: **proposta scritta il 24/12** (§8 livelli mancanti, §9 struttura dati); aspetta la scelta di Claudio.
+
+## 8. I tre livelli che mancavano (24/12/2026) · PROPOSTA, aspetta l'ok di Claudio
+
+Sono il dettaglio dei livelli D e P di §5 e il livello nuovo G. Le misure vengono dalla base dati di oggi (`trips/sibillini/trip.yaml`, 22 giornate, 99 momenti), contate il 24/12 con `/mnt/project-files/documenti_24dic/misura_giornate.py` (esito accanto, `.txt`). Il sito non è stato toccato.
+
+### 8.1 G · La giornata (I-30, I-31)
+
+Una giornata è una sequenza ordinata di momenti g = (m₁ … mₙ). Un momento è
+
+**m = (inizio, fine, tipo, mezzo, da, a, rif, tappe)**
+
+dove tipo ∈ {spostamento, attività, pasto, riposo, avviso}, «da» e «a» sono posizioni, «rif» è la scheda (nodo S del grafo di navigazione) e «tappe» è la parte di giro coperta. Gli avvisi non occupano tempo e non contano nelle regole G1 e G2.
+
+- **G1 Tempo.** I momenti sono in ordine e non si accavallano: fine(mᵢ) ≤ inizio(mᵢ₊₁). Un intervallo libero più lungo di β è un buco, a meno che non sia un momento «riposo» scritto. β è un parametro: propongo 60 minuti, lo sceglie Claudio.
+- **G2 Spazio.** a(mᵢ) = da(mᵢ₊₁): si riparte da dove si è arrivati. La giornata piena comincia e finisce alla base; quella di arrivo finisce alla base; quella di partenza comincia alla base.
+- **G3 Tratta.** Se da(m) ≠ a(m), esiste una tratta verificata (o la traccia del giro o del sentiero) e fine − inizio ≥ i suoi minuti.
+- **G4 Giro diviso.** Se un giro è spezzato dal pranzo, le tappe dei pezzi, messe in fila, danno tutte le tappe del giro, una volta sola.
+- **G5 Pasti.** Ogni giornata piena ha pranzo e cena; ogni pasto ha una scheda o è «al sacco». Per ogni giorno della settimana almeno un'opzione è aperta, e l'opzione è un rimando, non una frase.
+- **G6 Traccia.** Ogni giro ha il suo GPX, ogni sentiero la mappa o il GPX.
+- **G7 Testo.** Orari, km, minuti e nomi si scrivono da soli dai campi; a mano resta solo la frase di colore, senza misure.
+- **G8 Vincoli esterni.** Un orario imposto da altri (partenze del rafting, chiusure) sta nella scheda; il momento lo sceglie tra quelli permessi.
+
+**Dove siamo oggi:**
+
+| Regola | Misura sulla base dati | Cosa vuol dire |
+|---|---|---|
+| G1 | 82 momenti su 99 hanno un'ora precisa, **0 hanno una fine o una durata**; le ore precise sono tutte in ordine | I buchi oggi non si possono calcolare: li trova solo chi rilegge |
+| G2, G3 | **0 momenti con «da» e «a»**; 22 tratte, 19 delle quali partono da casa. 19 coppie diverse di posti consecutivi non hanno una tratta | Molte sono nello stesso paese (Castelluccio → Mamma Ida), dove basta la regola «stesso paese = a piedi»; altre no (Casette → Granaro, Sienti'n può → Castoro) |
+| G5 | 3 pranzi hanno una sola scheda, chiusa un giorno a settimana (`cime:1` e `moto:1` il mercoledì, `moto:3` il mercoledì) | L'alternativa c'è, ma scritta nel testo: chi legge è avvisato, un programma no |
+| G7 | 20 misure scritte a mano nei testi, in 17 momenti (per esempio «121 km» in `moto:1`, «92 km» in `extra:2`) | Non dico che siano sbagliate: dico che, se cambia il giro, restano ferme |
+
+### 8.2 D · Un fatto, una fonte
+
+D1–D3 di §5 restano. Un **fatto** è f = (entità, campo, valore, unità, fonte, letto_il, scade_il, stato), con stato ∈ {verificato, da riverificare, conteso}. La coppia (entità, campo) è la chiave: due fatti con la stessa chiave sono un errore (D1).
+
+Tutto il resto è una funzione dei fatti: **testo = φ(fatti)**. Le dipendenze formano un grafo **senza cicli** (fatto → valore calcolato → testo → pagina, PDF, volantino): se cambia un fatto si sa esattamente cosa va rigenerato e riprovato.
+
+- **D4 Provenienza.** Niente si pubblica senza fonte e data di lettura; un dato «conteso» non si pubblica come certo.
+- **D5 Scadenza.** Ogni fatto che invecchia (orari, chiusure, prezzi, cantieri) ha «scade_il». Un viaggio non si consegna con fatti scaduti; dopo, la scadenza genera l'elenco da ricontrollare (I-42).
+- **D6 Lo stato si calcola.** Lo stato di una scheda è quello del suo fatto messo peggio, mai scritto a mano.
+- **D7 Promesse.** Ogni promessa del sito («funziona senza rete», «orari verificati») è un'asserzione legata a una prova o a un insieme di fatti: se la prova manca o fallisce, la frase non si pubblica. Chiude il caso «Anche senza rete» di §6.
+- **D8 Segreti.** Codici, voucher e password non sono fatti pubblicabili: hanno un tipo a parte, che il generatore rifiuta di scrivere in chiaro.
+
+**Dove siamo oggi:** le 22 tratte hanno tutte la fonte e la data. «scade_il» è nel modello logico del 19/12 ma nella base dati non compare **mai**. **30 schede su 34 hanno ancora lo stato «da_riverificare»** scritto dalla prima estrazione, anche se il 19/12 molti loro dati sono stati riletti: è il caso che D6 evita, e finché non si sistema l'etichetta non dice se una scheda è a posto.
+
+### 8.3 P · Spazio: niente coperto
+
+P1–P3 di §5 dicono cosa; qui come si misura. Una configurazione è c = (dispositivo, larghezza, vista o scheda aperta, stato dei pannelli). Per ogni comando k e ogni configurazione c:
+
+- **P1 Niente coperto.** Portato k in vista, il punto al centro di k deve appartenere a k, e non a qualcosa che gli sta sopra. È una prova sola, uguale per tutti i comandi, ed è fatta per trovare casi come il copilota sopra i bottoni del 21/12.
+- **P2 Si tocca.** La zona da toccare è almeno 44 × 44 px sul telefono e 24 × 24 sul PC (proposta mia, da confermare).
+- **P4 Non esce.** La pagina non è mai più larga dello schermo, e nessun testo ne copre un altro.
+- **P5 Quota fissa.** La somma degli elementi fissi non supera una quota q dell'altezza. Propongo il 15% sul telefono: il 21/12 il copilota ne occupava il 42%.
+
+Le configurazioni non sono tutte le combinazioni: si prendono le larghezze dove la pagina cambia (360, 411, 760, 761, 1100, 1280, 1366, 1536) e, per ognuna, ogni vista e ogni tipo di scheda una volta. Il gusto resta fuori: si guarda con gli occhi (§6).
+
+**Dove siamo oggi:** non misurato. `tools/collaudo_visivo.js` copre una parte di P4 (scritte sovrapposte nelle giornate, a tre larghezze); P1 come scritta qui non è in nessuno script di `tools/` (cercato il 24/12).
+
+## 9. La struttura dati: tre varianti · PROPOSTA, sceglie Claudio
+
+Punto di partenza già deciso: il catalogo per zona, con il viaggio consegnato come fotografia (D-20), e Supabase per i viaggi della piattaforma (D-19). Resta da scegliere **dove vivono catalogo e regole**. La taglia di oggi è piccola: 34 schede, 40 posizioni, 22 tratte, 22 giornate.
+
+| | A · Un file per viaggio | B · Catalogo in file, fotografia compilata | C · Tutto in un database |
+|---|---|---|---|
+| Com'è | `trip.yaml` come oggi, con i campi di G e D aggiunti | Una cartella per zona, un file per scheda e per giornata; schema e regole G, D, R controllati a ogni modifica; un compilatore produce la fotografia (un JSON fermo) da cui escono sito, PDF, volantino e grafo | Le 31 entità come tabelle in Supabase; regole come vincoli e funzioni |
+| Seconda zona, secondo cliente | Si copia il file: gli stessi ristoranti in due posti, contro D1 | Stesso catalogo, fotografie diverse | Stesso catalogo, righe diverse |
+| Storia e ritorno indietro | Git, ma tutto in un file da oltre 5.000 righe | Git, scheda per scheda | Da costruire |
+| Chi scrive | Una persona alla volta | Poche persone, con revisione | Molte persone insieme, con login |
+| Regalo dei Sibillini | Nessuna migrazione | Si divide il file e si confronta il sito generato con quello di oggi: deve uscire identico | Il regalo dipenderebbe da un servizio, contro D-04, oppure servirebbe comunque una fotografia |
+| Limite vero | Non è riapplicabile | Le relazioni si controllano nel compilatore, non da sole; non regge molti autori insieme | Costo e lavoro prima di avere un cliente; il piano gratuito va in pausa (da verificare, D-19) |
+
+**Consiglio la B.** È l'unica che rispetta D1 con più viaggi senza far dipendere il regalo da un servizio, e i controlli girano prima di pubblicare, che è quello che è mancato finora. Supabase resta per lo stato dei viaggi (giornate scelte, date, segnate), come dice D-19. Si passa alla C quando più persone scrivono il catalogo nello stesso momento: lo schema è lo stesso, quindi i file si importano.
+
+Un database a grafo l'ho scartato: con poche centinaia di nodi il grafo si costruisce in memoria dalla fotografia, senza un servizio in più.
+
+**Come sarebbe un momento nella B** (Monte Vettore, l'andata; i valori sono quelli di oggi, tranne la fine, che oggi non è scritta):
+
+```yaml
+- tipo: spostamento
+  inizio: "07:00"
+  fine: "08:00"        # oggi manca: è l'inizio del momento dopo
+  mezzo: moto
+  da: pos-casa
+  a: pos-presta        # km e minuti dalla tratta pos-casa → pos-presta
+  colore: "Colazione presto: chiedetela la sera prima."
+```
+
+**Se Claudio sceglie la B, il primo passo** è una prova su una copia, senza toccare il sito: dividere `trip.yaml`, aggiungere i campi dei momenti alle 22 giornate, scrivere i controlli G1–G8 e verificare che il sito generato resti identico. Prima si stima il costo.
+
+### Cosa deve decidere Claudio
+
+1. La struttura dati: A, B o C (consiglio B).
+2. Le soglie: buco massimo 60 minuti, zona da toccare 44 px, elementi fissi al 15% dello schermo.

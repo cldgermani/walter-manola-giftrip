@@ -1,17 +1,18 @@
 # Handover: dove siamo
 
-Aggiornato: 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 24/12/2026 (thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## IN PAUSA FINO AL «GO» DI CLAUDIO (24/12, dalle 12:05; D-44)
+## IL «GO» È ARRIVATO (24/12, 11:12 UTC; D-46, chiude la pausa di D-44)
 
-Fino al «go» non parte nessun lavoro. Al «go» partono tre thread in parallelo, divisi per file (brief in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md), «Il go del 24/12»):
-- **A, regalo:** l'unico che tocca il sito; fa il risultato minimo della fase 1.
-- **B, modello:** solo `docs/`.
-- **C, dati:** sola lettura; consegna ad A la lista «verificato / non verificato» per la nota scherzosa.
+Tre thread, divisi per file (brief in [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md), «Il go del 24/12», e in `/mnt/project-files/PIANO_GO_24.md`):
+- **A, il sito:** l'unico che lo tocca. Link esterni, bug di Claudio, foto di FonteAntica, schede dei voucher, «Copia il link», bordo viola, 5 test, prove d'uso, poi la pubblicazione solo con l'ok di Claudio.
+- **B, documenti e modello:** solo `docs/`. Vedi «Documenti e modello» qui sotto.
+- **C, verifiche:** sola lettura; dati aperti, frasi delle recensioni, licenza della foto.
+- **Sicurezza, dopo A:** pulizia della storia git, poi i segreti nei file del progetto.
 
-Da Claudio, subito al «go»: i 3-4 bug che ha trovato.
+Da Claudio: i bug che ha trovato e se il «vai» delle 11:12 vale anche per la pulizia della storia (D-15).
 
 ## PIANO DI LAVORO (approvato da Claudio il 21/12 alle 19:36, D-41): leggere [PIANO_DI_LAVORO.md](PIANO_DI_LAVORO.md)
 
@@ -36,9 +37,9 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 5. **Nota scherzosa sul sito**, con un'ammissione di colpa simpatica: «può darsi che troviate qualche intoppo nella navigazione, dal telefono o dal PC, ma orari, strade e informazioni delle giornate sono verificati». **Prima di scriverla** si fa l'elenco onesto dei dati NON rimisurati o ancora aperti (per esempio i 10 minuti del Castoro, il voucher di FonteAntica «valido dal 31/12/2027», I-02) e si promette solo quello che è verificato.
 6. **Prima di spendere: 10-15 prove da utente** (telefono e PC: scartare il regalo, aprire un giorno, mappe, prenotazioni, mandarsi il link, comporre sul PC…), scritte e mostrate a Claudio prima di lanciarle (REGOLE §0). Dentro anche le prove fisse dei bug di Claudio.
 7. **Pulizia della storia del repository**: aspetta ancora il «vai» di Claudio (D-15); prima il backup completo. Vedi la sezione «Pulizia della storia git».
-8. **PR 1** (ramo `claude/project-thread-tc618u`, idee della piattaforma del 20/12 sera): ancora aperta, da unire o riportare in IDEE_SVILUPPO.md.
+8. ~~**PR 1**~~ **Riportata il 24/12** in IDEE_SVILUPPO.md, sezione «La piattaforma: il ragionamento del 20/12/2026 sera» (I-37…I-47), testo identico. La PR su GitHub è ancora aperta e non serve più: la chiude Claudio, o Claude se Claudio dice sì.
 9. **Domande del collaudo del 20/12**: decise il 21/12 (D-28…D-32); il thread «Collaudare il sito come Walter e Manola» si può chiudere.
-10. **RECAP.md**: ha ancora parti vecchie (copilota sul telefono, letture d'avvio di §2) da allineare a D-36 e a REGOLE §0.
+10. ~~**RECAP.md**~~ **Allineato il 24/12** a D-36 e a REGOLE §0 (letture d'avvio, copilota sul telefono, rilascio pubblicato, chiavi salvate, durata del collaudo).
 11. **Link dentro le schede** (Claudio, 21/12 19:11, con foto; prima in `/mnt/project-files/NOTE_PER_GIOVEDI_24.md`): aprire un link («Collegati, nel sito»: Forca di Presta, Brancaleone, Da Mamma Ida…, Komoot, CAI) NON deve chiudere la scheda aperta. I link esterni si aprono a parte (nuova scheda o finestra), la scheda resta dov'era. Misurato il 21/12: **219 link esterni su 255 sostituiscono il sito** (problema 1 di `/mnt/project-files/mappa_sito_21dic/problemi.md`). **Confermato da Claudio alle 19:43 (D-42): è il primo lavoro del thread A.**
 12. **Mappa di navigazione (D-38, D-39, I-36)**: applicare il modello di [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) al sito, dopo i punti 1–6. I problemi trovati sono in `/mnt/project-files/mappa_sito_21dic/problemi.md`, con quelli utili per il 24 in cima. Si corregge solo quello che Claudio sceglie.
 
@@ -54,7 +55,7 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 ## Domande aperte e lavoro fuori da main (aggiunto il 21/12 sera)
 
 - I quattro punti del collaudo del 20/12 (filtri, «Quando andare?», «Meglio di no», Cascia/Abuzzago) sono decisi il 21/12: D-20261221-12…16 in DECISIONI_IN_ATTESA.md.
-- La PR 1 (ramo `claude/project-thread-tc618u`) è aperta: contiene le idee sulla piattaforma del 20/12 sera, che non sono su main. In main ne sono entrate solo una parte (D-25, I-07, I-08). Va unita o riportata in IDEE_SVILUPPO.md.
+- La PR 1 (idee sulla piattaforma del 20/12 sera) è riportata in IDEE_SVILUPPO.md il 24/12 (punto 8 qui sopra).
 - I materiali della piattaforma (requisiti, modello logico) stanno nei file del progetto (`/mnt/project-files/piattaforma/`) e su Claude Docs, non nel repository: una sessione che vede solo il repository non li trova.
 
 ## Mappa di navigazione (thread «Mappare la navigazione del sito desktop», 21/12 sera)
@@ -64,16 +65,25 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - Esito: R1, R2 (3 clic al massimo) e R3 rispettate. Non rispettate: R4 (219 link esterni sostituiscono il sito), R5 (luogo in due finestre, proposta in tre forme, «Quando andare» anche come finestra, nomi diversi per la stessa vista) e R7 (le schede non hanno un indirizzo).
 - Resta: passo 5 (10 archi sul sito online) e applicazione giovedì; il passo 7 (modello per la piattaforma) dopo Natale.
 
+## Documenti e modello (thread «Riordinare i documenti e avviare il modello», 24/12)
+
+- **Registro:** consolidate D-20261224-03 e D-20261224-04; le 35 voci «dichiarate» ricontrollate una per una aprendo il file, tutte e 35 trovate, con riga. In tre la voce era imprecisa (D-20261221-02, -05 e -17): è scritto accanto. Restano in attesa D-20261224-01 e -02 (foto di FonteAntica, schede dei voucher): sono del thread A.
+- **RECAP e PR 1:** fatti, punti 8 e 10 qui sopra.
+- **Modello:** in [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §8 i tre livelli mancanti (giornata, dati con una sola fonte, niente coperto), misurati sulla base dati di oggi; in §9 la struttura dati in tre varianti. **È una proposta:** niente è applicato al sito.
+- **Trovato misurando, utile al thread C e alla nota scherzosa:** 30 schede su 34 in `trip.yaml` hanno ancora lo stato «da_riverificare», anche se molti loro dati sono stati riletti il 19/12. Non vuol dire che siano sbagliate: l'etichetta non è mai stata aggiornata.
+- **Aspetta Claudio:** quale struttura dati (consiglio la B) e le soglie di §8; se chiudere la PR 1.
+- **Resta:** la riga dei 20 minuti in CLAUDE.md (I-10), fuori da `docs/`. Il rimando `GIFTRIP\docs\DECISIONI_IN_ATTESA.md` sul PC dice ancora che il registro sta solo su main: superato da D-43.
+
 ## Pulizia della storia git
 
 - Il repository è pubblico. I due voucher in chiaro e il codice del rafting non sono più nel sito né nei file attuali, ma restano nella storia di git.
 - Script pronto e provato due volte su copie: `/mnt/project-files/pulizia_storia/pulizia.sh` (backup mirror, filter-repo, controlli, push forzato). Riscrive gli identificativi di tutte le versioni, anche dei rami aperti e della PR n. 1.
 - **Aspetta il «vai» esplicito di Claudio** (21/12, 15:11). Va fatta quando nessun altro lavoro è in corso sul repository. Se GitHub rifiuta il push forzato da qui, lo lancia Claudio dal suo PC.
-- Il codice del rafting è in chiaro anche in due file del progetto (non nel repository): `CONTROLLO_FINALE.md` e `pulizia_storia/pulizia.sh`. La pulizia non li tocca.
+- Il codice del rafting è in chiaro anche in sei file del progetto (non nel repository), ricontrollati il 24/12: `CONTROLLO_FINALE.md`, `pulizia_storia/pulizia.sh` e le quattro copie in `piattaforma/modello_logico_backup/`; quasi certamente anche nel documento originale su Claude Docs (non aperto). La pulizia non li tocca (I-04).
 
 ## Piattaforma Giftrip
 
-- Fase di idee e modello, nessuna riga di codice. Riferimenti: `/mnt/project-files/piattaforma/requisiti_motore.md` (requisiti, sezioni 0–18), documento «Giftrip: il modello logico» su Claude Docs (copie in `piattaforma/modello_logico_backup/`), PR n. 1 aperta con le idee del 20/12 sera.
+- Fase di idee e modello, nessuna riga di codice. Riferimenti: `/mnt/project-files/piattaforma/requisiti_motore.md` (requisiti, sezioni 0–18), documento «Giftrip: il modello logico» su Claude Docs (copie in `piattaforma/modello_logico_backup/`), le idee del 20/12 sera (I-37…I-47).
 - Decisioni già prese: D-19…D-26. Idee: I-03 e seguenti.
 - Prossimo passo (quando Claudio riparte, dopo Natale): reverse engineering dal sito dei Sibillini verso il modello dati, con la piattaforma che non rallenta mai il regalo.
 - Da allineare: la cartella GIFTRIP sul PC di Claudio ha un CLAUDE.md e dei docs/ fermi al 18/12 (hosting su Cloudflare, sito «congelato»): sono superati da questi file. Vale quello che c'è qui.
@@ -83,5 +93,5 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - 21/12: creati HANDOVER.md e DECISIONI.md, REGOLE.md portato alla versione 2026-12-21b, IDEE_SVILUPPO.md diventato backlog numerato. Backup dei file di prima in `/mnt/project-files/registri_21dic/backup_prima_20261221_1520/`.
 - Fatto: le istruzioni del progetto puntano a `docs/HANDOVER.md` e `docs/REGOLE.md` (verificato il 21/12 alle 15:45).
 - 21/12, 19:50: le decisioni in attesa stanno in `/mnt/project-files/DECISIONI_IN_ATTESA.md`; su main, in [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md), resta la storia di quelle consolidate (D-43, supera il «solo su main» delle 15:41). La copia in GIFTRIP\docs sul PC è solo un rimando. I sei punti del metodo MANENT sono in REGOLE §0.
-- 21/12 sera: regola zero in testa a REGOLE (D-45). In [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md) 35 voci su 38 sono «dichiarate dal thread»: resta da aprire i file e ricontrollarle, nessuno se ne sta occupando.
+- 21/12 sera: regola zero in testa a REGOLE (D-45). Le 35 voci «dichiarate dal thread» sono state ricontrollate il 24/12: vedi [DECISIONI_IN_ATTESA.md](DECISIONI_IN_ATTESA.md).
 - 21/12 sera, PC di Claudio: le copie di backup di DECISIONI.md e IDEE_SVILUPPO.md e il doppione `GIFTRIP\IDEE_SVILUPPO.md` sono in `GIFTRIP\archivio\20261221_copie_vecchie_decisioni_idee\` (con LEGGIMI.md). `GIFTRIP\docs\DECISIONI.md`, `GIFTRIP\docs\IDEE_SVILUPPO.md` e `GIFTRIP\CLAUDE.md` sono rimasti al loro posto e sono fermi al 18–20/12 (I-09).
