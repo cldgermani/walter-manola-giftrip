@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-24b (D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-24c (D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -24,7 +24,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-12 | 20/12/2026 | Prima il portatile | Decisa |
 | D-13 | 21/12/2026 | Voucher di FonteAntica nominativo a Walter | Decisa |
 | D-14 | 21/12/2026 | Rafting: rischio accettato | Decisa |
-| D-15 | 21/12/2026 | Pulizia della storia git, solo con il «vai» | Decisa (si esegue solo con il «vai» di Claudio) |
+| D-15 | 21/12/2026 | Pulizia della storia git, solo con il «vai» | Eseguita il 24/12 |
 | D-16 | 21/12/2026 | Sito chiuso dopo il rilascio del 21/12 | Decisa |
 | D-17 | 21/12/2026 | I link vecchi si aprono sempre | Decisa |
 | D-18 | 21/12/2026 | Il repository resta pubblico e con lo stesso nome | Decisa |
@@ -167,10 +167,12 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-15 · Pulizia della storia git, solo con il «vai»
 - **Data:** 21/12/2026
-- **Stato:** Decisa (si esegue solo con il «vai» di Claudio)
-- **Scelta:** dopo la pubblicazione in corso, con backup completo prima; lo script è `/mnt/project-files/pulizia_storia/pulizia.sh`. **Stato: aspetta il «vai» esplicito di Claudio.**
-- **Scartate:** repository privato (spegne il sito).
-- **Fonte:** chat 21/12 13:11–13:20 e 15:11.
+- **Stato:** Eseguita il 24/12/2026
+- **Scelta:** dopo la pubblicazione in corso, con backup completo prima; lo script è `/mnt/project-files/pulizia_storia/pulizia.sh`. 
+- **Il «vai» (24/12, 12:15):** Claudio sceglie «Repository nuovo, il vecchio privato». Motivo: ha mandato via mail il file da stampare alla copisteria e teme che dal QR si arrivi ai voucher.
+- **Come:** storia ripulita su una copia, caricata in un repository nuovo, provata a un indirizzo provvisorio, poi scambio dei nomi; il vecchio è diventato `walter-manola-giftrip-archivio`, privato.
+- **Scartate:** repository privato (spegne il sito); solo push forzato (i voucher restano leggibili dalle PR finché l'assistenza GitHub non le toglie, e può rifiutare); rimandare a dopo la consegna.
+- **Fonte:** chat 21/12 13:11–13:20 e 15:11; scheda del 24/12 12:15 (registro D-20261224-12 e -13).
 
 ### D-16 · Sito chiuso dopo il rilascio del 21/12
 - **Data:** 21/12/2026

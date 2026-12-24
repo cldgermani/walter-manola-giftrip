@@ -1,6 +1,7 @@
 # Handover: dove siamo
 
 Aggiornato: 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+**ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
@@ -45,7 +46,7 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 4. **Volantino coerente con il sito.** Il volantino nuovo («Si scarta col telefono, ma dà il meglio di sé al computer» e «riapritelo dal computer: lì vi aspetta il copilota») è già in `/mnt/project-files/da_stampare/`, con il backup .bak_20261221. Sorgente in `/mnt/project-files/telefono_ridotto_21dic/volantino/` (JSON v3, PDF, JPG; QR verificato: 4 risoluzioni OK, 20/20 foto). JSON, PDF e JPG del componente `piattaforma/componenti/volantino_invito/` allineati il 21/12 (backup accanto, con data 20261221). Il sito vero dice la stessa cosa solo dopo la pubblicazione del punto 2.
 5. **Fatta e online il 24/12 (D-48).** **Nota scherzosa sul sito**, con un'ammissione di colpa simpatica: «può darsi che troviate qualche intoppo nella navigazione, dal telefono o dal PC, ma orari, strade e informazioni delle giornate sono verificati». **Prima di scriverla** si fa l'elenco onesto dei dati NON rimisurati o ancora aperti (per esempio i 10 minuti del Castoro, il voucher di FonteAntica «valido dal 31/12/2027», I-02) e si promette solo quello che è verificato.
 6. **Prima di spendere: 10-15 prove da utente** (telefono e PC: scartare il regalo, aprire un giorno, mappe, prenotazioni, mandarsi il link, comporre sul PC…), scritte e mostrate a Claudio prima di lanciarle (REGOLE §0). Dentro anche le prove fisse dei bug di Claudio.
-7. **Pulizia della storia del repository**: aspetta ancora il «vai» di Claudio (D-15); prima il backup completo. Vedi la sezione «Pulizia della storia git».
+7. ~~**Pulizia della storia del repository**~~ **Fatta il 24/12** (D-15). Vedi la sezione «Pulizia della storia git».
 8. ~~**PR 1**~~ **Riportata il 24/12** in IDEE_SVILUPPO.md, sezione «La piattaforma: il ragionamento del 20/12/2026 sera» (I-37…I-47), testo identico. La PR su GitHub è ancora aperta e non serve più: la chiude Claudio, o Claude se Claudio dice sì.
 9. **Domande del collaudo del 20/12**: decise il 21/12 (D-28…D-32); il thread «Collaudare il sito come Walter e Manola» si può chiudere.
 10. ~~**RECAP.md**~~ **Allineato il 24/12** a D-36 e a REGOLE §0 (letture d'avvio, copilota sul telefono, rilascio pubblicato, chiavi salvate, durata del collaudo).
@@ -85,10 +86,14 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 
 ## Pulizia della storia git
 
-- Il repository è pubblico. I due voucher in chiaro e il codice del rafting non sono più nel sito né nei file attuali, ma restano nella storia di git.
-- Script pronto e provato due volte su copie: `/mnt/project-files/pulizia_storia/pulizia.sh` (backup mirror, filter-repo, controlli, push forzato). Riscrive gli identificativi di tutte le versioni, anche dei rami aperti e della PR n. 1.
-- **Aspetta il «vai» esplicito di Claudio** (21/12, 15:11). Va fatta quando nessun altro lavoro è in corso sul repository. Se GitHub rifiuta il push forzato da qui, lo lancia Claudio dal suo PC.
-- Il codice del rafting è in chiaro anche in sei file del progetto (non nel repository), ricontrollati il 24/12: `CONTROLLO_FINALE.md`, `pulizia_storia/pulizia.sh` e le quattro copie in `piattaforma/modello_logico_backup/`; quasi certamente anche nel documento originale su Claude Docs (non aperto). La pulizia non li tocca (I-04).
+- **Fatta il 24/12** (D-15, scelta di Claudio alle 12:15: «Repository nuovo, il vecchio privato»). Il repository `walter-manola-giftrip` di oggi è **nuovo**: stessi file, stesso indirizzo del sito, storia riscritta senza i voucher in chiaro e senza il codice del rafting. Il vecchio si chiama `walter-manola-giftrip-archivio` ed è **privato**: è il backup, non si cancella e non si rende pubblico.
+- **Verificato il 24/12 alle 12:45 UTC:** nessun oggetto con il codice (cercato anche dentro il testo e i flussi dei PDF) e nessun file dei voucher in tutta la storia (`/mnt/project-files/pulizia_storia/preparazione_24dic/controlla_storia.py`); 47 file online identici a main; `node tools/collaudo_schede.js` superato sul sito online; il QR del volantino porta al sito; vecchi link raw a 404; l'archivio risulta privato alla ricerca di GitHub.
+- **DIVIETO: mai fare push da una copia scaricata prima del 24/12 alle 12:42 UTC.** Ha dentro la storia vecchia e riporterebbe i voucher in pubblico. Si riclona da zero.
+- Gli identificativi dei commit sono cambiati: [COMMIT_VECCHI_NUOVI.md](COMMIT_VECCHI_NUOVI.md).
+- **PR:** quelle vecchie (1, 2, 3) sono nell'archivio. La 1 era già riportata (I-37…I-47). Le modifiche della 3 sono nel ramo `claude/project-thread-k3sf27`, non unite: decide Claudio.
+- **Per tornare indietro:** si rifanno i passi al contrario (rinominare il nuovo, ridare al vecchio il suo nome, renderlo pubblico, riaccendere Pages). I voucher tornerebbero leggibili.
+- **Aspetta Claudio:** provare la password dei voucher sul sito; decidere sul codice nuovo del rafting (I-01), l'unica difesa se qualcuno aveva già copiato quello vecchio.
+- Il codice del rafting è ancora in chiaro in sei file del progetto (non nel repository): `CONTROLLO_FINALE.md`, `pulizia_storia/pulizia.sh` e le quattro copie in `piattaforma/modello_logico_backup/`; quasi certamente anche nel documento originale su Claude Docs (non aperto) (I-04).
 
 ## Piattaforma Giftrip
 

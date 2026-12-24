@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-24b (24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-24c (24/12: mai push da copie vecchie del repository, §2; prima, 2026-12-24b, 24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -100,6 +100,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · **Ogni esempio vale come regola**: quando Claudio segnala un caso, si applica lo stesso ragionamento a tutte le schede e a tutte le combinazioni, non solo a quel punto. · Claudio, 19/12 08:44; requisiti_motore §0
 - 20/12/2026 · Test a due livelli: a ogni modifica si prova a fondo solo quello che è cambiato (il delta); il collaudo completo si fa prima di pubblicare. · Claudio, 20/12 16:56 («quello che non abbiamo toccato è inutile ritestarlo ogni volta»)
 - 21/12/2026 · **Come lavoriamo (per non sprecare).** Domande, spiegazioni e decisioni: risposta in chat, senza aprire o riaprire thread; thread solo per lavoro su file o codice. Un thread = un obiettivo: finito l'obiettivo aggiorna HANDOVER.md e si chiude; il lavoro nuovo parte in un thread nuovo con un brief corto. Letture d'avvio leggere (§0). Prove a due livelli (riga sopra). Le note sparse di Claudio si raccolgono e si lavorano in un solo giro. · Claudio, 21/12 15:03 («Sì, sì, procedi»)
+- 24/12/2026 · **Mai fare push da una copia del repository scaricata prima del 24/12/2026 alle 12:42 UTC.** Ha dentro la storia vecchia con i voucher in chiaro: un solo ramo spinto da lì li riporta in pubblico. Si riclona da zero. L'archivio privato `walter-manola-giftrip-archivio` non si cancella e non si rende pubblico. · Conseguenza di D-15; coordinatore, 24/12 12:33
 
 ## 3. Le schede
 
