@@ -727,7 +727,7 @@ schede:
       stato: da_riverificare
       nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
     dove_e_quando:
-      it: Castelluccio. Solo a pranzo, chiuso il {{chiuso:r-ida}}. Su Google Maps lo trovate come «Ristobar L'Altopiano».
+      it: Castelluccio. Solo a pranzo, chiuso il {{chiuso:r-ida}}. Su Google Maps lo trovate come «Ristorante Da Mamma Ida».
     racconto:
       cosa_ordinare_breve:
         it: Zuppa di lenticchie (la citano in 34 recensioni), grigliata mista e arrosticini, formaggi; per chiudere ricotta freschissima con mele e noci.
@@ -770,7 +770,7 @@ schede:
     distanza_scritta:
       it: Castelluccio, {{min:r-ida}} da FonteAntica
     vicino_a: pl-castelluccio
-    nome_su_google: Ristobar L'Altopiano
+    nome_su_google: Ristorante Da Mamma Ida
   r-taverna:
     tipo: ristorante
     nome:
@@ -1989,8 +1989,8 @@ schede:
           it: C'è tutta una salita iniziale fino alla cresta. Se fa caldo portate acqua.
       attenzione:
         it: 'Nel luglio 2025 il Comune di Ussita ha vietato il passaggio, anche ai pedoni, nell''area del cantiere della nuova cabinovia Frontignano–Cornaccione (Bove Sud, Cornaccione, Bicco), fino al 31
-          gennaio 2026. Non ho trovato conferme di proroghe né della fine dei lavori: chiedete a FonteAntica o al Comune di Ussita. Se la zona è chiusa, il piano B è il Monte Abuzzago, sopra Castelluccio:
-          corto, e si fa anche il giorno della partenza.'
+          gennaio 2026. A novembre 2026 i lavori erano quasi conclusi, mancavano i collaudi, e l''impianto era previsto per la primavera 2027. Se a piedi si passi di nuovo non l''ho trovato scritto: chiedete
+          a FonteAntica o al Comune di Ussita. Se la zona è chiusa, il piano B è il Monte Abuzzago, sopra Castelluccio: corto, e si fa anche il giorno della partenza.'
       parcheggio:
         it: È la partenza indicata dal CAI per l'anello della Val di Bove.
       giornata:
@@ -5840,3 +5840,13 @@ registro_modifiche:
   cosa: 'Ogni momento ha la sua icona sotto l''orario: oltre a 🏍️ in moto, 🥾 trekking, 🚶 a piedi, 🛶 rafting, anche 🍽️ a tavola, 🥪 al sacco, 🏡 a FonteAntica e ⚠️ attenzione.'
   perche: 'Claudio, 21/12: «alcune schede ci sono le icone, su altre no»: pasti e riposo non l''avevano e sembrava una dimenticanza.'
   fonte: curatore
+- codice: V24
+  data: '2026-12-24'
+  cosa: 'Monte Bove, avviso del cantiere: lavori quasi conclusi, mancano i collaudi, impianto previsto in primavera 2027. Sul passaggio a piedi nessuna notizia: resta «chiedete prima», con il piano B.'
+  perche: 'L''avviso era fermo a gennaio 2026. Claudio, 24/12: «Sì, più la strada sterrata».'
+  fonte: https://etvmarche.it/08/11/2026/ussita-cabinovia-frontignano-cornaccione-lavori-quasi-conclusi-poi-i-collaudi-video/ ; https://www.cronachemaceratesi.it/2026/11/13/funivia-di-frontignano-montata-la-prima-cabina/2126076/
+- codice: V25
+  data: '2026-12-24'
+  cosa: Mamma Ida su Google Maps oggi si chiama «Ristorante Da Mamma Ida» (prima «Ristobar L'Altopiano»).
+  perche: 'Riletto il 24/12. Claudio, 24/12: «Sì, più la strada sterrata».'
+  fonte: google-maps

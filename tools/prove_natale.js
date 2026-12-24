@@ -20,8 +20,8 @@ await Promise.all([['pc',{viewport:{width:1366,height:768}}],['tel',{...devices[
  for(const [k,id,t] of [[3,'gift-fonte','FonteAntica'],[4,'gift-rafting','rafting']]){
   if(k===3){await tocca(p.locator('.rt button[data-t="1"]'));await W(700)}
   await tocca(vis(`a[href="#${id}"]`));await W(700);
-  const r=await p.evaluate(()=>{const d=document.querySelector('#peek .dlb');const i=d.querySelector('.gimg');return {o:document.getElementById('peek').open,i:i&&i.complete&&i.naturalWidth>0?i.getAttribute('src'):'',q:d.querySelectorAll('blockquote').length,v:/Google 4,8|Booking 9,1|Staff 9,8|907 foto/.test(d.textContent)}});
-  ok(k,r.o&&r.i&&r.q===3&&!r.v&&(k!==3||r.i==='fonteantica_sera.jpg'),`scheda ${t}: foto ${r.i}, ${r.q} frasi degli ospiti, voti ${r.v?'ANCORA PRESENTI':'nessuno'}`);await sh('0'+k+'_scheda');
+  const r=await p.evaluate(()=>{const d=document.querySelector('#peek .dlb');const i=d.querySelector('.gimg');return {o:document.getElementById('peek').open,i:i&&i.complete&&i.naturalWidth>0?i.getAttribute('src'):'',q:d.querySelectorAll('blockquote').length,tx:/Kneipp|piccolo extra/.test(d.textContent)?'vecchi':'ok',st:/La strada/.test(d.textContent),v:/Google 4,8|Booking 9,1|Staff 9,8|907 foto/.test(d.textContent)}});
+  ok(k,r.o&&r.i&&r.q===3&&!r.v&&(k!==3||(r.i==='fonteantica_sera.jpg'&&r.tx==='ok'&&r.st)),`scheda ${t}: foto ${r.i}, ${r.q} frasi degli ospiti, voti ${r.v?'ANCORA PRESENTI':'nessuno'}`);await sh('0'+k+'_scheda');
   const l=p.locator('#peek a:has-text("Foto e recensioni Google")');await l.scrollIntoViewIfNeeded();await W(300);await sh('0'+k+'_recensioni');const f=await fuoriDa(l);ok(5,f&&f.o,`${t}: le recensioni si aprono a parte, la scheda resta aperta`);
   await tocca(p.locator('#peek .dlx').first());await W(500)}
  // 6

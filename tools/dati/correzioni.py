@@ -397,6 +397,15 @@ for g, gg in G.items():
 assert sorted(set(t for _, t in CASA)) == sorted(['Di nuovo a FonteAntica: sauna e vasca calda', 'Lasciate la camera', 'Prima di partire: il cantiere del Bove', 'Sauna e vasca calda', 'Colazione lenta']), sorted(set(t for _, t in CASA))
 REG.append(OrderedDict([('codice', 'V23'), ('data', '2026-12-21'), ('cosa', "Ogni momento ha la sua icona sotto l'orario: oltre a 🏍️ in moto, 🥾 trekking, 🚶 a piedi, 🛶 rafting, anche 🍽️ a tavola, 🥪 al sacco, 🏡 a FonteAntica e ⚠️ attenzione."),
     ('perche', "Claudio, 21/12: «alcune schede ci sono le icone, su altre no»: pasti e riposo non l'avevano e sembrava una dimenticanza."), ('fonte', 'curatore')]))
+# ---------- V24, V25 (24/12/2026, D-20261224-11): Monte Bove con le notizie di novembre, nome di Mamma Ida su Google Maps
+sost(S['tk-3']['racconto'] if 'attenzione' in S['tk-3'].get('racconto', {}) else S['tk-3'], 'attenzione', "Non ho trovato conferme di proroghe né della fine dei lavori: chiedete a FonteAntica o al Comune di Ussita.",
+     "A novembre 2026 i lavori erano quasi conclusi, mancavano i collaudi, e l'impianto era previsto per la primavera 2027. Se a piedi si passi di nuovo non l'ho trovato scritto: chiedete a FonteAntica o al Comune di Ussita.")
+REG.append(OrderedDict([('codice', 'V24'), ('data', '2026-12-24'), ('cosa', "Monte Bove, avviso del cantiere: lavori quasi conclusi, mancano i collaudi, impianto previsto in primavera 2027. Sul passaggio a piedi nessuna notizia: resta «chiedete prima», con il piano B."),
+    ('perche', "L'avviso era fermo a gennaio 2026. Claudio, 24/12: «Sì, più la strada sterrata»."), ('fonte', 'https://etvmarche.it/08/11/2026/ussita-cabinovia-frontignano-cornaccione-lavori-quasi-conclusi-poi-i-collaudi-video/ ; https://www.cronachemaceratesi.it/2026/11/13/funivia-di-frontignano-montata-la-prima-cabina/2126076/')]))
+S['r-ida']['nome_su_google'] = 'Ristorante Da Mamma Ida'
+sost(S['r-ida'], 'dove_e_quando', "«Ristobar L'Altopiano»", '«Ristorante Da Mamma Ida»')
+REG.append(OrderedDict([('codice', 'V25'), ('data', '2026-12-24'), ('cosa', "Mamma Ida su Google Maps oggi si chiama «Ristorante Da Mamma Ida» (prima «Ristobar L'Altopiano»)."),
+    ('perche', "Riletto il 24/12. Claudio, 24/12: «Sì, più la strada sterrata»."), ('fonte', 'google-maps')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')
