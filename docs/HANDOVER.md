@@ -100,12 +100,12 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
 
-## Logica e database (thread «Progettare il database di Giftrip», 25/12 sera) · FERMO
+## Logica e database (thread «Progettare il database di Giftrip», 25/12 sera) · ASPETTA L'OK DI CLAUDIO SULLA LOGICA
 
 - **Deciso:** il catalogo andrà in un database SQLite in un repository privato (D-57); prima si definisce la logica, poi le tabelle (D-58); legale e piano business dopo la verifica che il progetto regga (D-59).
-- **Fatto:** letti i documenti del modello e misurati i dati dei Sibillini. Appunti in `/mnt/project-files/piattaforma/database_appunti/APPUNTI.md`: misure, buchi trovati, punti da definire. Le dieci tappe del percorso del cliente sono in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-48…I-52 e rimandi).
-- **Non fatto:** nessun documento unico della logica, nessuna tabella, nessun database, nessun repository privato. Sito e `trip.yaml` non toccati.
-- **Aspetta Claudio:** la risposta di MANENT Development. Poi il modello logico in un solo documento, da approvare prima delle tabelle; con quello si confermano le soglie di MODELLO_NAVIGAZIONE §8.
+- **Fatto:** la logica in un documento solo, **proposta non approvata**: `/mnt/project-files/piattaforma/modello_logico/MODELLO_LOGICO.md` (tre varianti provate su 40 casi; la consigliata: 31 reggono, 8 a metà, 1 no; solo 8 casi hanno dietro una prova o una misura, gli altri sono a tavolino). Versione breve per Claudio: [La logica di Giftrip, in breve](https://claude.ai/artifact/8vAByuM27U9Uh7WkCwH7JC). Risposta di MANENT Development: `/mnt/project-files/piattaforma/manent_risposta_20261225/`. Misure e script: `/mnt/project-files/piattaforma/database_appunti/`.
+- **Non fatto:** nessuna tabella, nessun database, nessun repository privato; le regole fra i giorni sono definite, non programmate. Sito e `trip.yaml` non toccati.
+- **Aspetta Claudio:** l'ok sulla logica (con le soglie, comprese quelle di MODELLO_NAVIGAZIONE §8) e per quanto tempo si tengono i dati personali. Con l'ok, `MODELLO_LOGICO.md` si copia in `docs/` e partono le tabelle e la prova su una copia dei Sibillini.
 
 ## Pulizia della storia git
 
