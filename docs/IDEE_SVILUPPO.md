@@ -75,7 +75,7 @@ Proposta per il modello:
 
 ## Il percorso del cliente: dieci tappe da ragionare (25/12/2026)
 
-Elenco del coordinatore del 25/12, che ha seguito un cliente dall'idea al dopo viaggio. Claudio, 22:23: «Sì, aggiungili nella lista del lavoro da fare, poi vediamo un attimo» (D-59). Nessuna è decisa. **Ordine di Claudio:** prima si verifica che il progetto regga (logica, implementazione, usabilità, consistenza), poi la parte legale e il piano business.
+Elenco del coordinatore del 25/12, che ha seguito un cliente dall'idea al dopo viaggio. Claudio, 22:23: «Sì, aggiungili nella lista del lavoro da fare, poi vediamo un attimo» (D-59). Nessuna è decisa. **Ordine di Claudio:** prima si verifica che il progetto regga (logica, implementazione, usabilità, consistenza), poi la parte legale e il piano business. La colonna «Quando» è una proposta di Claude su quella base.
 
 | Tappa | Dove sta | Quando |
 |---|---|---|
