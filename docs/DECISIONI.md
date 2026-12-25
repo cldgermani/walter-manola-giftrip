@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-25c (D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25d (D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -72,6 +72,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-60 | 25/12/2026 | Quanto si tengono i dati delle persone | Decisa |
 | D-61 | 25/12/2026 | I gusti: dall'account, o da chi regala | Decisa |
 | D-62 | 25/12/2026 | La logica di Giftrip è approvata, con soglie e scadenze: si parte con le tabelle | Decisa |
+| D-63 | 25/12/2026 | I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa | Decisa; automazione e pagamento aperti |
+| D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -514,3 +516,20 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Resta aperto:** chi risponde durante il viaggio (I-50) e cosa si recupera (I-51); 11 casi corretti dopo l'ultimo giudizio e non rigiudicati.
 - **Come si torna indietro:** soglie e scadenze sono valori che si cambiano; la scelta più costosa da cambiare dopo è dove stanno i dati delle persone.
 - **Fonte:** Claudio, 25/12 23:01 UTC, «Sì, parti con le tabelle» sulla scheda «Approvi la logica nuova, con i numeri e i tre casi sulla scadenza proposti?».
+
+### D-63 · I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa
+- **Data:** 25/12/2026
+- **Stato:** Decisa nel flusso. Aperti: quanto si automatizza, quanto e quando paga il cliente.
+- **Scelta:** il cliente dice zona e tipo di struttura. Giftrip cerca e propone; il cliente ne sceglie da 2 a 4, vicine fra loro. Giftrip chiede alle strutture se fanno il voucher e le avvisa che il cliente sta per scrivere; dove non rispondono, telefona Claudio. Il cliente manda la mail preparata da Giftrip, paga la struttura e riceve il voucher da lei. Quando conferma, Giftrip sviluppa il viaggio. Tutto questo comincia dopo il «go» con pagamento a Giftrip.
+- **Alternative scartate:** proporre le strutture e lasciare che sia il cliente a cercarsi il voucher (prima idea di Claudio, 23:06, superata alle 23:11); emettere o vendere noi i voucher.
+- **Aperto:** mail o WhatsApp automatici alle strutture. Oggi vale ancora la regola «solo bozze»: per cambiarla serve un sì esplicito di Claudio. La distanza massima fra le strutture scelte è una soglia da fissare. Come e quanto paga il cliente: piano business (D-59).
+- **Come si torna indietro:** è un modo di lavorare, niente è costruito.
+- **Fonte:** Claudio, chat 25/12 23:06, 23:09, 23:11 e 23:12 («Sì, ok, mi piace, conferma»); registro D-20261225-20, -21, -22 e -23.
+
+### D-64 · La prima versione è solo Italia, ma si deve poter estendere
+- **Data:** 25/12/2026
+- **Stato:** Decisa
+- **Scelta:** beta solo Italia (.it): un fuso orario, euro, italiano. Fusi orari, altre monete e altre lingue non si costruiscono adesso. La struttura deve però potersi estendere per funzioni e per zone senza essere stravolta.
+- **Alternative scartate:** lavorare da subito su più paesi.
+- **Come si torna indietro:** nel database fuso e lingua hanno già il loro posto, con l'Italia come valore di partenza.
+- **Fonte:** Claudio, chat 25/12 23:12 («Per ora ragioniamo solo sull'Italia») e 23:13 («l'importante è che la logica che stiamo sviluppando sia estendibile»); registro D-20261225-23.

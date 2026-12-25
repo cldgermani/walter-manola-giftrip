@@ -1,6 +1,6 @@
 # Backlog e idee di sviluppo
 
-Versione: 2026-12-25a (25/12: le dieci tappe del percorso del cliente, I-48…I-52 e rimandi; prima, 24/12: riportata la PR 1, I-37…I-47; aggiornate I-04, I-10 e I-35). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25b (25/12 notte: I-45 e I-46, Giftrip fa da tramite, D-63; prima, 25/12: le dieci tappe del percorso del cliente, I-48…I-52 e rimandi; prima, 24/12: riportata la PR 1, I-37…I-47; aggiornate I-04, I-10 e I-35). Si legge quando serve al compito, non a ogni avvio.
 È il backlog del progetto: ogni idea o cosa da fare è una riga numerata **I-xx**, così si cita senza ambiguità. I numeri non si riusano. Le idee nuove entrano qui il giorno stesso, non restano in chat. Quando un'idea diventa decisione, la riga dice «→ D-xx» (vedi [DECISIONI.md](DECISIONI.md)); quando è fatta, «fatta il …».
 Nessuna idea si implementa senza il sì di Claudio, e una sua scelta tra varianti non è ancora un sì: si chiede «Lo implemento?».
 Le righe I-11 e seguenti esistevano già prima del 21/12 e hanno solo preso un numero. Il file generale delle idee nella cartella GIFTRIP sul PC di Claudio è un archivio: vale questo.
@@ -184,7 +184,11 @@ Vie possibili, senza diventare un'agenzia:
 
 La proposta di partenza è una combinazione delle prime due, cominciando dalle zone che si ripetono. Nel modello logico manca: va aggiunta alla scheda della struttura (o dell'attività) una parte «voucher» con i suoi fatti nel tempo.
 
+**Deciso il 25/12 (D-63):** Giftrip fa da tramite: cerca, chiede alle strutture e le avvisa; il cliente paga la struttura e riceve il voucher da lei. Strutture partner e piattaforme restano idee. Dove la struttura non risponde, telefona Claudio: è lavoro suo, va contato in ore.
+
 ### 9. Il flusso «su misura» proposto da Claudio (concierge) (I-46, base D-25)
+
+Aggiornato da D-63: al punto 5 si aggiunge che il cliente sceglie da 2 a 4 strutture vicine fra loro, e che la mail finale per accordarsi sul pagamento la manda il cliente, preparata da Giftrip.
 
 Soprattutto all'inizio, lavoro umano guidato:
 

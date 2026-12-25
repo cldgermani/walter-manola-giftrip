@@ -1,6 +1,6 @@
 # La logica di Giftrip, in un documento solo · versione 2
 
-25/12/2026, notte · thread «Progettare il database di Giftrip» · **APPROVATA da Claudio il 25/12/2026 alle 23:01 UTC (D-62)**, con le soglie e i tre casi sulla scadenza. Il sito del regalo non è stato toccato. La versione 1 è in `/mnt/project-files/piattaforma/modello_logico/versioni/`.
+25/12/2026, notte · thread «Progettare il database di Giftrip» · **APPROVATA da Claudio il 25/12/2026 alle 23:01 UTC (D-62)**, con le soglie e i tre casi sulla scadenza. Aggiunto dopo l'ok, su decisione di Claudio: §7bis (D-63) e «solo Italia» (D-64). Il sito del regalo non è stato toccato. La versione 1 è in `/mnt/project-files/piattaforma/modello_logico/versioni/`.
 
 ## 1. Esito
 
@@ -165,6 +165,18 @@ Se non ci sono date, sei mesi prima della scadenza nasce il compito «fissate le
 
 Il parere legale resta da chiedere prima di vendere (D-59).
 
+## 7bis. Prima del viaggio: le strutture e i voucher (D-63)
+
+**Un viaggio nasce dalla richiesta**, prima di giornate, date e alloggio. Il primo stato è «Richiesta».
+
+1. Il cliente dice zona e tipo di struttura (agriturismo, spa, hotel di lusso) e dà il via pagando Giftrip.
+2. Giftrip propone le strutture; il cliente ne sceglie da 2 a 4, **vicine fra loro**: una soglia in minuti di strada, da fissare.
+3. Giftrip chiede a ogni struttura se fa il voucher e la avvisa che il cliente scriverà. Ogni **richiesta** ha stato, risposta e un termine; se il termine passa, telefona Claudio.
+4. Il cliente manda la mail preparata, paga la struttura e riceve il voucher da lei. Giftrip non prenota e non incassa.
+5. Il cliente conferma, e Giftrip sviluppa le giornate.
+
+«Fa voucher» è un fatto della scheda, con fonte e data: vale per i clienti dopo. La richiesta è del viaggio e si cancella con lui. Se una struttura dice no, il cliente ne sceglie un'altra. **Aperto:** quanto si automatizza (oggi solo bozze), prezzo e rimborso.
+
 ## 8. Le regole
 
 Tre esiti: rispettata, violata, **non verificabile**. «Non verificabile» non vale mai «va bene»: diventa «chiedete», o blocca secondo §5. Ogni avviso ha una soluzione o un'azione.
@@ -208,7 +220,7 @@ Tre esiti: rispettata, violata, **non verificabile**. «Non verificabile» non v
 
 **Due persone sullo stesso viaggio.** Si unisce pezzo per pezzo: un giorno, la scelta di un pasto, le date, un compito. **Un pezzo che dipende da un altro porta il codice di quello:** la scelta di un pranzo dice per quale giornata è stata fatta, un compito per quali date. È conflitto se i due hanno toccato lo stesso pezzo **o uno da cui l'altro dipende**: allora il secondo vede le due versioni e sceglie, e il primo viene avvisato. Poi le regole si rifanno sull'insieme. Cose segnate e gusti sono di ciascuno e non si scontrano. Scartate: vince l'ultimo (si perde il lavoro dell'altro), chi entra blocca (senza rete non funziona).
 
-**Fusi orari.** Il calcolo si fa su un orologio solo, quello universale; ogni orario si scrive e si mostra con l'ora della sua località. Per un volo: ora locale di partenza più durata; l'arrivo si calcola. Un giorno del viaggio comincia dove ci si sveglia. Il programma di oggi non lo fa ancora.
+**Fusi orari.** *Fuori dalla prima versione, che è solo Italia (D-64).* Il calcolo si fa su un orologio solo, quello universale; ogni orario si scrive e si mostra con l'ora della sua località. Per un volo: ora locale di partenza più durata; l'arrivo si calcola. Un giorno del viaggio comincia dove ci si sveglia. Il programma di oggi non lo fa ancora.
 
 **In viaggio.** Se un locale è chiuso si passa all'opzione dopo; la segnalazione entra nel catalogo **senza dire chi né quale viaggio** e riapre quella scheda, che nel frattempo mostra «segnalato chiuso il…» (è l'unica cosa che entra senza il curatore; il testo libero non si pubblica). Se piove, l'opzione «se piove»; il meteo non lo guardiamo noi. Se qualcuno si fa male, il riquadro fisso con il 112: Giftrip non è un servizio di soccorso. **Chi risponde alle segnalazioni ed entro quando non è deciso (I-50).** Nemmeno cosa si recupera di un regalo scaduto o di un gestore che chiude (I-51).
 
