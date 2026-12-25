@@ -4,6 +4,10 @@ for(const [nm,vp] of [['pc',{viewport:{width:1366,height:900}}],['tel',{viewport
  const c=await b.newContext(vp);const p=await c.newPage();const pe=[];p.on('pageerror',e=>pe.push(e.message));
  await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open'].forEach(k=>localStorage.setItem(k,'1'))});await p.reload();await p.waitForTimeout(2000);
  await p.click('#regalo .rt button[data-t="2"]');await p.waitForTimeout(400);
+ const proposte=async()=>{const l=await p.evaluate(()=>{const x=document.querySelectorAll('.pp6line');const d=document.querySelector('#programma .dpm');return {n:x.length,cp:document.querySelectorAll('.pp6cp').length,ok:!!x[0]&&!!d&&x[0].nextElementSibling===d&&x[0].previousElementSibling.matches('p.lead')&&/Toccate un giorno/.test(x[0].textContent)&&/TripAdvisor/.test(x[0].textContent)}});ok(l.n===1&&l.cp===0&&l.ok,`${nm} quattro proposte: niente guida viola, una riga con legenda e voti sotto il testo ${JSON.stringify(l)}`)};
+ // D-36 (21/12): sul telefono il copilota non c'è: qui si controlla che le sue guide NON si vedano; sul PC le prove restano come sono
+ if(nm==='tel'){const v=await p.evaluate(()=>['.cpz-cu','.cpz-s','#cpd'].filter(s=>[...document.querySelectorAll(s)].some(x=>x.getClientRects().length)));ok(!v.length,'tel: le guide del copilota non si vedono '+JSON.stringify(v));
+  await proposte();ok(!pe.length,'tel nessun errore '+JSON.stringify(pe));await c.close();continue}
  const H=sel=>p.evaluate(s=>{const x=document.querySelector(s);return x?Math.round(x.getBoundingClientRect().height):-1},sel);
  for(const [k,sel] of [['cu','.cpz-cu'],['s','.cpz-s']]){
   const h0=await H(sel);const has=await p.evaluate(s=>!!document.querySelector(s+'>.cz-tg'),sel);ok(has,`${nm} ${k}: c'è «Riduci»`);
@@ -21,7 +25,7 @@ for(const [nm,vp] of [['pc',{viewport:{width:1366,height:900}}],['tel',{viewport
  const cu=await H('.cpz-cu');ok(cu>0&&cu<200,`${nm} cu ridisegnato: resta chiuso (${cu}px)`);
  // tastiera
  await p.focus('.cpz-cu>.cpz-h>.cpz-a');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok(await H('.cpz-cu')>200,`${nm} tastiera: Invio sulla bussola riapre`);
- {const l=await p.evaluate(()=>{const x=document.querySelectorAll('.pp6line');const d=document.querySelector('#programma .dpm');return {n:x.length,cp:document.querySelectorAll('.pp6cp').length,ok:!!x[0]&&!!d&&x[0].nextElementSibling===d&&x[0].previousElementSibling.matches('p.lead')&&/Toccate un giorno/.test(x[0].textContent)&&/TripAdvisor/.test(x[0].textContent)}});ok(l.n===1&&l.cp===0&&l.ok,`${nm} quattro proposte: niente guida viola, una riga con legenda e voti sotto il testo ${JSON.stringify(l)}`)}
+ await proposte();
  ok(!pe.length,`${nm} nessun errore ${JSON.stringify(pe)}`);await c.close()}
 // pulsazione: prime 3 visite sì, poi no; con riduci animazioni mai
 {const c=await b.newContext({viewport:{width:1366,height:900}});const p=await c.newPage();await p.goto(U);await p.evaluate(()=>{localStorage.clear();['gs-mai','gx-open','rg-min'].forEach(k=>localStorage.setItem(k,'1'))});

@@ -4045,6 +4045,14 @@ giornate:
       cosa:
       - link: '#giro-3'
         testo: Giro e GPX
+    - orario: '18:30'
+      mezzo: casa
+      titolo:
+        it: Sauna e vasca calda
+      testo:
+        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
     - orario: '20:00'
       mezzo: tavola
       titolo:
@@ -4122,6 +4130,14 @@ giornate:
       cosa:
       - link: '#giro-2'
         testo: Giro e GPX
+    - orario: '17:30'
+      mezzo: casa
+      titolo:
+        it: Sauna e vasca calda
+      testo:
+        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
     - orario: '20:00'
       mezzo: tavola
       titolo:
@@ -4334,6 +4350,14 @@ giornate:
       - posizione: pos-presta
       - link: '#pl-presta'
         testo: La storia
+    - orario: '17:00'
+      mezzo: casa
+      titolo:
+        it: Sauna e vasca calda
+      testo:
+        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
     - orario: '20:00'
       mezzo: tavola
       titolo:
@@ -4448,6 +4472,14 @@ giornate:
       cosa:
       - link: '#giro-4'
         testo: Giro e GPX
+    - orario: '17:00'
+      mezzo: casa
+      titolo:
+        it: Sauna e vasca calda
+      testo:
+        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
     - orario: '20:00'
       mezzo: tavola
       titolo:
@@ -4483,7 +4515,8 @@ giornate:
       titolo:
         it: 'In moto: {{giro:giro-1}}'
       testo:
-        it: 'Visso, Castelsantangelo e i tornanti di Forca di Gualdo: fino a Castelluccio sono 39 km, circa un''ora di guida. Caricate il GPX prima di partire.'
+        it: 'Visso, Castelsantangelo e i tornanti di Forca di Gualdo: poi il Pian Grande e Castelluccio. Il giro intero, fino a casa, è di {{kmgiro:giro-1}} e circa {{guida:giro-1}} di guida. Caricate il
+          GPX prima di partire.'
       cosa:
       - link: '#giro-1'
         testo: Giro e GPX
@@ -4789,9 +4822,17 @@ giornate:
       titolo:
         it: Arrivo a FonteAntica
       testo:
-        it: L'orario del check-in chiedetelo quando prenotate, e se potete lasciare i bagagli prima; poi un pranzo veloce.
+        it: L'orario del check-in chiedetelo quando prenotate, e se potete lasciare i bagagli prima.
       cosa:
       - posizione: pos-casa
+    - orario: Pranzo
+      mezzo: tavola
+      titolo:
+        it: Tagliere da Brancaleone
+      testo:
+        it: 'A Norcia, al banco, {{minuti:r-branca}} da casa: prosciutto tagliato a mano e pecorini. Aperto tutti i giorni, 8–19.30.'
+      cosa:
+      - scheda: r-branca
     - orario: '14:00'
       mezzo: moto
       titolo:
@@ -5850,3 +5891,18 @@ registro_modifiche:
   cosa: Mamma Ida su Google Maps oggi si chiama «Ristorante Da Mamma Ida» (prima «Ristobar L'Altopiano»).
   perche: 'Riletto il 24/12. Claudio, 24/12: «Sì, più la strada sterrata».'
   fonte: google-maps
+- codice: V26
+  data: '2026-12-24'
+  cosa: 'Giornata «Giro in moto n. 1»: via «fino a Castelluccio sono 39 km, circa un''ora», al suo posto i numeri del giro intero (108 km, 2 h 31).'
+  perche: 'I 39 km non tornano con il giro intero e non sono stati rimisurati. Claudio, 24/12: «Sì, tutte e sei».'
+  fonte: google-maps
+- codice: V27
+  data: '2026-12-24'
+  cosa: '«Sauna e vasca calda» prima di cena in quattro giornate: Rafting e Forca Canapine (18:30), Fiastra (17:30), Castelluccio e Forca di Presta (17:00), Giro n. 4 (17:00).'
+  perche: 'Dal rientro alla cena non c''era scritto niente. Stesse parole del giro n. 1. Claudio, 24/12: «Sì, tutte e sei».'
+  fonte: curatore
+- codice: V28
+  data: '2026-12-24'
+  cosa: 'Arrivo e Monte Abuzzago: il pranzo dice dove, da Brancaleone a Norcia.'
+  perche: 'Diceva solo «un pranzo veloce». Claudio, 24/12: «Sì, tutte e sei».'
+  fonte: curatore

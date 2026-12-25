@@ -29,5 +29,6 @@ prova('un dato che manca non passa in silenzio', con('classico:2', c => { delete
 
 const R = confronta(); prova('le 22 giornate ci sono tutte', R.righe.length === 22 && Object.keys(d.giornate).every(k => R.righe.some(x => x.k === k)));
 prova('nessun orario calcolato si allontana dal sito più di 15 minuti', R.righe.flatMap(x => x.coppie).every(c => Math.abs(c.scarto) <= 15));
-prova('i buchi trovati sul sito sono i quattro noti', ['moto:1', 'moto:2', 'lento:2', 'extra:0'].join() === R.errori.filter(x => x.includes('senza niente')).map(x => x.split(' · ')[1]).join(), R.errori);
+prova('nessun pomeriggio vuoto fino a cena (corretti il 24/12, V27)', !R.errori.some(x => x.includes('senza niente')), R.errori);
+for (const k of ['moto:1', 'moto:2', 'lento:2', 'extra:0']) prova(`${k}: se la vasca non riempie il pomeriggio, il vuoto si trova`, ha(con(k, (c, g) => { g.momenti.find(x => x.id === 'vasca').durata = 0; }), 'G1', 'senza niente'));
 console.log(`\n${n - ko} su ${n}`); process.exit(ko ? 1 : 0);

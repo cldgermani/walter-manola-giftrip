@@ -406,6 +406,22 @@ S['r-ida']['nome_su_google'] = 'Ristorante Da Mamma Ida'
 sost(S['r-ida'], 'dove_e_quando', "«Ristobar L'Altopiano»", '«Ristorante Da Mamma Ida»')
 REG.append(OrderedDict([('codice', 'V25'), ('data', '2026-12-24'), ('cosa', "Mamma Ida su Google Maps oggi si chiama «Ristorante Da Mamma Ida» (prima «Ristobar L'Altopiano»)."),
     ('perche', "Riletto il 24/12. Claudio, 24/12: «Sì, più la strada sterrata»."), ('fonte', 'google-maps')]))
+# ---------- V26, V27, V28 (24/12/2026, D-56): correzioni trovate dalla giornata (docs/PROPOSTA_CORREZIONI_SITO.md)
+sost(G['extra:1']['momenti'][0], 'testo', "fino a Castelluccio sono 39 km, circa un'ora di guida.",
+     "poi il Pian Grande e Castelluccio. Il giro intero, fino a casa, è di {{kmgiro:giro-1}} e circa {{guida:giro-1}} di guida.")
+REG.append(OrderedDict([('codice', 'V26'), ('data', '2026-12-24'), ('cosa', "Giornata «Giro in moto n. 1»: via «fino a Castelluccio sono 39 km, circa un'ora», al suo posto i numeri del giro intero (108 km, 2 h 31)."),
+    ('perche', "I 39 km non tornano con il giro intero e non sono stati rimisurati. Claudio, 24/12: «Sì, tutte e sei»."), ('fonte', 'google-maps')]))
+for g, i, ora in (('moto:1', 3, '18:30'), ('moto:2', 4, '17:30'), ('lento:2', 4, '17:00'), ('extra:0', 3, '17:00')):
+    assert T(G[g]['momenti'][i]['titolo']).startswith('Cena'), g
+    G[g]['momenti'].insert(i, OrderedDict([('orario', ora), ('mezzo', 'casa'), ('titolo', {'it': 'Sauna e vasca calda'}),
+        ('testo', {'it': 'La sauna si paga a parte: chiedete prezzo e orari.'}), ('cosa', [{'posizione': 'pos-casa'}])]))
+REG.append(OrderedDict([('codice', 'V27'), ('data', '2026-12-24'), ('cosa', "«Sauna e vasca calda» prima di cena in quattro giornate: Rafting e Forca Canapine (18:30), Fiastra (17:30), Castelluccio e Forca di Presta (17:00), Giro n. 4 (17:00)."),
+    ('perche', "Dal rientro alla cena non c'era scritto niente. Stesse parole del giro n. 1. Claudio, 24/12: «Sì, tutte e sei»."), ('fonte', 'curatore')]))
+sost(G['extra:5']['momenti'][0], 'testo', 'prima; poi un pranzo veloce.', 'prima.')
+G['extra:5']['momenti'].insert(1, OrderedDict([('orario', 'Pranzo'), ('mezzo', 'tavola'), ('titolo', {'it': 'Tagliere da Brancaleone'}),
+    ('testo', {'it': 'A Norcia, al banco, {{minuti:r-branca}} da casa: prosciutto tagliato a mano e pecorini. Aperto tutti i giorni, 8–19.30.'}), ('cosa', [{'scheda': 'r-branca'}])]))
+REG.append(OrderedDict([('codice', 'V28'), ('data', '2026-12-24'), ('cosa', "Arrivo e Monte Abuzzago: il pranzo dice dove, da Brancaleone a Norcia."),
+    ('perche', "Diceva solo «un pranzo veloce». Claudio, 24/12: «Sì, tutte e sei»."), ('fonte', 'curatore')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')

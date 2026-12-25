@@ -64,7 +64,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-52 | 24/12/2026 | Si anticipa il modello: prima il grafo di navigazione, poi la giornata | Decisa |
 | D-53 | 24/12/2026 | Due regole nuove nel modello di navigazione, e il modello su main | Decisa |
 | D-54 | 24/12/2026 | I contatti fra i pezzi del modello, poi la giornata | Decisa |
-| D-55 | 24/12/2026 | La giornata su main, e una proposta di correzioni al sito | Decisa (le correzioni no) |
+| D-55 | 24/12/2026 | La giornata su main, e una proposta di correzioni al sito | Decisa |
+| D-56 | 24/12/2026 | Le sei correzioni al sito trovate dalla giornata | Decisa e pubblicata il 25/12 |
 
 
 ## Il regalo di Walter e Manola
@@ -390,12 +391,22 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-55 · La giornata su main, e una proposta di correzioni al sito
 - **Data:** 24/12/2026
-- **Stato:** Decisa. Le correzioni al sito sono solo proposte: aspettano l'ok di Claudio.
+- **Stato:** Decisa. Le correzioni sono approvate con D-56.
 - **Contesto:** la giornata è costruita e ha trovato alcune cose da guardare sul sito ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md) §2).
 - **Scelta:** codice, prove e documento della giornata su main; Claude prepara le correzioni, prima e dopo, senza pubblicare: [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md).
 - **Alternative scartate:** mettere su main senza preparare le correzioni; tenere tutto da parte finché Claudio non ha letto.
 - **Come si torna indietro:** `git revert 39616b5`; niente del sito ne dipende.
 - **Fonte:** Claudio, scheda del 24/12 alle 23:26 UTC («Sì, e prepara le correzioni al sito»); registro D-20261224-20.
+
+### D-56 · Le sei correzioni al sito trovate dalla giornata
+- **Data:** 24/12/2026
+- **Stato:** Decisa e pubblicata il 25/12.
+- **Contesto:** [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md), con prima e dopo.
+- **Scelta:** tutte e sei: via «39 km, circa un'ora» dal giro n. 1 (V26), «Sauna e vasca calda» in quattro pomeriggi (V27), pranzo da Brancaleone nel giorno di arrivo (V28).
+- **Alternative scartate:** solo i 39 km e il pranzo; lasciare il sito com'era.
+- **Scelta tecnica di Claude:** `tools/collaudo_guide.js` cercava le guide del copilota anche sul telefono e falliva dal 21/12 (D-36); ora sul telefono controlla che non ci siano. Scartato: togliere il test. Per tornare indietro: `git revert` di quel file.
+- **Come si torna indietro:** backup in `/mnt/project-files/piattaforma/correzioni_sito/backup/`, oppure `git revert` del commit di pubblicazione.
+- **Fonte:** Claudio, scheda del 24/12 alle 23:31 UTC («Sì, tutte e sei»); registro D-20261224-21.
 
 ## La piattaforma Giftrip
 

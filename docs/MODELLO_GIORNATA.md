@@ -23,9 +23,9 @@ Un dato che manca esce come «manca il dato», mai come «va bene».
 
 `node modello/giornata/confronta.js --tutto`. Sono 19 diverse più 3 che si ripetono; `lento:1` ha un orario suo e si calcola a parte, quindi le calcolate sono 20.
 
-**Orari.** 75 confrontati con il sito: 46 sono vincoli scritti, 11 vengono da durate ricavate dal sito stesso e non provano niente. **I 18 calcolati davvero tornano:** 16 entro 5 minuti, gli altri due a 10 e 15.
+**Orari** (dopo le correzioni V26–V28). 77 confrontati con il sito: 46 sono vincoli scritti, 13 vengono da durate ricavate dal sito stesso e non provano niente. **I 18 calcolati davvero tornano:** 16 entro 5 minuti, gli altri due a 10 e 15.
 
-**Da guardare sul sito.** Niente di questo impedisce di usare il regalo. Le correzioni proposte: [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md).
+**Trovato sul sito, com'era la sera del 24/12.** I quattro pomeriggi, il giro n. 1 e il pranzo d'arrivo sono corretti (V26–V28, D-56); resta il mercoledì del Tipico. Le correzioni proposte: [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md).
 
 | Cosa | Dove |
 |---|---|
@@ -35,13 +35,13 @@ Un dato che manca esce come «manca il dato», mai come «va bene».
 | «Poi un pranzo veloce»: non dice dove | Arrivo e Monte Abuzzago |
 
 **Dati che mancano nella base dati** (non errori del sito):
-- 5 tratte, che servono 8 volte in 7 giornate: Gaia → Norcia, Norcia → Preci, Castelluccio → Norcia, Roccaporena → Cascia, Visso → La Filanda. Finché mancano valgono 0 minuti, quindi gli orari subito dopo sono ottimisti;
+- 6 tratte, che servono 9 volte in 8 giornate: Norcia → Castelluccio (dal pranzo d'arrivo), Gaia → Norcia, Norcia → Preci, Castelluccio → Norcia, Roccaporena → Cascia, Visso → La Filanda. Finché mancano valgono 0 minuti, quindi gli orari subito dopo sono ottimisti;
 - quanto durano le visite: Norcia, lo Scoglio, la basilica, Sant'Eutizio, Visso, la foto a Forca di Presta;
 - a che ora aprono 7 ristoranti: Granaro, Castoro, Sienti'n può, Casette, Tipico, Filanda, Tavernetta. La Taverna e il Laghetto hanno orari che cambiano con la stagione.
 
 ## 3. Prove
 
-- `node modello/giornata/prove.js`: 23 su 23. Una giornata sana passa; rotta apposta, si trova. Dentro ci sono due bug veri: il pomeriggio che mancava e il giro che spariva dopo pranzo.
+- `node modello/giornata/prove.js`: 27 su 27. Una giornata sana passa; rotta apposta, si trova. Dentro ci sono due bug veri: il pomeriggio che mancava e il giro che spariva dopo pranzo.
 - `node modello/verifica/prove.js`: 18 su 18. Il viaggio inventato (traghetto, due gruppi, notte in treno) ora passa per questo stesso codice.
 
 ## 4. Scelte tecniche di Claude (D-50)
@@ -56,6 +56,8 @@ Un dato che manca esce come «manca il dato», mai come «va bene».
 
 ## 5. Limiti
 
+- L'andata del giro n. 1 (83 minuti) è ricavata per differenza, non misurata.
+- Due orari non si confrontano perché manca un dato: la vasca delle 17:00 di `lento:2` e la partenza delle 14:00 di `extra:5`.
 - Le regole fra un giorno e l'altro (fatica, doppioni, «Per domani», neve) sono la fase 3.
 - La stagione non si guarda: la Taverna a dicembre apre solo nel fine settimana, e il calcolo non lo sa.
 - Non calcola fusi orari, traffico e meteo.

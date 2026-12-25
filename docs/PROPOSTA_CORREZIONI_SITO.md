@@ -1,6 +1,6 @@
 # Correzioni al sito trovate dalla giornata: proposta (24/12/2026)
 
-**Stato: proposta. Sul sito e nell'anteprima non è cambiato niente.** Si applica solo con l'ok di Claudio (D-55).
+**Stato: approvata da Claudio il 24/12 alle 23:31 UTC e pubblicata il 25/12 (D-56).**
 
 Le schermate, prima e dopo, sono in `/mnt/project-files/piattaforma/correzioni_sito/` (una per giornata, telefono Pixel 7 simulato).
 
@@ -26,6 +26,6 @@ Le schermate, prima e dopo, sono in `/mnt/project-files/piattaforma/correzioni_s
 
 ## Prove fatte
 
-Su una copia, non sul sito: `trip.yaml` corretto → blocchi generati → pagina. Cambiano solo i blocchi `PRG` e `EXTRA`; aperte su telefono simulato le sei giornate prima e dopo, più due che non cambiano; nessun errore JavaScript. **Non fatto:** il collaudo completo (`tools/collaudo.sh`), le prove su PC e la stampa. Si fanno dopo l'ok, prima di pubblicare.
+Su una copia, non sul sito: `trip.yaml` corretto → blocchi generati → pagina. Cambiano solo i blocchi `PRG` e `EXTRA`; aperte su telefono simulato le sei giornate prima e dopo, più due che non cambiano; nessun errore JavaScript. Dopo l'ok: PC, stampa (5 pagine) e collaudo completo di anteprima e radice con `tools/pubblica.sh`.
 
 Lo script che applica la proposta è `correzioni_sito/proposta.py` nei file condivisi.

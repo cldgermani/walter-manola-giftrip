@@ -94,8 +94,9 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 ## Verifica del modello da capo a fondo (thread «Verificare il modello logico end to end», 24/12 sera)
 
 - **Fatto:** [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md): la struttura regge, i contatti fra i pezzi vanno fissati prima della giornata. Prove in `modello/verifica/` (`node modello/verifica/prove.js`, 18 su 18; `node modello/verifica/segui_viaggio.js`). Pagine del sito non toccate.
-- **La giornata è costruita** ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md), `modello/giornata/`, prove 23 su 23): le 22 giornate si calcolano, G1–G6 e G8 si controllano. G7 (testi generati) no.
-- **Trovato sul sito, non corretto:** quattro pomeriggi vuoti, i 39 km del giro n. 1, il pranzo del giorno di arrivo, il mercoledì del Tipico. Correzioni pronte in [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md) (D-55): **aspettano l'ok di Claudio**.
+- **La giornata è costruita** ([MODELLO_GIORNATA.md](MODELLO_GIORNATA.md), `modello/giornata/`, prove 27 su 27): le 22 giornate si calcolano, G1–G6 e G8 si controllano. G7 (testi generati) no.
+- **Pubblicate il 25/12 sei correzioni trovate dalla giornata** (D-56, V26–V28, [PROPOSTA_CORREZIONI_SITO.md](PROPOSTA_CORREZIONI_SITO.md)): il giro n. 1 senza i 39 km, quattro pomeriggi con «Sauna e vasca calda», il pranzo del giorno di arrivo. Collaudo completo superato su anteprima e radice. Backup: `/mnt/project-files/piattaforma/correzioni_sito/backup/`.
+- **Non corretto:** mercoledì il Tipico di Cascia è chiuso e manca un'alternativa verificata; i 39 km non sono stati rimisurati.
 - **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
 

@@ -76,7 +76,8 @@ giornate:
       - {id: rafting, tipo: attività, cosa: gift-rafting, anticipo: 30, durata: 120, quando: {tra: ["10:00", "13:00", "16:00"], perche: partenze di Gaia}}
       - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-sienti], durata: 120, quando: {alle: "13:00", perche: prenotazione}, ricavata: true}      # 13:00-15:00
       - {id: giro, sito: 2, tipo: attività, cosa: giro-3, da: pos-norcia, a: pos-casa, tratto: [Norcia, FonteAntica], ridotto: si parte da Norcia, durata: 165, soste: 45, ricavata: true}   # «2 h 45 di guida: a casa verso le 18:30»
-      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+      - {id: vasca, sito: 3, tipo: riposo, da: pos-casa}      # dal 24/12 (V27)
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
   moto:2:
     notte: pos-casa
     momenti:
@@ -84,7 +85,8 @@ giornate:
       - {id: lago, sito: 1, tipo: attività, cosa: pl-fiastra, fino_al_prossimo: true}      # «restate al lago fino a pranzo»
       - {id: pranzo, sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-casette], durata: 90, quando: {alle: "13:00", perche: prenotazione}, ricavata: true}      # 13:00-14:30
       - {id: resto, sito: 3, tipo: attività, cosa: giro-2, da: pos-r-casette, a: pos-casa, tratto: [Lago di Fiastra, FonteAntica], durata: 130, soste: 50, ricavata: true}   # il resto della guida; «a casa verso le 17:30»
-      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
+      - {id: vasca, sito: 4, tipo: riposo, da: pos-casa}      # dal 24/12 (V27)
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-granaro], quando: {alle: "20:00", perche: prenotazione}}
   moto:3:
     pasti: 1
     notte: null
@@ -113,8 +115,8 @@ giornate:
       - {id: cammino, sito: 1, strada_sito: 0, tipo: attività, cosa: tk-B, soste: 30, quando: {alle: "9:25", perche: ora del sito}}
       - {id: pranzo, sito: 2, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 105, quando: {alle: "13:45", perche: prenotazione}, ricavata: true}      # 13:45-15:30
       - {id: foto, strada_sito: 3, tipo: attività, cosa: pl-presta}
-      - {id: casa, tipo: riposo, da: pos-casa, durata: 0}      # «poi 59 minuti fino a FonteAntica»: del riposo non si parla
-      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+      - {id: vasca, tipo: riposo, da: pos-casa}      # dal 24/12 (V27), sul sito alle 17:00: non si confronta, la sosta per la foto non ha durata
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-castoro, r-guaita], quando: {alle: "20:00", perche: prenotazione}}
   lento:3:
     pasti: 1
     notte: null
@@ -128,11 +130,12 @@ giornate:
       - {id: giro, sito: 0, tipo: attività, cosa: giro-4, a: pos-r-tavernetta, tratto: [FonteAntica, Montemonaco], durata: 120, soste: 60, quando: {alle: "9:30", perche: partenza}, ricavata: true}      # «circa due ore di guida, più le soste»
       - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-tavernetta], durata: 90, quando: {alle: "12:30", perche: prenotazione}}
       - {id: resto, sito: 2, tipo: attività, cosa: giro-4, da: pos-r-tavernetta, a: pos-casa, tratto: [Montemonaco, FonteAntica], durata: 120, soste: 60, ricavata: true}      # «circa due ore, a casa verso le 17»
-      - {id: cena, sito: 3, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+      - {id: vasca, sito: 3, tipo: riposo, da: pos-casa}      # dal 24/12 (V27)
+      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
   extra:1:
     notte: pos-casa
     momenti:
-      - {id: giro, sito: 0, tipo: attività, cosa: giro-1, a: pos-cast, tratto: [FonteAntica, Castelluccio], durata: 60, soste: 90, quando: {alle: "10:00", perche: partenza}, ricavata: true}      # «circa un'ora di guida», poi il Pian Grande con calma
+      - {id: giro, sito: 0, tipo: attività, cosa: giro-1, a: pos-cast, tratto: [FonteAntica, Castelluccio], durata: 83, soste: 67, quando: {alle: "10:00", perche: partenza}, ricavata: true}      # per differenza: 151 del giro intero meno 68 del ritorno; il sito dal 24/12 (V26) non dà più il pezzo
       - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-ida, r-taverna], durata: 120, quando: {alle: "12:30", perche: prenotazione}}
       - {id: resto, sito: 2, tipo: attività, cosa: giro-1, da: pos-cast, a: pos-casa, tratto: [Castelluccio, FonteAntica], durata: 68, soste: 52, ricavata: true}      # le due tratte, 9 + 59; «a FonteAntica verso le 16:30»
       - {id: vasca, tipo: riposo, da: pos-casa}
@@ -164,7 +167,7 @@ giornate:
     notte: pos-casa
     momenti:
       - {id: arrivo, sito: 0, tipo: riposo, da: pos-casa, quando: {entro: "12:00", perche: arrivo}, durata: 30, ricavata: true}
-      - {id: pranzo, tipo: pasto, quale: pranzo}      # «poi un pranzo veloce»: non dice dove
-      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-C, soste: 30, quando: {alle: "15:00", perche: ora del sito}}
-      - {id: casa, strada_sito: 3, tipo: riposo, da: pos-casa, durata: 0}
-      - {id: cena, sito: 4, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+      - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-branca]}      # dal 24/12 (V28); la partenza delle 14:00 non si confronta: manca la tratta Norcia → Castelluccio
+      - {id: cammino, sito: 3, tipo: attività, cosa: tk-C, soste: 30, quando: {alle: "15:00", perche: ora del sito}}
+      - {id: casa, strada_sito: 4, tipo: riposo, da: pos-casa, durata: 0}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
