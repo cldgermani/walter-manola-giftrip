@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-25e (D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25f (D-66, 25/12 notte; prima: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -75,6 +75,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-63 | 25/12/2026 | I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa | Decisa; automazione e pagamento aperti |
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
+| D-66 | 25/12/2026 | Prova di Rieti: l'attività fa parte della richiesta, i dati di Rieti restano, pezzo forte il parapendio | Decisa; dati da confermare |
 
 
 ## Il regalo di Walter e Manola
@@ -543,3 +544,12 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Resta aperto:** quale zona. Nel backlog la prova prevista è Rieti (I-43).
 - **Come si torna indietro:** `trip.yaml` resta la base del sito del regalo; il database è una copia di prova e si può buttare.
 - **Fonte:** Claudio, 25/12 23:20 UTC, «Sì, prova un'altra zona» sulla scheda «Approvi le tabelle e passiamo a un secondo viaggio in un'altra zona?».
+
+### D-66 · Prova di Rieti: attività nella richiesta, dati riutilizzabili, parapendio
+- **Data:** 25/12/2026
+- **Stato:** Decisa. I dati raccolti non sono ancora confermati da Claudio.
+- **Scelta:** il cliente dice anche quale attività vuole, non solo zona e struttura. I dati veri di Rieti restano nel catalogo e si riusano; il cliente inventato no. Pezzo forte della prova: il parapendio a Poggio Bustone.
+- **Alternative scartate:** rafting e passeggiata a cavallo come pezzo forte (restano nel catalogo).
+- **Aperto:** la conferma dei dati; il programma che dal database fa la pagina per qualunque zona (vedi HANDOVER, «Prova di Rieti»).
+- **Come si torna indietro:** è tutto su una copia del database, si può buttare.
+- **Fonte:** Claudio, chat 25/12 23:23 («l'attività non la stiamo valutando»), 23:24 («aggiungere rieti nel database, così poi da averlo riutilizzabile»), 23:26 («Sì, va con il parapendio»).

@@ -1,6 +1,6 @@
 # Handover: dove siamo
 
-Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 25/12/2026 notte (thread «Provare Giftrip su Rieti»: paragrafo «Prova di Rieti»); prima 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 **ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
@@ -109,6 +109,17 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Non fatto:** nessun repository privato; le regole fra i giorni sono definite, non programmate. Sito e `trip.yaml` non toccati.
 - **Difetto trovato, non corretto:** `aperto()` in `modello/giornata/giornata.js` tratta la chiusura ignota come «aperto»: G5 e G8 non sono affidabili dove manca il dato. Il sito non usa quel codice.
 - **Prossimo passo, in un thread nuovo:** un secondo viaggio piccolo e vero in un'altra zona, dalla richiesta al sito, usando il database (Rieti, I-43). Poi il repository privato. Prima di vendere, non prima: chi risponde durante il viaggio (I-50) e cosa si recupera (I-51).
+
+## Prova di Rieti (thread «Provare Giftrip su Rieti», 25/12 notte) · FATTA, ASPETTA CLAUDIO
+
+- **Esito:** il database regge una zona nuova, il programma che fa il sito no. `esporta_trip.py` si ferma al primo «non lo so» e poi al colore della proposta; con due toppe e dati finti si ferma `tools/dati/genera.py` riga 86 (`KeyError 'r-guaita'`). Tolti i 30 blocchi generati, in `index.html` restano 413 nomi dei Sibillini scritti a mano.
+- **Fatto:** 14 schede vere di Rieti (110 dati, 27 «non lo so»), due giornate, due richieste e due voucher separati, scritti da `porta.py` su una copia con stato «prova». Pagina di prova letta dal database con la grafica attuale, 22 schermate. Tutto in `/mnt/project-files/piattaforma/prova_rieti_20261225/` (si parte da `LEGGIMI.md`). Resoconto: [Prova di Rieti](https://claude.ai/artifact/WRxjqeGWYC7MvKB9mYodTP).
+- **Tabelle:** 3 nuove nel file dei viaggi (`cerca`, `richiesta`, `bozza`), in `database_modifiche/002_richieste.sql`: non ancora portate in `/mnt/project-files/piattaforma/database/`.
+- **Verificato:** G1-G8 senza errori, con 3 ore supposte e 3 orari di ristoranti ignoti; V1-V15 a mano, 11 su 15 a posto. Prove del database rilanciate con le modifiche: 94 su 94, dopo aver cambiato nome e numero alla migrazione finta della sezione 7, che ora si scontra con quella vera.
+- **Mancano nel database:** partenze a orario fisso, orari diversi secondo il giorno, fonte delle coordinate.
+- **Non fatto:** foto (Wikimedia rifiuta lo scaricamento automatico), telefonate, nessun messaggio inviato. Sito e `trip.yaml` non toccati.
+- **Aspetta Claudio:** la conferma in blocco dei dati di Rieti.
+- **Prossimo pezzo, in un thread nuovo:** un generatore che legga il database per qualunque zona, lasciando com'è quello dei Sibillini.
 
 ## Pulizia della storia git
 
