@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-25a (D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25b (D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -69,6 +69,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-57 | 25/12/2026 | Il catalogo in un database SQLite, in un repository privato | Decisa, non costruita |
 | D-58 | 25/12/2026 | Prima la logica di Giftrip, poi le tabelle | Decisa |
 | D-59 | 25/12/2026 | Prima si verifica che il progetto regga, poi legale e piano business | Decisa |
+| D-60 | 25/12/2026 | Quanto si tengono i dati delle persone | Decisa; tre casi da confermare |
+| D-61 | 25/12/2026 | I gusti: dall'account, o da chi regala | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -486,3 +488,19 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** le dieci tappe del percorso del cliente entrano nel backlog ([IDEE_SVILUPPO.md](IDEE_SVILUPPO.md), I-48…I-52 e rimandi). Prima si capisce se il progetto regge per logica, implementazione, usabilità e consistenza; dopo si analizzano la parte legale e il piano business.
 - **Fonte:** Claudio, chat 25/12 22:23; registro D-20261225-04.
+
+### D-60 · Quanto si tengono i dati delle persone
+- **Data:** 25/12/2026
+- **Stato:** Decisa nel principio. Vale dai prossimi viaggi; il sito di Walter e Manola resta com'è.
+- **Scelta:** senza account, la scheda del viaggio (nomi e lettera compresi) vive quanto il voucher, poi si cancella tutto. Restano per sempre le informazioni utili a viaggi simili (luoghi, orari, strade, giornate, proposte), mai le persone. Con un account, viaggi e gusti restano finché l'account è attivo, e solo quelli che servono a preparare i suoi viaggi. Ognuno vede il suo.
+- **Alternative scartate:** 12 mesi dopo il rientro, 30 giorni, oppure senza scadenza (le tre opzioni proposte da Claude).
+- **Da confermare con Claudio (proposte di Claude e del coordinatore):** con più voucher vale l'ultima scadenza; un viaggio prenotato oltre la scadenza aspetta il rientro; senza voucher, o con uno che non scade mai, vale il rientro, e se le date non arrivano 12 mesi dalla consegna.
+- **Come si torna indietro:** la durata è una regola e si cambia; i dati già cancellati no.
+- **Fonte:** Claudio, chat 25/12 22:41 («se il voucher dura 12 mesi, la scheda del viaggio su un gift trip durerà 12 mesi, poi scade»), 22:42 («dei dati delle persone non mi interessa nulla»), 22:43 («fin quando un account è attivo rimangono attivi pure i suoi dati»); registro D-20261225-05, -06 e -07.
+
+### D-61 · I gusti: dall'account, o da chi regala
+- **Data:** 25/12/2026
+- **Stato:** Decisa
+- **Scelta:** chi ha un account ritrova i suoi gusti da un viaggio all'altro. Se chi riceve non ha un account, i gusti li dice chi regala, rispondendo a delle domande.
+- **Resta aperto:** il viaggio per sé come idea di business (I-47). La logica non lo deve impedire.
+- **Fonte:** Claudio, chat 25/12 22:44; registro D-20261225-08.
