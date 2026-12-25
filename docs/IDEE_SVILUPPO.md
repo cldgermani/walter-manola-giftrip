@@ -1,6 +1,6 @@
 # Backlog e idee di sviluppo
 
-Versione: 2026-12-24a (24/12: riportata la PR 1, I-37…I-47; aggiornate I-04, I-10 e I-35). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25a (25/12: le dieci tappe del percorso del cliente, I-48…I-52 e rimandi; prima, 24/12: riportata la PR 1, I-37…I-47; aggiornate I-04, I-10 e I-35). Si legge quando serve al compito, non a ogni avvio.
 È il backlog del progetto: ogni idea o cosa da fare è una riga numerata **I-xx**, così si cita senza ambiguità. I numeri non si riusano. Le idee nuove entrano qui il giorno stesso, non restano in chat. Quando un'idea diventa decisione, la riga dice «→ D-xx» (vedi [DECISIONI.md](DECISIONI.md)); quando è fatta, «fatta il …».
 Nessuna idea si implementa senza il sì di Claudio, e una sua scelta tra varianti non è ancora un sì: si chiede «Lo implemento?».
 Le righe I-11 e seguenti esistevano già prima del 21/12 e hanno solo preso un numero. Il file generale delle idee nella cartella GIFTRIP sul PC di Claudio è un archivio: vale questo.
@@ -72,6 +72,29 @@ Proposta per il modello:
 - **I-34** · **Versione visibile.** L'anteprima mostra la data della versione (Claudio il 21/12 guardava una versione vecchia senza saperlo).
 - **I-35** · **Telefono = versione ridotta del PC** (Claudio, 21/12 17:01: «Sì… fai una versione ridotta»; sostituisce la toppa della barra del copilota scritta alle 17:00). Sul telefono (≤760 px) lo stesso aspetto del PC, ma solo per scartare il regalo, leggere le quattro proposte giorno per giorno e aprire mappe e prenotazioni. Il copilota sul telefono non c'è (né barra in fondo, né «Come si usa» viola, né riquadri nelle giornate). Comporre e modificare («Componete», «Facciamo questo viaggio», «Partiamo da questo e lo cambiamo», ☆ Segna) stanno dietro un riquadro con il bottone «💻 Lo fate meglio dal PC», che apre «Mandatevi il link per email» e «Copia il link». Il PC non cambia. Il riquadro elenca cosa trovano sul PC, con il copilota in evidenza (Claudio, 17:16): copilota, sei giornate in più (sono 6, non 12), il vostro viaggio, le vostre attività. → D-36. **Pubblicata il 21/12 alle 18:00** (commit 1f39602, ok di Claudio delle 17:53) senza rifare il collaudo completo; «Copia il link» non c'è ancora e i 5 test sono da adattare: vedi HANDOVER. Schermate in `/mnt/project-files/telefono_ridotto_21dic/`.
 - **I-36** · **Mappa di navigazione come grafo (scaletta, D-38).** 1) regole del grafo; 2) cos'è un nodo, una scheda (statica o dinamica) e una foglia esterna; 3) JSON del sito ricavato dai clic veri; 4) misure (raggiungibilità, ritorno, componenti fortemente connesse, vicoli ciechi, profondità, doppioni, indirizzi); 5) 10 archi rivisti a mano sul sito online; 6) problemi per il 24; 7) modello per la piattaforma, dopo Natale. Stato 21/12 sera: fatti i passi 1, 2 e 6 ([MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md)); 3 e 4 in prima versione a livello di famiglie, 55 clic veri in locale; il 5 sul sito online e il 7 restano da fare. **24/12 sera: fatti anche il 5 e il 7** per la navigazione, in `modello/navigazione/`; mancano il telefono e le pagine generate. File del 21/12 in `/mnt/project-files/mappa_sito_21dic/`.
+
+## Il percorso del cliente: dieci tappe da ragionare (25/12/2026)
+
+Elenco del coordinatore del 25/12, che ha seguito un cliente dall'idea al dopo viaggio. Claudio, 22:23: «Sì, aggiungili nella lista del lavoro da fare, poi vediamo un attimo» (D-59). Nessuna è decisa. **Ordine di Claudio:** prima si verifica che il progetto regga (logica, implementazione, usabilità, consistenza), poi la parte legale e il piano business.
+
+| Tappa | Dove sta | Quando |
+|---|---|---|
+| 1. Qualcuno lo comprerebbe? | I-48 | piano business |
+| 2. Prezzo e guadagno | I-49 | piano business |
+| 3. Imprevisti in viaggio | I-50 | con la logica |
+| 4. Cambi e annullamenti | I-51 | con la logica; il rimborso con il piano business |
+| 5. Tenere vivi i dati | I-52 | con la logica; il costo con il piano business |
+| 6. Ottenere il voucher senza inseguire le strutture | già in I-45 | con la logica, per i dati che aggiunge |
+| 7. Cosa si vende per legge | già in D-26 | parte legale |
+| 8. Quando si paga, e il rimborso | già in I-46, «La carta subito» e «Il falso positivo» | piano business |
+| 9. Privacy e consenso di chi viaggia | già nel punto 10 qui sotto (sviluppa I-08), «Consenso esplicito» | con la logica, per i dati che aggiunge; il resto con la parte legale |
+| 10. Il dopo viaggio: opinioni e gusti | già nel punto 10 qui sotto (sviluppa I-08) | da collocare |
+
+- **I-48** · **Qualcuno lo comprerebbe?** Chiedere a persone vere se lo pagherebbero, e quanto. Si comincia da Walter e Manola, i primi utenti veri: cosa hanno capito, cosa usano e cosa no. Questa parte misura anche l'usabilità, quindi può servire prima del piano business.
+- **I-49** · **Prezzo e guadagno.** Quanto si chiede, contro le ore di lavoro per ogni regalo. Le ore le misura la prova di Rieti (I-43); la base del modello di business è D-25.
+- **I-50** · **Imprevisti in viaggio.** Un ristorante chiude, piove, qualcuno si fa male: chi risponde, ed entro quando? Ci sono già il piano B delle tappe, la segnalazione «era chiuso» (modello del 19/12) e il riquadro fisso di sicurezza con il 112 (requisiti §15b); mancano chi risponde, i tempi e cosa fare se piove. Vicina a I-07.
+- **I-51** · **Cambi e annullamenti.** Date spostate, regalo mai usato, voucher scaduto. Il modello del 19/12 ha già le date che cambiano dopo la conferma e lo stato «Scaduto»; manca cosa succede dopo: chi avvisa, cosa si può recuperare, chi paga.
+- **I-52** · **Tenere vivi i dati.** Chi ricontrolla, ogni quanto e a che costo. La scadenza dei dati e il riuso con aggiornamento parziale ci sono già (I-42); manca l'organizzazione del lavoro.
 
 ## La piattaforma: il ragionamento del 20/12/2026 sera (Claudio: «salva tutto come patrimonio intellettivo»)
 

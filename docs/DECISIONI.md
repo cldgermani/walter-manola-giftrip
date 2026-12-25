@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-24d (D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-25a (D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -66,6 +66,9 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-54 | 24/12/2026 | I contatti fra i pezzi del modello, poi la giornata | Decisa |
 | D-55 | 24/12/2026 | La giornata su main, e una proposta di correzioni al sito | Decisa |
 | D-56 | 24/12/2026 | Le sei correzioni al sito trovate dalla giornata | Decisa e pubblicata il 25/12 |
+| D-57 | 25/12/2026 | Il catalogo in un database SQLite, in un repository privato | Decisa, non costruita |
+| D-58 | 25/12/2026 | Prima la logica di Giftrip, poi le tabelle | Decisa |
+| D-59 | 25/12/2026 | Prima si verifica che il progetto regga, poi legale e piano business | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -460,3 +463,26 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Stato:** Decisa
 - **Scelta:** cosa vende Giftrip (pacchetto turistico o sola guida) si chiarisce con un legale prima di vendere.
 - **Fonte:** requisiti §17–18.
+
+### D-57 · Il catalogo in un database SQLite, in un repository privato
+- **Data:** 25/12/2026
+- **Stato:** Decisa; niente è costruito, e le tabelle aspettano la logica (D-58).
+- **Contesto:** Claudio: «Perché non utilizziamo un database per il catalogo? I file non funzionano». Riferimento: come il progetto FIR gestisce il suo database.
+- **Scelta:** SQLite con un programma Python; l'originale in un repository privato su GitHub, ancora da creare; il PC di Claudio non serve; i siti leggono una copia fissa e non si collegano mai al database. Struttura curata, che si estende senza essere stravolta, con l'approccio di MANENT Development (la risposta deve ancora arrivare).
+- **Alternative scartate:** copie salvate a mano nelle Release, come FIR (due sessioni possono sovrascriversi); PostgreSQL online (oggi è presto); il catalogo in file, cioè la B consigliata in [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §9.
+- **Cosa resta valido:** D-19 (Supabase per i viaggi online), D-20 (il catalogo per zona e il viaggio come fotografia: cambia dove si salva), D-04 e D-05 (il regalo resta statico e i suoi dati stanno in `trip.yaml`).
+- **Come si torna indietro:** non c'è niente da disfare; `trip.yaml` resta la base del sito.
+- **Fonte:** Claudio, chat 25/12 21:46, 21:47, 22:00 («prima proponi, poi aspetta il mio ok»), 22:01 («confermo il metodo 2») e 22:02; registro D-20261225-01 e -02.
+
+### D-58 · Prima la logica di Giftrip, poi le tabelle
+- **Data:** 25/12/2026
+- **Stato:** Decisa. Logica e tabelle sono ferme fino alla risposta di MANENT Development.
+- **Scelta:** prima si definisce il modello logico, poi si progettano le tabelle.
+- **Alternativa scartata:** disegnare subito le tabelle e provarle sui Sibillini.
+- **Fonte:** Claudio, chat 25/12 22:07 («prima di progettare le tabelle dobbiamo capire effettivamente la logica, no?»); registro D-20261225-03.
+
+### D-59 · Prima si verifica che il progetto regga, poi legale e piano business
+- **Data:** 25/12/2026
+- **Stato:** Decisa
+- **Scelta:** le dieci tappe del percorso del cliente entrano nel backlog ([IDEE_SVILUPPO.md](IDEE_SVILUPPO.md), I-48…I-52 e rimandi). Prima si capisce se il progetto regge per logica, implementazione, usabilità e consistenza; dopo si analizzano la parte legale e il piano business.
+- **Fonte:** Claudio, chat 25/12 22:23; registro D-20261225-04.

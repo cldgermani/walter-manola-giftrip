@@ -79,7 +79,7 @@ Il giorno del Vettore, calcolato: partenza 7:01 (sito 7:00), moto alle 13:20 (ug
 | 5. Dispositivi e spazio | Il grafo del telefono e «niente coperto» | Tutto quello che sta prima |
 | 6. Più zone, più persone | Catalogo condiviso, salvataggio centrale | La fotografia e il link |
 
-**Dove tenere i dati (A, B o C di §9): non serve deciderlo per la giornata.** I contatti ricevono oggetti e non sanno da dove arrivano. Resta il consiglio B, con una correzione: le tratte fra due zone non stanno nella cartella di nessuna zona, serve un posto comune.
+**Dove tenere i dati (A, B o C di §9): non serve deciderlo per la giornata.** (25/12: deciso, un database SQLite, D-57.) I contatti ricevono oggetti e non sanno da dove arrivano. Resta il consiglio B, con una correzione: le tratte fra due zone non stanno nella cartella di nessuna zona, serve un posto comune.
 
 ## 7. Limiti
 

@@ -1,6 +1,6 @@
 # Handover: dove siamo
 
-Aggiornato: 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 **ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
@@ -81,7 +81,7 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **RECAP e PR 1:** fatti, punti 8 e 10 qui sopra.
 - **Modello:** in [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md) §8 i tre livelli mancanti (giornata, dati con una sola fonte, niente coperto), misurati sulla base dati di oggi; in §9 la struttura dati in tre varianti. **È una proposta:** niente è applicato al sito.
 - **Trovato misurando, utile al thread C e alla nota scherzosa:** 30 schede su 34 in `trip.yaml` hanno ancora lo stato «da_riverificare», anche se molti loro dati sono stati riletti il 19/12. Non vuol dire che siano sbagliate: l'etichetta non è mai stata aggiornata.
-- **Aspetta Claudio:** quale struttura dati (consiglio la B) e le soglie di §8; se chiudere la PR 1.
+- **Aspetta Claudio:** le soglie di §8; se chiudere la PR 1. La struttura dati è decisa il 25/12 (D-57).
 - **Resta:** la riga dei 20 minuti in CLAUDE.md (I-10), fuori da `docs/`. Il rimando `GIFTRIP\docs\DECISIONI_IN_ATTESA.md` sul PC dice ancora che il registro sta solo su main: superato da D-43.
 
 ## Modello di navigazione (thread «Costruire il modello di navigazione a grafo», 24/12 sera) · su main dal 24/12
@@ -99,6 +99,13 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Non corretto:** mercoledì il Tipico di Cascia è chiuso e manca un'alternativa verificata; i 39 km non sono stati rimisurati.
 - **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
+
+## Logica e database (thread «Progettare il database di Giftrip», 25/12 sera) · FERMO
+
+- **Deciso:** il catalogo andrà in un database SQLite in un repository privato (D-57); prima si definisce la logica, poi le tabelle (D-58); legale e piano business dopo la verifica che il progetto regga (D-59).
+- **Fatto:** letti i documenti del modello e misurati i dati dei Sibillini. Appunti in `/mnt/project-files/piattaforma/database_appunti/APPUNTI.md`: misure, buchi trovati, punti da definire. Le dieci tappe del percorso del cliente sono in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-48…I-52 e rimandi).
+- **Non fatto:** nessun documento unico della logica, nessuna tabella, nessun database, nessun repository privato. Sito e `trip.yaml` non toccati.
+- **Aspetta Claudio:** la risposta di MANENT Development. Poi il modello logico in un solo documento, da approvare prima delle tabelle; con quello si confermano le soglie di MODELLO_NAVIGAZIONE §8.
 
 ## Pulizia della storia git
 

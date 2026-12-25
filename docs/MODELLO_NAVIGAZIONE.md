@@ -212,7 +212,9 @@ Le configurazioni non sono tutte le combinazioni: si prendono le larghezze dove 
 
 **Dove siamo oggi:** non misurato. `tools/collaudo_visivo.js` copre una parte di P4 (scritte sovrapposte nelle giornate, a tre larghezze); P1 come scritta qui non è in nessuno script di `tools/` (cercato il 24/12).
 
-## 9. La struttura dati: tre varianti · PROPOSTA, sceglie Claudio
+## 9. La struttura dati: tre varianti · SCELTA IL 25/12 (D-57)
+
+> **25/12:** Claudio ha scelto un database SQLite con un programma Python, in un repository privato, con i siti che leggono una copia fissa ([DECISIONI.md](DECISIONI.md) D-57). Il consiglio B qui sotto è superato; il testo resta come storia. Le tabelle si progettano solo dopo la logica (D-58).
 
 Punto di partenza già deciso: il catalogo per zona, con il viaggio consegnato come fotografia (D-20), e Supabase per i viaggi della piattaforma (D-19). Resta da scegliere **dove vivono catalogo e regole**. La taglia di oggi è piccola: 34 schede, 40 posizioni, 22 tratte, 22 giornate.
 
@@ -245,7 +247,7 @@ Un database a grafo l'ho scartato: con poche centinaia di nodi il grafo si costr
 
 ### Cosa deve decidere Claudio
 
-1. La struttura dati: A, B o C (consiglio B).
+1. ~~La struttura dati: A, B o C (consiglio B).~~ Decisa il 25/12 (D-57).
 2. Le soglie: buco massimo 60 minuti, zona da toccare 44 px, elementi fissi al 15% dello schermo.
 
 ## 10. Scelte del modello di navigazione (24/12/2026 sera, thread «Costruire il modello di navigazione a grafo»)

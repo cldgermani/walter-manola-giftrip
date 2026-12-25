@@ -39,7 +39,8 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 
 - Le scelte su persistenza e consistenza dei dati, e sull'eventuale struttura dati del modello finale, le propone Claude: alternative, una raccomandazione e il perché. Claudio decide.
 - Per Walter e Manola si cerca ogni volta un compromesso che non rompa il regalo.
-- La struttura dati del modello finale per ora resta da parte (Claudio, 21/12).
+- ~~La struttura dati del modello finale per ora resta da parte (Claudio, 21/12).~~ Superata il 25/12: sarà un database SQLite (D-57), ma prima viene la logica (D-58).
+- **Ordine (Claudio, 25/12, D-59):** prima si verifica che il progetto regga (logica, implementazione, usabilità, consistenza), poi la parte legale e il piano business.
 
 ## Chi fa cosa
 
