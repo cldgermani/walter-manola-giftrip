@@ -100,13 +100,13 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
 
-## Logica e database (thread «Progettare il database di Giftrip», 25/12 sera) · ASPETTA L'OK DI CLAUDIO SULLA LOGICA
+## Logica e database (thread «Progettare il database di Giftrip», 25/12 notte) · LOGICA APPROVATA, TABELLE IN CORSO
 
 - **Deciso:** il catalogo andrà in un database SQLite in un repository privato (D-57); prima si definisce la logica, poi le tabelle (D-58); legale e piano business dopo la verifica che il progetto regga (D-59).
-- **Fatto:** la logica in un documento solo, **versione 2, proposta non approvata**: `/mnt/project-files/piattaforma/modello_logico/MODELLO_LOGICO.md`. Claudio ha voluto un secondo parere: un altro Claude ha dato 11 casi su 40 che reggono (chi l'aveva scritta ne dava 31). Corretta con quello e con le regole di Claudio su dati e account (D-60, D-61). Un terzo Claude: 42 reggono, 14 a metà, 1 no su 57; poi 11 dei 14 sono stati corretti e **non rigiudicati**. Solo 6 casi hanno dietro una prova. Versione breve: [La logica di Giftrip, in breve](https://claude.ai/artifact/8vAByuM27U9Uh7WkCwH7JC). Giudizi nella stessa cartella; risposta di MANENT in `/mnt/project-files/piattaforma/manent_risposta_20261225/`.
-- **Non fatto:** nessuna tabella, nessun database, nessun repository privato; le regole fra i giorni sono definite, non programmate. Sito e `trip.yaml` non toccati.
+- **Fatto:** la logica in un documento solo, **versione 2, approvata il 25/12 alle 23:01 UTC (D-62)**: [MODELLO_LOGICO.md](MODELLO_LOGICO.md). Claudio ha voluto un secondo parere: un altro Claude ha dato 11 casi su 40 che reggono (chi l'aveva scritta ne dava 31). Corretta con quello e con le regole di Claudio su dati e account (D-60, D-61). Un terzo Claude: 42 reggono, 14 a metà, 1 no su 57; poi 11 dei 14 sono stati corretti e **non rigiudicati**. Solo 6 casi hanno dietro una prova. Versione breve: [La logica di Giftrip, in breve](https://claude.ai/artifact/8vAByuM27U9Uh7WkCwH7JC). Giudizi nella stessa cartella; risposta di MANENT in `/mnt/project-files/piattaforma/manent_risposta_20261225/`.
+- **In corso:** tabelle e prova su una copia dei Sibillini, in `/mnt/project-files/piattaforma/database/`. **Non fatto:** nessun repository privato; le regole fra i giorni sono definite, non programmate. Sito e `trip.yaml` non toccati.
 - **Difetto trovato, non corretto:** `aperto()` in `modello/giornata/giornata.js` tratta la chiusura ignota come «aperto»: G5 e G8 non sono affidabili dove manca il dato. Il sito non usa quel codice.
-- **Aspetta Claudio:** l'ok sulla logica, soglie comprese, e i tre casi sulla scadenza (D-60). Con l'ok, il documento si copia in `docs/` e partono le tabelle e la prova su una copia dei Sibillini. Prima di vendere, non prima: chi risponde durante il viaggio (I-50) e cosa si recupera (I-51).
+- **Aspetta Claudio:** niente per ora. Prima di vendere, non prima: chi risponde durante il viaggio (I-50) e cosa si recupera (I-51).
 
 ## Pulizia della storia git
 

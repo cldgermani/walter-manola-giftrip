@@ -248,7 +248,7 @@ Un database a grafo l'ho scartato: con poche centinaia di nodi il grafo si costr
 ### Cosa deve decidere Claudio
 
 1. ~~La struttura dati: A, B o C (consiglio B).~~ Decisa il 25/12 (D-57).
-2. Le soglie: buco massimo 60 minuti, zona da toccare 44 px, elementi fissi al 15% dello schermo.
+2. ~~Le soglie: buco massimo 60 minuti, zona da toccare 44 px, elementi fissi al 15% dello schermo.~~ Approvate il 25/12 (D-62).
 
 ## 10. Scelte del modello di navigazione (24/12/2026 sera, thread «Costruire il modello di navigazione a grafo»)
 
