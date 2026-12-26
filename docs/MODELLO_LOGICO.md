@@ -309,7 +309,7 @@ Esiti del terzo giudice sulla versione 2, **prima** delle ultime correzioni. «R
 
 ## 11. Cosa resta fuori, per scelta
 
-Meteo e traffico in tempo reale, posizione dei viaggiatori, pagamenti, prenotazioni automatiche, un'AI che sceglie i posti, il gusto e i refusi, il parere legale (dopo, D-59). Password, codici dei voucher e prezzo del regalo non hanno un posto apposta.
+Meteo e traffico in tempo reale, posizione dei viaggiatori, pagamenti, prenotazioni automatiche, un'AI che compone il viaggio da sola (sceglie solo fra quelli già validi preparati dal codice, D-67), il gusto e i refusi, il parere legale (dopo, D-59). Password, codici dei voucher e prezzo del regalo non hanno un posto apposta.
 
 ## 12. Tornare indietro (D-50)
 

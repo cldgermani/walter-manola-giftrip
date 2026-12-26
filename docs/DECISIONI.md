@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-25f (D-66, 25/12 notte; prima: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-26a (D-67, 26/12 notte; prima: D-66, 25/12 notte; prima: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -76,6 +76,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
 | D-66 | 25/12/2026 | Prova di Rieti: l'attività fa parte della richiesta, i dati di Rieti restano, pezzo forte il parapendio | Decisa; dati da confermare |
+| D-67 | 26/12/2026 | Come si compongono i viaggi: il codice prepara, l'AI sceglie e scrive, il codice ricontrolla | Decisa nella strada e nell'ordine; i criteri aspettano Claudio |
 
 
 ## Il regalo di Walter e Manola
@@ -553,3 +554,12 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Aperto:** la conferma dei dati; il programma che dal database fa la pagina per qualunque zona (vedi HANDOVER, «Prova di Rieti»).
 - **Come si torna indietro:** è tutto su una copia del database, si può buttare.
 - **Fonte:** Claudio, chat 25/12 23:23 («l'attività non la stiamo valutando»), 23:24 («aggiungere rieti nel database, così poi da averlo riutilizzabile»), 23:26 («Sì, va con il parapendio»).
+
+### D-67 · Come si compongono i viaggi: il codice prepara, l'AI sceglie e scrive, il codice ricontrolla
+- **Data:** 25-26/12/2026
+- **Stato:** Decisa nella strada e nell'ordine. Criteri, pesi e soglia della prova sono una **proposta** che aspetta Claudio. Niente si costruisce prima.
+- **Scelta:** il codice prepara alcune giornate intere già valide, l'AI ne sceglie una e scrive i testi, il codice ricontrolla, Claudio approva. Ordine: (1) scrivere criteri, punteggi e spareggi e farli approvare; (2) prova sui Sibillini, 10 richieste inventate, due con un posto che non esiste, 5 chat nuove per ognuna, soglia decisa prima, contando anche ordine e orari; (3) se le chat divergono troppo, sceglie il codice e l'AI scrive soltanto. Da MANENT si copiano: solo posti del catalogo con il perché, i giudizi come campi, criteri, catalogo e modello scritti su ogni giornata, la tabella delle garanzie.
+- **Alternative scartate:** l'AI compone con le schede filtrate (la B di MANENT); l'AI compone libera e il codice controlla alla fine (la C, come fa MANENT). Che scelga solo il codice (la A) resta la riserva del punto 3.
+- **Aperto:** le quattro scelte di §12 di `/mnt/project-files/piattaforma/criteri_giornate/CRITERI_GIORNATE.md`, fra cui se l'AI sceglie fra viaggi interi (consigliato) o una giornata alla volta.
+- **Come si torna indietro:** è progetto, niente è costruito.
+- **Fonte:** Claudio, chat 25/12 23:33 («Esatto […] il codice e tutta la struttura da di sotto rende i ragionamenti sempre consistenti e ripetibili più o meno») e 26/12 00:16 («Sì, procedi, dai.»); registro D-20261225-30 e D-20261226-01.

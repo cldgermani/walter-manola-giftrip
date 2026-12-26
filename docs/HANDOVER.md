@@ -100,6 +100,15 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Prossimo pezzo:** le regole fra un giorno e l'altro (fase 3), in un thread nuovo.
 - **Approvata da Claudio alle 20:02** (D-54), su main.
 
+## Criteri delle giornate (thread «Definire i criteri delle giornate», 26/12 notte) · PROPOSTA, ASPETTA CLAUDIO
+
+- **Fatto:** filtri, sei punteggi con i pesi, spareggi, «non lo so», garanzie, disegno della prova con la soglia (D-67). Tutto in `/mnt/project-files/piattaforma/criteri_giornate/` (si parte da `LEGGIMI.md`). Versione breve: [Come Giftrip sceglie le giornate, in breve](https://claude.ai/artifact/GNy7bZyCrn9rv9BVt31WLq).
+- **Riletto da un altro Claude:** 15 contestazioni, 5 gravi; corretto dopo, **non rigiudicato** (§14 del documento).
+- **Trovato facendo i conti:** mancano i minuti di 6 strade, che servono a 8 giornate su 20, fra cui tutte quelle con il rafting; le stagioni di sentieri e giri sono frasi, non dati; il divieto sul Monte Bove non si sa se è finito.
+- **Prima della prova:** V1-V7, V9, V11, V13, la correzione di `aperto()`, le 6 strade, le stagioni come date.
+- **Non fatto:** niente codice del prodotto; la prova è preparata (10 richieste), non eseguita.
+- **Aspetta Claudio:** le quattro scelte in fondo al documento (§12).
+
 ## Logica e database (thread «Progettare il database di Giftrip», 25/12 notte) · TABELLE APPROVATE (D-65)
 
 - **Deciso:** il catalogo andrà in un database SQLite in un repository privato (D-57); prima si definisce la logica, poi le tabelle (D-58); legale e piano business dopo la verifica che il progetto regga (D-59).
