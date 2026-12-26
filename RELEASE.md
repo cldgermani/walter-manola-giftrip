@@ -25,7 +25,7 @@ I nomi da v47 a v60 (18 e 19/12/2026) sono contatori delle copie, non versioni: 
 | Copie | Pubblicate? | Come si sa |
 |---|---|---|
 | v49 | sì, provato | messaggio di pubblicazione del 19/12 |
-| v50, v51, v55, v56, v57, v58, v59, v60 | sì, provato | il file è uguale alla pagina pubblicata nei commit 720b2c2, d5323bb, 274dbb4, 164ab2d, 7c73a08, 166997c, 1b91863 e 1edf442, a parte l'indirizzo del sito, il modo di scaricare i GPX e un codice tolto dalla storia il 24/12 |
+| v50, v51, v55, v56, v57, v58, v59, v60 | sì, provato | il file è uguale alla pagina pubblicata nei commit 720b2c2, d5323bb, 274dbb4, 164ab2d, 7c73a08, 166997c, 1b91863 e 1edf442, a parte l'indirizzo del sito, il modo di scaricare i GPX e poche parole tolte il 24/12 |
 | v48 | sì, dedotto | dal nome del file |
 | v47, v52, v53, v54 | non provato | nessuna traccia di pubblicazione |
 
