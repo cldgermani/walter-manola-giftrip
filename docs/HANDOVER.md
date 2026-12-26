@@ -5,6 +5,12 @@ Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: parag
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
+## Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · PREPARATO, NON PUBBLICATO (D-66)
+
+- **Preparato in una PR:** avviso della scheda e nota sul parcheggio, con le regole del cantiere fino al 30 giugno 2027 e la partenza da Selvapiana non consentita. Backup, prima e dopo in `/mnt/project-files/bove_26dic/`.
+- **Aspetta Claudio:** l'ok a pubblicare. Unire la PR su main pubblica il sito; poi si rilancia `node tools/collaudo_schede.js` sul sito online.
+- **Resta aperto:** la partenza nuova (Residence Ambassador o Rifugio Saliere), con strada, orari e percorso da misurare. Da rileggere l'avviso prima della partenza e dopo il 30 giugno 2027.
+
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)
 
 - **Online:** link esterni in una scheda nuova (D-42), foto di FonteAntica, voucher senza voti con frasi verificate, «Copia il link» sul telefono, nota scherzosa, quattro testi corretti più la strada sterrata, riepilogo PDF senza i voti dei voucher.
