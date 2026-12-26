@@ -25,7 +25,7 @@ for(const [nm,o] of [['pc',{viewport:{width:1366,height:768}}],['tel',{viewport:
  await p.evaluate(()=>openP(1,4));await p.waitForTimeout(800);
  t=await p.evaluate(()=>document.querySelector('#pov .ovb').textContent);ok(/Monte Lieto e casa/.test(t)&&PRIMA.test(t)&&NOTA.test(t)&&!VIA.test(t),nm+' Proposta 2, giorno 4: Monte Lieto, percorso cambiato, nota per la struttura');
  ok(await p.evaluate(()=>{const d=document.querySelector('#pov');const x=[...d.querySelectorAll('a[href="#r-laghetto"],a[href="#r-filanda"]')];return new Set(x.map(a=>a.hash)).size===2}),nm+' Proposta 2, giorno 4: pranzo a Visso, Laghetto o Filanda');
- ok(await p.evaluate(()=>{const s=document.documentElement.innerHTML;return !/Chiamate oggi il Parco/.test(s)&&/Il giorno prima chiamate il Parco, 0737 961014/.test(s)}),nm+' la chiamata al Parco è «il giorno prima», mai «oggi»');
+ ok(await p.evaluate(()=>{const s=document.documentElement.innerHTML;return !/📞 (Chiamate|Prenotate) oggi/.test(s)&&/Il giorno prima chiamate il Parco, 0737 961014/.test(s)}),nm+' telefonate da fare «il giorno prima», mai «oggi»');
  await p.evaluate(()=>closeP());
  t=await p.evaluate(()=>[...document.querySelectorAll('article[id^="tk-"]')].map(a=>[a.id,a.textContent]));
  ok(t.length===7&&t.every(x=>NOTA.test(x[1])),nm+' la nota sta in tutti i sentieri: '+t.filter(x=>NOTA.test(x[1])).length+' su '+t.length);

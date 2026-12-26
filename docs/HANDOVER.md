@@ -7,7 +7,7 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 
 ## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · DA PUBBLICARE (D-74)
 
-- **Pronto sul ramo `claude/project-thread-5tz2cs`, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe; nel giorno 4 della Proposta 2 la chiamata al Parco è «il giorno prima» (V31); documenti della PR 8. Radice e anteprima già allineate.
+- **Pronto sul ramo `claude/project-thread-5tz2cs`, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31); documenti della PR 8. Radice e anteprima già allineate.
 - **Prove fisse:** `tools/collaudo_copilota_spazio.js` (nuova) e una riga in `tools/collaudo_lieto.js`. Backup e prima e dopo: `/mnt/project-files/copilota_26dic/`.
 - **Collaudo:** @@
 - **Aspetta Claudio:** ok a pubblicare e conferma del livello (proposto: micro).

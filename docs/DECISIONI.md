@@ -437,7 +437,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Perché:** sul PC, in tutte le 30 schede (sentieri, giri, luoghi, ristoranti), la riga del copilota stava sopra la fine del testo. Gli ultimi 121-157 px non si leggevano nemmeno scorrendo fino in fondo: nei sentieri erano i consigli di sicurezza.
 - **Scelta tecnica di Claude:** la finestra della scheda è divisa in due parti, testo che scorre sopra e copilota sotto (stile della riga `dialog>.cpr` in `anteprima/index.html`). Il copilota non supera il 40% dell'altezza dello schermo: se si apre «Altro», scorre dentro di sé.
 - **Alternative scartate:** un iframe, idea di Claudio (stesso risultato a vedersi, ma i suoi bottoni e link dovrebbero parlare con la pagina da fuori); aggiungere solo spazio vuoto in fondo al testo (il copilota resterebbe sopra mentre si legge).
-- **Il telefono non cambia:** lì il copilota non c'è (D-36).
+- **Il telefono:** la disposizione non cambia, lì il copilota non c'è (D-36). Cambiano solo le tre frasi qui sotto, dove si leggono.
+- **Nella stessa pubblicazione, trovati guardando le schermate:** cliccando «Giorno 4» in ogni proposta la finestra scivolava di lato (fino a 156 px a 1327 px di larghezza) e tagliava le scritte a sinistra: ora non può scorrere (`#pov .ovw{overflow:clip}`). Tre telefonate dicevano «oggi» anche nel giorno stesso (Parco, Le Casette, La Tavernetta): ora «il giorno prima» (V31).
 - **Prova fissa:** `tools/collaudo_copilota_spazio.js`, dentro `tools/collaudo.sh`. Sulla versione di prima fallisce su 30 schede su 30.
 - **Come si torna indietro:** `/mnt/project-files/copilota_26dic/backup_prima/`, o si annulla il commit.
 - **Fonte:** Claudio, chat 26/12 08:41 UTC, con schermata; registro D-20261226-27.

@@ -32,6 +32,11 @@ const giro=async(dev,opt)=>{const tel=dev==='telefono';const c=await b.newContex
    const m=await p.evaluate(()=>{const w=document.querySelector('#pov .ovw'),x=w.querySelector(':scope>.cpr'),s=w.querySelector('.ovgrid');return x&&x.getClientRects().length?Math.round(s.getBoundingClientRect().bottom-x.getBoundingClientRect().top):'senza copilota'});
    if(!(m<=0))g.push('proposta '+(i+1)+' giorno '+d+': '+m);await p.evaluate(()=>closeP());await p.waitForTimeout(80)}
   ok(`${dev} · 16 giornate delle proposte: il copilota sta sotto il testo${g.length?' · '+g.join(' | '):''}`,!g.length)}
+ /* 26/12: si cambia giorno cliccando le linguette: la finestra non deve scivolare di lato e tagliare le scritte a sinistra */
+ if(!tel){const g=[];for(let i=0;i<4;i++){await p.evaluate(i=>openP(i,1),i);await p.waitForTimeout(150);for(let d=2;d<=4;d++){await p.locator('#pov .ovtabs button').filter({hasText:'Giorno '+d}).first().click();await p.waitForTimeout(350);
+   const m=await p.evaluate(()=>{const w=document.querySelector('#pov .ovw'),h=w.querySelector('.ovb');return [w.scrollLeft,Math.round(w.getBoundingClientRect().left-h.getBoundingClientRect().left),document.getElementById('pov').scrollLeft]});
+   if(m[0]||m[1]>0||m[2])g.push('proposta '+(i+1)+' giorno '+d+': '+m)}await p.evaluate(()=>closeP());await p.waitForTimeout(80)}
+  ok(`${dev} · cliccando i giorni la finestra resta dritta, niente scritte tagliate${g.length?' · '+g.join(' | '):''}`,!g.length)}
  await c.close()};
 await Promise.all([giro('PC 1327×825',{viewport:{width:1327,height:825}}),giro('PC 1366×641',{viewport:{width:1366,height:641}}),giro('telefono',{...devices['Pixel 7']})]);
 console.log('errori '+JSON.stringify(errs));await b.close()})()
