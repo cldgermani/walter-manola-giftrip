@@ -79,7 +79,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, online |
 | D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
-| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Chiesta da Claudio, preparata: si pubblica dopo l'ok |
+| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Decisa, ok a pubblicare del 26/12 |
 
 
 ## Il regalo di Walter e Manola
@@ -433,7 +433,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-74 · Il copilota ha uno spazio suo sotto la scheda, non sopra
 - **Data:** 26/12/2026
-- **Stato:** Chiesta da Claudio; preparata in anteprima, si pubblica solo dopo prima e dopo e il suo ok. Livello proposto: micro (una cosa rotta che si ripara).
+- **Stato:** Decisa. Ok di Claudio a pubblicare dopo prima e dopo, 26/12 09:27 UTC, livello micro (cose rotte che si riparano); registro D-20261226-28.
 - **Perché:** sul PC, in tutte le 30 schede (sentieri, giri, luoghi, ristoranti), la riga del copilota stava sopra la fine del testo. Gli ultimi 121-157 px non si leggevano nemmeno scorrendo fino in fondo: nei sentieri erano i consigli di sicurezza.
 - **Scelta tecnica di Claude:** la finestra della scheda è divisa in due parti, testo che scorre sopra e copilota sotto (stile della riga `dialog>.cpr` in `anteprima/index.html`). Il copilota non supera il 40% dell'altezza dello schermo: se si apre «Altro», scorre dentro di sé.
 - **Alternative scartate:** un iframe, idea di Claudio (stesso risultato a vedersi, ma i suoi bottoni e link dovrebbero parlare con la pagina da fuori); aggiungere solo spazio vuoto in fondo al testo (il copilota resterebbe sopra mentre si legge).

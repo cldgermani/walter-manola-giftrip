@@ -9,9 +9,8 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 
 - **Pronto sul ramo `claude/project-thread-5tz2cs`, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31); documenti della PR 8. Radice e anteprima già allineate.
 - **Prove fisse:** `tools/collaudo_copilota_spazio.js` (nuova) e una riga in `tools/collaudo_lieto.js`. Backup e prima e dopo: `/mnt/project-files/copilota_26dic/`.
-- **Collaudo:** @@
-- **Aspetta Claudio:** ok a pubblicare e conferma del livello (proposto: micro).
-- **Dopo l'ok:** unire la PR su main, verificare il sito online, poi la riga in RELEASE.md.
+- **Collaudo del 26/12:** 20 controlli sull'anteprima e 20 sulla radice, tutti passati (telefono e PC emulati).
+- **Ok di Claudio:** 26/12, 09:27 UTC («completa tutto con calma e in modo approfondito e poi pubblica pure»), livello micro. Si pubblica unendo la PR 9; poi verifica online e riga in RELEASE.md, con la prossima unione.
 
 ## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-71; numeri in RELEASE.md)
 
