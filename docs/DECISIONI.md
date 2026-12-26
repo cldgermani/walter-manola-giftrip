@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-25e (D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-26-versioning (D-72 e D-73, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -76,6 +76,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
 | D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Preparata, da pubblicare |
+| D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
+| D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -417,6 +419,23 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Scelta tecnica di Claude:** `tools/collaudo_guide.js` cercava le guide del copilota anche sul telefono e falliva dal 21/12 (D-36); ora sul telefono controlla che non ci siano. Scartato: togliere il test. Per tornare indietro: `git revert` di quel file.
 - **Come si torna indietro:** backup in `/mnt/project-files/piattaforma/correzioni_sito/backup/`, oppure `git revert` del commit di pubblicazione.
 - **Fonte:** Claudio, scheda del 24/12 alle 23:31 UTC («Sì, tutte e sei»); registro D-20261224-21.
+
+### D-72 · Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md
+- **Data:** 26/12/2026
+- **Stato:** Decisa
+- **Scelta:** in vigore il versioning di Claudio, con le tre regole per i casi dubbi. I numeri e lo storico stanno solo in [RELEASE.md](../RELEASE.md); la regola è in [REGOLE.md](REGOLE.md) §0, «Versioning». Il livello previsto delle voci aperte sta accanto alle voci, il numero si assegna solo al rilascio.
+- **Voci già decise:** Evo con gli avvisi nuovi è una minor. Il sentiero al posto del Monte Bove e la nota sui sentieri possono uscire insieme, come minor; se la nota ritarda si propone a Claudio di far uscire subito il sentiero da solo, come micro. Riparare i link diretti alle schede, da solo, non cambia il numero (è una micro se qualcuno ha già ricevuto uno di quei link). Il bottone «Manda questa scheda» è una major ed esce con i link già riparati.
+- **Alternative scartate:** un numero solo per sito e piattaforma (sono due prodotti con utenti diversi); contare come versione nuova ogni cambio nella struttura dei dati, anche se chi usa il sito non se ne accorge; contare come major più voci dello stesso tema.
+- **Come si torna indietro:** copie di prima in `/mnt/project-files/versioning_26dic/backup_prima/`, oppure `git revert` del commit.
+- **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; registro D-20261226-23.
+
+### D-73 · Controlli fra progetti: sempre un testo da incollare
+- **Data:** 26/12/2026
+- **Stato:** Decisa
+- **Scelta:** la critica al lavoro di un altro progetto si consegna sempre come testo da copiare e incollare (REGOLE §0, «Controlli fra progetti»).
+- **Alternative scartate:** nessuna discussa.
+- **Come si torna indietro:** si barra la regola in REGOLE §0.
+- **Fonte:** Claudio, chat 26/12 08:04 UTC («dammi sempre prompt da copiare e incollare») e 08:06 UTC; registro D-20261226-22.
 
 ## La piattaforma Giftrip
 
