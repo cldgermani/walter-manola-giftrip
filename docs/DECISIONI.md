@@ -563,3 +563,12 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Aperto:** le quattro scelte di §12 di `/mnt/project-files/piattaforma/criteri_giornate/CRITERI_GIORNATE.md`, fra cui se l'AI sceglie fra viaggi interi (consigliato) o una giornata alla volta.
 - **Come si torna indietro:** è progetto, niente è costruito.
 - **Fonte:** Claudio, chat 25/12 23:33 («Esatto […] il codice e tutta la struttura da di sotto rende i ragionamenti sempre consistenti e ripetibili più o meno») e 26/12 00:16 («Sì, procedi, dai.»); registro D-20261225-30 e D-20261226-01.
+
+### D-68 · Ogni zona ha punti forti e chicche: il motore avvisa chi regala, non impone
+- **Data:** 26/12/2026
+- **Stato:** Decisa nell'idea. Il metodo è una **proposta** che aspetta Claudio. Niente è costruito.
+- **Scelta:** per ogni zona due elenchi corti, «punti forti» (al massimo 3-4) e «chicche» (vere, poco note, che sorprendono chi regala e chi riceve). Se la richiesta non li comprende il motore dice «ti stai perdendo questo» e propone, tenendo conto della distanza. Le chicche si cercano in fonti ufficiali o riconosciute dai viaggiatori. Bomarzo è un punto forte.
+- **Alternative scartate:** «fonte nazionale = punto forte, fonte locale = chicca» (proposta del coordinatore): provata su Rieti, non regge, perché i siti nazionali hanno pagine anche per posti sconosciuti.
+- **Aperto:** come si conta la fama, le soglie, chi approva: `/mnt/project-files/piattaforma/criteri_giornate/PUNTI_FORTI_E_CHICCHE.md`.
+- **Come si torna indietro:** è progetto, niente è costruito.
+- **Fonte:** Claudio, chat 26/12 06:36 («attenzione, ti stai perdendo questo»), 06:37 («i 3-4 punti forti, oppure magari si fa i punti forti, le chicche»), 06:39 («Ok, sì, sì, bravo, già mi piace che fai challenge» e, su Bomarzo, «io a Viterbo non sono mai stato eppure lo conosco»), 06:41 (fonti ufficiali o riconosciute); registro D-20261226-05, -06, -07, -08, -09.
