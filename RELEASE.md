@@ -7,10 +7,11 @@ Una riga si aggiunge lo stesso giorno, solo quando il rilascio è in uso e verif
 
 ## Sito
 
-**Versione attuale: Sito 1.0.4 · 26/12/2026**
+**Versione attuale: Sito 1.0.4.1 · 26/12/2026**
 
 | Numero | Data | Livello | Che cosa cambia per chi lo usa | Da quale numero | Fonte | Provato o dedotto |
 |---|---|---|---|---|---|---|
+| Sito 1.0.4.1 | 26/12/2026, 17:20 | micro | Tornano le icone in cinque giornate delle proposte (Proposta 1 e 2 giorni 3 e 4, Proposta 4 giorno 3), sparite nella 1.0.4 | Sito 1.0.4 | commit 937696c (PR 17); errore segnalato da Claudio il 26/12 | Provato: pagina online identica al commit, ora dalla pubblicazione su GitHub Pages, prove sul sito online superate con telefono e PC simulati, il 26/12 |
 | Sito 1.0.4 | 26/12/2026, 16:17 | minor | Tre camminate su sentieri segnati e frequentati al posto di sette, con orientamento e traccia per il Garmin; quattro proposte riadattate e 14 giornate su misura invece di 20; ogni giornata dice com'è il pranzo e la sera prima cosa preparare; link, preferiti e viaggi salvati vecchi si aprono con la giornata sostituta e lo dicono; riepilogo PDF allineato | Sito 1.0.3 | commit 720f4a7 (PR 15); D-77, D-78 | Provato: 54 file online identici a quelli del commit, ora dalla pubblicazione su GitHub Pages, prove sul sito online superate con telefono e PC simulati, il 26/12 |
 | Sito 1.0.3 | 26/12/2026, 11:25 | minor | Il Monte Lieto si può scegliere anche nel giorno 2 o 3 del viaggio su misura, con pranzo a Visso e pomeriggio libero a FonteAntica; prima c'era solo nel giorno 4 | Sito 1.0.2.1 | commit 8a04b87 (PR 12); D-76 | Provato: 108 file online identici a quelli del commit, ora dalla pubblicazione su GitHub Pages, prove sul sito online superate con telefono e PC simulati, il 26/12 |
 | Sito 1.0.2.1 | 26/12/2026, 10:31 | micro | Sul PC il copilota sta sotto la scheda e non nasconde più le ultime righe; cliccando «Giorno 4» le proposte non si aprono più tagliate a sinistra; tre telefonate (il Parco e due ristoranti) dicono «il giorno prima» invece di «oggi» | Sito 1.0.2 | commit 7ea0814 (PR 9); D-74 | Provato: file online identici a quelli del commit, ora dalla pubblicazione su GitHub Pages, prove sul sito online superate con telefono e PC simulati, il 26/12 |

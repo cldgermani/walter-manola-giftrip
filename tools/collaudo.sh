@@ -26,6 +26,7 @@ run "prove d'uso di Natale (24/12): regalo, voucher, link esterni a parte, «Cop
 run "solo sentieri sicuri (26/12): link, codici, viaggi salvati e preferiti di prima si aprono con la sostituta e lo dicono; pranzo dichiarato in ogni giornata; «Per domani» in ogni combinazione" nonno node tools/collaudo_sentieri.js "$U"
 run "il copilota non copre le schede (26/12): in ogni scheda, scorrendo in fondo, si legge l'ultima riga; PC a due misure, e sul telefono niente copilota" nonno node tools/collaudo_copilota_spazio.js "$U"
 run "stampa della pagina del viaggio (max 5 pagine)" node tools/stampa_viaggio.js "$U"
+run "riepilogo PDF (26/12): nessuna foto dentro un motivo, tutte le foto al loro posto, nessuna scritta fuori dal foglio" python3 tools/collaudo_riepilogo.py "$DIR/Walter_e_Manola_nei_Sibillini_riepilogo.pdf"
 run "dati del sito = base dati (trips/sibillini/trip.yaml)" bash -c "python3 tools/dati/genera.py trips/sibillini/trip.yaml --json $T/gen.json >/dev/null && node tools/dati/scrivi.js $DIR/index.html $T/gen.json --controlla"
 run "coerenza dalla base dati: link, copilota sul momento, chiusure e data, frasi doppie, nomi dei giri, Dove mangerete" node tools/controlli_dati.js "$U"
 mkdir -p /tmp/dk

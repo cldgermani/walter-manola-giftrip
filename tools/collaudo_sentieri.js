@@ -55,6 +55,13 @@ await Promise.all([['pc',{viewport:{width:1366,height:768}}],['tel',{viewport:{w
   __PRG.forEach((q,i)=>{const L=document.querySelectorAll('.card.pg')[i].querySelectorAll('.pgdb');for(let j=0;j<4;j++){const k=__CMP.ALIAS[q.id+':'+j]||q.id+':'+j;prova(`Proposta ${i+1} giorno ${j+1}`,k,L[j]);openP(i,j+1);prova(`programma ${i+1} giorno ${j+1}`,k,document.querySelector('#pov .ovb h4'));n+=2}});closeP();
   __CMP.OPT.forEach(o=>{const x=document.createElement('div');x.innerHTML=icg(o.k);n++;if(!x.textContent.trim())B.push(o.k+': senza icona')});return {n,B}});
  ok(r.n===46&&!r.B.length,`${nm} ogni giornata ha la sua icona, nelle quattro proposte, nel programma e nel compositore (${r.n} controlli) ${J(r.B)}`);
+ // 5c. ogni riquadro foto ha davvero una foto dentro (26/12, segnalato da Claudio sul PDF: riquadri bianchi): tutte le immagini della pagina e quelle nominate nei dati si caricano, ognuna delle tre camminate ha la sua
+ r=await p.evaluate(async()=>{const B=[],carica=u=>new Promise(k=>{const i=new Image();i.onload=()=>k(i.naturalWidth);i.onerror=()=>k(0);i.src=u}),N=new Set();
+  document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');s?N.add(i.src):i.getClientRects().length&&B.push('img senza indirizzo: '+i.className)});
+  for(const m of document.documentElement.innerHTML.matchAll(/["'(]([\w-]+\.(?:jpe?g|png|webp|svg))["')]/g))N.add(new URL(m[1],location.href.split('#')[0]).href);
+  const L=[...N].filter(u=>u.startsWith(location.origin)||u.startsWith('data:'));for(const [u,w] of await Promise.all(L.map(async u=>[u,await carica(u)])))if(!w)B.push(u.slice(-50));
+  const T=['ghezzi','macereto','belvedere'].map(k=>{const e=document.getElementById('tk-'+k),i=e&&(e.matches('.tf img')?e:e.querySelector('.tf img'));return i?i.getAttribute('src'):k+': senza foto'});return {n:L.length,B,T}});
+ ok(r.n>=35&&!r.B.length&&r.T.every(x=>/\.jpg$/.test(x)),`${nm} ogni riquadro foto ha la sua foto, e si carica (${r.n} immagini; camminate: ${r.T.join(', ')}) ${J(r.B)}`);
  // 6. «Per domani»: ogni giornata di oggi con ogni giornata di domani possibile, nella pagina del viaggio e nella stampa
  r=await p.evaluate(()=>{const D=window.__domani;if(!D)return {n:0,B:['manca __domani']};const O=__CMP.OPT.map(o=>o.k),fine=['moto:3','lento:3'],in1=['classico:0','lento:0'],B=[];let n=0;
   for(const a of O.filter(k=>!fine.includes(k)))for(const z of O.filter(k=>!in1.includes(k)&&k!==a)){n++;const ul=fine.includes(z),t=D(a,z,ul?2:in1.includes(a)?0:1,'trip').replace(/<[^>]+>/g,''),{p,d}=__CMP.src(z),j=JSON.stringify(p.dev[d]),sac=p.dev[d].some(e=>e[4]==='sacco'),cam=j.includes('#tk-');
