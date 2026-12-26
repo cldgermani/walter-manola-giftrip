@@ -7,10 +7,11 @@ Una riga si aggiunge lo stesso giorno, solo quando il rilascio è in uso e verif
 
 ## Sito
 
-**Versione attuale: Sito 1.0.1.1 · 26/12/2026**
+**Versione attuale: Sito 1.0.2 · 26/12/2026**
 
 | Numero | Data | Livello | Che cosa cambia per chi lo usa | Da quale numero | Fonte | Provato o dedotto |
 |---|---|---|---|---|---|---|
+| Sito 1.0.2 | 26/12/2026, 09:31 | minor | Monte Lieto al posto del Monte Bove, che è vietato, con orari nuovi e pranzo a Visso nella giornata 4 della Proposta 2; in 7 sentieri e 8 giornate a piedi la nota di chiedere in struttura notizie fresche; riepilogo PDF allineato | Sito 1.0.1.1 | commit 91563df (PR 7); D-71 | Provato: pagina, foto e PDF online identici a quelli del commit, prove sul sito online superate con telefono e PC simulati, il 26/12. L'ora è quella della prima lettura riuscita, non di GitHub Pages |
 | Sito 1.0.1.1 | 26/12/2026, 08:18 | micro | L'avviso del Monte Bove era superato: ora dice le regole in vigore fino al 30/6/2027 e che dal piazzale Selvapiana non si può partire | Sito 1.0.1 | commit b529ff9 (PR 4); D-66 | Provato: ora dalla pubblicazione su GitHub Pages; file online identico a quello del commit il 26/12 |
 | Sito 1.0.1 | 25/12/2026, 02:15 | minor | Quattro pomeriggi non restano più vuoti, il pranzo del giorno di arrivo dice dove, via una distanza sbagliata dal giro in moto n. 1 | Sito 1.0 | commit 4a0d1f6; D-56 | Provato: contenuto dal commit, ora dalla pubblicazione su GitHub Pages |
 | Sito 1.0 | 24/12/2026, 13:04 | prima versione consegnata | Il regalo completo: proposte, schede, viaggio da comporre sul PC, pagina del viaggio da portare con sé | nessuno | commit e71e15d e 014df9f; D-47, D-48. Consegna dichiarata da Claudio il 24/12 | Contenuto provato; consegna **dedotta** |

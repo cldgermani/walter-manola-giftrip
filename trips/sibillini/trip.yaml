@@ -3971,7 +3971,7 @@ giornate:
       h: Acqua e uno spuntino.
       txt: Il pranzo è dopo, a Visso.
       x:
-      - '📞 Chiamate oggi il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'
+      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'
   moto:0:
     titolo:
       it: Arrivo e anello dei Piani
@@ -4160,7 +4160,7 @@ giornate:
     per_domani:
       n: giro n. 2
       x:
-      - '📞 Prenotate oggi il pranzo alle Casette, sul Lago di Fiastra: nel weekend si riempie.'
+      - '📞 Il giorno prima prenotate il pranzo alle Casette, sul Lago di Fiastra: nel weekend si riempie.'
     dove_comprare:
       it: 'Stasera cenate a Norcia: arrivate prima delle 19:30.'
   moto:3:
@@ -4502,7 +4502,7 @@ giornate:
     per_domani:
       n: giro n. 4
       x:
-      - '📞 Chiamate oggi La Tavernetta di Montemonaco per il pranzo di domani: Google non riporta gli orari.'
+      - '📞 Il giorno prima chiamate La Tavernetta di Montemonaco per il pranzo: Google non riporta gli orari.'
   extra:1:
     titolo:
       it: Giro in moto n. 1
@@ -5920,3 +5920,8 @@ registro_modifiche:
   perche: 'Il giro del Bove passa in un tratto vietato (mappa delle ordinanze del Parco, 4/8/2026). Claudio, 26/12: «togliamo monte bove dalla lista dei trekking, rilavoriamo le pagine che avevano monte
     bove con il nuovo percorso»; «Mi dovresti consigliare Monte Lieto».'
   fonte: https://www.komoot.com/it-it/smarttour/e1042683295 ; https://www.sibillini.net/il_parco/gps/mappaSisma.jpg ; google-maps
+- codice: V31
+  data: '2026-12-26'
+  cosa: '«Per domani» del Monte Lieto (Proposta 2, giorno 4): «Il giorno prima chiamate il Parco» al posto di «Chiamate oggi il Parco» Lo stesso per Le Casette (moto:2) e La Tavernetta (extra:0).'
+  perche: 'La frase compare anche nel copilota della giornata stessa, dove «oggi» era il giorno sbagliato: la chiamata va fatta il giorno prima, come dicono già la giornata e il riepilogo PDF.'
+  fonte: controllo del 26/12/2026 sul sito online; numero dal sito ufficiale sibillini.net

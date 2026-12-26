@@ -5,15 +5,23 @@ Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 s
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · DA PUBBLICARE (D-71; numeri in RELEASE.md)
+## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · DA PUBBLICARE (D-74)
 
-- **Online oggi:** l'avviso corretto del Bove (D-66, PR 4, commit b529ff9). Il giro del Bove descritto online non si può fare: la traccia passa nel sentiero 272, chiuso per frana.
-- **Pronto sul ramo `claude/project-thread-ps26r1`, non online:** Monte Lieto in scheda `tk-3` e nella giornata `cime:3`, nota per la struttura in 7 sentieri e 8 giornate, riepilogo PDF (pagine 3 e 5), foto `trek_lieto.jpg`, base dati V30, modello delle giornate (27 prove su 27).
+- **Pronto sul ramo `claude/project-thread-5tz2cs`, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31); documenti della PR 8. Radice e anteprima già allineate.
+- **Prove fisse:** `tools/collaudo_copilota_spazio.js` (nuova) e una riga in `tools/collaudo_lieto.js`. Backup e prima e dopo: `/mnt/project-files/copilota_26dic/`.
+- **Collaudo del 26/12:** 20 controlli sull'anteprima e 20 sulla radice, tutti passati (telefono e PC emulati).
+- **Ok di Claudio:** 26/12, 09:27 UTC («completa tutto con calma e in modo approfondito e poi pubblica pure»), livello micro. Si pubblica unendo la PR 9; poi verifica online e riga in RELEASE.md, con la prossima unione.
+
+## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-71; numeri in RELEASE.md)
+
+- **Online dal 26/12, 09:31 ora italiana** (PR 7, commit 91563df), con il «si» di Claudio delle 09:24. Verificato sul sito online: file, PDF, foto e voucher.bin identici a main; `collaudo_lieto`, `collaudo_schede`, `prove_natale` e `funzioni` superati, telefono e PC emulati.
+- **Cosa contiene:** Monte Lieto in scheda `tk-3` e nella giornata `cime:3`, nota per la struttura in 7 sentieri e 8 giornate, riepilogo PDF (pagine 3 e 5), foto `trek_lieto.jpg`, base dati V30, modello delle giornate (27 prove su 27).
 - **Collaudo del 26/12:** 19 controlli sull'anteprima e 19 sulla radice, tutti passati. `tools/funzioni.js` al primo giro ha fallito perché contava due cartelli 🚧: ora ne aspetta uno, Sant'Eutizio.
 - **Prova fissa nuova:** `tools/collaudo_lieto.js`, dentro `tools/collaudo.sh`: link, preferiti e viaggi salvati prima del cambio.
 - **Backup, prima e dopo, script del PDF:** `/mnt/project-files/bove_26dic/` (confronti in `lieto/`).
 - **Da rifare quando serve:** la mappa di navigazione in `modello/navigazione/` è una misura del 24/12 e ha ancora il nome del Bove.
-- **Aspetta Claudio:** ok a pubblicare; riprovare i voucher con la password.
+- **Aspetta Claudio:** guardarlo dal telefono vero; riprovare i voucher con la password.
+- **Frase «Chiamate oggi il Parco»:** corretta in «Il giorno prima chiamate il Parco» (V31), pronta con il copilota sotto le schede, da pubblicare.
 - **Prima della partenza:** richiamare il Parco e rileggere la mappa delle ordinanze.
 
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)

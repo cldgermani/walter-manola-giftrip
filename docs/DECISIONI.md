@@ -76,9 +76,10 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
 | D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Decisa, online |
-| D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, preparata: si pubblica dopo l'ok |
+| D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, online |
 | D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
+| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Decisa, ok a pubblicare del 26/12 |
 
 
 ## Il regalo di Walter e Manola
@@ -428,7 +429,19 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Voci già decise:** Evo con gli avvisi nuovi è una minor. Il sentiero al posto del Monte Bove e la nota sui sentieri possono uscire insieme, come minor; se la nota ritarda si propone a Claudio di far uscire subito il sentiero da solo, come micro. Riparare i link diretti alle schede, da solo, non cambia il numero (è una micro se qualcuno ha già ricevuto uno di quei link). Il bottone «Manda questa scheda» è una major ed esce con i link già riparati.
 - **Alternative scartate:** un numero solo per sito e piattaforma (sono due prodotti con utenti diversi); contare come versione nuova ogni cambio nella struttura dei dati, anche se chi usa il sito non se ne accorge; contare come major più voci dello stesso tema.
 - **Come si torna indietro:** copie di prima in `/mnt/project-files/versioning_26dic/backup_prima/`, oppure `git revert` del commit.
-- **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; registro D-20261226-23.
+- **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; 08:09 (unione insieme al rilascio), 08:12 (testo definitivo delle righe major e minor) e 08:24 UTC («si» alla pubblicazione); registro D-20261226-23, -24, -25 e -26.
+
+### D-74 · Il copilota ha uno spazio suo sotto la scheda, non sopra
+- **Data:** 26/12/2026
+- **Stato:** Decisa. Ok di Claudio a pubblicare dopo prima e dopo, 26/12 09:27 UTC, livello micro (cose rotte che si riparano); registro D-20261226-28.
+- **Perché:** sul PC, in tutte le 30 schede (sentieri, giri, luoghi, ristoranti), la riga del copilota stava sopra la fine del testo. Gli ultimi 121-157 px non si leggevano nemmeno scorrendo fino in fondo: nei sentieri erano i consigli di sicurezza.
+- **Scelta tecnica di Claude:** la finestra della scheda è divisa in due parti, testo che scorre sopra e copilota sotto (stile della riga `dialog>.cpr` in `anteprima/index.html`). Il copilota non supera il 40% dell'altezza dello schermo: se si apre «Altro», scorre dentro di sé.
+- **Alternative scartate:** un iframe, idea di Claudio (stesso risultato a vedersi, ma i suoi bottoni e link dovrebbero parlare con la pagina da fuori); aggiungere solo spazio vuoto in fondo al testo (il copilota resterebbe sopra mentre si legge).
+- **Il telefono:** la disposizione non cambia, lì il copilota non c'è (D-36). Cambiano solo le tre frasi qui sotto, dove si leggono.
+- **Nella stessa pubblicazione, trovati guardando le schermate:** cliccando «Giorno 4» in ogni proposta la finestra scivolava di lato (fino a 156 px a 1327 px di larghezza) e tagliava le scritte a sinistra: ora non può scorrere (`#pov .ovw{overflow:clip}`). Tre telefonate dicevano «oggi» anche nel giorno stesso (Parco, Le Casette, La Tavernetta): ora «il giorno prima» (V31).
+- **Prova fissa:** `tools/collaudo_copilota_spazio.js`, dentro `tools/collaudo.sh`. Sulla versione di prima fallisce su 30 schede su 30.
+- **Come si torna indietro:** `/mnt/project-files/copilota_26dic/backup_prima/`, o si annulla il commit.
+- **Fonte:** Claudio, chat 26/12 08:41 UTC, con schermata; registro D-20261226-27.
 
 ### D-73 · Controlli fra progetti: sempre un testo da incollare
 - **Data:** 26/12/2026
@@ -567,7 +580,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-71 · Monte Lieto al posto del Monte Bove
 - **Data:** 26/12/2026
-- **Stato:** Decisa da Claudio; preparata sul ramo, si pubblica solo dopo prima e dopo e il suo ok.
+- **Stato:** Decisa e pubblicata il 26/12 (PR 7, commit 91563df), con il «si» di Claudio delle 08:24 UTC dopo prima e dopo.
 - **Scelta:** il Monte Bove esce dai sentieri. Al suo posto il Monte Lieto, anello da Forca di Gualdo (Komoot e1042683295: 7,5 km, 3 h 08, +410 m, media, 4,6 con 9 voti). Cambia solo la giornata che aveva il Bove, Proposta 2 giorno 4 (`cime:3`): via alle 8:30, cammino 9:15-12:55, pranzo a Visso. Le altre giornate e l'Abuzzago restano come erano. In ogni sentiero e in ogni giornata a piedi: «chiedete sempre a FonteAntica se hanno notizie fresche sullo stato dei sentieri».
 - **Il numero del Parco:** 0737 961014 (dal sito ufficiale sibillini.net) sta nella scheda e nella giornata, da chiamare il giorno prima. È una scelta di Claudio al posto di una telefonata nostra: il sito **non** dice che il percorso è stato verificato aperto.
 - **Link e preferiti:** i codici `tk-3` e `cime:3` restano e ora contengono il Monte Lieto. Così link mandati, viaggi salvati e preferiti si aprono senza conversioni; il testo dice «Qui prima c'era il Monte Bove».
