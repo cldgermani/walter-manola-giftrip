@@ -2064,7 +2064,7 @@ ov.querySelector('.ovb').scrollTop=0;}
 function closeP(){document.getElementById('pov').hidden=true;document.body.style.overflow='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeP()});
 document.addEventListener('click',e=>{const a=e.target.closest('#pov a[href^="#"]');if(a)closeP();});
-window.GICO={"leg":[["🏍️","giro in moto"],["🥾","a piedi"],["🛶","rafting"],["🌿","sosta nella natura"],["🏛️","borgo da visitare"]],"g":{"classico:0":"🏍️ 🌿","classico:1":"🛶 🏛️","cime:0":"🏍️ 🌿","cime:1":"🛶 🏛️","moto:0":"🏍️ 🌿","moto:1":"🏍️ 🛶 🌿","moto:2":"🏍️ 🌿","moto:3":"🏛️","lento:0":"🏛️","lento:1":"🛶 🏛️","lento:3":"🏛️","extra:0":"🏍️ 🏛️","extra:1":"🏍️ 🌿","extra:2":"🏍️ 🌿","extra:7":"🥾 🏛️","extra:8":"🥾","extra:9":"🥾 🌿"},"nat":["pl-presta","pl-fiastra"]};
+window.GICO={"leg":[["🏍️","giro in moto"],["🥾","a piedi"],["🛶","rafting"],["🌿","sosta nella natura"],["🏛️","borgo da visitare"]],"g":{"classico:0":"🏍️ 🌿","classico:1":"🛶 🏛️","cime:0":"🏍️ 🌿","cime:1":"🛶 🏛️","moto:0":"🏍️ 🌿","moto:1":"🏍️ 🛶 🌿","moto:2":"🏍️ 🌿","moto:3":"🏛️","lento:0":"🏛️","lento:1":"🛶 🏛️","lento:3":"🏛️","extra:0":"🏍️ 🏛️","extra:1":"🏍️ 🌿","extra:2":"🏍️ 🌿","extra:7":"🥾 🏛️","extra:8":"🥾","extra:9":"🥾 🌿","classico:2":"🥾 🏛️","classico:3":"🏛️","cime:2":"🥾","cime:3":"🏛️","lento:2":"🥾 🌿"},"nat":["pl-presta","pl-fiastra"]};
 window.icg=k=>{const x=GICO.g[k];return x?` <i class="tic">(${x})</i>`:''};
 window.ICL=()=>GICO.leg.map(x=>x[0]+' '+x[1]).join(' · ');
 window.__PRG=PRG;document.getElementById('prg').innerHTML=PRG.map((p,i)=>`<article class="card pg" id="prg-${p.id}">
