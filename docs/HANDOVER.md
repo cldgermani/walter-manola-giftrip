@@ -1,18 +1,19 @@
 # Handover: dove siamo
 
-Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 **ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-66)
+## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · DA PUBBLICARE come Sito 1.0.2 (D-71)
 
-- **Online dal 26/12** (PR 4, commit b529ff9): avviso della scheda e nota sul parcheggio, con le regole del cantiere fino al 30 giugno 2027 e la partenza da Selvapiana non consentita. Backup, prima e dopo in `/mnt/project-files/bove_26dic/`.
-- **Verificato:** collaudo completo 36 su 36 (18 anteprima, 18 radice); sul sito online file identico a main, `collaudo_schede.js` e `prove_natale.js` superati, scheda letta su telefono e PC emulati.
-- **Aspetta Claudio:** riprovare i voucher con la password.
-- **Trovato dopo la pubblicazione, NON corretto:** non basta spostare la partenza. La traccia Komoot e1290378019 (12,6 km, 5 h 50) parte dal piazzale Selvapiana e sale per il tratto del sentiero 272 fra il bivio per Calcara e la Fonte della Val di Bove, che la [mappa della guida](https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/) segna vietato **sempre**, per frana, non solo fino al 30 giugno 2027. Confronto fatto a occhio fra i punti della traccia e la mappa. L'anello consentito, da Residence Ambassador, è un altro cammino: passa dal Rifugio Saliere e dalla Passaiola del Bicco, con un tratto che la mappa dà per consentito ma pericoloso o difficile da individuare. Km, ore e dislivello non li ho.
-- **Misurato il 26/12 su Google Maps, in auto, partenza «ora», non applicato:** FonteAntica → Residence Ambassador (42.9128067,13.1568689) 31,9 km e 43 minuti; da lì a Visso 15,6 km e 21 minuti.
-- **Aspetta Claudio:** cosa fare del Bove nel sito (scheda del 26/12). L'avviso va riletto prima della partenza e dopo il 30 giugno 2027.
+- **Online oggi:** l'avviso corretto del Bove (D-66, PR 4, commit b529ff9). Il giro del Bove descritto online non si può fare: la traccia passa nel sentiero 272, chiuso per frana.
+- **Pronto sul ramo `claude/project-thread-ps26r1`, non online:** Monte Lieto in scheda `tk-3` e nella giornata `cime:3`, nota per la struttura in 7 sentieri e 8 giornate, riepilogo PDF (pagine 3 e 5), foto `trek_lieto.jpg`, base dati V30, modello delle giornate (27 prove su 27).
+- **Prova fissa nuova:** `tools/collaudo_lieto.js`, dentro `tools/collaudo.sh`: link, preferiti e viaggi salvati prima del cambio.
+- **Backup, prima e dopo, script del PDF:** `/mnt/project-files/bove_26dic/` (confronti in `lieto/`).
+- **Da rifare quando serve:** la mappa di navigazione in `modello/navigazione/` è una misura del 24/12 e ha ancora il nome del Bove.
+- **Aspetta Claudio:** ok a pubblicare; riprovare i voucher con la password.
+- **Prima della partenza:** richiamare il Parco e rileggere la mappa delle ordinanze.
 
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)
 

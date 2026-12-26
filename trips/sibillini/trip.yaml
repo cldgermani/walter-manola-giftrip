@@ -1606,7 +1606,7 @@ schede:
         it: Giro in moto n. 4
     - a: '#tk-3'
       testo:
-        it: Trekking Monte Bove
+        it: Trekking Monte Lieto
     - a: '#r-filanda'
       testo:
         it: Pranzo alla Filanda
@@ -1951,76 +1951,72 @@ schede:
   tk-3:
     tipo: sentiero
     nome:
-      it: Monte Bove, anello da Frontignano
+      it: Monte Lieto, anello da Forca di Gualdo
     sintesi:
-      it: Un anello vero, senza mai ripassare dallo stesso sentiero. Si sale in cresta alla Croce del Bove (1.905 m), si passa sopra la Val di Bove, una valle glaciale dove pascolano liberi mucche e cavalli,
-        e si arriva al Bove Sud (2.169 m).
+      it: 'Un anello corto sopra il Pian Perduto, il più a nord dei Piani di Castelluccio. Si sale dal valico di Forca di Gualdo, prima nel bosco e poi in cresta, fino alla cima del Monte Lieto (1.994 m):
+        vista a 360 gradi, con la Cima del Redentore verso est.'
     posizioni:
     - pos-tk-3-partenza
     per_chi:
-      km: 12,6 km
-      ore: 5 h 50
-      dislivello: +910 m
-      difficolta: Difficile
+      km: 7,5 km
+      ore: 3 h 08
+      dislivello: +410 m
+      difficolta: Media
     racconto:
       chicca:
-        it: 'Dal Bove Sud si vede ancora la frana staccata dal terremoto del 2016. E i camosci: chi l''ha fatto dice che si incontrano quasi sempre.'
+        it: 'Al valico c''è la chiesetta della Madonna della Cona, rimessa a posto dopo il terremoto del 2016: non è sempre aperta. Lungo il giro si possono incontrare cavalli al pascolo.'
       pro:
-      - it: 'Il più vicino dei quattro: 42 minuti'
-      - it: Camosci quasi sicuri
-      - it: Acqua potabile in discesa
+      - it: 'Tre ore di cammino: per pranzo siete a Visso'
+      - it: Dalla cima vista a 360 gradi
+      - it: Il parcheggio è al valico, dove comincia il sentiero
       contro:
-      - it: 'Prima salita dura: 776 m in 3,7 km, al 21% di media'
-      - it: Quasi 1 km su terreno alpino
-      - it: A Frontignano il terremoto si vede ancora
+      - it: 'Segnavia scarsi: serve la traccia sul telefono'
+      - it: La salita è ripida e in cresta ci sono tratti di roccia
+      - it: Solo 9 voti su Komoot e nessuna recensione scritta, solo i consigli lungo il percorso
       recensioni_positive:
-      - chi: Roberto
+      - chi: Nature of Sal
         testo:
-          it: Un percorso bellissimo, con la certezza quasi matematica di incontrare i camosci. Lo consiglio a chiunque non ci sia mai stato.
-      - chi: Augusto
+          it: Il sentiero parte nel bosco, molto bello soprattutto in autunno e in primavera.
+      - chi: Nature of Sal
         testo:
-          it: 'Scendendo dalla Croce del Bove c''è una fontana ai Trocchi: acqua potabile e fresca.'
-      recensioni_negative:
-      - chi: Roberto
-        testo:
-          it: 'A nove anni dal terremoto sembra che il tempo non sia passato: è tutto ancora da sistemare.'
-      - chi: Augusto
-        testo:
-          it: C'è tutta una salita iniziale fino alla cresta. Se fa caldo portate acqua.
+          it: Dalla cima si gode un bellissimo panorama a 360 gradi, con il Redentore ben visibile verso est.
+      recensioni_negative: []
       attenzione:
-        it: 'Per il cantiere della cabinovia Frontignano–Cornaccione il Comune di Ussita limita il passaggio, anche a piedi: con l''ordinanza del 15 dicembre 2026 le regole sono prorogate fino al 30 giugno 2027. Una guida ufficiale del Parco scrive che l''anello si può fare dal Rifugio Saliere o da vicino al Residence Ambassador, ma non dal piazzale Selvapiana, la partenza scritta qui: sotto la Croce del Bove c''è una frana attiva. Prima di andare chiedete a FonteAntica o al Comune di Ussita se si passa e da dove si parte. Se la zona è chiusa, il piano B è il Monte Abuzzago, sopra Castelluccio: corto, e si fa anche il giorno della partenza.'
+        it: 'Qui prima c''era il Monte Bove: quel giro ora non si può fare, per una frana sul sentiero e per il cantiere della cabinovia. Al suo posto c''è il Monte Lieto. Prima di partire chiamate il Parco,
+          <a href="tel:+390737961014">0737 961014</a>, e chiedete se il sentiero è percorribile: Komoot segnala che vicino alla partenza l''accesso può essere limitato per periodi. I segnavia sono scarsi,
+          quindi tenete la traccia Komoot sul telefono; con la nebbia lasciate stare.'
       parcheggio:
-        it: 'È la partenza indicata dal CAI per l''anello della Val di Bove. A dicembre 2026, però, da qui l''anello non è consentito: leggete l''avviso in questa scheda e chiedete prima da dove partire.'
+        it: Al valico, sulla strada tra Castelsantangelo sul Nera e Castelluccio.
       giornata:
-        it: ''
+        it: Poi pranzo a Visso e strada di casa.
     giudizio:
       base: media_delle_fonti_lette
       fonti_lette:
       - sito: komoot
-        voto: 4,8
-        voti: 63 voti
-        escursionisti: 335 escursionisti
-        foto: 218 foto
-        link: https://www.komoot.com/it-it/smarttour/e1290378019
-        letta_il: '2026-12-19'
+        voto: 4,6
+        voti: 9 voti
+        escursionisti: 37 escursionisti
+        foto: 43 foto
+        link: https://www.komoot.com/it-it/smarttour/e1042683295
+        letta_il: '2026-12-26'
     foto:
-    - file: trek_bove.jpg
+    - file: trek_lieto.jpg
       didascalia:
-        it: Le pareti del Monte Bove
-      autore_licenza: Alessandro Paglialunga, CC BY-SA 3.0
-      link: https://commons.wikimedia.org/wiki/File:Monte_Bove_Sud.jpg
+        it: Castelluccio visto dalla strada di Forca di Gualdo
+      autore_licenza: Dino Michelini, CC BY 3.0
+      link: https://commons.wikimedia.org/wiki/File:Castelluccio_da_Forca_di_Gualdo.jpg
       cosa_ritrae: la_cosa_stessa
     parte_del_tipo:
-      paese_di_partenza: Frontignano di Ussita
+      paese_di_partenza: Forca di Gualdo
       orari:
-        partenza_da_casa: '7:15'
-        arrivo_al_parcheggio: '8:00'
-        ritorno_alla_moto: '14:50'
+        partenza_da_casa: '8:30'
+        arrivo_al_parcheggio: '9:15'
+        ritorno_alla_moto: '12:55'
       tempo_in_moto_scritto: '{{min:tk-3}}'
     verifica:
       livello: 1
       stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+      nota: dati Komoot e strade Google letti il 26/12/2026; nessuna chiusura sulla mappa delle ordinanze del Parco aggiornata al 4/8/2026; percorribilità da chiedere al Parco
     presentazione:
       gruppo: 0
       ordine: 2
@@ -2058,14 +2054,15 @@ schede:
       - con
       - att
     pranzo:
-      forma: sacco
+      forma: dopo
       testo:
-        it: 'Portatevi da mangiare: lungo il giro non ho trovato rifugi aperti da poter confermare, c''è solo una fontana ai Trocchi, in discesa. Panini, frutta secca e acqua per quasi 6 ore. Alla fine,
-          verso le 14:50, Visso è a {{minuti:pos-front>pos-visso}}: Il Laghetto è aperto dalle 11 fino a tardi, per un pranzo tardivo o una merenda.'
+        it: 'Tornate alla moto verso le 12:55 e Visso è a {{minuti:pos-gualdo>pos-visso}}: il pranzo è lì, al Laghetto, aperto dalle 11 fino a tardi. Lungo il giro non ho trovato fontane né rifugi da poter
+          confermare: partite con l''acqua e uno spuntino.'
       dove_comprare:
       - r-laghetto
+      - r-filanda
       dopo:
-        it: 'Il giorno di chiusura del Laghetto cambia con la stagione: chiamate prima.'
+        it: 'Il giorno di chiusura del Laghetto cambia con la stagione: chiamate prima. La Filanda, appena fuori Visso, chiude il {{chiuso:r-filanda}}.'
     periodi:
       giusto_scritto: da giugno a settembre
       'no':
@@ -2795,12 +2792,12 @@ posizioni:
     nome:
       it: Parcheggio di Forca di Presta
     coordinate: 42.7900608,13.2607834
-  pos-front:
+  pos-gualdo:
     scheda: null
     ruolo: punto
     nome:
-      it: Frontignano, piazzale Selvapiana
-    coordinate: 42.9196169,13.1658548
+      it: Forca di Gualdo
+    coordinate: 42.858722,13.190516
   pos-cast:
     scheda: pl-castelluccio
     ruolo: punto
@@ -2974,8 +2971,8 @@ posizioni:
     scheda: tk-3
     ruolo: partenza
     nome:
-      it: Frontignano, piazzale Selvapiana (ex Hotel Felycita)
-    uguale_a: pos-front
+      it: Parcheggio di Forca di Gualdo
+    uguale_a: pos-gualdo
   pos-tk-4-partenza:
     scheda: tk-4
     ruolo: partenza
@@ -3241,17 +3238,17 @@ tratte:
     nota: percorso più veloce, per Macereto (SP66); passando da Visso 56,2 km e 1 h 10
   dove: PL
 - da: pos-casa
-  a: pos-front
+  a: pos-gualdo
   mezzo: moto
-  km: 31.2
-  minuti: 42
+  km: 33.9
+  minuti: 45
   verifica:
     fonte: google-maps
-    letto_il: '2026-12-19'
+    letto_il: '2026-12-26'
     stato: verificato
     letto:
-      km: 31.2
-      minuti: 43
+      km: 33.9
+      minuti: 45
     nota: in auto, partenza «ora»
   dove: TG
 - da: pos-presta
@@ -3268,20 +3265,20 @@ tratte:
       minuti: 9
     nota: in auto, partenza «ora»
   dove: giornate (Forca di Presta → Castelluccio)
-- da: pos-front
+- da: pos-gualdo
   a: pos-visso
   mezzo: moto
-  km: 15.3
-  minuti: 20
+  km: 17.9
+  minuti: 24
   verifica:
     fonte: google-maps
-    letto_il: '2026-12-19'
+    letto_il: '2026-12-26'
     stato: verificato
     letto:
-      km: 15.3
-      minuti: 20
+      km: 17.9
+      minuti: 24
     nota: in auto, partenza «ora»
-  dove: giornate (Frontignano → Visso)
+  dove: giornate (Forca di Gualdo → Visso)
 - da: pos-fiastra
   a: pos-r-casette
   mezzo: moto
@@ -3901,76 +3898,80 @@ giornate:
       it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
   cime:3:
     titolo:
-      it: Monte Bove e casa
+      it: Monte Lieto e casa
     sottotitolo:
-      it: Camosci, poi merenda a Visso
+      it: Tre ore di cammino, pranzo a Visso
     momenti:
-    - orario: La sera prima
+    - orario: Il giorno prima
       mezzo: casa
       titolo:
-        it: 'Prima di partire: il cantiere del Bove'
+        it: 'Prima di partire: chiamate il Parco'
       testo:
-        it: 'Chiedete a FonteAntica se la zona della cabinovia è riaperta. Se non lo è, al posto del Bove fate il Monte Abuzzago, sopra Castelluccio: {{ore:tk-C}} di cammino, partenza da FonteAntica alle
-          8:30 con i bagagli, pranzo a Castelluccio e poi casa.'
+        it: 'Qui prima c''era il Monte Bove: quel giro ora non si può fare, per una frana sul sentiero e per il cantiere della cabinovia. Al suo posto c''è il Monte Lieto. Chiamate il Parco, 0737 961014,
+          e chiedete se il sentiero è percorribile.'
       cosa:
-      - link: '#tk-3'
-        testo: Avviso
-      - link: '#tk-C'
-        testo: Piano B
-    - orario: '7:15'
+      - link: tel:+390737961014
+        testo: ☎ Parco 0737 961014
+    - orario: '8:00'
+      mezzo: casa
+      titolo:
+        it: Lasciate la camera
+      testo:
+        it: Bagagli sulla moto. L'orario del check-out chiedetelo a FonteAntica.
+      cosa: []
+    - orario: '8:30'
       mezzo: moto
       titolo:
-        it: In moto verso Frontignano, con i bagagli
+        it: In moto verso Forca di Gualdo, con i bagagli
       testo:
-        it: '{{km0:pos-front}}, {{minuti:pos-front}} da FonteAntica. I bagagli restano sulla moto per tutto il cammino: chiudeteli nelle borse e non lasciate niente a vista.'
+        it: '{{km0:pos-gualdo}}, {{minuti:pos-gualdo}} da FonteAntica, passando per Visso e Castelsantangelo. I bagagli restano sulla moto durante il cammino: chiudeteli nelle borse e non lasciate niente
+          a vista.'
       cosa:
-      - posizione: pos-front
-    - orario: '8:00'
+      - posizione: pos-gualdo
+    - orario: '9:15'
       mezzo: sentiero
       titolo:
-        it: 'A piedi: anello del Monte Bove'
+        it: 'A piedi: Monte Lieto'
       testo:
-        it: 'Dal piazzale di Frontignano, e si torna lì. {{ore:tk-3}} di cammino, più circa un''ora di soste: camosci quasi garantiti. In discesa c''è una fontana, ai Trocchi.'
+        it: 'Dal valico, e si torna lì. {{ore:tk-3}} di cammino, più circa mezz''ora di soste. Partite con l''acqua, uno spuntino e la traccia Komoot sul telefono: i segnavia sono scarsi.'
       cosa:
       - link: '#tk-3'
         testo: Il trekking
-    - orario: Pranzo
-      mezzo: sacco
+    - orario: '13:20'
+      mezzo: tavola
       titolo:
-        it: Pranzo al sacco, sul sentiero
+        it: Pranzo a Visso e strada di casa
       testo:
-        it: 'Lungo il giro c''è solo una fontana, ai Trocchi: panini e frutta secca per quasi 6 ore di cammino. I panini si comprano il giorno prima.'
-      cosa: []
-    - orario: '15:00'
-      mezzo: moto
-      titolo:
-        it: 'Di nuovo in moto: merenda a Visso'
-      testo:
-        it: 'Fine del cammino verso le 14:50. Visso è a {{minuti:pos-front>pos-visso}}: merenda al Laghetto, poi la strada di casa.'
+        it: 'Fine del cammino verso le 12:55, poi {{minuti:pos-gualdo>pos-visso}} di moto. Pranzo al Laghetto, ai giardini del lago: il giorno di chiusura cambia con la stagione, chiamate prima. Se è chiuso,
+          La Filanda, appena fuori Visso (chiusa il {{chiuso:r-filanda}}).'
+      tappa:
+        opzioni:
+        - scheda: r-laghetto
+          ordine: 1
+        - scheda: r-filanda
+          ordine: 2
       cosa:
       - scheda: r-laghetto
+      - scheda: r-filanda
     compositore:
       ordine: 16
       forma: partenza
       etichetta:
-        it: Monte Bove e casa
+        it: Monte Lieto e casa
       quota: 1
-      heavy: 1
       campi:
       - k
       - slot
-      - heavy
       - quota
       - ic
       - l
     per_domani:
-      n: Monte Bove
-      f: sacco
-      t: '7:15'
-      h: Pranzo al sacco.
-      txt: 'Lungo il giro c''è solo una fontana, ai Trocchi: panini e frutta secca per quasi 6 ore di cammino.'
+      n: Monte Lieto
+      f: spunt
+      h: Acqua e uno spuntino.
+      txt: Il pranzo è dopo, a Visso.
       x:
-      - '🚧 Chiedete stasera a FonteAntica se la zona del cantiere della cabinovia è riaperta: se non lo è, domani fate il piano B, il Monte Abuzzago.'
+      - '📞 Chiamate oggi il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'
   moto:0:
     titolo:
       it: Arrivo e anello dei Piani
@@ -4900,7 +4901,7 @@ proposte:
     titolo:
       it: Per gambe allenate
     testo:
-      it: 'Due giornate di montagna seria: il Lago di Pilato con la cresta e il Monte Bove. Solo con meteo stabile.'
+      it: Una giornata di montagna seria, il Lago di Pilato con la cresta, e l'ultimo giorno una cima più corta, il Monte Lieto. Solo con meteo stabile.
     giornate:
     - cime:0
     - cime:1
@@ -5159,8 +5160,8 @@ presentazione:
       - dove
       - lk
   sentieri_gruppi:
-  - I quattro migliori · da 4 ore in su
-  - Se siete stanchi · tre giri più corti
+  - Quattro cime · da 3 a 8 ore
+  - Se siete stanchi · tre giri più facili
   giornate_in_piu:
     id: extra
     nome_breve: giornata in più
@@ -5906,6 +5907,16 @@ registro_modifiche:
   fonte: curatore
 - codice: V29
   data: '2026-12-26'
-  cosa: 'Monte Bove, avviso del cantiere: regole prorogate fino al 30 giugno 2027 (ordinanza n. 56 del 15/12/2026) e partenza dal piazzale Selvapiana non consentita; stessa nota sul parcheggio. Restano «chiedete prima» e il piano B, il Monte Abuzzago.'
-  perche: 'L''avviso si fermava al 31 gennaio 2026. L''ordinanza è nell''albo pretorio del Comune (atto e oggetto letti; il testo no); la scadenza e la partenza vengono dalla guida ufficiale del Parco. Claudio, 26/12: «per ora fai la correzione».'
-  fonte: 'https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/ ; https://ussita.halleyegov.it/EG0/EGHOMEPAGE.HBL (albo pretorio, pubblicazione n. 1032)'
+  cosa: 'Monte Bove, avviso del cantiere: regole prorogate fino al 30 giugno 2027 (ordinanza n. 56 del 15/12/2026) e partenza dal piazzale Selvapiana non consentita; stessa nota sul parcheggio. Restano
+    «chiedete prima» e il piano B, il Monte Abuzzago.'
+  perche: 'L''avviso si fermava al 31 gennaio 2026. L''ordinanza è nell''albo pretorio del Comune (atto e oggetto letti; il testo no); la scadenza e la partenza vengono dalla guida ufficiale del Parco.
+    Claudio, 26/12: «per ora fai la correzione».'
+  fonte: https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/ ; https://ussita.halleyegov.it/EG0/EGHOMEPAGE.HBL (albo pretorio, pubblicazione n. 1032)
+- codice: V30
+  data: '2026-12-26'
+  cosa: 'Il Monte Lieto, anello da Forca di Gualdo, prende il posto del Monte Bove: scheda del sentiero, giorno 4 della Proposta 2 (partenza 8:30, pranzo a Visso alle 13:20, niente pranzo al sacco), «Per
+    domani», strade, foto, gruppi dei sentieri. I codici tk-3 e cime:3 restano, così link, preferiti e viaggi salvati si aprono ancora e dicono che il percorso è cambiato. Nota: chiamare il Parco, 0737
+    961014.'
+  perche: 'Il giro del Bove passa in un tratto vietato (mappa delle ordinanze del Parco, 4/8/2026). Claudio, 26/12: «togliamo monte bove dalla lista dei trekking, rilavoriamo le pagine che avevano monte
+    bove con il nuovo percorso»; «Mi dovresti consigliare Monte Lieto».'
+  fonte: https://www.komoot.com/it-it/smarttour/e1042683295 ; https://www.sibillini.net/il_parco/gps/mappaSisma.jpg ; google-maps

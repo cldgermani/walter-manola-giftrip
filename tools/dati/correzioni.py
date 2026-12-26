@@ -429,6 +429,57 @@ sost(S['tk-3']['racconto'], 'parcheggio', "È la partenza indicata dal CAI per l
      "È la partenza indicata dal CAI per l'anello della Val di Bove. A dicembre 2026, però, da qui l'anello non è consentito: leggete l'avviso in questa scheda e chiedete prima da dove partire.")
 REG.append(OrderedDict([('codice', 'V29'), ('data', '2026-12-26'), ('cosa', 'Monte Bove, avviso del cantiere: regole prorogate fino al 30 giugno 2027 (ordinanza n. 56 del 15/12/2026) e partenza dal piazzale Selvapiana non consentita; stessa nota sul parcheggio. Restano «chiedete prima» e il piano B, il Monte Abuzzago.'),
     ('perche', "L'avviso si fermava al 31 gennaio 2026. L'ordinanza è nell'albo pretorio del Comune (atto e oggetto letti; il testo no); la scadenza e la partenza vengono dalla guida ufficiale del Parco. Claudio, 26/12: «per ora fai la correzione»."), ('fonte', 'https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/ ; https://ussita.halleyegov.it/EG0/EGHOMEPAGE.HBL (albo pretorio, pubblicazione n. 1032)')]))
+# ---------- V30 (26/12/2026, D-20261226-20 e -21): il Monte Lieto al posto del Monte Bove.
+# I codici restano gli stessi (tk-3, cime:3): link già mandati, preferiti e viaggi salvati si aprono sul percorso nuovo, che dice in chiaro del cambio.
+CAMBIO = "Qui prima c'era il Monte Bove: quel giro ora non si può fare, per una frana sul sentiero e per il cantiere della cabinovia."
+P_, X = doc['posizioni'], S['tk-3']
+assert T(X['nome']) == 'Monte Bove, anello da Frontignano' and T(G['cime:3']['titolo']) == 'Monte Bove e casa'
+doc['posizioni'] = OrderedDict(('pos-gualdo', OrderedDict([('scheda', None), ('ruolo', 'punto'), ('nome', {'it': 'Forca di Gualdo'}), ('coordinate', '42.858722,13.190516')])) if k == 'pos-front' else (k, v) for k, v in P_.items())
+doc['posizioni']['pos-tk-3-partenza'].update({'nome': {'it': 'Parcheggio di Forca di Gualdo'}, 'uguale_a': 'pos-gualdo'})
+tr_ = [t for t in doc['tratte'] if 'pos-front' in (t['da'], t['a'])]; assert len(tr_) == 2
+for t_ in tr_:
+    andata = t_['a'] == 'pos-front'
+    t_.update({'da': 'pos-casa' if andata else 'pos-gualdo', 'a': 'pos-gualdo' if andata else 'pos-visso', 'km': 33.9 if andata else 17.9, 'minuti': 45 if andata else 24, 'dove': 'TG' if andata else 'giornate (Forca di Gualdo → Visso)'})
+    t_['verifica'].update({'letto_il': '2026-12-26', 'letto': {'km': t_['km'], 'minuti': t_['minuti']}})
+X['nome'] = {'it': 'Monte Lieto, anello da Forca di Gualdo'}
+X['sintesi'] = {'it': "Un anello corto sopra il Pian Perduto, il più a nord dei Piani di Castelluccio. Si sale dal valico di Forca di Gualdo, prima nel bosco e poi in cresta, fino alla cima del Monte Lieto (1.994 m): vista a 360 gradi, con la Cima del Redentore verso est."}
+X['per_chi'] = OrderedDict([('km', '7,5 km'), ('ore', '3 h 08'), ('dislivello', '+410 m'), ('difficolta', 'Media')])
+X['racconto'].update({
+  'chicca': {'it': "Al valico c'è la chiesetta della Madonna della Cona, rimessa a posto dopo il terremoto del 2016: non è sempre aperta. Lungo il giro si possono incontrare cavalli al pascolo."},
+  'pro': [{'it': 'Tre ore di cammino: per pranzo siete a Visso'}, {'it': 'Dalla cima vista a 360 gradi'}, {'it': 'Il parcheggio è al valico, dove comincia il sentiero'}],
+  'contro': [{'it': 'Segnavia scarsi: serve la traccia sul telefono'}, {'it': 'La salita è ripida e in cresta ci sono tratti di roccia'}, {'it': 'Solo 9 voti su Komoot e nessuna recensione scritta, solo i consigli lungo il percorso'}],
+  'recensioni_positive': [OrderedDict([('chi', 'Nature of Sal'), ('testo', {'it': 'Il sentiero parte nel bosco, molto bello soprattutto in autunno e in primavera.'})]),
+                          OrderedDict([('chi', 'Nature of Sal'), ('testo', {'it': 'Dalla cima si gode un bellissimo panorama a 360 gradi, con il Redentore ben visibile verso est.'})])],
+  'recensioni_negative': [],
+  'attenzione': {'it': CAMBIO + " Al suo posto c'è il Monte Lieto. Prima di partire chiamate il Parco, <a href=\"tel:+390737961014\">0737 961014</a>, e chiedete se il sentiero è percorribile: Komoot segnala che vicino alla partenza l'accesso può essere limitato per periodi. I segnavia sono scarsi, quindi tenete la traccia Komoot sul telefono; con la nebbia lasciate stare."},
+  'parcheggio': {'it': 'Al valico, sulla strada tra Castelsantangelo sul Nera e Castelluccio.'},
+  'giornata': {'it': 'Poi pranzo a Visso e strada di casa.'}})
+X['giudizio']['fonti_lette'][0].update({'voto': '4,6', 'voti': '9 voti', 'escursionisti': '37 escursionisti', 'foto': '43 foto', 'link': 'https://www.komoot.com/it-it/smarttour/e1042683295', 'letta_il': '2026-12-26'})
+X['foto'][0].update({'file': 'trek_lieto.jpg', 'didascalia': {'it': 'Castelluccio visto dalla strada di Forca di Gualdo'}, 'autore_licenza': 'Dino Michelini, CC BY 3.0', 'link': 'https://commons.wikimedia.org/wiki/File:Castelluccio_da_Forca_di_Gualdo.jpg'})
+X['parte_del_tipo'].update({'paese_di_partenza': 'Forca di Gualdo', 'orari': OrderedDict([('partenza_da_casa', '8:30'), ('arrivo_al_parcheggio', '9:15'), ('ritorno_alla_moto', '12:55')])})
+X['verifica']['nota'] = 'dati Komoot e strade Google letti il 26/12/2026; nessuna chiusura sulla mappa delle ordinanze del Parco aggiornata al 4/8/2026; percorribilità da chiedere al Parco'
+X['pranzo'] = OrderedDict([('forma', 'dopo'), ('testo', {'it': "Tornate alla moto verso le 12:55 e Visso è a {{minuti:pos-gualdo>pos-visso}}: il pranzo è lì, al Laghetto, aperto dalle 11 fino a tardi. Lungo il giro non ho trovato fontane né rifugi da poter confermare: partite con l'acqua e uno spuntino."}),
+  ('dove_comprare', ['r-laghetto', 'r-filanda']), ('dopo', {'it': 'Il giorno di chiusura del Laghetto cambia con la stagione: chiamate prima. La Filanda, appena fuori Visso, chiude il {{chiuso:r-filanda}}.'})])
+l_ = [c for c in S['pl-visso']['collegamenti_scritti'] if c['a'] == '#tk-3']; assert len(l_) == 1
+sost(l_[0], 'testo', 'Trekking Monte Bove', 'Trekking Monte Lieto')
+def _m(o, mz, ti, te, cosa, **k): return OrderedDict([('orario', o), ('mezzo', mz), ('titolo', {'it': ti}), ('testo', {'it': te})] + list(k.items()) + [('cosa', cosa)])
+g_ = G['cime:3']
+g_['titolo'] = {'it': 'Monte Lieto e casa'}; g_['sottotitolo'] = {'it': 'Tre ore di cammino, pranzo a Visso'}
+g_['momenti'] = [
+  _m('Il giorno prima', 'casa', 'Prima di partire: chiamate il Parco', CAMBIO + " Al suo posto c'è il Monte Lieto. Chiamate il Parco, 0737 961014, e chiedete se il sentiero è percorribile.",
+     [OrderedDict([('link', 'tel:+390737961014'), ('testo', '☎ Parco 0737 961014')])]),
+  _m('8:00', 'casa', 'Lasciate la camera', "Bagagli sulla moto. L'orario del check-out chiedetelo a FonteAntica.", []),
+  _m('8:30', 'moto', 'In moto verso Forca di Gualdo, con i bagagli', '{{km0:pos-gualdo}}, {{minuti:pos-gualdo}} da FonteAntica, passando per Visso e Castelsantangelo. I bagagli restano sulla moto durante il cammino: chiudeteli nelle borse e non lasciate niente a vista.', [{'posizione': 'pos-gualdo'}]),
+  _m('9:15', 'sentiero', 'A piedi: Monte Lieto', "Dal valico, e si torna lì. {{ore:tk-3}} di cammino, più circa mezz'ora di soste. Partite con l'acqua, uno spuntino e la traccia Komoot sul telefono: i segnavia sono scarsi.", [OrderedDict([('link', '#tk-3'), ('testo', 'Il trekking')])]),
+  _m('13:20', 'tavola', 'Pranzo a Visso e strada di casa', 'Fine del cammino verso le 12:55, poi {{minuti:pos-gualdo>pos-visso}} di moto. Pranzo al Laghetto, ai giardini del lago: il giorno di chiusura cambia con la stagione, chiamate prima. Se è chiuso, La Filanda, appena fuori Visso (chiusa il {{chiuso:r-filanda}}).',
+     [{'scheda': 'r-laghetto'}, {'scheda': 'r-filanda'}], tappa={'opzioni': [OrderedDict([('scheda', 'r-laghetto'), ('ordine', 1)]), OrderedDict([('scheda', 'r-filanda'), ('ordine', 2)])]})]
+c_ = g_['compositore']; c_['etichetta'] = {'it': 'Monte Lieto e casa'}; c_.pop('heavy'); c_['campi'].remove('heavy')
+g_['per_domani'] = OrderedDict([('n', 'Monte Lieto'), ('f', 'spunt'), ('h', 'Acqua e uno spuntino.'), ('txt', 'Il pranzo è dopo, a Visso.'), ('x', ['📞 Chiamate oggi il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'])])
+sost(doc['proposte']['cime'], 'testo', 'Due giornate di montagna seria: il Lago di Pilato con la cresta e il Monte Bove. Solo con meteo stabile.', "Una giornata di montagna seria, il Lago di Pilato con la cresta, e l'ultimo giorno una cima più corta, il Monte Lieto. Solo con meteo stabile.")
+assert doc['presentazione']['sentieri_gruppi'] == ['I quattro migliori · da 4 ore in su', 'Se siete stanchi · tre giri più corti']
+doc['presentazione']['sentieri_gruppi'] = ['Quattro cime · da 3 a 8 ore', 'Se siete stanchi · tre giri più facili']
+REG.append(OrderedDict([('codice', 'V30'), ('data', '2026-12-26'), ('cosa', "Il Monte Lieto, anello da Forca di Gualdo, prende il posto del Monte Bove: scheda del sentiero, giorno 4 della Proposta 2 (partenza 8:30, pranzo a Visso alle 13:20, niente pranzo al sacco), «Per domani», strade, foto, gruppi dei sentieri. I codici tk-3 e cime:3 restano, così link, preferiti e viaggi salvati si aprono ancora e dicono che il percorso è cambiato. Nota: chiamare il Parco, 0737 961014."),
+    ('perche', "Il giro del Bove passa in un tratto vietato (mappa delle ordinanze del Parco, 4/8/2026). Claudio, 26/12: «togliamo monte bove dalla lista dei trekking, rilavoriamo le pagine che avevano monte bove con il nuovo percorso»; «Mi dovresti consigliare Monte Lieto»."), ('fonte', 'https://www.komoot.com/it-it/smarttour/e1042683295 ; https://www.sibillini.net/il_parco/gps/mappaSisma.jpg ; google-maps')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')
