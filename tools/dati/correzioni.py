@@ -486,6 +486,26 @@ sost(G['moto:2']['per_domani']['x'], 0, 'Prenotate oggi il pranzo', 'Il giorno p
 sost(G['extra:0']['per_domani']['x'], 0, 'Chiamate oggi La Tavernetta di Montemonaco per il pranzo di domani:', 'Il giorno prima chiamate La Tavernetta di Montemonaco per il pranzo:')
 assert 'Il giorno prima chiamate il Parco' in G['cime:3']['per_domani']['x'][0]
 REG.append(OrderedDict([('codice', 'V31'), ('data', '2026-12-26'), ('cosa', "«Per domani» del Monte Lieto (Proposta 2, giorno 4): «Il giorno prima chiamate il Parco» al posto di «Chiamate oggi il Parco» Lo stesso per Le Casette (moto:2) e La Tavernetta (extra:0)."), ('perche', "La frase compare anche nel copilota della giornata stessa, dove «oggi» era il giorno sbagliato: la chiamata va fatta il giorno prima, come dicono già la giornata e il riepilogo PDF."), ('fonte', 'controllo del 26/12/2026 sul sito online; numero dal sito ufficiale sibillini.net')]))
+# ---------- V32 (26/12/2026, D-20261226-30): il Monte Lieto anche nei giorni 2 e 3, come giornata in più.
+# È l'ultima del compositore (ordine 19) apposta: nel codice dei link ogni giornata è il suo posto nell'elenco, quindi quelle vecchie non si spostano.
+def _n(o, mz, ti, te, cosa, **k): return OrderedDict([('orario', o), ('mezzo', mz), ('titolo', {'it': ti}), ('testo', {'it': te})] + list(k.items()) + [('cosa', cosa)])
+assert 'extra:6' not in G and max(g['compositore']['ordine'] for g in G.values() if 'compositore' in g) == 18
+G['extra:6'] = OrderedDict([
+  ('titolo', {'it': 'Monte Lieto'}), ('sottotitolo', {'it': 'Tre ore di cammino, pranzo a Visso, pomeriggio libero'}),
+  ('momenti', [
+    _n('Il giorno prima', 'casa', 'Prima di partire: chiamate il Parco', 'Chiamate il Parco, 0737 961014, e chiedete se il sentiero del Monte Lieto è percorribile.',
+       [OrderedDict([('link', 'tel:+390737961014'), ('testo', '☎ Parco 0737 961014')])]),
+    _n('8:30', 'moto', 'In moto verso Forca di Gualdo', '{{km0:pos-gualdo}}, {{minuti:pos-gualdo}} da FonteAntica, passando per Visso e Castelsantangelo.', [{'posizione': 'pos-gualdo'}]),
+    _n('9:15', 'sentiero', 'A piedi: Monte Lieto', "Dal valico, e si torna lì. {{ore:tk-3}} di cammino, più circa mezz'ora di soste. Partite con l'acqua, uno spuntino e la traccia Komoot sul telefono: i segnavia sono scarsi.", [OrderedDict([('link', '#tk-3'), ('testo', 'Il trekking')])]),
+    _n('13:20', 'tavola', 'Pranzo a Visso', 'Fine del cammino verso le 12:55, poi {{minuti:pos-gualdo>pos-visso}} di moto: Visso è sulla strada di casa. Pranzo al Laghetto, ai giardini del lago: il giorno di chiusura cambia con la stagione, chiamate prima. Se è chiuso, La Filanda, appena fuori Visso (chiusa il {{chiuso:r-filanda}}).',
+       [{'scheda': 'r-laghetto'}, {'scheda': 'r-filanda'}], tappa={'opzioni': [OrderedDict([('scheda', 'r-laghetto'), ('ordine', 1)]), OrderedDict([('scheda', 'r-filanda'), ('ordine', 2)])]}),
+    _n('15:00', 'moto', 'Di nuovo in moto: a casa, sauna e vasca calda', 'Da Visso a FonteAntica sono {{km0:pos-visso}}, {{minuti:pos-visso}}: a casa verso le 15:30, con il pomeriggio libero. La sauna si paga a parte: chiedete prezzo e orari.', [{'posizione': 'pos-casa'}]),
+    _n('20:00', 'tavola', 'Cena da Guaita', "Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.", [{'scheda': 'r-guaita'}])]),
+  ('compositore', OrderedDict([('ordine', 19), ('forma', 'piena'), ('etichetta', {'it': 'Monte Lieto'}), ('quota', 1), ('campi', ['k', 'slot', 'quota', 'ic', 'l'])])),
+  ('per_domani', OrderedDict([('n', 'Monte Lieto'), ('f', 'spunt'), ('h', 'Acqua e uno spuntino.'), ('txt', 'Il pranzo è dopo, a Visso.'), ('x', list(G['cime:3']['per_domani']['x']))]))])
+_o = doc['presentazione']['per_domani']['ordine_need']; _o.insert(_o.index('cime:3') + 1, 'extra:6')
+REG.append(OrderedDict([('codice', 'V32'), ('data', '2026-12-26'), ('cosa', "Giornata in più «Monte Lieto» (extra:6) per il giorno 2 o 3 del viaggio su misura: via alle 8:30, cammino 9:15-12:55, pranzo a Visso alle 13:20, a casa verso le 15:30, cena da Guaita. È l'ultima dell'elenco, così i link già mandati non cambiano. Le quattro proposte e la giornata del giorno 4 (cime:3) restano come sono."),
+    ('perche', "Il Monte Lieto c'era solo nel giorno 4, scritto per chi riparte. Claudio, 26/12: «Ma perché Montelieto me lo propone solo nella giornata finale?», poi «si prepara»."), ('fonte', "strade: tratte già lette su Google Maps il 26/12/2026 (casa-Forca di Gualdo, Forca di Gualdo-Visso) e il 19/12/2026 (casa-Visso); 90 minuti di pranzo: soglia del modello della giornata")]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')

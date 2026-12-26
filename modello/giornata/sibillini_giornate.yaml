@@ -1,4 +1,4 @@
-# Le 22 giornate dei Sibillini nella forma del modello: durate, soste e vincoli. Gli orari li calcola giornata.js.
+# Le 23 giornate dei Sibillini nella forma del modello: durate, soste e vincoli. Gli orari li calcola giornata.js.
 # È un'aggiunta a trips/sibillini/trip.yaml, che non è toccato. «sito» = numero del momento in trip.yaml; «strada_sito» = momento che sul sito racconta la strada.
 # Durate dei sentieri e guida dei giri interi vengono dalle schede. Tutto il resto viene dal testo della giornata sul sito: accanto c'è come.
 # «ricavata: true» = durata o soste calcolate all'indietro dagli orari del sito: lì il confronto con il sito non prova niente.
@@ -171,4 +171,11 @@ giornate:
       - {id: pranzo, sito: 1, tipo: pasto, quale: pranzo, opzioni: [r-branca]}      # dal 24/12 (V28); la partenza delle 14:00 non si confronta: manca la tratta Norcia → Castelluccio
       - {id: cammino, sito: 3, tipo: attività, cosa: tk-C, soste: 30, quando: {alle: "15:00", perche: ora del sito}}
       - {id: casa, strada_sito: 4, tipo: riposo, da: pos-casa, durata: 0}
+      - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}
+  extra:6:      # dal 26/12 (V32)
+    notte: pos-casa
+    momenti:
+      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-3, soste: 30, quando: {alle: "9:15", perche: ora del sito}}
+      - {id: pranzo, sito: 3, tipo: pasto, quale: pranzo, opzioni: [r-laghetto, r-filanda]}
+      - {id: vasca, strada_sito: 4, tipo: riposo, da: pos-casa}
       - {id: cena, sito: 5, tipo: pasto, quale: cena, opzioni: [r-guaita], quando: {alle: "20:00", perche: prenotazione}}

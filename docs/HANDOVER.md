@@ -5,6 +5,13 @@ Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 s
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
+## Monte Lieto anche nei giorni 2 e 3 (thread «Aggiungere Monte Lieto ai giorni 2 e 3», 26/12) · IN ANTEPRIMA, NON PUBBLICATO (D-76)
+
+- **Fatto:** giornata in più `extra:6` in `trips/sibillini/trip.yaml` (V32) e in `anteprima/index.html`; `index.html` non è toccato. Modello delle giornate aggiornato (23 giornate).
+- **Prove:** `tools/collaudo_lieto.js` allargata (link di prima invariati, scelta nei giorni 2 e 3, niente doppioni, link nuovo). Collaudo del 26/12 sull'anteprima: 20 controlli su 20 passati, telefono e PC emulati, lanciati a tre per volta su una copia identica. La radice non è ancora collaudata: lo fa `tools/pubblica.sh`.
+- **Prima e dopo, backup:** `/mnt/project-files/lieto_giorni2e3_26dic/`.
+- **Aspetta Claudio:** l'ok al livello (minor) e a pubblicare. Poi: `bash tools/pubblica.sh`, unione su main, verifica online, riga in RELEASE.md.
+
 ## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · ONLINE (D-74; numero in RELEASE.md)
 
 - **Online dal 26/12, 10:31 ora italiana** (PR 9, commit 7ea0814): sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31).

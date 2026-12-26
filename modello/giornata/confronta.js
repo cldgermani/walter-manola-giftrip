@@ -1,4 +1,4 @@
-// Le 22 giornate dei Sibillini: orari calcolati accanto a quelli del sito, e cosa trovano le regole. Uso: node confronta.js [--tutto]
+// Le 23 giornate dei Sibillini: orari calcolati accanto a quelli del sito, e cosa trovano le regole. Uso: node confronta.js [--tutto]
 'use strict';
 const { calcola, min, ora } = require('./giornata'), { d, catalogo, piano } = require('./sibillini');
 const GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'], tutto = process.argv.includes('--tutto');

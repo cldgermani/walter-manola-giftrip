@@ -5,7 +5,7 @@ Il perché, i risultati e le scelte: [docs/MODELLO_GIORNATA.md](../../docs/MODEL
 | File | A cosa serve |
 |---|---|
 | `giornata.js` | Il calcolo: `calcola(catalogo, piano, { giorno, gruppi })` |
-| `sibillini_giornate.yaml` | Le 22 giornate con durate, soste e vincoli |
+| `sibillini_giornate.yaml` | Le 23 giornate con durate, soste e vincoli |
 | `sibillini.js` | Unisce `trip.yaml` (sola lettura) e il file qui sopra |
 | `confronta.js` | Orari calcolati accanto a quelli del sito: `node confronta.js --tutto` |
 | `prove.js` | `node prove.js` |
