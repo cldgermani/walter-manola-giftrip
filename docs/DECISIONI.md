@@ -591,7 +591,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-78 · Riesame di tutte le giornate: a piedi o in moto, pranzo sempre dichiarato, sera prima giusta
 - **Data:** 26/12/2026
-- **Stato:** Decisa da Claudio; preparata in anteprima. **Non pubblicata:** aspetta prima e dopo e il suo ok.
+- **Stato:** Decisa da Claudio e pubblicata il 26/12 (PR 15, commit 720f4a7), con «Sì, minor e pubblica» scelto da Claudio sulla scheda alle 15:02 UTC dopo prima e dopo.
 - **Scelta:** giornata a piedi = moto fino alla partenza, cammino, pranzo, rientro, senza giri in moto aggiunti. Giornata in moto = solo moto con soste. Ogni giornata dice in cima se il pranzo è al sacco, al ristorante o in viaggio (il giorno dell'arrivo); lo dicono anche il compositore, la stampa e il «Per domani». I preparativi della sera seguono la giornata scelta per il giorno dopo, in ogni combinazione.
 - **Restano com'erano:** le dieci giornate senza sentieri tolti. «Rafting e Forca Canapine» (Proposta 3, giorno 2) unisce fiume e moto: resta, perché la Proposta 3 è per chi vuole guidare, e chi non la vuole ha «Rafting e Norcia».
 - **Alternative scartate:** togliere il giro del pomeriggio dalla Proposta 3 (sarebbe diventata uguale alle altre).
@@ -600,7 +600,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-77 · Solo sentieri segnati e frequentati: tre camminate al posto di sette
 - **Data:** 26/12/2026
-- **Stato:** Percorsi confermati da Claudio («chiudiamo sta roba dei percorsi», 14:19 UTC); preparata in anteprima (V33 e V34). **Non pubblicata.**
+- **Stato:** Percorsi confermati da Claudio («chiudiamo sta roba dei percorsi», 14:19 UTC); pubblicata il 26/12 (PR 15, commit 720f4a7), con «Sì, minor e pubblica» scelto da Claudio sulla scheda alle 15:02 UTC dopo prima e dopo (V33 e V34).
 - **Il metro:** segnavia, passaggio recente, niente pareti, creste, ghiaioni o punti dove ci si perde, con una fonte per ciascuna cosa. Un dato non trovato vale «non so». Quattro colori: verde resta, giallo resta con un avviso, arancione lo valuta Claudio, rosso si toglie.
 - **Scelta:** escono Lago di Pilato e cresta, Vettore, Cima del Lago, Monte Lieto, Macchialta, Pian Grande e Abuzzago, con nove giornate. Entrano Capanna Ghezzi (6 km, 2 h 15, +250 m), Macereto giro lungo (14,4 km, 4 h 15, +700 m) e Rifugio Belvedere (7 km, 2 h, +100 m), tutte e tre gialle, con tre giornate per il giorno 2 o 3 (`extra:7`, `extra:8`, `extra:9`). Quattro proposte: la 1 ha Capanna Ghezzi e Cascia, la 2 cambia nome in «Boschi e pascoli» e ha Macereto e Visso, la 3 è uguale, la 4 ha il Rifugio Belvedere.
 - **Orientamento e Garmin:** ogni scheda dice i segnavia, dove ci si può sbagliare e cosa fare con la nebbia. Due GPX costruiti da OpenStreetMap (ODbL, licenza nel file); per Macereto il link a Wikiloc, perché la traccia non è nostra. Quella del Belvedere non ha una seconda traccia con cui confrontarla punto per punto: tornano partenza, arrivo e lunghezza.
