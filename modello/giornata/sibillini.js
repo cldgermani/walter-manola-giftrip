@@ -10,7 +10,7 @@ const schede = {};
 for (const [k, s] of Object.entries(d.schede)) { const c = s.per_chi || {}, p = s.parte_del_tipo || {}, f = d.fatti_nel_tempo.find(x => x.di === k && x.forma === 'ricorrenza_settimanale'), giro = s.tipo === 'giro_in_moto';
   schede[k] = { nome: s.nome.it, tipo: s.tipo, posizione: giro ? 'pos-casa' : s.posizioni && vera(s.posizioni[0]), chiuso: f && f.valore.chiuso, orari: g.orari[k], serve: g.serve[k], durata: giro ? c.minuti_di_guida : c.ore && ore(c.ore) };
   if (giro) Object.assign(schede[k], { percorso: p.percorso.split(' → '), traccia: p.gpx && fs.existsSync(path.join(RAD, p.gpx)) && p.gpx });
-  if (s.tipo === 'sentiero') Object.assign(schede[k], { percorso: [s.nome.it], traccia: ((s.giudizio || {}).fonti_lette || []).map(x => x.link).find(Boolean) }); }
+  if (s.tipo === 'sentiero') Object.assign(schede[k], { percorso: [s.nome.it], traccia: (s.traccia || {}).link }); }
 const giornate = {}; for (const [k, x] of Object.entries(g.giornate)) giornate[k] = x.come ? { ...g.giornate[x.come], come: x.come } : x;
 module.exports = { d, catalogo: { schema: 2, schede, giornate, posizioni: Object.fromEntries(Object.keys(d.posizioni).map(p => [p, { paese: paese[p] }])), tratte: d.tratte.map(t => ({ da: vera(t.da), a: vera(t.a), mezzo: t.mezzo, minuti: t.minuti, km: t.km })) },
   piano: k => ({ giornata: k, da: 'pos-casa', notte: giornate[k].notte }) };

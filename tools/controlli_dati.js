@@ -89,7 +89,7 @@ const CHECK = ([rootSel, wd, dove]) => new Promise(async res => {
       }
     }
     // 6. la bussola su «Scegli per il giorno N»
-    await p.evaluate(() => { __CMP._set(['classico:0', 'classico:1', 'classico:2', 'classico:3']); __CMP.draw() });
+    await p.evaluate(() => { __CMP._set(['classico:0', 'classico:1', 'extra:7', 'moto:3']); __CMP.draw() });
     const bus = await p.evaluate(() => new Promise(r => { const o = [...document.querySelectorAll('#cmpg .cmo:not(.on):not(.off) .cdet')][0]; /* una giornata sceglibile: quelle «già nel giorno N» non hanno «Scegli» */ o.click(); setTimeout(() => { const s = document.querySelector('#cmpdlg .sv2'); r(s ? getComputedStyle(s, '::before').content : 'manca'); document.getElementById('cmpdlg').close() }, 600) }));
     if (!bus.includes('🧭')) ko(dev, '«Scegli per il giorno» senza bussola (' + bus + ')');
     // 7. «Dove mangerete» e «Da prenotare»

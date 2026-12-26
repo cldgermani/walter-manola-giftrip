@@ -75,13 +75,13 @@ periodi:
     simbolo: 🌹 Festa di Santa Rita · 21 e 22 maggio
     voto: 2
     clima:
-      it: 'Giornate miti nelle valli, fresche sui Piani. In alto può esserci ancora neve: i sentieri delle cime non sono sempre percorribili.'
+      it: 'Giornate miti nelle valli, fresche sui Piani. In alto può esserci ancora neve: i sentieri in quota non sono sempre percorribili.'
     cosa_fare:
-      it: Il rafting riapre ad aprile. In moto le strade di valle vanno benissimo; per quelle in quota e per i sentieri alti chiedete prima a FonteAntica.
+      it: Il rafting riapre ad aprile. In moto le strade di valle vanno benissimo; per quelle in quota e per i sentieri di Castelluccio e Forca di Presta chiedete prima a FonteAntica.
     pro:
       it: Prati verdi, borghi tranquilli, ristoranti senza attese.
     contro:
-      it: 'Tempo ballerino e cime ancora bianche: Vettore e Pilato potrebbero restare un sogno.'
+      it: 'Tempo ballerino e cime ancora bianche: le camminate in quota potrebbero dover aspettare.'
     eventi:
     - tipo: f
       icona: 🎉
@@ -107,10 +107,10 @@ periodi:
     - a: '#pl-visso'
       testo: 🏛️ Visso
     meglio_di_no:
-    - - '#tk-2'
-      - 🥾 Monte Vettore
-    - - '#tk-1'
-      - 🥾 Lago di Pilato e anello di cresta
+    - - '#tk-ghezzi'
+      - 🥾 Capanna Ghezzi
+    - - '#tk-belvedere'
+      - 🥾 Rifugio Belvedere
     - se in alto c'è ancora neve
     migliore: null
     foto:
@@ -140,11 +140,12 @@ periodi:
     clima:
       it: 'Estate di montagna: caldo nelle valli, aria fresca sui Piani e in quota. Le giornate sono le più lunghe dell''anno.'
     cosa_fare:
-      it: 'È aperto tutto: rafting, giri in moto, sentieri alti fino al Vettore e ai Laghi di Pilato.'
+      it: 'È aperto tutto: rafting, giri in moto e tutte e tre le camminate.'
     pro:
       it: Lo spettacolo per cui la gente arriva da tutto il mondo, e tutto aperto.
     contro:
-      it: 'Nei fine settimana di punta Castelluccio è affollata e possono esserci limiti al traffico: se potete, andateci in settimana e controllate gli avvisi del Comune di Norcia.'
+      it: 'Nei fine settimana di punta Castelluccio è affollata. Nel 2026, in quattro fine settimana tra il 20 giugno e il 12 luglio, auto e camper non passavano, ma le moto sì. Per il 2027 le regole non
+        le ho ancora trovate: se potete andateci in settimana, e prima controllate gli avvisi del Comune di Norcia e della Provincia di Perugia.'
     eventi:
     - tipo: n
       icona: 🌸
@@ -169,12 +170,10 @@ periodi:
         it: 'Alta stagione: prenotate con qualche giorno di anticipo.'
       codice: raft
     adatti:
-    - a: '#tk-B'
-      testo: 🥾 Anello del Pian Grande
+    - a: '#tk-ghezzi'
+      testo: 🥾 Capanna Ghezzi, da Castelluccio
     - a: '#giro-1'
       testo: '🏍️ Giro in moto n. 1: Il grande anello dei Piani'
-    - a: '#tk-2'
-      testo: 🥾 Monte Vettore
     - a: '#gift-rafting'
       testo: 🛶 Rafting
     meglio_di_no: null
@@ -204,11 +203,11 @@ periodi:
     simbolo: 🌾 La raccolta della lenticchia · agosto
     voto: 2
     clima:
-      it: Il mese più caldo nelle valli. In quota si respira, ed è il mese più sicuro per le cime.
+      it: Il mese più caldo nelle valli. In quota si respira.
     cosa_fare:
       it: 'Tutto aperto. Il Pian Grande cambia colore: dopo i fiori arriva la raccolta.'
     pro:
-      it: Giornate lunghe, sentieri alti asciutti, rafting nella stagione migliore.
+      it: Giornate lunghe, sentieri asciutti, rafting nella stagione migliore.
     contro:
       it: 'Ferie di tutti: più gente nei borghi e nei ristoranti. Prenotate prima.'
     eventi:
@@ -227,10 +226,8 @@ periodi:
         it: 'Acqua fresca nelle giornate calde: si scende tutti i giorni, su prenotazione.'
       codice: raft
     adatti:
-    - a: '#tk-1'
-      testo: 🥾 Lago di Pilato e anello di cresta
-    - a: '#tk-4'
-      testo: 🥾 Cima del Lago
+    - a: '#tk-belvedere'
+      testo: 🥾 Rifugio Belvedere, da Forca di Presta
     - a: '#gift-rafting'
       testo: 🛶 Rafting
     - a: '#pl-fiastra'
@@ -238,8 +235,8 @@ periodi:
     meglio_di_no: null
     migliore: null
     foto:
-      file: trek_pilato.jpg
-      autore_licenza: Il Lago di Pilato · Marcosibillini97, CC BY-SA 4.0
+      file: pl_fiastra.jpg
+      autore_licenza: Il Lago di Fiastra · Lorenzo Ferrucci, CC BY-SA 2.5
     campi:
     - id
     - sym
@@ -320,7 +317,7 @@ periodi:
     clima:
       it: Freddo vero e neve in quota. Le strade di montagna possono chiudersi.
     cosa_fare:
-      it: Il rafting è fermo (riparte ad aprile). Sentieri alti solo per esperti attrezzati. Per il vostro regalo non è la stagione giusta.
+      it: Il rafting è fermo (riparte ad aprile). I sentieri in quota con la neve sono solo per esperti attrezzati. Per il vostro regalo non è la stagione giusta.
     pro:
       it: Il tartufo nella sua stagione e i borghi tutti per voi.
     contro:
@@ -349,7 +346,7 @@ periodi:
     - - '#gift-rafting'
       - 🛶 Rafting
     - - '#trekking'
-      - 🥾 Sentieri alti
+      - 🥾 Camminate in quota
     - - '#moto'
       - 🏍️ Giri in moto in quota
     - neve e rafting fermo
@@ -1303,12 +1300,9 @@ schede:
       link: https://commons.wikimedia.org/wiki/File:Castelluccio,_Monte_Vettore.jpg
       cosa_ritrae: la_cosa_stessa
     collegamenti_scritti:
-    - a: '#tk-B'
+    - a: '#tk-ghezzi'
       testo:
-        it: Trekking Pian Grande
-    - a: '#tk-C'
-      testo:
-        it: Trekking Abuzzago
+        it: Trekking Capanna Ghezzi
     - a: '#r-ida'
       testo:
         it: Pranzo da Mamma Ida
@@ -1367,8 +1361,8 @@ schede:
     - pos-pl-presta
     racconto:
       descrizione:
-        it: 'Il passo a 1.550 metri dove l''Umbria diventa Marche. Da qui partono i sentieri per il Vettore, il Rifugio Zilioli e il Lago di Pilato. Anche solo in moto vale il viaggio: si sale dalla piana
-          di Castelluccio e si arriva davanti alla montagna più alta dei Sibillini.'
+        it: 'Il passo a 1.550 metri dove l''Umbria diventa Marche. Da qui parte la passeggiata per il Rifugio Belvedere, quasi in piano. Anche solo in moto vale il viaggio: si sale dalla piana di Castelluccio
+          e si arriva davanti alla montagna più alta dei Sibillini.'
       storia:
         it: 'Chi ci è passato in moto lo dice chiaro nelle recensioni: se attraversate questo valico in sella, fermarsi è d''obbligo. Fatela, la foto con la KTM e il Vettore dietro.'
       da_sapere:
@@ -1381,18 +1375,9 @@ schede:
       link: https://commons.wikimedia.org/wiki/File:Forca1.jpg
       cosa_ritrae: la_cosa_stessa
     collegamenti_scritti:
-    - a: '#tk-2'
+    - a: '#tk-belvedere'
       testo:
-        it: Trekking Vettore
-    - a: '#tk-1'
-      testo:
-        it: Trekking Lago di Pilato
-    - a: '#tk-4'
-      testo:
-        it: Trekking Cima del Lago
-    - a: '#tk-A'
-      testo:
-        it: Trekking Macchialta e Belvedere
+        it: Trekking Rifugio Belvedere
     - a: '#giro-1'
       testo:
         it: Giro in moto n. 1
@@ -1515,12 +1500,12 @@ schede:
     racconto:
       descrizione:
         it: 'Roccaporena è il borgo dove è nata Santa Rita, intorno al 1381: poche case in fondo a una gola di roccia. Sopra il paese c''è lo Scoglio, uno sperone alto circa 120 metri: si sale a piedi per
-          una scalinata (circa 350 gradini) fino alla cappellina in cima, con la vista su tutta la valle. Poco prima, a Cascia, la basilica dove riposa la santa.'
+          una scalinata (circa 320 gradini, larghi ma scivolosi se piove) fino alla cappellina in cima, con la vista su tutta la valle. Poco prima, a Cascia, la basilica dove riposa la santa.'
       storia:
         it: Perché Santa Rita si festeggia con le rose? Racconta la tradizione che, ormai malata a Cascia, in pieno inverno chiese a una cugina di portarle una rosa e due fichi dall'orto di casa, a Roccaporena.
           La cugina pensò che delirasse, ci andò lo stesso e nella neve li trovò davvero. Da allora la rosa è il suo simbolo.
       da_sapere:
-        it: Lo Scoglio è aperto tutti i giorni dalle 6 alle 21; la basilica di Cascia dalle 6:45 alle 18:30.
+        it: Lo Scoglio è aperto dalle 6 alle 21 da aprile a ottobre, dalle 7 alle 18 da novembre a marzo; la basilica di Cascia dalle 6:45 alle 18:30.
     foto:
     - file: pl_roccaporena.jpg
       didascalia:
@@ -1529,6 +1514,9 @@ schede:
       link: https://commons.wikimedia.org/wiki/File:Roccaporena12.jpg
       cosa_ritrae: la_cosa_stessa
     collegamenti_scritti:
+    - a: '#prg-classico'
+      testo:
+        it: Proposta 1 · Il classico, giorno 4
     - a: '#prg-moto'
       testo:
         it: Proposta 3 · In sella, giorno 4
@@ -1595,6 +1583,9 @@ schede:
       link: https://commons.wikimedia.org/wiki/File:Sibillinische_berge_visso_1.jpg
       cosa_ritrae: la_cosa_stessa
     collegamenti_scritti:
+    - a: '#tk-macereto'
+      testo:
+        it: Trekking Macereto, giro lungo
     - a: '#giro-1'
       testo:
         it: Giro in moto n. 1
@@ -1604,9 +1595,6 @@ schede:
     - a: '#giro-4'
       testo:
         it: Giro in moto n. 4
-    - a: '#tk-3'
-      testo:
-        it: Trekking Monte Lieto
     - a: '#r-filanda'
       testo:
         it: Pranzo alla Filanda
@@ -1648,8 +1636,7 @@ schede:
     - pos-pl-fiastra
     racconto:
       descrizione:
-        it: 'Un lago lungo circa 4 chilometri, color smeraldo, tra boschi e montagne. D''estate ci si fa il bagno. Dalla diga parte il sentiero per le Lame Rosse: pinnacoli di roccia rossa scolpiti dall''erosione,
-          circa 6 chilometri andata e ritorno, 3 ore con calma.'
+        it: Un lago lungo circa 4 chilometri, color smeraldo, tra boschi e montagne. D'estate ci si fa il bagno.
       storia:
         it: Il lago non c'era. Tra il 1949 e il 1954 costruirono la diga sul Fiastrone per l'energia elettrica, e l'acqua coprì il borgo di San Lorenzo al Fiume. Quando per lavori il livello si abbassa,
           dal fondo riaffiora ancora il vecchio ponte del paese.
@@ -1699,758 +1686,56 @@ schede:
     periodi:
       giusto_scritto: tutto l'anno
     genere: natura
-  tk-1:
+  tk-ghezzi:
     tipo: sentiero
     nome:
-      it: Lago di Pilato e anello di cresta
+      it: Capanna Ghezzi
     sintesi:
-      it: 'Il giro più bello dei Sibillini, con il voto più alto: 4,9. Si sale al Rifugio Zilioli e si scende in una valle glaciale chiusa tra pareti di roccia, fino al Lago di Pilato. Poi si risale in
-        cresta fino alla Cima del Redentore (2.448 m, la vetta più alta dell''Umbria) e alla Cima del Lago.'
+      it: 'Da Castelluccio si va e si torna per la stessa via: prima una sterrata in piano ai bordi del Pian Grande, poi una carrareccia che sale piano tra i pascoli, fino a un vecchio rifugio di pietra
+        a 1.570 metri.'
     posizioni:
-    - pos-tk-1-partenza
+    - pos-tk-ghezzi-partenza
     per_chi:
-      km: 17,6 km
-      ore: 7 h 55
-      dislivello: +1.320 m
-      difficolta: Difficile
-    racconto:
-      chicca:
-        it: Nel lago vive il chirocefalo del Marchesoni, un minuscolo crostaceo rosso che esiste solo qui. Per proteggerlo il bagno è vietato. Nelle estati secche il lago si divide in due e, visto dall'alto,
-          sembra un paio di occhiali.
-      pro:
-      - it: Il voto più alto di tutta la zona
-      - it: Lago, cresta e due cime oltre i 2.400 m in un giorno
-      - it: 'Alta montagna vera: è il giro da raccontare'
-      contro:
-      - it: 'Quasi 8 ore, tutte al sole: acqua per l''intera giornata'
-      - it: Komoot segnala tre tratti pericolosi, tra cui le Roccette
-      - it: Solo con meteo stabile e senza vento forte
-      recensioni_positive:
-      - chi: Erik
-        testo:
-          it: Un percorso fantastico nel cuore dei Sibillini; i panorami lungo tutta la cresta ripagano la fatica.
-      recensioni_negative:
-      - chi: Pierino
-        testo:
-          it: 'Non è per tutti: sempre al sole e senza fontane. Scendendo alle «Roccette» verso il lago ci sono tratti esposti, serve passo fermo.'
-      - chi: Davide
-        testo:
-          it: 'Al Rifugio Zilioli: molto ventoso, freddo, ripido e scivoloso.'
-      attenzione:
-        it: 'Il Parco non segnala sentieri ufficiali fino al lago, per proteggerlo. Con neve la discesa alle «Roccette» sotto il Rifugio Zilioli è fortemente sconsigliata: tratto esposto, rischio di scivolare.
-          Al lago: vietato toccare l''acqua, avvicinarsi alla riva oltre il limite segnato, uscire dal sentiero, portare cani (anche al guinzaglio) e far volare droni. Partite all''alba, con acqua e scarponi.'
-      parcheggio:
-        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
-      giornata:
-        it: 'Quasi 8 ore di cammino più le soste: partite col buio che finisce, tornate col sole ancora alto.'
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,9
-        voti: 26 voti
-        escursionisti: 149 escursionisti
-        foto: 460 foto
-        link: https://www.komoot.com/it-it/smarttour/e1289683789
-        letta_il: '2026-12-19'
-    foto:
-    - file: trek_pilato.jpg
-      didascalia:
-        it: Il Lago di Pilato sotto il Pizzo del Diavolo
-      autore_licenza: Marcosibillini97, CC BY-SA 4.0
-      link: https://commons.wikimedia.org/wiki/File:Lago_di_Pilato_e_Pizzo_del_Diavolo.jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Forca di Presta
-      orari:
-        partenza_da_casa: '6:30'
-        arrivo_al_parcheggio: '7:30'
-        ritorno_alla_moto: '16:45'
-      tempo_in_moto_scritto: 1 h
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
-    presentazione:
-      gruppo: 0
-      ordine: 0
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-      - att
-    pranzo:
-      forma: sacco
-      testo:
-        it: 'Obbligatorio portarsi da mangiare: sul percorso non c''è niente. Il Rifugio Zilioli è un bivacco non gestito, senza cibo né acqua, e non ci sono fontane. Per quasi 8 ore di cammino: panini
-          per due soste, frutta secca o barrette e due litri d''acqua a testa. Compratelo la sera prima da Brancaleone, a Norcia, aperto fino alle 19:30. Mangiate al lago o in cresta, al riparo dal vento.'
-      dove_comprare:
-      - r-branca
-      dopo:
-        it: 'Tornate alla moto verso le 16:45, quando le cucine di Castelluccio hanno già chiuso il pranzo: la sera, cena vicino a casa.'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      'no':
-      - primavera
-      - inverno
-  tk-2:
-    tipo: sentiero
-    nome:
-      it: Monte Vettore
-    sintesi:
-      it: La salita classica alla vetta più alta dei Sibillini, 2.476 m. Si sale per il Vettoretto e la croce in memoria di Tito Zilioli, poi il rifugio e la cima. Nelle giornate limpide si vedono l'Adriatico,
-        i Monti della Laga e il Gran Sasso.
-    posizioni:
-    - pos-tk-2-partenza
-    per_chi:
-      km: 10,2 km
-      ore: 4 h 20
-      dislivello: +900 m
-      difficolta: Difficile
-    racconto:
-      chicca:
-        it: Sul Vettore crescono le stelle alpine, cosa rara sull'Appennino. Un escursionista ha scritto che quest'anno, per vederle, è dovuto venire in Italia.
-      pro:
-      - it: 'Il più votato in assoluto: 289 voti'
-      - it: La cima più alta, con il mare all'orizzonte
-      - it: Sentiero evidente, nessun passaggio tecnico
-      contro:
-      - it: Salita continua e senza ombra
-      - it: Un breve tratto pericoloso segnalato verso la cima
-      - it: In discesa tornate dal sentiero dell'andata
-      recensioni_positive:
-      - chi: Linda
-        testo:
-          it: Un giro in vetta fantastico con grandi panorami. Tecnicamente facile, su sentieri larghi, e sopra il bosco si vede il mare per tutto il tempo.
-      - chi: Gianfranco
-        testo:
-          it: Giornata fantastica, con sole e vento, e il gruppo in vetta a 2.476 m.
-      recensioni_negative:
-      - chi: Linda
-        testo:
-          it: Si sale sempre, senza tregua, e a tratti è piuttosto ripido.
-      - chi: Lorenzo
-        testo:
-          it: 'Al ritorno non seguite la traccia GPS: sono finito in un canalone.'
-      - chi: Alessia
-        testo:
-          it: La partenza è ripida e sassosa, e l'ultimo pezzo fino al rifugio è impegnativo.
-      attenzione:
-        it: 'Il Rifugio Zilioli è un bivacco d''emergenza, non gestito: niente cibo né acqua. Lungo tutta la salita non ci sono fontane.'
-      parcheggio:
-        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
-      giornata:
-        it: 'Al ritorno Castelluccio è sulla strada: pranzo da Mamma Ida (chiuso il mercoledì).'
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,7
-        voti: 289 voti
-        escursionisti: 1.584 escursionisti
-        foto: 247 foto
-        link: https://www.komoot.com/it-it/smarttour/e1042699759
-        letta_il: '2026-12-19'
-    foto:
-    - file: trek_vettore.jpg
-      didascalia:
-        it: Il massiccio del Vettore
-      autore_licenza: Interminatispazi, CC BY-SA 3.0
-      link: https://commons.wikimedia.org/wiki/File:Monte_Vettore_-_versante_arquatano_2.jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Forca di Presta
-      orari:
-        partenza_da_casa: '7:00'
-        arrivo_al_parcheggio: '8:00'
-        ritorno_alla_moto: '13:20'
-      tempo_in_moto_scritto: 1 h
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
-    presentazione:
-      gruppo: 0
-      ordine: 1
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-      - att
-    pranzo:
-      forma: dopo
-      testo:
-        it: 'In salita non c''è niente: il Rifugio Zilioli non è gestito. Portate uno spuntino per la cima (panino, frutta secca) e acqua. Il pranzo vero è dopo: verso le 13:20 siete alla moto e Castelluccio
-          è a {{minuti:pos-presta>pos-cast}}.'
-      dove_comprare:
-      - r-ida
-      - r-taverna
-      dopo:
-        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      'no':
-      - primavera
-      - inverno
-  tk-3:
-    tipo: sentiero
-    nome:
-      it: Monte Lieto, anello da Forca di Gualdo
-    sintesi:
-      it: 'Un anello corto sopra il Pian Perduto, il più a nord dei Piani di Castelluccio. Si sale dal valico di Forca di Gualdo, prima nel bosco e poi in cresta, fino alla cima del Monte Lieto (1.994 m):
-        vista a 360 gradi, con la Cima del Redentore verso est.'
-    posizioni:
-    - pos-tk-3-partenza
-    per_chi:
-      km: 7,5 km
-      ore: 3 h 08
-      dislivello: +410 m
+      km: 6 km
+      ore: 2 h 15
+      dislivello: +250 m
       difficolta: Media
+    segnavia:
+      it: 'Bianco e rosso, sentiero 553 del CAI: è anche il primo tratto dell''E17 del Parco. Quasi tutto su strada sterrata.'
+    orientamento:
+      it: 'È quasi tutta strada sterrata tra pascoli aperti, senza bosco: si va e si torna per la stessa via. Ci si può sbagliare solo nell''ultimo pezzo, poco prima della capanna: lì guardate il Garmin.
+        Con la nebbia non andate; se arriva mentre siete su, fermatevi e tornate indietro per la strada dell''andata.'
     racconto:
       chicca:
-        it: 'Al valico c''è la chiesetta della Madonna della Cona, rimessa a posto dopo il terremoto del 2016: non è sempre aperta. Lungo il giro si possono incontrare cavalli al pascolo.'
+        it: 'Accanto alla capanna c''è un abbeveratoio con la sorgente. Se si possa bere non l''ho trovato scritto: portate la vostra acqua.'
       pro:
-      - it: 'Tre ore di cammino: per pranzo siete a Visso'
-      - it: Dalla cima vista a 360 gradi
-      - it: Il parcheggio è al valico, dove comincia il sentiero
+      - it: 'Si torna per la stessa via: difficile sbagliare'
+      - it: Segnavia del CAI e del Parco
+      - it: A pranzo siete già a Castelluccio
       contro:
-      - it: 'Segnavia scarsi: serve la traccia sul telefono'
-      - it: La salita è ripida e in cresta ci sono tratti di roccia
-      - it: Solo 9 voti su Komoot e nessuna recensione scritta, solo i consigli lungo il percorso
-      recensioni_positive:
-      - chi: Nature of Sal
-        testo:
-          it: Il sentiero parte nel bosco, molto bello soprattutto in autunno e in primavera.
-      - chi: Nature of Sal
-        testo:
-          it: Dalla cima si gode un bellissimo panorama a 360 gradi, con il Redentore ben visibile verso est.
+      - it: 'Un breve tratto prima della capanna si vede poco: con la nebbia non andate'
+      - it: Il rifugio è chiuso dal terremoto del 2016
+      - it: Poca ombra
+      recensioni_positive: []
       recensioni_negative: []
       attenzione:
-        it: 'Qui prima c''era il Monte Bove: quel giro ora non si può fare, per una frana sul sentiero e per il cantiere della cabinovia. Al suo posto c''è il Monte Lieto. Prima di partire chiamate il Parco,
-          <a href="tel:+390737961014">0737 961014</a>, e chiedete se il sentiero è percorribile: Komoot segnala che vicino alla partenza l''accesso può essere limitato per periodi. I segnavia sono scarsi,
-          quindi tenete la traccia Komoot sul telefono; con la nebbia lasciate stare.'
+        it: 'Il punto debole è un breve tratto poco visibile prima della capanna: con la nebbia non andate, e non proseguite oltre, perché da lì in poi l''E17 è per esperti. Prima di partire chiamate il
+          Parco, <a href="tel:+390737961014">0737 961014</a>: chiedete se il sentiero è aperto e se lassù il telefono prende, perché non l''ho trovato scritto da nessuna parte.'
       parcheggio:
-        it: Al valico, sulla strada tra Castelsantangelo sul Nera e Castelluccio.
+        it: Al parcheggio di Castelluccio, sulla SP477. La sterrata comincia ai piedi della salita per il paese, a circa 250 metri lungo la strada.
       giornata:
-        it: Poi pranzo a Visso e strada di casa.
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,6
-        voti: 9 voti
-        escursionisti: 37 escursionisti
-        foto: 43 foto
-        link: https://www.komoot.com/it-it/smarttour/e1042683295
-        letta_il: '2026-12-26'
-    foto:
-    - file: trek_lieto.jpg
-      didascalia:
-        it: Castelluccio visto dalla strada di Forca di Gualdo
-      autore_licenza: Dino Michelini, CC BY 3.0
-      link: https://commons.wikimedia.org/wiki/File:Castelluccio_da_Forca_di_Gualdo.jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Forca di Gualdo
-      orari:
-        partenza_da_casa: '8:30'
-        arrivo_al_parcheggio: '9:15'
-        ritorno_alla_moto: '12:55'
-      tempo_in_moto_scritto: '{{min:tk-3}}'
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: dati Komoot e strade Google letti il 26/12/2026; nessuna chiusura sulla mappa delle ordinanze del Parco aggiornata al 4/8/2026; percorribilità da chiedere al Parco
-    presentazione:
-      gruppo: 0
-      ordine: 2
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-      - att
-    pranzo:
-      forma: dopo
-      testo:
-        it: 'Tornate alla moto verso le 12:55 e Visso è a {{minuti:pos-gualdo>pos-visso}}: il pranzo è lì, al Laghetto, aperto dalle 11 fino a tardi. Lungo il giro non ho trovato fontane né rifugi da poter
-          confermare: partite con l''acqua e uno spuntino.'
-      dove_comprare:
-      - r-laghetto
-      - r-filanda
-      dopo:
-        it: 'Il giorno di chiusura del Laghetto cambia con la stagione: chiamate prima. La Filanda, appena fuori Visso, chiude il {{chiuso:r-filanda}}.'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      'no':
-      - primavera
-      - inverno
-  tk-4:
-    tipo: sentiero
-    nome:
-      it: Cima del Lago
-    sintesi:
-      it: 'Il Lago di Pilato visto dall''alto, senza la lunga discesa del giro completo. Si sale per il Vettoretto e il Rifugio Zilioli fino ai 2.422 m della Cima del Lago: da una parte i laghi, dall''altra
-        il Pian Grande.'
-    posizioni:
-    - pos-tk-4-partenza
-    per_chi:
-      km: 9,4 km
-      ore: 4 h 15
-      dislivello: +830 m
-      difficolta: Difficile
-    racconto:
-      chicca:
-        it: 'La vetta resta nascosta dal sentiero fino all''ultimo tratto: la vista sul lago arriva tutta insieme.'
-      pro:
-      - it: Il colpo d'occhio sul lago in poco più di 4 ore
-      - it: Ben segnalato
-      - it: 98 voti, media 4,7
-      contro:
-      - it: Komoot segnala 1,8 km di terreno alpino verso la cima
-      - it: Niente acqua lungo il percorso
-      - it: 'Stessa partenza del Vettore: in un viaggio sceglietene uno'
-      recensioni_positive:
-      - chi: Stefano
-        testo:
-          it: Vista stupenda dalla cima, con i laghi da un lato e la piana fiorita dall'altro, e la piana davanti per tutto il percorso. Sentiero visibile e ben segnalato.
-      recensioni_negative:
-      - chi: Stefano
-        testo:
-          it: Pendenza costante, con alcuni tratti davvero impegnativi. Niente acqua, tutto al sole.
-      - chi: Marco
-        testo:
-          it: Sentiero a tratti un po' scivoloso, vento forte in quota.
-      attenzione:
-        it: 'Il Rifugio Zilioli è un bivacco d''emergenza, non gestito. Dalla cima si guarda il lago dall''alto: per scendere fino alla riva vale lo stesso avviso del giro n. 1.'
-      parcheggio:
-        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
-      giornata:
-        it: ''
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,7
-        voti: 98 voti
-        escursionisti: 785 escursionisti
-        foto: 220 foto
-        link: https://www.komoot.com/it-it/smarttour/e1022312858
-        letta_il: '2026-12-19'
-    foto:
-    - file: trek_cimalago.jpg
-      didascalia:
-        it: Il Lago di Pilato visto dalla Cima del Lago
-      autore_licenza: Marcosibillini97, CC BY-SA 4.0
-      link: https://commons.wikimedia.org/wiki/File:Lago_di_Pilato_visto_da_Cima_del_Lago..jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Forca di Presta
-      orari:
-        partenza_da_casa: '7:00'
-        arrivo_al_parcheggio: '8:00'
-        ritorno_alla_moto: '13:15'
-      tempo_in_moto_scritto: 1 h
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
-    presentazione:
-      gruppo: 0
-      ordine: 3
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-      - att
-    pranzo:
-      forma: dopo
-      testo:
-        it: 'In salita non c''è niente: il Rifugio Zilioli non è gestito. Portate uno spuntino e acqua. Verso le 13:15 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}: pranzo lì.'
-      dove_comprare:
-      - r-ida
-      - r-taverna
-      dopo:
-        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      'no':
-      - primavera
-      - inverno
-  tk-A:
-    tipo: sentiero
-    nome:
-      it: Monte Macchialta e il Belvedere
-    sintesi:
-      it: Un tratto del Grande Anello dei Sibillini quasi in piano. Da Forca di Presta si arriva al rifugio Belvedere, dove una passerella di legno porta a una piattaforma panoramica che va dal Vettore
-        ai Monti della Laga. Il ritorno passa per il Fosso dell'Inferno, proprio sul confine tra Umbria e Marche.
-    posizioni:
-    - pos-tk-A-partenza
-    per_chi:
-      km: 10,7 km
-      ore: 3 h
-      dislivello: +230 m
-      difficolta: Media
-    racconto:
-      chicca:
-        it: 'Con 230 metri di dislivello in 3 ore è il giro giusto per il giorno dopo il Vettore: stessi panorami, gambe a riposo.'
-      pro:
-      - it: Pochissima salita
-      - it: Piattaforma panoramica
-      - it: 76 voti, media 4,5
-      contro:
-      - it: Un'ora di moto per tre ore di cammino
-      - it: Poche recensioni scritte
-      recensioni_positive:
-      - chi: Marika
-        testo:
-          it: 'Da Forca di Presta lo sguardo spazia su tutte le montagne intorno: un panorama mozzafiato.'
-      recensioni_negative:
-      - chi: Loretta
-        testo:
-          it: Il dislivello indicato non le tornava.
-      parcheggio:
-        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
-      giornata:
-        it: 'Il giro più rilassato: niente sveglia all''alba.'
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,5
-        voti: 76 voti
-        escursionisti: 219 escursionisti
-        foto: 182 foto
-        link: https://www.komoot.com/it-it/smarttour/e1046440999
-        letta_il: '2026-12-19'
-    foto:
-    - file: trek_belvedere.jpg
-      didascalia:
-        it: Il belvedere di Forca di Presta
-      autore_licenza: Infinitispazi, CC BY 2.5
-      link: https://commons.wikimedia.org/wiki/File:Panorama_dx_belvedere_Forca_di_P._(AP).jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Forca di Presta
-      orari:
-        partenza_da_casa: '8:30'
-        arrivo_al_parcheggio: '9:30'
-        ritorno_alla_moto: '13:15'
-      tempo_in_moto_scritto: 1 h
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
-    presentazione:
-      gruppo: 1
-      ordine: 0
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-    pranzo:
-      forma: dopo
-      testo:
-        it: 'Il rifugio Belvedere è sul percorso, ma non ho trovato conferme che faccia da mangiare: portate uno spuntino e acqua. Verso le 13:15 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}:
-          pranzo lì.'
-      dove_comprare:
-      - r-ida
-      - r-taverna
-      dopo:
-        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      no_scritto: da novembre ad aprile, per la neve sulle strade in quota
-  tk-B:
-    tipo: sentiero
-    nome:
-      it: Anello del Pian Grande
-    sintesi:
-      it: Un giro sui bordi del Pian Grande, con due belvedere affacciati su Castelluccio. È il paesaggio simbolo dei Sibillini, quello delle cartoline.
-    posizioni:
-    - pos-tk-B-partenza
-    per_chi:
-      km: 11,3 km
-      ore: 3 h 30
-      dislivello: +430 m
-      difficolta: Media
-    racconto:
-      chicca:
-        it: 'Tra giugno e luglio i campi di lenticchia di Castelluccio si riempiono di papaveri e fiordalisi: la piana diventa a strisce rosse, blu e gialle.'
-      pro:
-      - it: Il paesaggio più famoso dei Sibillini
-      - it: Due salite dolci, intorno all'8%
-      - it: Si abbina ai giri in moto n. 1 e n. 3
-      contro:
-      - it: Molto sterrato e brecciato, circa 1,6 km d'asfalto
-      - it: Affollato nei giorni della fioritura
-      - it: Nessuna recensione scritta, solo i consigli lungo il percorso
-      recensioni_positive:
-      - chi: Michele
-        testo:
-          it: 'Ottimo punto di vista dall''anello del Pian Grande sul paese. Castelluccio, detto anche il piccolo Tibet: quassù l''atmosfera è magica.'
-      recensioni_negative: []
-      parcheggio:
-        it: Gratuito, sotto il paese, con fontanelle.
-      giornata:
-        it: Finite in paese, giusto per pranzo.
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,5
-        voti: 45 voti
-        escursionisti: 185 escursionisti
-        foto: 262 foto
-        link: https://www.komoot.com/it-it/smarttour/e1289763368
-        letta_il: '2026-12-19'
-    foto:
-    - file: trek_fioritura.jpg
-      didascalia:
-        it: La fioritura del Pian Grande
-      autore_licenza: Stefano Avolio, CC BY-SA 2.0
-      link: https://commons.wikimedia.org/wiki/File:%22Castelluccio_Classic%22_-_Fioritura_di_Castelluccio_di_Norcia_-_Flowering_at_Castelluccio_of_Norcia_(PG,_Italy_-_Italia).jpg
-      cosa_ritrae: la_cosa_stessa
-    parte_del_tipo:
-      paese_di_partenza: Castelluccio
-      orari:
-        partenza_da_casa: '8:30'
-        arrivo_al_parcheggio: '9:25'
-        ritorno_alla_moto: '13:40'
-      tempo_in_moto_scritto: '{{min:tk-B}}'
-    verifica:
-      livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
-    presentazione:
-      gruppo: 1
-      ordine: 1
-      campi:
-      - n
-      - pk
-      - co
-      - dr
-      - pd
-      - go
-      - ar
-      - bk
-      - gn
-      - t
-      - p
-      - m
-      - km
-      - h
-      - d
-      - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
-      - img
-      - cap
-      - cr
-      - cu
-      - s
-      - cur
-      - rp
-      - rn
-      - pro
-      - con
-    pranzo:
-      forma: dopo
-      testo:
-        it: 'Il giro parte e finisce a Castelluccio: verso le 13:40 siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino.'
-      dove_comprare:
-      - r-ida
-      - r-taverna
-      dopo:
-        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
-    periodi:
-      giusto_scritto: da giugno a settembre
-      no_scritto: da novembre ad aprile, per la neve sulle strade in quota
-  tk-C:
-    tipo: sentiero
-    nome:
-      it: Monte Abuzzago
-    sintesi:
-      it: 'Un anello corto da Castelluccio: un passaggio stretto tra due pareti di roccia, poi la cima dell''Abuzzago (1.624 m) con vista su Pian Grande, Pian Piccolo e Vettore.'
-    posizioni:
-    - pos-tk-C-partenza
-    per_chi:
-      km: 8,1 km
-      ore: 2 h 35
-      dislivello: +260 m
-      difficolta: Media
-    racconto:
-      chicca:
-        it: 'È il giro perfetto per l''ultima mattina: due ore e mezza, poi pranzo a Castelluccio e strada di casa.'
-      pro:
-      - it: Corto, si fa in mezza giornata
-      - it: Vista a 360 gradi sui Piani
-      - it: 49 voti, media 4,4
-      contro:
-      - it: 'Da solo non vale il viaggio: abbinatelo a Castelluccio'
-      - it: Circa 1,7 km su terreno roccioso
-      - it: Nessuna recensione scritta, solo i consigli lungo il percorso
-      recensioni_positive:
-      - chi: Giuseppe
-        testo:
-          it: Il passaggio tra le rocce è molto suggestivo.
-      recensioni_negative: []
-      parcheggio:
-        it: Gratuito, sotto il paese, con fontanelle.
-      giornata:
-        it: Poi pranzo a Castelluccio e strada di casa.
-    giudizio:
-      base: media_delle_fonti_lette
-      fonti_lette:
-      - sito: komoot
-        voto: 4,4
-        voti: 49 voti
-        escursionisti: 165 escursionisti
-        foto: 135 foto
-        link: https://www.komoot.com/it-it/smarttour/e1022313807
-        letta_il: '2026-12-19'
+        it: Poi pranzo a Castelluccio.
+    fonti_sentiero:
+    - nome: Stefano Ardito
+      data: 30 dicembre 2025
+      link: https://www.stefanoardito.it/2025/12/30/da-castelluccio-alla-capanna-ghezzi-e-a-colle-abieri-umbria/
+    - nome: Parco dei Sibillini, E17 (il giro intero, più lungo)
+      data: ''
+      link: https://www.sibillini.net/chiedi_sibilla/sentieri/escursionistici/percorsiE.php?codice=E17
+    - &id001
+      nome: Parco dei Sibillini, mappa delle chiusure
+      data: agosto 2026
+      link: https://www.sibillini.net/il_parco/gps/mappaSisma.jpg
     foto:
     - file: trek_castelluccio.jpg
       didascalia:
@@ -2461,19 +1746,21 @@ schede:
     parte_del_tipo:
       paese_di_partenza: Castelluccio
       orari:
-        partenza_da_casa: '8:30'
-        arrivo_al_parcheggio: '9:25'
-        ritorno_alla_moto: '12:30'
-      tempo_in_moto_scritto: '{{min:tk-C}}'
+        partenza_da_casa: '9:05'
+        arrivo_al_parcheggio: '10:00'
+        ritorno_alla_moto: '13:00'
+      tempo_in_moto_scritto: '{{min:pos-cast}}'
     verifica:
       livello: 1
-      stato: da_riverificare
-      nota: 'dati presi dal sito pubblicato: fonte e data da ricostruire dato per dato'
+      stato: letto_su_fonti
+      nota: letto su mappe e racconti il 26/12/2026, senza sopralluogo; percorribilità da chiedere al Parco
     presentazione:
-      gruppo: 1
-      ordine: 2
+      gruppo: 0
+      ordine: 0
+      numero: 1
       campi:
       - n
+      - nb
       - pk
       - co
       - dr
@@ -2489,11 +1776,9 @@ schede:
       - h
       - d
       - lv
-      - v
-      - nv
-      - esc
-      - ph
-      - u
+      - sg
+      - or
+      - ft
       - img
       - cap
       - cr
@@ -2504,10 +1789,12 @@ schede:
       - rn
       - pro
       - con
+      - att
+      - u
     pranzo:
       forma: dopo
       testo:
-        it: 'Il giro parte e finisce a Castelluccio: verso le 12:30 siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino.'
+        it: 'Si parte e si torna a Castelluccio: verso l''una siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino.'
       dove_comprare:
       - r-ida
       - r-taverna
@@ -2516,6 +1803,262 @@ schede:
     periodi:
       giusto_scritto: da giugno a settembre
       no_scritto: da novembre ad aprile, per la neve sulle strade in quota
+    traccia:
+      testo: GPX per il Garmin
+      link: Cammino_Capanna_Ghezzi.gpx
+      nota: 'Traccia costruita da OpenStreetMap (© contributori OpenStreetMap, ODbL) e confrontata con quella ufficiale del Parco: sono a meno di 20 metri l''una dall''altra. Nessuno l''ha registrata sul
+        posto: serve da guida, valgono i segni.'
+  tk-macereto:
+    tipo: sentiero
+    nome:
+      it: Macereto, giro lungo
+    sintesi:
+      it: 'Un anello tra boschi e pascoli sopra Visso, attorno al Monte Careschio, con partenza e arrivo al santuario di Macereto. Prima si scende verso Visso, poi si risale sul Grande Anello dei Sibillini:
+        la salita più lunga è nella seconda parte.'
+    posizioni:
+    - pos-tk-macereto-partenza
+    per_chi:
+      km: 14,4 km
+      ore: 4 h 15
+      dislivello: +700 m
+      difficolta: Impegnativa
+    segnavia:
+      it: 'Segnato: E7 del Parco, sentieri 306 e 307 e un tratto del Grande Anello dei Sibillini.'
+    orientamento:
+      it: 'È un anello segnato, in parte nel bosco. Il punto a cui stare attenti è alle Arette, vicino alla strada: un breve pezzo è senza segni. Caricate la traccia sul Garmin prima di partire e guardatela
+        lì e ai bivi. Con la nebbia non andate: cambiate giornata.'
+    racconto:
+      chicca:
+        it: 'Dai pascoli si vede il Monte Bove: chi l''ha fatto scrive che «controlla passo passo».'
+      pro:
+      - it: 'È la camminata lunga: 14 km senza creste e senza rocce'
+      - it: Boschi e pascoli, su un anello segnato
+      - it: 'Il parcheggio è più vicino a casa: {{minuti:pos-macereto}}'
+      contro:
+      - it: 'Circa 300 metri ripidi, su fondo duro: le bacchette aiutano'
+      - it: Niente acqua da poter confermare lungo il giro
+      - it: Più di 4 ore di cammino
+      recensioni_positive:
+      - chi: Maurizio Cocca su Wikiloc, ottobre 2020
+        testo:
+          it: Bellissimo giro. Non impegnativo ma bei panorami con il monte Bove che controlla passo passo.
+      recensioni_negative: []
+      attenzione:
+        it: 'Circa 300 metri sono ripidi, su fondo duro: portate le bacchette. Vicino alla strada, alle Arette, un breve pezzo è senza segni. L''unica fontana citata, la Fonte dell''Oppio, d''estate può
+          essere secca: portate tutta l''acqua. Prima di partire chiamate il Parco, <a href="tel:+390737961014">0737 961014</a>: chiedete se il sentiero è aperto e se lassù il telefono prende, perché non
+          l''ho trovato scritto da nessuna parte.'
+      parcheggio:
+        it: 'Al santuario di Macereto: il parcheggio è lì vicino. Il santuario è in restauro: potreste vederlo solo da fuori.'
+      giornata:
+        it: Il pranzo è al sacco.
+    fonti_sentiero:
+    - nome: Wikiloc, la traccia di questo giro
+      data: ''
+      link: https://it.wikiloc.com/percorsi-escursionismo/anello-santuario-macereto-37357170
+    - nome: CAI di Terni, giro simile da Visso
+      data: 24 aprile 2025
+      link: https://organizzazione.cai.it/sez-terni/evento/santuario-di-macereto/
+    - nome: Parco dei Sibillini, E7
+      data: ''
+      link: https://www.sibillini.net/chiedi_sibilla/sentieri/escursionistici/percorsiE.php?codice=E7
+    - *id001
+    foto:
+    - file: pl_visso.jpg
+      didascalia:
+        it: Visso, il paese sotto l'altopiano di Macereto
+      autore_licenza: Hans Peter Schaefer, CC BY-SA 3.0
+      link: https://commons.wikimedia.org/wiki/File:Sibillinische_berge_visso_1.jpg
+      cosa_ritrae: un_posto_vicino
+    parte_del_tipo:
+      paese_di_partenza: Santuario di Macereto
+      orari:
+        partenza_da_casa: '9:20'
+        arrivo_al_parcheggio: '10:00'
+        ritorno_alla_moto: '15:45'
+      tempo_in_moto_scritto: '{{min:pos-macereto}}'
+    verifica:
+      livello: 1
+      stato: letto_su_fonti
+      nota: letto su mappe e racconti il 26/12/2026, senza sopralluogo; percorribilità da chiedere al Parco
+    presentazione:
+      gruppo: 0
+      ordine: 1
+      numero: 2
+      campi:
+      - n
+      - nb
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - sg
+      - or
+      - ft
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+      - u
+    pranzo:
+      forma: sacco
+      testo:
+        it: 'Si mangia sul sentiero, verso l''una. I panini si comprano il giorno prima, da Brancaleone a Norcia, aperto fino alle 19:30. Due litri d''acqua a testa: lungo il giro non ho trovato fontane
+          da poter confermare.'
+      dove_comprare:
+      - r-branca
+      dopo:
+        it: 'Tornate alla moto verso le 15:45: la sera, cena vicino a casa.'
+    periodi:
+      giusto_scritto: da giugno a settembre
+      no_scritto: da novembre ad aprile, per la neve sulle strade in quota
+    traccia:
+      testo: Traccia per il Garmin, su Wikiloc
+      link: https://it.wikiloc.com/percorsi-escursionismo/anello-santuario-macereto-37357170
+      nota: 'È la traccia registrata da chi ha fatto questo giro. Per averla sul Garmin si scarica da Wikiloc, che può chiedere di registrarsi: il file non è nostro, quindi qui trovate il link.'
+  tk-belvedere:
+    tipo: sentiero
+    nome:
+      it: Rifugio Belvedere
+    sintesi:
+      it: 'La passeggiata più facile: dal valico di Forca di Presta una via larga, quasi in piano e con passerelle di legno, fino al rifugio. Da lì si guardano il Vettore e i Monti della Laga. Si torna
+        per la stessa via.'
+    posizioni:
+    - pos-tk-belvedere-partenza
+    per_chi:
+      km: 7 km
+      ore: 2 h
+      dislivello: +100 m
+      difficolta: Facile
+    segnavia:
+      it: È il «Sentiero per tutti» del Parco, sul sentiero 104 del Grande Anello dei Sibillini.
+    orientamento:
+      it: 'È una via larga e battuta, difficile sbagliarsi. L''errore possibile è uno solo: arrivati al rifugio, proseguire sull''anello, che è segnato male. Con la nebbia fitta rimandate; se arriva mentre
+        camminate, tornate indietro per la stessa via.'
+    racconto:
+      chicca:
+        it: 'Nel primo tratto è pensato anche per passeggini e carrozzine: per questo il fondo è così comodo.'
+      pro:
+      - it: Quasi in piano, su una via larga
+      - it: Molto frequentato, anche da famiglie
+      - it: Si torna per la stessa via
+      contro:
+      - it: Un'ora di moto per due ore di cammino
+      - it: In qualche tratto l'erba può coprire i segni
+      - it: Nei weekend d'estate il parcheggio si riempie presto
+      recensioni_positive:
+      - chi: Letizia Dorinzi su FamilyGO, maggio 2026
+        testo:
+          it: è davvero per tutti!
+      recensioni_negative: []
+      attenzione:
+        it: 'Arrivati al rifugio, tornate per la stessa via: l''anello che prosegue è segnato male. In qualche tratto l''erba può coprire i segni, e la mappa del Parco di agosto 2026 riporta due interruzioni
+          vicino all''inizio, senza dire quali. Prima di partire chiamate il Parco, <a href="tel:+390737961014">0737 961014</a>: chiedete se il sentiero è aperto e se lassù il telefono prende, perché non
+          l''ho trovato scritto da nessuna parte.'
+      parcheggio:
+        it: Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.
+      giornata:
+        it: Prima di risalire in moto, la foto con il Vettore dietro.
+    fonti_sentiero:
+    - nome: FamilyGO
+      data: 15 maggio 2026
+      link: https://www.familygo.eu/vacanze-con-bambini/viaggi/marche/sentiero-per-tutti-sibillini/
+    - nome: Arquata Potest
+      data: ''
+      link: https://www.arquatapotest.it/forca-di-presta-sentiero-per-tutti/
+    - nome: Parco dei Sibillini, percorsi ufficiali
+      data: '2023'
+      link: https://www.sibillini.net/comunicazione/download/parcorsiUfficiali2023.pdf
+    - *id001
+    foto:
+    - file: trek_belvedere.jpg
+      didascalia:
+        it: Il belvedere di Forca di Presta
+      autore_licenza: Infinitispazi, CC BY 2.5
+      link: https://commons.wikimedia.org/wiki/File:Panorama_dx_belvedere_Forca_di_P._(AP).jpg
+      cosa_ritrae: la_cosa_stessa
+    parte_del_tipo:
+      paese_di_partenza: Forca di Presta
+      orari:
+        partenza_da_casa: '9:00'
+        arrivo_al_parcheggio: '10:00'
+        ritorno_alla_moto: '12:45'
+      tempo_in_moto_scritto: '{{min:pos-presta}}'
+    verifica:
+      livello: 1
+      stato: letto_su_fonti
+      nota: letto su mappe e racconti il 26/12/2026, senza sopralluogo; percorribilità da chiedere al Parco
+    presentazione:
+      gruppo: 0
+      ordine: 2
+      numero: 3
+      campi:
+      - n
+      - nb
+      - pk
+      - co
+      - dr
+      - pd
+      - go
+      - ar
+      - bk
+      - gn
+      - t
+      - p
+      - m
+      - km
+      - h
+      - d
+      - lv
+      - sg
+      - or
+      - ft
+      - img
+      - cap
+      - cr
+      - cu
+      - s
+      - cur
+      - rp
+      - rn
+      - pro
+      - con
+      - att
+      - u
+    pranzo:
+      forma: dopo
+      testo:
+        it: 'Non ho trovato conferme che il rifugio faccia da mangiare: portate acqua e uno spuntino. Verso le 12:45 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}: pranzo lì.'
+      dove_comprare:
+      - r-ida
+      - r-taverna
+      dopo:
+        it: 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+    periodi:
+      giusto_scritto: da giugno a settembre
+      no_scritto: da novembre ad aprile, per la neve sulle strade in quota
+    traccia:
+      testo: GPX per il Garmin
+      link: Cammino_Rifugio_Belvedere.gpx
+      nota: 'Traccia costruita da OpenStreetMap (© contributori OpenStreetMap, ODbL): partenza, arrivo e lunghezza tornano con le fonti qui sotto. Nessuno l''ha registrata sul posto: serve da guida, valgono
+        i segni.'
   giro-1:
     tipo: giro_in_moto
     nome:
@@ -2792,12 +2335,12 @@ posizioni:
     nome:
       it: Parcheggio di Forca di Presta
     coordinate: 42.7900608,13.2607834
-  pos-gualdo:
+  pos-macereto:
     scheda: null
     ruolo: punto
     nome:
-      it: Forca di Gualdo
-    coordinate: 42.858722,13.190516
+      it: Santuario di Macereto
+    coordinate: 42.97618,13.11573
   pos-cast:
     scheda: pl-castelluccio
     ruolo: punto
@@ -2955,48 +2498,24 @@ posizioni:
     google_place_id: ChIJ73I1-t_fLRMRXXZmIejPt9k
     cerca: Diga del Lago di Fiastra
     uguale_a: pos-fiastra
-  pos-tk-1-partenza:
-    scheda: tk-1
-    ruolo: partenza
-    nome:
-      it: Parcheggio di Forca di Presta
-    uguale_a: pos-presta
-  pos-tk-2-partenza:
-    scheda: tk-2
-    ruolo: partenza
-    nome:
-      it: Parcheggio di Forca di Presta
-    uguale_a: pos-presta
-  pos-tk-3-partenza:
-    scheda: tk-3
-    ruolo: partenza
-    nome:
-      it: Parcheggio di Forca di Gualdo
-    uguale_a: pos-gualdo
-  pos-tk-4-partenza:
-    scheda: tk-4
-    ruolo: partenza
-    nome:
-      it: Parcheggio di Forca di Presta
-    uguale_a: pos-presta
-  pos-tk-A-partenza:
-    scheda: tk-A
-    ruolo: partenza
-    nome:
-      it: Parcheggio di Forca di Presta
-    uguale_a: pos-presta
-  pos-tk-B-partenza:
-    scheda: tk-B
+  pos-tk-ghezzi-partenza:
+    scheda: tk-ghezzi
     ruolo: partenza
     nome:
       it: Parcheggio di Castelluccio, sulla SP477
     uguale_a: pos-cast
-  pos-tk-C-partenza:
-    scheda: tk-C
+  pos-tk-macereto-partenza:
+    scheda: tk-macereto
     ruolo: partenza
     nome:
-      it: Parcheggio di Castelluccio, sulla SP477
-    uguale_a: pos-cast
+      it: Santuario di Macereto
+    uguale_a: pos-macereto
+  pos-tk-belvedere-partenza:
+    scheda: tk-belvedere
+    ruolo: partenza
+    nome:
+      it: Parcheggio di Forca di Presta
+    uguale_a: pos-presta
 tratte:
 - da: pos-casa
   a: pos-r-guaita
@@ -3237,20 +2756,6 @@ tratte:
       minuti: 60
     nota: percorso più veloce, per Macereto (SP66); passando da Visso 56,2 km e 1 h 10
   dove: PL
-- da: pos-casa
-  a: pos-gualdo
-  mezzo: moto
-  km: 33.9
-  minuti: 45
-  verifica:
-    fonte: google-maps
-    letto_il: '2026-12-26'
-    stato: verificato
-    letto:
-      km: 33.9
-      minuti: 45
-    nota: in auto, partenza «ora»
-  dove: TG
 - da: pos-presta
   a: pos-cast
   mezzo: moto
@@ -3265,20 +2770,6 @@ tratte:
       minuti: 9
     nota: in auto, partenza «ora»
   dove: giornate (Forca di Presta → Castelluccio)
-- da: pos-gualdo
-  a: pos-visso
-  mezzo: moto
-  km: 17.9
-  minuti: 24
-  verifica:
-    fonte: google-maps
-    letto_il: '2026-12-26'
-    stato: verificato
-    letto:
-      km: 17.9
-      minuti: 24
-    nota: in auto, partenza «ora»
-  dove: giornate (Forca di Gualdo → Visso)
 - da: pos-fiastra
   a: pos-r-casette
   mezzo: moto
@@ -3308,6 +2799,20 @@ tratte:
       minuti: 24
     nota: 'Google il 19/12/2026: 18,3 km e 24 minuti; i minuti restano 25 (differenza entro 2 minuti, come la mappa e la scheda del regalo)'
   dove: EVX raft
+- da: pos-casa
+  a: pos-macereto
+  mezzo: moto
+  km: 26.2
+  minuti: 37
+  verifica:
+    fonte: google-maps
+    letto_il: '2026-12-26'
+    stato: verificato
+    letto:
+      km: 26.2
+      minuti: 37
+    nota: in auto, partenza «ora»
+  dove: TG
 fatti_nel_tempo:
 - di: r-castoro
   forma: ricorrenza_settimanale
@@ -3547,7 +3052,7 @@ giornate:
       cosa:
       - scheda: r-granaro
     compositore:
-      ordine: 3
+      ordine: 2
       forma: piena
       etichetta:
         it: Rafting e Norcia
@@ -3563,160 +3068,6 @@ giornate:
       r: 1
     dove_comprare:
       it: Oggi pomeriggio siete a Norcia.
-  classico:2:
-    titolo:
-      it: Monte Vettore, 2.476 m
-    sottotitolo:
-      it: Uscita alle 7, pranzo da Mamma Ida
-    momenti:
-    - orario: '7:00'
-      mezzo: moto
-      titolo:
-        it: In moto verso Forca di Presta
-      testo:
-        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione presto: chiedetela la sera prima.'
-      cosa:
-      - posizione: pos-presta
-    - orario: '8:00'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Monte Vettore'
-      testo:
-        it: 'Si parte dal parcheggio di Forca di Presta. {{ore:tk-2}} di cammino, più circa un''ora di soste. Un litro e mezzo d''acqua a testa: sul sentiero non ci sono fontane.'
-      cosa:
-      - link: '#tk-2'
-        testo: Il trekking
-    - orario: '13:20'
-      mezzo: moto
-      titolo:
-        it: Fine del cammino, di nuovo in moto
-      testo:
-        it: Siete tornati al parcheggio. Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
-      cosa:
-      - posizione: pos-cast
-    - orario: '13:45'
-      mezzo: tavola
-      titolo:
-        it: Pranzo da Mamma Ida
-      testo:
-        it: 'A Castelluccio, sulla strada del ritorno. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
-      tappa:
-        opzioni:
-        - scheda: r-ida
-          ordine: 1
-        - scheda: r-taverna
-          ordine: 2
-      cosa:
-      - scheda: r-ida
-      - scheda: r-taverna
-    - orario: '15:00'
-      mezzo: moto
-      titolo:
-        it: 'Di nuovo in moto: a casa, sauna e vasca calda'
-      testo:
-        it: 'Da Castelluccio a FonteAntica sono {{km0:pos-cast}}, {{minuti:pos-cast}}: a casa verso le 16. Il resto del pomeriggio è riposo, dopo la salita ve lo siete meritato. La sauna si paga a parte:
-          chiedete prezzo e orari quando prenotate.'
-      cosa:
-      - posizione: pos-casa
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena al Castoro
-      testo:
-        it: 'A Preci: la frittata al tartufo. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
-      tappa:
-        opzioni:
-        - scheda: r-castoro
-          ordine: 1
-        - scheda: r-guaita
-          ordine: 2
-      cosa:
-      - scheda: r-castoro
-      - scheda: r-guaita
-    compositore:
-      ordine: 6
-      forma: piena
-      etichetta:
-        it: Monte Vettore, 2.476 m
-      quota: 1
-      heavy: 1
-      campi:
-      - k
-      - slot
-      - heavy
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Monte Vettore
-      f: spunt
-      t: '7:00'
-      h: Uno spuntino e un litro e mezzo d'acqua a testa.
-      txt: Sul sentiero non ci sono fontane; il pranzo è dopo, a Castelluccio.
-    dove_comprare:
-      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
-  classico:3:
-    titolo:
-      it: Monte Abuzzago e casa
-    sottotitolo:
-      it: Due ore e mezza sui Piani, pranzo a Castelluccio
-    momenti:
-    - orario: '8:00'
-      mezzo: casa
-      titolo:
-        it: Lasciate la camera
-      testo:
-        it: Bagagli sulla moto. L'orario del check-out chiedetelo a FonteAntica.
-      cosa: []
-    - orario: '8:30'
-      mezzo: moto
-      titolo:
-        it: In moto verso Castelluccio
-      testo:
-        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
-      cosa:
-      - posizione: pos-cast
-    - orario: '9:25'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Monte Abuzzago'
-      testo:
-        it: 'Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-C}} di cammino, più mezz''ora di soste: vista su tutti i Piani.'
-      cosa:
-      - link: '#tk-C'
-        testo: Il trekking
-    - orario: '12:30'
-      mezzo: tavola
-      titolo:
-        it: Pranzo e strada di casa
-      testo:
-        it: 'Siete di nuovo a Castelluccio, dove avete lasciato la moto: pranzo da Mamma Ida o alla Taverna. Se è {{chiuso:r-ida}} Mamma Ida è chiusa: andate alla Taverna, e fuori stagione chiamatela prima.'
-      tappa:
-        opzioni:
-        - scheda: r-ida
-          ordine: 1
-        - scheda: r-taverna
-          ordine: 2
-      cosa:
-      - scheda: r-ida
-      - scheda: r-taverna
-    compositore:
-      ordine: 15
-      forma: partenza
-      etichetta:
-        it: Monte Abuzzago e casa
-      quota: 1
-      campi:
-      - k
-      - slot
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Monte Abuzzago
-      f: spunt
-      h: Acqua e uno spuntino.
-      txt: Il pranzo è dopo, a Castelluccio.
   cime:0:
     titolo:
       it: Arrivo e anello dei Piani
@@ -3805,7 +3156,7 @@ giornate:
       - scheda: r-castoro
       - scheda: r-guaita
     compositore:
-      ordine: 4
+      ordine: 3
       forma: piena
       etichetta:
         it: Rafting e Norcia
@@ -3821,157 +3172,6 @@ giornate:
       r: 1
     dove_comprare:
       it: Oggi pomeriggio siete a Norcia.
-  cime:2:
-    titolo:
-      it: Lago di Pilato e la cresta
-    sottotitolo:
-      it: Uscita alle 6:30, quasi 8 ore di cammino
-    momenti:
-    - orario: '6:30'
-      mezzo: moto
-      titolo:
-        it: In moto verso Forca di Presta
-      testo:
-        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione chiesta la sera prima.'
-      cosa:
-      - posizione: pos-presta
-    - orario: '7:30'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Lago di Pilato e cresta'
-      testo:
-        it: Si parte dal parcheggio di Forca di Presta. {{ore:tk-1}} di cammino, più circa un'ora e venti di soste. Due litri d'acqua a testa, panini, giacca antivento.
-      cosa:
-      - link: '#tk-1'
-        testo: Il trekking
-    - orario: Attenzione
-      mezzo: avviso
-      titolo:
-        it: Le Roccette e il lago
-      testo:
-        it: Con neve non scendete alle Roccette. Al lago non si tocca l'acqua e non si esce dal sentiero.
-      cosa: []
-    - orario: Pranzo
-      mezzo: sacco
-      titolo:
-        it: Pranzo al sacco, sul sentiero
-      testo:
-        it: 'Lassù non c''è niente, né rifugi aperti né fontane: panini per due soste, frutta secca e due litri d''acqua a testa. I panini si comprano il giorno prima.'
-      cosa: []
-    - orario: '16:45'
-      mezzo: moto
-      titolo:
-        it: Fine del cammino, di nuovo in moto
-      testo:
-        it: 'Siete tornati al parcheggio: un''ora di strada fino a FonteAntica. A casa verso le 17:45: sauna e vasca calda (la sauna si paga a parte).'
-      cosa:
-      - posizione: pos-casa
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena da Guaita
-      testo:
-        it: 'A {{km0:r-guaita}} da casa, {{minuti:r-guaita}}: stasera niente strada.'
-      cosa:
-      - scheda: r-guaita
-    compositore:
-      ordine: 7
-      forma: piena
-      etichetta:
-        it: Lago di Pilato e la cresta
-      quota: 1
-      heavy: 1
-      campi:
-      - k
-      - slot
-      - heavy
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Lago di Pilato
-      f: sacco
-      t: '6:30'
-      h: Pranzo al sacco, obbligatorio.
-      txt: 'Lassù non c''è niente, né rifugi aperti né fontane: panini per due soste, frutta secca e due litri d''acqua a testa.'
-    dove_comprare:
-      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
-  cime:3:
-    titolo:
-      it: Monte Lieto e casa
-    sottotitolo:
-      it: Tre ore di cammino, pranzo a Visso
-    momenti:
-    - orario: Il giorno prima
-      mezzo: casa
-      titolo:
-        it: 'Prima di partire: chiamate il Parco'
-      testo:
-        it: 'Qui prima c''era il Monte Bove: quel giro ora non si può fare, per una frana sul sentiero e per il cantiere della cabinovia. Al suo posto c''è il Monte Lieto. Chiamate il Parco, 0737 961014,
-          e chiedete se il sentiero è percorribile.'
-      cosa:
-      - link: tel:+390737961014
-        testo: ☎ Parco 0737 961014
-    - orario: '8:00'
-      mezzo: casa
-      titolo:
-        it: Lasciate la camera
-      testo:
-        it: Bagagli sulla moto. L'orario del check-out chiedetelo a FonteAntica.
-      cosa: []
-    - orario: '8:30'
-      mezzo: moto
-      titolo:
-        it: In moto verso Forca di Gualdo, con i bagagli
-      testo:
-        it: '{{km0:pos-gualdo}}, {{minuti:pos-gualdo}} da FonteAntica, passando per Visso e Castelsantangelo. I bagagli restano sulla moto durante il cammino: chiudeteli nelle borse e non lasciate niente
-          a vista.'
-      cosa:
-      - posizione: pos-gualdo
-    - orario: '9:15'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Monte Lieto'
-      testo:
-        it: 'Dal valico, e si torna lì. {{ore:tk-3}} di cammino, più circa mezz''ora di soste. Partite con l''acqua, uno spuntino e la traccia Komoot sul telefono: i segnavia sono scarsi.'
-      cosa:
-      - link: '#tk-3'
-        testo: Il trekking
-    - orario: '13:20'
-      mezzo: tavola
-      titolo:
-        it: Pranzo a Visso e strada di casa
-      testo:
-        it: 'Fine del cammino verso le 12:55, poi {{minuti:pos-gualdo>pos-visso}} di moto. Pranzo al Laghetto, ai giardini del lago: il giorno di chiusura cambia con la stagione, chiamate prima. Se è chiuso,
-          La Filanda, appena fuori Visso (chiusa il {{chiuso:r-filanda}}).'
-      tappa:
-        opzioni:
-        - scheda: r-laghetto
-          ordine: 1
-        - scheda: r-filanda
-          ordine: 2
-      cosa:
-      - scheda: r-laghetto
-      - scheda: r-filanda
-    compositore:
-      ordine: 16
-      forma: partenza
-      etichetta:
-        it: Monte Lieto e casa
-      quota: 1
-      campi:
-      - k
-      - slot
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Monte Lieto
-      f: spunt
-      h: Acqua e uno spuntino.
-      txt: Il pranzo è dopo, a Visso.
-      x:
-      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'
   moto:0:
     titolo:
       it: Arrivo e anello dei Piani
@@ -4068,7 +3268,7 @@ giornate:
       - scheda: r-castoro
       - scheda: r-guaita
     compositore:
-      ordine: 5
+      ordine: 4
       forma: piena
       etichetta:
         it: Rafting e Forca Canapine
@@ -4146,7 +3346,7 @@ giornate:
       cosa:
       - scheda: r-granaro
     compositore:
-      ordine: 8
+      ordine: 5
       forma: piena
       etichetta:
         it: Fiastra, Sassotetto, Sarnano
@@ -4182,7 +3382,7 @@ giornate:
       titolo:
         it: Lo Scoglio di Santa Rita
       testo:
-        it: Circa 350 gradini fino alla cappellina, con la valle sotto. Aperto dalle 6 alle 21.
+        it: Circa 320 gradini fino alla cappellina, con la valle sotto. Da aprile a ottobre è aperto dalle 6 alle 21.
       cosa:
       - link: '#pl-roccaporena'
         testo: La storia
@@ -4203,7 +3403,7 @@ giornate:
       cosa:
       - scheda: r-tipico
     compositore:
-      ordine: 17
+      ordine: 12
       forma: partenza
       etichetta:
         it: Cascia, Roccaporena e casa
@@ -4299,98 +3499,6 @@ giornate:
       - scheda: r-granaro
     dove_comprare:
       it: Oggi pomeriggio siete a Norcia.
-  lento:2:
-    titolo:
-      it: Castelluccio e Forca di Presta
-    sottotitolo:
-      it: I Piani a piedi, la foto col Vettore
-    momenti:
-    - orario: '8:30'
-      mezzo: moto
-      titolo:
-        it: In moto verso Castelluccio
-      testo:
-        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
-      cosa:
-      - posizione: pos-cast
-    - orario: '9:25'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: anello del Pian Grande'
-      testo:
-        it: Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-B}} di cammino, più mezz'ora di soste; salite dolci. Cercate il bosco a forma d'Italia.
-      cosa:
-      - link: '#tk-B'
-        testo: Il trekking
-      - link: '#pl-castelluccio'
-        testo: La storia
-    - orario: '13:45'
-      mezzo: tavola
-      titolo:
-        it: Pranzo da Mamma Ida
-      testo:
-        it: 'Il giro finisce verso l''una e mezza: prenotate per le 13:45 e dite che arrivate a piedi dal Pian Grande. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
-      tappa:
-        opzioni:
-        - scheda: r-ida
-          ordine: 1
-        - scheda: r-taverna
-          ordine: 2
-      cosa:
-      - scheda: r-ida
-      - scheda: r-taverna
-    - orario: '15:30'
-      mezzo: moto
-      titolo:
-        it: 'In moto: la foto col Vettore'
-      testo:
-        it: Da Castelluccio a Forca di Presta, {{km0:pos-presta>pos-cast}} e {{minuti:pos-presta>pos-cast}}. Poi {{minuti:pos-presta}} di strada fino a FonteAntica.
-      cosa:
-      - posizione: pos-presta
-      - link: '#pl-presta'
-        testo: La storia
-    - orario: '17:00'
-      mezzo: casa
-      titolo:
-        it: Sauna e vasca calda
-      testo:
-        it: 'La sauna si paga a parte: chiedete prezzo e orari.'
-      cosa:
-      - posizione: pos-casa
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena al Castoro
-      testo:
-        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
-      tappa:
-        opzioni:
-        - scheda: r-castoro
-          ordine: 1
-        - scheda: r-guaita
-          ordine: 2
-      cosa:
-      - scheda: r-castoro
-      - scheda: r-guaita
-    compositore:
-      ordine: 14
-      forma: piena
-      etichetta:
-        it: Castelluccio e Forca di Presta
-      quota: 1
-      campi:
-      - k
-      - slot
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Pian Grande a piedi
-      f: spunt
-      h: Acqua e uno spuntino.
-      txt: Il pranzo è dopo, a Castelluccio.
-    dove_comprare:
-      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
   lento:3:
     titolo:
       it: Visso e Leopardi
@@ -4430,7 +3538,7 @@ giornate:
       - scheda: r-filanda
       - scheda: r-laghetto
     compositore:
-      ordine: 18
+      ordine: 13
       forma: partenza
       etichetta:
         it: Visso e Leopardi
@@ -4642,314 +3750,84 @@ giornate:
       - l
     dove_comprare:
       it: 'Stasera cenate a Norcia: arrivate prima delle 19:30.'
-  extra:3:
+  extra:7:
     titolo:
-      it: Cima del Lago
+      it: Capanna Ghezzi e Castelluccio
     sottotitolo:
-      it: Uscita alle 7, il lago dall'alto, pranzo a Castelluccio
-    momenti:
-    - orario: '7:00'
-      mezzo: moto
-      titolo:
-        it: In moto verso Forca di Presta
-      testo:
-        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Colazione presto: chiedetela la sera prima.'
-      cosa:
-      - posizione: pos-presta
-    - orario: '8:00'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Cima del Lago'
-      testo:
-        it: 'Si parte dal parcheggio di Forca di Presta. {{ore:tk-4}} di cammino, più circa un''ora di soste: il Lago di Pilato visto dall''alto. Acqua e uno spuntino: in salita non c''è niente.'
-      cosa:
-      - link: '#tk-4'
-        testo: Il trekking
-    - orario: '13:15'
-      mezzo: moto
-      titolo:
-        it: Fine del cammino, di nuovo in moto
-      testo:
-        it: Siete tornati al parcheggio. Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
-      cosa:
-      - posizione: pos-cast
-    - orario: '13:45'
-      mezzo: tavola
-      titolo:
-        it: Pranzo da Mamma Ida
-      testo:
-        it: 'A Castelluccio. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
-      tappa:
-        opzioni:
-        - scheda: r-ida
-          ordine: 1
-        - scheda: r-taverna
-          ordine: 2
-      cosa:
-      - scheda: r-ida
-      - scheda: r-taverna
-    - orario: '15:00'
-      mezzo: moto
-      titolo:
-        it: 'Di nuovo in moto: a casa, sauna e vasca calda'
-      testo:
-        it: 'Da Castelluccio a FonteAntica sono {{km0:pos-cast}}, {{minuti:pos-cast}}: a casa verso le 16. Il resto del pomeriggio è riposo, dopo la salita ve lo siete meritato. La sauna si paga a parte:
-          chiedete prezzo e orari quando prenotate.'
-      cosa:
-      - posizione: pos-casa
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena da Guaita
-      testo:
-        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
-      cosa:
-      - scheda: r-guaita
-    compositore:
-      ordine: 12
-      forma: piena
-      etichetta:
-        it: Cima del Lago
-      quota: 1
-      heavy: 1
-      campi:
-      - k
-      - slot
-      - heavy
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Cima del Lago
-      f: spunt
-      t: '7:00'
-      h: Uno spuntino e l'acqua.
-      txt: In salita non c'è niente; il pranzo è dopo, a Castelluccio.
-    dove_comprare:
-      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
-  extra:4:
-    titolo:
-      it: Monte Macchialta e il Belvedere
-    sottotitolo:
-      it: Quasi in piano, pranzo a Castelluccio e Norcia
-    momenti:
-    - orario: '8:30'
-      mezzo: moto
-      titolo:
-        it: In moto verso Forca di Presta
-      testo:
-        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Niente sveglia all''alba.'
-      cosa:
-      - posizione: pos-presta
-    - orario: '9:30'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Monte Macchialta e il Belvedere'
-      testo:
-        it: 'Dal parcheggio di Forca di Presta, quasi in piano: 3 ore di cammino più le soste, fino alla piattaforma panoramica. Acqua e uno spuntino.'
-      cosa:
-      - link: '#tk-A'
-        testo: Il trekking
-    - orario: '13:15'
-      mezzo: moto
-      titolo:
-        it: Fine del cammino, di nuovo in moto
-      testo:
-        it: Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
-      cosa:
-      - posizione: pos-cast
-    - orario: '13:45'
-      mezzo: tavola
-      titolo:
-        it: Pranzo da Mamma Ida
-      testo:
-        it: 'A Castelluccio. Chiuso il {{chiuso:r-ida}}: quel giorno, la Taverna Castelluccio.'
-      tappa:
-        opzioni:
-        - scheda: r-ida
-          ordine: 1
-        - scheda: r-taverna
-          ordine: 2
-      cosa:
-      - scheda: r-ida
-      - scheda: r-taverna
-    - orario: Pomeriggio
-      mezzo: paese
-      titolo:
-        it: Norcia a piedi
-      testo:
-        it: Piazza San Benedetto, la basilica riaperta nel 2025, il giro delle mura.
-      cosa:
-      - posizione: pos-norcia
-      - link: '#pl-norcia'
-        testo: La storia
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena al Granaro del Monte
-      testo:
-        it: In centro a Norcia, poi {{minuti:r-granaro}} fino a casa.
-      cosa:
-      - scheda: r-granaro
-    compositore:
-      ordine: 13
-      forma: piena
-      etichetta:
-        it: Monte Macchialta e il Belvedere
-      quota: 1
-      campi:
-      - k
-      - slot
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Monte Macchialta
-      f: spunt
-      h: Acqua e uno spuntino.
-      txt: Il pranzo è dopo, a Castelluccio.
-    dove_comprare:
-      it: Oggi pomeriggio siete a Norcia.
-  extra:5:
-    titolo:
-      it: Arrivo e Monte Abuzzago
-    sottotitolo:
-      it: Arrivo prima di pranzo, un sentiero corto sui Piani
-    momenti:
-    - orario: Entro le 12
-      mezzo: moto
-      titolo:
-        it: Arrivo a FonteAntica
-      testo:
-        it: L'orario del check-in chiedetelo quando prenotate, e se potete lasciare i bagagli prima.
-      cosa:
-      - posizione: pos-casa
-    - orario: Pranzo
-      mezzo: tavola
-      titolo:
-        it: Tagliere da Brancaleone
-      testo:
-        it: 'A Norcia, al banco, {{minuti:r-branca}} da casa: prosciutto tagliato a mano e pecorini. Aperto tutti i giorni, 8–19.30.'
-      cosa:
-      - scheda: r-branca
-    - orario: '14:00'
-      mezzo: moto
-      titolo:
-        it: In moto verso Castelluccio
-      testo:
-        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese.'
-      cosa:
-      - posizione: pos-cast
-    - orario: '15:00'
-      mezzo: sentiero
-      titolo:
-        it: 'A piedi: Monte Abuzzago'
-      testo:
-        it: 'Dal parcheggio di Castelluccio, e si torna lì. {{ore:tk-C}} di cammino, più mezz''ora di soste: il primo sguardo su tutti i Piani. Acqua e una giacca.'
-      cosa:
-      - link: '#tk-C'
-        testo: Il trekking
-    - orario: '18:00'
-      mezzo: moto
-      titolo:
-        it: Rientro a FonteAntica
-      testo:
-        it: '{{minuti:pl-castelluccio}} di strada: a casa verso le 19.'
-      cosa: []
-    - orario: '20:00'
-      mezzo: tavola
-      titolo:
-        it: Cena da Guaita
-      testo:
-        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
-      cosa:
-      - scheda: r-guaita
-    compositore:
-      ordine: 2
-      forma: arrivo
-      etichetta:
-        it: Arrivo e Monte Abuzzago
-      quota: 1
-      campi:
-      - k
-      - slot
-      - quota
-      - ic
-      - l
-    per_domani:
-      n: Monte Abuzzago
-      f: spunt
-    dove_comprare:
-      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
-  extra:6:
-    titolo:
-      it: Monte Lieto
-    sottotitolo:
-      it: Tre ore di cammino, pranzo a Visso, pomeriggio libero
+      it: Una camminata tra i pascoli, pranzo a Castelluccio
     momenti:
     - orario: Il giorno prima
       mezzo: casa
       titolo:
         it: 'Prima di partire: chiamate il Parco'
       testo:
-        it: Chiamate il Parco, 0737 961014, e chiedete se il sentiero del Monte Lieto è percorribile.
+        it: 'Chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto e se lassù il telefono prende.'
       cosa:
       - link: tel:+390737961014
         testo: ☎ Parco 0737 961014
-    - orario: '8:30'
+    - orario: '9:05'
       mezzo: moto
       titolo:
-        it: In moto verso Forca di Gualdo
+        it: In moto verso Castelluccio
       testo:
-        it: '{{km0:pos-gualdo}}, {{minuti:pos-gualdo}} da FonteAntica, passando per Visso e Castelsantangelo.'
+        it: '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese. Se c''è nebbia non andate a piedi: cambiate giornata.'
       cosa:
-      - posizione: pos-gualdo
-    - orario: '9:15'
+      - posizione: pos-cast
+    - orario: '10:00'
       mezzo: sentiero
       titolo:
-        it: 'A piedi: Monte Lieto'
+        it: 'A piedi: Capanna Ghezzi'
       testo:
-        it: 'Dal valico, e si torna lì. {{ore:tk-3}} di cammino, più circa mezz''ora di soste. Partite con l''acqua, uno spuntino e la traccia Komoot sul telefono: i segnavia sono scarsi.'
+        it: Dal parcheggio di Castelluccio, e si torna lì per la stessa via. {{ore:tk-ghezzi}} di cammino, più tre quarti d'ora di soste. Seguite i segni bianchi e rossi del 553 e fermatevi alla capanna.
+          La traccia per il Garmin è nella scheda.
       cosa:
-      - link: '#tk-3'
+      - link: '#tk-ghezzi'
         testo: Il trekking
-    - orario: '13:20'
+      - link: '#pl-castelluccio'
+        testo: La storia
+    - orario: '13:30'
       mezzo: tavola
       titolo:
-        it: Pranzo a Visso
+        it: Pranzo da Mamma Ida
       testo:
-        it: 'Fine del cammino verso le 12:55, poi {{minuti:pos-gualdo>pos-visso}} di moto: Visso è sulla strada di casa. Pranzo al Laghetto, ai giardini del lago: il giorno di chiusura cambia con la stagione,
-          chiamate prima. Se è chiuso, La Filanda, appena fuori Visso (chiusa il {{chiuso:r-filanda}}).'
+        it: 'Il cammino finisce verso l''una: prenotate per le 13:30. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
       tappa:
         opzioni:
-        - scheda: r-laghetto
+        - scheda: r-ida
           ordine: 1
-        - scheda: r-filanda
+        - scheda: r-taverna
           ordine: 2
       cosa:
-      - scheda: r-laghetto
-      - scheda: r-filanda
+      - scheda: r-ida
+      - scheda: r-taverna
     - orario: '15:00'
       mezzo: moto
       titolo:
         it: 'Di nuovo in moto: a casa, sauna e vasca calda'
       testo:
-        it: 'Da Visso a FonteAntica sono {{km0:pos-visso}}, {{minuti:pos-visso}}: a casa verso le 15:30, con il pomeriggio libero. La sauna si paga a parte: chiedete prezzo e orari.'
+        it: '{{minuti:pos-cast}} di strada: a casa verso le 16. La sauna si paga a parte: chiedete prezzo e orari.'
       cosa:
       - posizione: pos-casa
     - orario: '20:00'
       mezzo: tavola
       titolo:
-        it: Cena da Guaita
+        it: Cena al Castoro
       testo:
-        it: Accanto all'abbazia di Sant'Eutizio, {{km0:r-guaita}} e {{minuti:r-guaita}} da casa.
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
       cosa:
+      - scheda: r-castoro
       - scheda: r-guaita
     compositore:
-      ordine: 19
+      ordine: 6
       forma: piena
       etichetta:
-        it: Monte Lieto
+        it: Capanna Ghezzi e Castelluccio
       quota: 1
       campi:
       - k
@@ -4958,41 +3836,223 @@ giornate:
       - ic
       - l
     per_domani:
-      n: Monte Lieto
+      n: Capanna Ghezzi
       f: spunt
       h: Acqua e uno spuntino.
-      txt: Il pranzo è dopo, a Visso.
+      txt: Il pranzo è dopo, a Castelluccio.
       x:
-      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero del Monte Lieto è percorribile.'
+      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto.'
+      - '🧭 Caricate la traccia sul Garmin: la trovate nella scheda del sentiero.'
+    dove_comprare:
+      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
+  extra:8:
+    titolo:
+      it: Macereto, giro lungo
+    sottotitolo:
+      it: Una giornata a piedi tra boschi e pascoli, pranzo al sacco
+    momenti:
+    - orario: Il giorno prima
+      mezzo: casa
+      titolo:
+        it: 'Prima di partire: chiamate il Parco'
+      testo:
+        it: 'Chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto e se lassù il telefono prende. Per il pranzo al sacco i panini si comprano oggi.'
+      cosa:
+      - link: tel:+390737961014
+        testo: ☎ Parco 0737 961014
+    - orario: '9:20'
+      mezzo: moto
+      titolo:
+        it: In moto verso Macereto
+      testo:
+        it: '{{km0:pos-macereto}}, {{minuti:pos-macereto}} da FonteAntica, passando per Visso.'
+      cosa:
+      - posizione: pos-macereto
+    - orario: '10:00'
+      mezzo: sentiero
+      titolo:
+        it: 'A piedi: Macereto, giro lungo'
+      testo:
+        it: 'Dal santuario, e si torna lì. {{ore:tk-macereto}} di cammino, più un''ora e mezza di soste. Prima si scende verso Visso, poi si risale: tenete le forze per la seconda parte. Portate le bacchette,
+          due litri d''acqua a testa e la traccia sul Garmin. Il santuario è in restauro: potreste vederlo solo da fuori.'
+      cosa:
+      - link: '#tk-macereto'
+        testo: Il trekking
+    - orario: '13:00'
+      mezzo: sacco
+      titolo:
+        it: Pranzo al sacco, sul sentiero
+      testo:
+        it: 'Lungo il giro non ho trovato bar né fontane da poter confermare: panini e acqua li portate voi.'
+      cosa: []
+    - orario: '15:45'
+      mezzo: moto
+      titolo:
+        it: Fine del cammino, di nuovo in moto
+      testo:
+        it: '{{minuti:pos-macereto}} di strada: a casa verso le 16:30, con sauna e vasca calda. La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '20:00'
+      mezzo: tavola
+      titolo:
+        it: Cena da Guaita
+      testo:
+        it: 'A {{km0:r-guaita}} da casa, {{minuti:r-guaita}}: stasera niente strada.'
+      cosa:
+      - scheda: r-guaita
+    compositore:
+      ordine: 7
+      forma: piena
+      etichetta:
+        it: Macereto, giro lungo
+      heavy: 1
+      campi:
+      - k
+      - slot
+      - heavy
+      - ic
+      - l
+    per_domani:
+      n: Macereto, giro lungo
+      f: sacco
+      h: Pranzo al sacco, obbligatorio.
+      txt: 'Lungo il giro non c''è niente di sicuro: panini, frutta secca e due litri d''acqua a testa.'
+      x:
+      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto.'
+      - '🧭 Caricate la traccia sul Garmin: la trovate nella scheda del sentiero.'
+      - '🥾 Mettete da parte le bacchette: ci sono circa 300 metri ripidi.'
+  extra:9:
+    titolo:
+      it: Rifugio Belvedere e Castelluccio
+    sottotitolo:
+      it: Una passeggiata facile, la foto col Vettore
+    momenti:
+    - orario: Il giorno prima
+      mezzo: casa
+      titolo:
+        it: 'Prima di partire: chiamate il Parco'
+      testo:
+        it: 'Chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto e se lassù il telefono prende.'
+      cosa:
+      - link: tel:+390737961014
+        testo: ☎ Parco 0737 961014
+    - orario: '9:00'
+      mezzo: moto
+      titolo:
+        it: In moto verso Forca di Presta
+      testo:
+        it: '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Nei weekend d''estate il parcheggio si riempie presto.'
+      cosa:
+      - posizione: pos-presta
+    - orario: '10:00'
+      mezzo: sentiero
+      titolo:
+        it: 'A piedi: Rifugio Belvedere'
+      testo:
+        it: 'Dal valico, e si torna lì per la stessa via. {{ore:tk-belvedere}} di cammino, più tre quarti d''ora di soste. Arrivati al rifugio non fate l''anello che prosegue: è segnato male.'
+      cosa:
+      - link: '#tk-belvedere'
+        testo: Il trekking
+    - orario: '12:45'
+      mezzo: moto
+      titolo:
+        it: 'In moto: la foto col Vettore'
+      testo:
+        it: La foto al valico, con la moto e il Vettore dietro. Poi Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.
+      cosa:
+      - posizione: pos-presta
+      - link: '#pl-presta'
+        testo: La storia
+    - orario: '13:30'
+      mezzo: tavola
+      titolo:
+        it: Pranzo da Mamma Ida
+      testo:
+        it: 'A Castelluccio, sopra il Pian Grande: prenotate per le 13:30. Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.'
+      tappa:
+        opzioni:
+        - scheda: r-ida
+          ordine: 1
+        - scheda: r-taverna
+          ordine: 2
+      cosa:
+      - scheda: r-ida
+      - scheda: r-taverna
+    - orario: '15:15'
+      mezzo: moto
+      titolo:
+        it: 'Di nuovo in moto: a casa, sauna e vasca calda'
+      testo:
+        it: '{{minuti:pos-cast}} di strada: a casa verso le 16:10. La sauna si paga a parte: chiedete prezzo e orari.'
+      cosa:
+      - posizione: pos-casa
+    - orario: '20:00'
+      mezzo: tavola
+      titolo:
+        it: Cena al Castoro
+      testo:
+        it: 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.'
+      tappa:
+        opzioni:
+        - scheda: r-castoro
+          ordine: 1
+        - scheda: r-guaita
+          ordine: 2
+      cosa:
+      - scheda: r-castoro
+      - scheda: r-guaita
+    compositore:
+      ordine: 8
+      forma: piena
+      etichetta:
+        it: Rifugio Belvedere e Castelluccio
+      quota: 1
+      campi:
+      - k
+      - slot
+      - quota
+      - ic
+      - l
+    per_domani:
+      n: Rifugio Belvedere
+      f: spunt
+      h: Acqua e uno spuntino.
+      txt: Il pranzo è dopo, a Castelluccio.
+      x:
+      - '📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto.'
+      - '🧭 Caricate la traccia sul Garmin: la trovate nella scheda del sentiero.'
+    dove_comprare:
+      it: 'Al ritorno potete scendere per Norcia, la strada del giro n. 1 da Forca di Presta: fermatevi lì.'
 proposte:
   classico:
     nome_breve: Il classico
     titolo:
       it: Un po' di tutto
     testo:
-      it: Moto, fiume, una cima vera e i Piani. Il programma che vi consiglio se volete assaggiare tutto.
+      it: Moto, fiume, i Piani a piedi e Santa Rita. Il programma che vi consiglio se volete assaggiare tutto.
     giornate:
     - classico:0
     - classico:1
-    - classico:2
-    - classico:3
+    - extra:7
+    - moto:3
     presentazione:
       colore: '#1d6b3a'
       foto: moto.jpg
   cime:
-    nome_breve: Alta quota
+    nome_breve: Boschi e pascoli
     titolo:
-      it: Per gambe allenate
+      it: La camminata lunga
     testo:
-      it: Una giornata di montagna seria, il Lago di Pilato con la cresta, e l'ultimo giorno una cima più corta, il Monte Lieto. Solo con meteo stabile.
+      it: 'Moto, fiume e una giornata intera a piedi: 14 km tra i boschi e i pascoli di Macereto, sopra Visso. L''ultimo giorno Leopardi, in moto.'
     giornate:
     - cime:0
     - cime:1
-    - cime:2
-    - cime:3
+    - extra:8
+    - lento:3
     presentazione:
-      colore: '#b3201f'
-      foto: trek_pilato.jpg
+      colore: '#6b5a1d'
+      foto: pl_visso.jpg
   moto:
     nome_breve: In sella
     titolo:
@@ -5012,11 +4072,11 @@ proposte:
     titolo:
       it: Poche ore di strada, molte storie
     testo:
-      it: 'Il ritmo lento: abbazie, Leopardi, i Piani a piedi, la vasca calda e cene lunghe.'
+      it: 'Il ritmo lento: abbazie, Leopardi, una passeggiata davanti al Vettore, la vasca calda e cene lunghe.'
     giornate:
     - lento:0
     - lento:1
-    - lento:2
+    - extra:9
     - lento:3
     presentazione:
       colore: '#1f7fb0'
@@ -5166,10 +4226,8 @@ presentazione:
       collegamenti_scritti:
       - a: '#pl-castelluccio'
         testo: 🏛️ Castelluccio e il Pian Grande
-      - a: '#tk-B'
-        testo: '🥾 A piedi: anello del Pian Grande, sui bordi della piana'
-      - a: '#tk-C'
-        testo: 🥾 Monte Abuzzago, con la vista su tutto il Pian Grande
+      - a: '#tk-ghezzi'
+        testo: 🥾 Capanna Ghezzi, a piedi da Castelluccio
       - a: '#giro-1'
         testo: 🏍️ Giro n. 1, che attraversa il Pian Grande
       - a: '#giro-3'
@@ -5191,8 +4249,8 @@ presentazione:
       collegamenti_scritti:
       - a: '#pl-castelluccio'
         testo: 🏛️ Castelluccio e il Pian Grande
-      - a: '#tk-B'
-        testo: '🥾 A piedi: anello del Pian Grande'
+      - a: '#tk-ghezzi'
+        testo: 🥾 Capanna Ghezzi, a piedi da Castelluccio
       - a: '#giro-1'
         testo: 🏍️ Giro n. 1, che attraversa il Pian Grande
       - a: '#r-ida'
@@ -5243,8 +4301,7 @@ presentazione:
       - dove
       - lk
   sentieri_gruppi:
-  - Quattro cime · da 3 a 8 ore
-  - Se siete stanchi · tre giri più facili
+  - Tre camminate su sentieri segnati
   giornate_in_piu:
     id: extra
     nome_breve: giornata in più
@@ -5253,19 +4310,18 @@ presentazione:
     cime:0: classico:0
     moto:0: classico:0
     lento:1: classico:1
+    classico:2: extra:7
+    classico:3: moto:3
+    cime:2: extra:8
+    cime:3: lento:3
+    lento:2: extra:9
   per_domani:
     norcia:
-      '@re': ^(classico:[01]|cime:1|lento:1|extra:[124]|moto:[12])$
+      '@re': ^(classico:[01]|cime:1|lento:1|extra:[12]|moto:[12])$
     ordine_need:
-    - cime:2
-    - cime:3
-    - extra:6
-    - classico:2
-    - extra:3
-    - extra:4
-    - lento:2
-    - classico:3
-    - extra:5
+    - extra:7
+    - extra:8
+    - extra:9
     - extra:0
     - moto:2
     - classico:1
@@ -5276,7 +4332,6 @@ presentazione:
     - classico:1
     - cime:1
     - lento:1
-    - extra:4
     - moto:1
     - extra:1
     - moto:2
@@ -5747,6 +4802,121 @@ presentazione:
       nome: sosta nella natura
     - icona: 🏛️
       nome: borgo da visitare
+  codici_link:
+  - classico:0
+  - lento:0
+  - extra:5
+  - classico:1
+  - cime:1
+  - moto:1
+  - classico:2
+  - cime:2
+  - moto:2
+  - extra:1
+  - extra:2
+  - extra:0
+  - extra:3
+  - extra:4
+  - lento:2
+  - classico:3
+  - cime:3
+  - moto:3
+  - lento:3
+  - extra:6
+  - extra:7
+  - extra:8
+  - extra:9
+  ritirati:
+    giornate:
+      classico:2:
+        nome: Monte Vettore, 2.476 m
+        perche: salita ripida sulla ghiaia
+        al_suo_posto:
+        - extra:7
+        - extra:9
+        - extra:8
+      cime:2:
+        nome: Lago di Pilato e la cresta
+        perche: tratti di roccia e di cresta
+        al_suo_posto:
+        - extra:8
+        - extra:7
+        - extra:9
+      extra:3:
+        nome: Cima del Lago
+        perche: tratti di roccia e di cresta
+        al_suo_posto:
+        - extra:8
+        - extra:7
+        - extra:9
+      extra:4:
+        nome: Monte Macchialta e il Belvedere
+        perche: segni scarsi nella seconda parte
+        al_suo_posto:
+        - extra:9
+        - extra:7
+        - extra:8
+      lento:2:
+        nome: Castelluccio e Forca di Presta
+        perche: segni scarsi
+        al_suo_posto:
+        - extra:9
+        - extra:7
+        - extra:8
+      extra:6:
+        nome: Monte Lieto
+        perche: segni scarsi
+        al_suo_posto:
+        - extra:7
+        - extra:9
+        - extra:8
+      extra:5:
+        nome: Arrivo e Monte Abuzzago
+        perche: un passaggio stretto tra le rocce e segni scarsi
+        al_suo_posto:
+        - classico:0
+        - lento:0
+      classico:3:
+        nome: Monte Abuzzago e casa
+        perche: un passaggio stretto tra le rocce e segni scarsi
+        al_suo_posto:
+        - moto:3
+        - lento:3
+      cime:3:
+        nome: Monte Lieto e casa
+        perche: segni scarsi
+        al_suo_posto:
+        - lento:3
+        - moto:3
+    schede:
+      tk-1:
+        nome: Lago di Pilato e anello di cresta
+        perche: tratti di roccia e di cresta
+        al_suo_posto: tk-macereto
+      tk-2:
+        nome: Monte Vettore
+        perche: salita ripida sulla ghiaia
+        al_suo_posto: tk-ghezzi
+      tk-3:
+        nome: Monte Lieto, anello da Forca di Gualdo
+        perche: segni scarsi
+        al_suo_posto: tk-ghezzi
+      tk-4:
+        nome: Cima del Lago
+        perche: tratti di roccia e di cresta
+        al_suo_posto: tk-macereto
+      tk-A:
+        nome: Monte Macchialta e il Belvedere
+        perche: segni scarsi nella seconda parte
+        al_suo_posto: tk-belvedere
+      tk-B:
+        nome: Anello del Pian Grande
+        perche: segni scarsi
+        al_suo_posto: tk-belvedere
+      tk-C:
+        nome: Monte Abuzzago
+        perche: un passaggio stretto tra le rocce e segni scarsi
+        al_suo_posto: tk-ghezzi
 registro_modifiche:
 - codice: K1
   data: '2026-12-19'
@@ -6015,3 +5185,15 @@ registro_modifiche:
     dell''elenco, così i link già mandati non cambiano. Le quattro proposte e la giornata del giorno 4 (cime:3) restano come sono.'
   perche: 'Il Monte Lieto c''era solo nel giorno 4, scritto per chi riparte. Claudio, 26/12: «Ma perché Montelieto me lo propone solo nella giornata finale?», poi «si prepara».'
   fonte: 'strade: tratte già lette su Google Maps il 26/12/2026 (casa-Forca di Gualdo, Forca di Gualdo-Visso) e il 19/12/2026 (casa-Visso); 90 minuti di pranzo: soglia del modello della giornata'
+- codice: V33
+  data: '2026-12-26'
+  cosa: 'Via i sette sentieri di prima (Lago di Pilato, Vettore, Monte Lieto, Cima del Lago, Macchialta, Pian Grande, Monte Abuzzago) e le loro nove giornate. Al loro posto Capanna Ghezzi, Macereto giro
+    lungo e Rifugio Belvedere, con una giornata ciascuno (extra:7, extra:8, extra:9). Proposta 1: Ghezzi e Cascia; Proposta 2, ora «Boschi e pascoli»: Macereto e Visso; Proposta 3 uguale; Proposta 4: Belvedere.
+    I codici vecchi restano ritirati, con la loro sostituta, e i posti nei link non si riusano.'
+  perche: 'Claudio, 26/12: «comunque sentieri segnalati, battuti da persone e non all''Indiana Jones»; «per i proposti manterrei 4 se possibile, magari rivedendone uno».'
+  fonte: /mnt/project-files/controllo_divieti_26dic/VALUTAZIONE_SENTIERI.md e DATI_TRE_CAMMINATE.md ; google-maps
+- codice: V34
+  data: '2026-12-26'
+  cosa: 'Scoglio di Roccaporena: circa 320 gradini (prima 350) e orari per stagione, 6-21 da aprile a ottobre e 7-18 da novembre a marzo.'
+  perche: 'Il sito dava 6-21 tutto l''anno: è l''orario della bella stagione.'
+  fonte: 'https://roccaporena.com/info-utili-orari-roccaporena/ (riletto il 26/12/2026) ; gradini: Tripadvisor, maggio 2025'

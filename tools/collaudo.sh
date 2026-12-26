@@ -23,7 +23,7 @@ run "dalla pagina del viaggio «Torna alla pagina completa» (21/12): chiede se 
 run "guide del copilota richiudibili (21/12): bussola e «Riduci», refresh, ridisegno, tastiera, pulsazione solo le prime volte" nonno node tools/collaudo_guide.js "$U"
 run "«Quando andare» richiudibile (21/12): menu, bottone della prima schermata, link nel testo e indirizzo la riaprono" nonno node tools/collaudo_quando.js "$U"
 run "prove d'uso di Natale (24/12): regalo, voucher, link esterni a parte, «Copia il link», compositore, pagina del viaggio" nonno node tools/prove_natale.js "$U"
-run "Monte Lieto al posto del Monte Bove (26/12): link vecchi, preferiti e viaggi salvati si aprono e lo dicono; nota «chiedete a FonteAntica» in tutti i sentieri e in tutte le giornate a piedi" nonno node tools/collaudo_lieto.js "$U"
+run "solo sentieri sicuri (26/12): link, codici, viaggi salvati e preferiti di prima si aprono con la sostituta e lo dicono; pranzo dichiarato in ogni giornata; «Per domani» in ogni combinazione" nonno node tools/collaudo_sentieri.js "$U"
 run "il copilota non copre le schede (26/12): in ogni scheda, scorrendo in fondo, si legge l'ultima riga; PC a due misure, e sul telefono niente copilota" nonno node tools/collaudo_copilota_spazio.js "$U"
 run "stampa della pagina del viaggio (max 5 pagine)" node tools/stampa_viaggio.js "$U"
 run "dati del sito = base dati (trips/sibillini/trip.yaml)" bash -c "python3 tools/dati/genera.py trips/sibillini/trip.yaml --json $T/gen.json >/dev/null && node tools/dati/scrivi.js $DIR/index.html $T/gen.json --controlla"

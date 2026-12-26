@@ -28,7 +28,7 @@ await clk('[data-hs="new"]');await dq('drop');ok('Scarta: giorni vuoti, lista se
 await p.evaluate(()=>window.__pUse(2,'go'));await p.waitForTimeout(600);await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
 await open();await p.evaluate(()=>{const d=document.querySelector('#cpd .hs-l');d.open=true});await p.waitForTimeout(200);
 await clk('[data-hs="open"]');ok('Riapri: chiede se salvare l\'attuale',!!(await p.$('#hsdlg [data-hq="save"]')));
-await dq('save');const s1=await p.evaluate(()=>__CMP.sel().join('|'));ok('riaperto la proposta 1',/classico:0\|classico:1\|classico:2\|classico:3/.test(s1));ok('lista 2',await H()===2);
+await dq('save');const s1=await p.evaluate(()=>__CMP.sel().join('|'));ok('riaperto la proposta 1',/classico:0\|classico:1\|extra:7\|moto:3/.test(s1));ok('lista 2',await H()===2);
 await p.reload();await p.waitForTimeout(1300);ok('dopo ricarica: lista 2 e viaggio uguale',await H()===2&&(await p.evaluate(()=>__CMP.sel().join('|')))===s1);
 await open();await p.evaluate(()=>{const d=document.querySelector('#cpd .hs-l');d.open=true});await p.waitForTimeout(200);
 await clk('[data-hs="del"]');ok('Elimina: lista 1',await H()===1);

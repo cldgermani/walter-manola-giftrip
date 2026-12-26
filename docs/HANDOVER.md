@@ -5,6 +5,15 @@ Aggiornato: 26/12/2026 (Monte Lieto anche nei giorni 2 e 3; prima, al posto del 
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
+## Tre camminate sicure e riesame delle giornate (thread «Riadattare le giornate ai sentieri sicuri», 26/12) · IN ANTEPRIMA, NON PUBBLICATO (D-77, D-78)
+
+- **Pronto in anteprima:** Capanna Ghezzi, Macereto giro lungo e Rifugio Belvedere al posto dei sette sentieri di prima; 14 giornate nel viaggio su misura invece di 20; pranzo dichiarato ovunque; «Per domani» rivisto; link, viaggi salvati e preferiti vecchi si aprono con la sostituta; riepilogo PDF (pagine 3 e 5); base dati V33 e V34; modello delle giornate (17 giornate, 26 prove su 26).
+- **La radice non è stata toccata:** online resta la versione scritta in RELEASE.md.
+- **Backup, prima e dopo, script del PDF:** `/mnt/project-files/sentieri_sicuri_26dic/`.
+- **Prova fissa:** `tools/collaudo_sentieri.js`, al posto di `collaudo_lieto.js`.
+- **Aspetta Claudio:** un ok solo, a pubblicare e al livello. Dopo: `bash tools/pubblica.sh`, PR in main, verifica online, riga in RELEASE.md, avviso al thread «Preparare il pacchetto Claude per Walter».
+- **Prima della partenza:** chiamare il Parco (0737 961014) e rileggere la mappa delle ordinanze; chiedere se il santuario di Macereto è aperto.
+
 ## Monte Lieto anche nei giorni 2 e 3 (thread «Aggiungere Monte Lieto ai giorni 2 e 3», 26/12) · ONLINE (D-76; numero in RELEASE.md)
 
 - **Online dal 26/12, 11:25 ora italiana** (PR 12, commit 8a04b87): giornata in più `extra:6` per il giorno 2 o 3 del viaggio su misura (V32). Le quattro proposte e il giorno 4 non cambiano.

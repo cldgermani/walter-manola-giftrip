@@ -7,7 +7,7 @@ for(const [caso,mio,scelta] of [['viaggio a metà, «tengo il mio»',['lento:0',
  await p.goto(U+'#viaggio-wm16ej-270610');await p.reload();await p.waitForTimeout(2500);
  await p.click('#gt-v [data-v="back"] >> visible=true >> nth=0');await p.waitForTimeout(1500);
  const dlg=await p.evaluate(()=>{const d=document.querySelector('dialog[open]');return d?d.innerText.slice(0,60):''});
- const L=['classico:0','moto:1','extra:4','lento:3'];
+ const L=['classico:0','moto:1','extra:9','lento:3'];/* il link è di prima del 26/12: extra:4 si apre con la sostituta */
  if(scelta){ok(/Vi hanno mandato/.test(dlg),`${nm} ${caso}: chiede`);await p.click(`dialog[open] [data-x="${scelta}"]`);await p.waitForTimeout(1000);
   const r=await p.evaluate(()=>({sel:__CMP.sel(),ls:JSON.parse(localStorage.getItem('wm_viaggio')).s,vm:document.documentElement.classList.contains('gt-vm'),h:location.hash}));
   const att=scelta==='keep'?mio:L;ok(JSON.stringify(r.sel)===JSON.stringify(att)&&JSON.stringify(r.ls)===JSON.stringify(att)&&!r.vm,`${nm} ${caso}: ${JSON.stringify(r)}`);
