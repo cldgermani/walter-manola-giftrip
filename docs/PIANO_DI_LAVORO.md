@@ -27,6 +27,7 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 - **Le fasi fino al traguardo**, con cosa ognuna lascia fermo: [VERIFICA_END_TO_END.md](VERIFICA_END_TO_END.md) §6 (D-54).
 - Il modello è concettuale e riapplicabile: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md), con D-38, D-39 e D-40.
 - **Ogni regola del modello si riporta anche sul sito di Walter e Manola**, con backup, test, prima e dopo e pubblicazione solo con l'ok di Claudio.
+- **Evo (D-69, 26/12):** il sito di Walter e Manola rifatto dal database, provato accanto a quello di oggi e poi scambiato allo stesso indirizzo. Passi e stato: [PROGETTO_EVO.md](PROGETTO_EVO.md) §7.
 - I primi casi sono le voci rimandate dal 24:
   - le schede doppie (Norcia in due finestre, la proposta in tre forme, «Quando andare» anche come finestra);
   - gli indirizzi delle schede (R7);

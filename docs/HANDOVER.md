@@ -1,6 +1,6 @@
 # Handover: dove siamo
 
-Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 26/12/2026 mattina (thread «Costruire la versione Evo del sito»: paragrafo «Evo»); prima 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 **ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
@@ -109,6 +109,14 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Non fatto:** nessun repository privato; le regole fra i giorni sono definite, non programmate. Sito e `trip.yaml` non toccati.
 - **Difetto trovato, non corretto:** `aperto()` in `modello/giornata/giornata.js` tratta la chiusura ignota come «aperto»: G5 e G8 non sono affidabili dove manca il dato. Il sito non usa quel codice.
 - **Prossimo passo, in un thread nuovo:** un secondo viaggio piccolo e vero in un'altra zona, dalla richiesta al sito, usando il database (Rieti, I-43). Poi il repository privato. Prima di vendere, non prima: chi risponde durante il viaggio (I-50) e cosa si recupera (I-51).
+
+## Evo (thread «Costruire la versione Evo del sito», 26/12 mattina) · NIENTE ONLINE, LA STRUTTURA ASPETTA CLAUDIO
+
+- **Fatto:** il generatore che crea il sito dal database, il viaggio congelato con versione, la correzione di un campo solo. Codice in `/mnt/project-files/piattaforma/evo/` (si parte da `LEGGIMI.md`), progetto in [PROGETTO_EVO.md](PROGETTO_EVO.md). `index.html`, `anteprima/`, `trip.yaml` e il database non toccati.
+- **Verificato:** dati e guscio uguali al sito di oggi; prova generale dello scambio 18 su 18; congelamento 13 su 13; collaudo del sito su Evo 18 controlli su 18. Non provato: i voucher con la password giusta, un telefono vero.
+- **Trovato, da correggere prima di usare il motore:** V3 (`controlli.py`) non vede il giro n. 3 fatto due volte se una è solo una parte della giornata: 22 viaggi che la pagina di oggi vieta.
+- **Da sapere:** chi aggiunge giornate, sentieri, luoghi o ristoranti ai Sibillini cambia il significato dei link già mandati. Il generatore si ferma da solo (contratto dei link).
+- **Aspetta Claudio:** l'ok alla struttura, con il posto dove tenere il viaggio congelato. Poi il motore nella pagina.
 
 ## Pulizia della storia git
 

@@ -75,6 +75,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-63 | 25/12/2026 | I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa | Decisa; automazione e pagamento aperti |
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
+| D-69 | 26/12/2026 | Evo: il sito di Walter e Manola rifatto dal database, poi scambiato allo stesso indirizzo; il motore gira nella pagina | Decisa; la struttura aspetta l'ok |
+| D-70 | 26/12/2026 | Un viaggio consegnato si congela | Decisa; il posto separato è da scegliere |
 
 
 ## Il regalo di Walter e Manola
@@ -543,3 +545,20 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Resta aperto:** quale zona. Nel backlog la prova prevista è Rieti (I-43).
 - **Come si torna indietro:** `trip.yaml` resta la base del sito del regalo; il database è una copia di prova e si può buttare.
 - **Fonte:** Claudio, 25/12 23:20 UTC, «Sì, prova un'altra zona» sulla scheda «Approvi le tabelle e passiamo a un secondo viaggio in un'altra zona?».
+
+### D-69 · Evo: il sito rifatto dal database, poi scambiato; il motore gira nella pagina
+- **Data:** 26/12/2026
+- **Stato:** Decisa. La struttura ([PROGETTO_EVO.md](PROGETTO_EVO.md)) aspetta l'ok di Claudio; pubblicare Evo in prova e fare lo scambio sono altri due ok.
+- **Scelta:** il sito di oggi resta online. Accanto nasce Evo, lo stesso viaggio creato dal database, usato anche come prova. Quando è sicuro prende il posto del sito allo stesso indirizzo. Il motore sta dentro la pagina, in un modulo separato che più avanti può diventare un'API; il database resta l'unica fonte dei dati.
+- **Alternative scartate:** motore come API su un server da subito: costi, manutenzione, e senza rete le giornate non si ricalcolerebbero. Conferma D-04.
+- **Resta aperto:** aprire il sito da zero senza rete non si può, come oggi (D-11).
+- **Come si torna indietro:** prima dello scambio non c'è niente da annullare; dopo, si rimette la copia del sito di oggi.
+- **Fonte:** Claudio, 26/12 06:48 UTC («facciamo lo switch come abbiamo fatto l'altra volta») e 06:49, «Nella pagina, API dopo» sulla scheda «Dove facciamo girare il motore di Evo?»; registro D-20261226-11, -12 e -13.
+
+### D-70 · Un viaggio consegnato si congela
+- **Data:** 26/12/2026
+- **Stato:** Decisa. Dove tenerlo separato è da scegliere (PROGETTO_EVO §6).
+- **Scelta:** pagina, motore e dati si salvano insieme, con un numero di versione, separati da dove si sviluppa. Gli sviluppi non lo toccano più. Vale per tutti i regali. Due eccezioni: un dato vero che cambia, o qualcosa che si rompe; si corregge solo quel punto, con prima e dopo e l'ok di Claudio.
+- **Alternative scartate:** aggiornare i viaggi consegnati insieme alla piattaforma.
+- **Come si torna indietro:** ogni versione resta; si rimette quella di prima.
+- **Fonte:** Claudio, 26/12 06:49 UTC («Gli sviluppi che facciamo non dovranno più intaccare quella parte lì una volta che l'abbiamo consolidata») e 06:53 («crto e hai ragione»); registro D-20261226-14.
