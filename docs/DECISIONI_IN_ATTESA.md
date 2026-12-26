@@ -9,6 +9,7 @@ Le voci fino a D-20261221-29 sono state scritte quando il registro stava solo su
 
 ## Voci consolidate e dichiarate
 
+- [D-20261226-29] 2026-12-26 09:37 · scelta «Sì, e d'ora in poi senza chiedere» (sulla scheda «Unisco la PR 10 (solo documenti): solo stavolta o anche le prossime?») · Filone: versioning · → **Consolidata il 26/12**, verificata riaprendo il file, in: docs/REGOLE.md §0, «Versioning»; docs/DECISIONI.md D-75.
 - [D-20261226-28] 2026-12-26 09:27 · «Ottimo, completa tutto con calma e in modo approfondito e poi pubblica pure.» (alla domanda «Confermi la micro e pubblico, se passano anche gli ultimi controlli?») · Filone: sito Sibillini · → **Consolidata il 26/12**, verificata riaprendo il file, in: docs/DECISIONI.md D-74. Online dal 26/12.
 - [D-20261226-27] 2026-12-26 08:41 · «copilota continua a coprire schede, non si puo spostare in iframe o div che rimane indipendente dalle schede, sottostante, invece che sovrapporsi?» · Filone: sito Sibillini · → **Consolidata il 26/12**, verificata riaprendo il file, in: docs/DECISIONI.md D-74; docs/REGOLE.md §4. Online dal 26/12.
 - [D-20261226-26] 2026-12-26 08:24 · «si» (alla domanda «Confermi la minor e pubblico?») · Filone: sito Sibillini, versioning · → **Consolidata il 26/12**, verificata riaprendo il file, in: RELEASE.md, «Sito», prima riga dello storico; docs/DECISIONI.md D-71 e D-72. Online dal 26/12.
