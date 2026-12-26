@@ -1,16 +1,18 @@
 # Handover: dove siamo
 
-Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
+Aggiornato: 26/12/2026 (Monte Lieto anche nei giorni 2 e 3; prima, al posto del Monte Bove); prima 25/12/2026 sera (thread «Progettare il database di Giftrip»: paragrafo «Logica e database»); prima 24/12/2026 (thread «Rifinire il sito del regalo per Natale»: sito pubblicato, primo paragrafo; thread «Riordinare i documenti e avviare il modello»: il «go», punti 8 e 10, registro, «Documenti e modello»); prima 21/12/2026, 19:50 UTC (pausa e piano «go» a tre thread, D-44); prima 19:40 UTC (piano di lavoro in cima, D-41); prima 19:35 UTC (thread «Mappare la navigazione del sito desktop»: punti 11–12 del 24 e paragrafo «Mappa di navigazione»); prima 17:00 UTC (thread «Rendere coerente tutto il sito dei Sibillini», paragrafo del sito); prima 15:30 (thread «Raccogliere le regole e le decisioni di Giftrip»).
 **ATTENZIONE (24/12, 12:42 UTC): il repository è nuovo. Mai fare push da una copia scaricata prima: riclonare da zero.** Vedi «Pulizia della storia git».
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Monte Lieto anche nei giorni 2 e 3 (thread «Aggiungere Monte Lieto ai giorni 2 e 3», 26/12) · IN ANTEPRIMA, NON PUBBLICATO (D-76)
+## Monte Lieto anche nei giorni 2 e 3 (thread «Aggiungere Monte Lieto ai giorni 2 e 3», 26/12) · ONLINE (D-76; numero in RELEASE.md)
 
-- **Fatto:** giornata in più `extra:6` in `trips/sibillini/trip.yaml` (V32) e in `anteprima/index.html`; `index.html` non è toccato. Modello delle giornate aggiornato (23 giornate).
-- **Prove:** `tools/collaudo_lieto.js` allargata (link di prima invariati, scelta nei giorni 2 e 3, niente doppioni, link nuovo). Collaudo del 26/12 sull'anteprima: 20 controlli su 20 passati, telefono e PC emulati, lanciati a tre per volta su una copia identica. La radice non è ancora collaudata: lo fa `tools/pubblica.sh`.
+- **Online dal 26/12, 11:25 ora italiana** (PR 12, commit 8a04b87): giornata in più `extra:6` per il giorno 2 o 3 del viaggio su misura (V32). Le quattro proposte e il giorno 4 non cambiano.
+- **Collaudo del 26/12:** 20 controlli sull'anteprima e 20 sulla radice, tutti passati, lanciati a tre per volta su una copia identica (circa 10 minuti invece di 20).
+- **Verificato sul sito online:** 108 file identici a main; `collaudo_lieto`, `collaudo_schede`, `funzioni` e `prove_natale` superati, telefono e PC emulati.
+- **Per le prossime giornate:** vanno sempre in fondo all'elenco del compositore, altrimenti i link già mandati cambiano giornata (D-76).
 - **Prima e dopo, backup:** `/mnt/project-files/lieto_giorni2e3_26dic/`.
-- **Aspetta Claudio:** l'ok al livello (minor) e a pubblicare. Poi: `bash tools/pubblica.sh`, unione su main, verifica online, riga in RELEASE.md.
+- **Aspetta Claudio:** guardarlo dal PC e dal telefono veri.
 
 ## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · ONLINE (D-74; numero in RELEASE.md)
 
