@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-26-versioning (da D-71 a D-75, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-26-versioning (da D-71 a D-76, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -81,6 +81,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
 | D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Decisa, online |
 | D-75 | 26/12/2026 | Riga di RELEASE.md e registri: si uniscono senza chiedere, a rilascio approvato e verificato | Decisa |
+| D-76 | 26/12/2026 | Monte Lieto anche nei giorni 2 e 3, come giornata in più del viaggio su misura | Decisa la preparazione; pubblicazione dopo il suo ok |
 
 
 ## Il regalo di Walter e Manola
@@ -587,6 +588,17 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Resta aperto:** quale zona. Nel backlog la prova prevista è Rieti (I-43).
 - **Come si torna indietro:** `trip.yaml` resta la base del sito del regalo; il database è una copia di prova e si può buttare.
 - **Fonte:** Claudio, 25/12 23:20 UTC, «Sì, prova un'altra zona» sulla scheda «Approvi le tabelle e passiamo a un secondo viaggio in un'altra zona?».
+
+### D-76 · Monte Lieto anche nei giorni 2 e 3
+- **Data:** 26/12/2026
+- **Stato:** preparata in anteprima, **non pubblicata**. Claudio ha detto «si prepara»; livello (proposto: minor) e pubblicazione aspettano il suo ok.
+- **Scelta:** una giornata in più, `extra:6` «Monte Lieto», per il giorno 2 o 3 del viaggio su misura: via alle 8:30 senza bagagli, cammino 9:15-12:55, pranzo a Visso alle 13:20 (è sulla strada di casa), a FonteAntica verso le 15:30, pomeriggio libero, cena da Guaita. Le quattro proposte e la giornata del giorno 4 (`cime:3`) non cambiano.
+- **Niente doppioni:** vale la regola di tutti i sentieri. Se il Monte Lieto è già in un giorno, negli altri dice «è già nel giorno N»; se un link lo porta due volte, il viaggio avvisa.
+- **Link vecchi:** nel codice dei link una giornata è il suo posto nell'elenco `OPT`. La nuova sta **in fondo** (ordine 19), così le 19 di prima non si spostano. Vale per ogni giornata che si aggiungerà; lo controlla `tools/collaudo_lieto.js`.
+- **Alternative scartate:** riusare `cime:3` (parla di bagagli e di ritorno a casa); metterla accanto agli altri sentieri nell'elenco (avrebbe cambiato le giornate nei link già mandati); pranzo a Castelluccio (la strada da Forca di Gualdo non è mai stata misurata).
+- **Limiti noti:** quelli di D-71. In più, il lunedì La Filanda è chiusa e il giorno di chiusura del Laghetto non è fisso: la giornata dice di chiamare prima. I 90 minuti di pranzo sono la soglia del modello, non una misura. Sul telefono il viaggio non si compone (D-36): la giornata si sceglie dal PC e si legge anche dal telefono.
+- **Come si torna indietro:** `/mnt/project-files/lieto_giorni2e3_26dic/backup_prima/`, o si annulla il commit. Dopo la pubblicazione, i link che contengono la giornata nuova non si aprirebbero più.
+- **Fonte:** Claudio, chat 26/12 09:39 e 09:50 UTC; registro D-20261226-30.
 
 ### D-71 · Monte Lieto al posto del Monte Bove
 - **Data:** 26/12/2026

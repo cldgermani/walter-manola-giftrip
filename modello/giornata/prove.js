@@ -27,7 +27,7 @@ prova('se scelgono Guaita resta Guaita', m(calcola(catalogo, { ...piano('classic
 r = calcola(catalogo, piano('classico:2'), { gruppi: ['Vettore', 'riposo'] }); prova('due gruppi che fanno le stesse cose: stessi orari di uno solo', !r.errori.length && ora(m(r, 'cena').inizio) === '20:00');
 prova('un dato che manca non passa in silenzio', con('classico:2', c => { delete c.schede['r-guaita'].serve; }, { giorno: 'giovedì' }).nonSo.some(x => x.cosa.includes('Guaita')));
 
-const R = confronta(); prova('le 22 giornate ci sono tutte', R.righe.length === 22 && Object.keys(d.giornate).every(k => R.righe.some(x => x.k === k)));
+const R = confronta(); prova('le 23 giornate ci sono tutte', R.righe.length === 23 && Object.keys(d.giornate).every(k => R.righe.some(x => x.k === k)));
 prova('nessun orario calcolato si allontana dal sito più di 15 minuti', R.righe.flatMap(x => x.coppie).every(c => Math.abs(c.scarto) <= 15));
 prova('nessun pomeriggio vuoto fino a cena (corretti il 24/12, V27)', !R.errori.some(x => x.includes('senza niente')), R.errori);
 for (const k of ['moto:1', 'moto:2', 'lento:2', 'extra:0']) prova(`${k}: se la vasca non riempie il pomeriggio, il vuoto si trova`, ha(con(k, (c, g) => { g.momenti.find(x => x.id === 'vasca').durata = 0; }), 'G1', 'senza niente'));
