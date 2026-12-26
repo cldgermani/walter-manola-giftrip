@@ -26,7 +26,8 @@ const giro=async(dev,opt)=>{const tel=dev==='telefono';const c=await b.newContex
   /* «Altro» del copilota aperto: si allarga verso l'alto, ma la scheda resta leggibile fino in fondo */
   if(!tel&&await p.evaluate(()=>{const o=[...document.querySelectorAll('dialog[open]>.cpr .cprMore')].find(e=>e.getClientRects().length);if(o)o.click();return !!o})){await p.waitForTimeout(80);await fondo();const n=await misura();if(n.no||!n.vis||n.sovr>0||n.fuori>0)male.push(id+' con «Altro» '+JSON.stringify(n))}
   await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());closeP()});await p.waitForTimeout(150)}
- ok(`${dev} · ${viste} schede: ${tel?'niente copilota, e':'il copilota sta sotto e non copre niente;'} in fondo si legge l'ultima riga${male.length?' · '+male.length+' sbagliate: '+male.slice(0,4).join(' | '):''}`,viste>=30&&!male.length);
+/* 26 schede dal 26/12: tre sentieri al posto di sette (D-77) */
+ ok(`${dev} · ${viste} schede: ${tel?'niente copilota, e':'il copilota sta sotto e non copre niente;'} in fondo si legge l'ultima riga${male.length?' · '+male.length+' sbagliate: '+male.slice(0,4).join(' | '):''}`,viste===26&&!male.length);
  /* le giornate delle proposte: anche lì il copilota sta sotto il testo, non sopra */
  if(!tel){const g=[];for(let i=0;i<4;i++)for(let d=1;d<=4;d++){await p.evaluate(([i,d])=>openP(i,d),[i,d]);await p.waitForTimeout(150);
    const m=await p.evaluate(()=>{const w=document.querySelector('#pov .ovw'),x=w.querySelector(':scope>.cpr'),s=w.querySelector('.ovgrid');return x&&x.getClientRects().length?Math.round(s.getBoundingClientRect().bottom-x.getBoundingClientRect().top):'senza copilota'});

@@ -506,6 +506,195 @@ G['extra:6'] = OrderedDict([
 _o = doc['presentazione']['per_domani']['ordine_need']; _o.insert(_o.index('cime:3') + 1, 'extra:6')
 REG.append(OrderedDict([('codice', 'V32'), ('data', '2026-12-26'), ('cosa', "Giornata in più «Monte Lieto» (extra:6) per il giorno 2 o 3 del viaggio su misura: via alle 8:30, cammino 9:15-12:55, pranzo a Visso alle 13:20, a casa verso le 15:30, cena da Guaita. È l'ultima dell'elenco, così i link già mandati non cambiano. Le quattro proposte e la giornata del giorno 4 (cime:3) restano come sono."),
     ('perche', "Il Monte Lieto c'era solo nel giorno 4, scritto per chi riparte. Claudio, 26/12: «Ma perché Montelieto me lo propone solo nella giornata finale?», poi «si prepara»."), ('fonte', "strade: tratte già lette su Google Maps il 26/12/2026 (casa-Forca di Gualdo, Forca di Gualdo-Visso) e il 19/12/2026 (casa-Visso); 90 minuti di pranzo: soglia del modello della giornata")]))
+# ---------- V33 (26/12/2026, D-20261226-32…-40): solo sentieri segnati e battuti. Via i sette sentieri di prima, al loro posto tre; quattro proposte riviste.
+# I codici tolti NON si riusano: restano in presentazione.ritirati (con che cosa li sostituisce) e il loro posto nei link resta in presentazione.codici_link.
+PARCO_ = '<a href="tel:+390737961014">0737 961014</a>'
+CHIAMATE = 'Prima di partire chiamate il Parco, ' + PARCO_ + ': chiedete se il sentiero è aperto e se lassù il telefono prende, perché non l\'ho trovato scritto da nessuna parte.'
+NEVE_ = 'da novembre ad aprile, per la neve sulle strade in quota'
+IDA_ = 'Mamma Ida è aperta solo a pranzo e chiude il {{chiuso:r-ida}}: quel giorno, la Taverna (fuori stagione chiamate prima).'
+MAPPA_ = OrderedDict([('nome', 'Parco dei Sibillini, mappa delle chiusure'), ('data', 'agosto 2026'), ('link', 'https://www.sibillini.net/il_parco/gps/mappaSisma.jpg')])
+def _f(nome, data, link): return OrderedDict([('nome', nome), ('data', data), ('link', link)])
+def _tx(l): return [{'it': x} for x in l]
+_prima = [c for c, g in sorted(((c, g) for c, g in G.items() if 'compositore' in g), key=lambda x: x[1]['compositore']['ordine'])]
+assert len(_prima) == 20 and _prima[19] == 'extra:6'
+CAMPI_TK = ['n', 'nb', 'pk', 'co', 'dr', 'pd', 'go', 'ar', 'bk', 'gn', 't', 'p', 'm', 'km', 'h', 'd', 'lv', 'sg', 'or', 'ft', 'img', 'cap', 'cr', 'cu', 's', 'cur', 'rp', 'rn', 'pro', 'con', 'att']
+def _sentiero(c, ordine, nome, sintesi, chi, segnavia, chicca, pro, contro, att, parcheggio, giornata, recensioni, fonti, foto, paese, orari, moto, pranzo, traccia, orienta):
+    r = OrderedDict([('tipo', 'sentiero'), ('nome', {'it': nome}), ('sintesi', {'it': sintesi}), ('posizioni', ['pos-' + c + '-partenza']),
+      ('per_chi', OrderedDict(zip(('km', 'ore', 'dislivello', 'difficolta'), chi))), ('segnavia', {'it': segnavia}), ('orientamento', {'it': orienta}),
+      ('racconto', OrderedDict([('chicca', {'it': chicca}), ('pro', _tx(pro)), ('contro', _tx(contro)), ('recensioni_positive', recensioni), ('recensioni_negative', []),
+        ('attenzione', {'it': att}), ('parcheggio', {'it': parcheggio}), ('giornata', {'it': giornata})])),
+      ('fonti_sentiero', fonti), ('foto', [OrderedDict(list(foto.items()))]),
+      ('parte_del_tipo', OrderedDict([('paese_di_partenza', paese), ('orari', OrderedDict(zip(('partenza_da_casa', 'arrivo_al_parcheggio', 'ritorno_alla_moto'), orari))), ('tempo_in_moto_scritto', moto)])),
+      ('verifica', OrderedDict([('livello', 1), ('stato', 'letto_su_fonti'), ('nota', 'letto su mappe e racconti il 26/12/2026, senza sopralluogo; percorribilità da chiedere al Parco')])),
+      ('presentazione', OrderedDict([('gruppo', 0), ('ordine', ordine), ('numero', ordine + 1), ('campi', CAMPI_TK + ['u'])])),
+      ('pranzo', pranzo), ('periodi', OrderedDict([('giusto_scritto', 'da giugno a settembre'), ('no_scritto', NEVE_)]))])
+    r['traccia'] = traccia
+    return r
+F_GHEZZI, F_BELV = S['tk-C']['foto'][0], S['tk-A']['foto'][0]
+F_MAC = OrderedDict(list(S['pl-visso']['foto'][0].items())); F_MAC['didascalia'] = {'it': "Visso, il paese sotto l'altopiano di Macereto"}; F_MAC['cosa_ritrae'] = 'un_posto_vicino'
+NUOVI = OrderedDict([
+ ('tk-ghezzi', _sentiero('tk-ghezzi', 0, 'Capanna Ghezzi',
+   "Da Castelluccio si va e si torna per la stessa via: prima una sterrata in piano ai bordi del Pian Grande, poi una carrareccia che sale piano tra i pascoli, fino a un vecchio rifugio di pietra a 1.570 metri.",
+   ('6 km', '2 h 15', '+250 m', 'Media'),
+   "Bianco e rosso, sentiero 553 del CAI: è anche il primo tratto dell'E17 del Parco. Quasi tutto su strada sterrata.",
+   "Accanto alla capanna c'è un abbeveratoio con la sorgente. Se si possa bere non l'ho trovato scritto: portate la vostra acqua.",
+   ["Si torna per la stessa via: difficile sbagliare", "Segnavia del CAI e del Parco", "A pranzo siete già a Castelluccio"],
+   ["Un breve tratto prima della capanna si vede poco: con la nebbia non andate", "Il rifugio è chiuso dal terremoto del 2016", "Poca ombra"],
+   "Il punto debole è un breve tratto poco visibile prima della capanna: con la nebbia non andate, e non proseguite oltre, perché da lì in poi l'E17 è per esperti. " + CHIAMATE,
+   "Al parcheggio di Castelluccio, sulla SP477. La sterrata comincia ai piedi della salita per il paese, a circa 250 metri lungo la strada.", 'Poi pranzo a Castelluccio.', [],
+   [_f('Stefano Ardito', '30 dicembre 2025', 'https://www.stefanoardito.it/2025/12/30/da-castelluccio-alla-capanna-ghezzi-e-a-colle-abieri-umbria/'),
+    _f('Parco dei Sibillini, E17 (il giro intero, più lungo)', '', 'https://www.sibillini.net/chiedi_sibilla/sentieri/escursionistici/percorsiE.php?codice=E17'), MAPPA_],
+   F_GHEZZI, 'Castelluccio', ('9:05', '10:00', '13:00'), '{{min:pos-cast}}',
+   OrderedDict([('forma', 'dopo'), ('testo', {'it': "Si parte e si torna a Castelluccio: verso l'una siete in paese, giusto per pranzo. Per il cammino bastano acqua e uno spuntino."}), ('dove_comprare', ['r-ida', 'r-taverna']), ('dopo', {'it': IDA_})]),
+   OrderedDict([('testo', 'GPX per il Garmin'), ('link', 'Cammino_Capanna_Ghezzi.gpx'), ('nota', "Traccia costruita da OpenStreetMap (© contributori OpenStreetMap, ODbL) e confrontata con quella ufficiale del Parco: sono a meno di 20 metri l'una dall'altra. Nessuno l'ha registrata sul posto: serve da guida, valgono i segni.")]),
+   "È quasi tutta strada sterrata tra pascoli aperti, senza bosco: si va e si torna per la stessa via. Ci si può sbagliare solo nell'ultimo pezzo, poco prima della capanna: lì guardate il Garmin. Con la nebbia non andate; se arriva mentre siete su, fermatevi e tornate indietro per la strada dell'andata.")),
+ ('tk-macereto', _sentiero('tk-macereto', 1, 'Macereto, giro lungo',
+   "Un anello tra boschi e pascoli sopra Visso, attorno al Monte Careschio, con partenza e arrivo al santuario di Macereto. Prima si scende verso Visso, poi si risale sul Grande Anello dei Sibillini: la salita più lunga è nella seconda parte.",
+   ('14,4 km', '4 h 15', '+700 m', 'Impegnativa'),
+   "Segnato: E7 del Parco, sentieri 306 e 307 e un tratto del Grande Anello dei Sibillini.",
+   "Dai pascoli si vede il Monte Bove: chi l'ha fatto scrive che «controlla passo passo».",
+   ["È la camminata lunga: 14 km senza creste e senza rocce", "Pascoli e boschi, su un anello segnato", "Il parcheggio è più vicino a casa: {{minuti:pos-macereto}}"],
+   ["Circa 300 metri ripidi, su fondo duro: le bacchette aiutano", "Niente acqua da poter confermare lungo il giro", "Più di 4 ore di cammino"],
+   "Circa 300 metri sono ripidi, su fondo duro: portate le bacchette. Vicino alla strada, alle Arette, un breve pezzo è senza segni. L'unica fontana citata, la Fonte dell'Oppio, d'estate può essere secca: portate tutta l'acqua. " + CHIAMATE,
+   "Al santuario di Macereto: il parcheggio è lì vicino. Il santuario è in restauro: potreste vederlo solo da fuori.", 'Il pranzo è al sacco.',
+   [OrderedDict([('chi', 'Maurizio Cocca su Wikiloc, ottobre 2020'), ('testo', {'it': 'Bellissimo giro. Non impegnativo ma bei panorami con il monte Bove che controlla passo passo.'})])],
+   [_f('Wikiloc, la traccia di questo giro', '', 'https://it.wikiloc.com/percorsi-escursionismo/anello-santuario-macereto-37357170'),
+    _f('CAI di Terni, giro simile da Visso', '24 aprile 2025', 'https://organizzazione.cai.it/sez-terni/evento/santuario-di-macereto/'),
+    _f('Parco dei Sibillini, E7', '', 'https://www.sibillini.net/chiedi_sibilla/sentieri/escursionistici/percorsiE.php?codice=E7'), MAPPA_],
+   F_MAC, 'Santuario di Macereto', ('9:20', '10:00', '15:45'), '{{min:pos-macereto}}',
+   OrderedDict([('forma', 'sacco'), ('testo', {'it': "Si mangia sul sentiero, verso l'una. I panini si comprano il giorno prima, da Brancaleone a Norcia, aperto fino alle 19:30. Due litri d'acqua a testa: lungo il giro non ho trovato fontane da poter confermare."}), ('dove_comprare', ['r-branca']), ('dopo', {'it': "Tornate alla moto verso le 15:45: la sera, cena vicino a casa."})]),
+   OrderedDict([('testo', 'Traccia per il Garmin, su Wikiloc'), ('link', 'https://it.wikiloc.com/percorsi-escursionismo/anello-santuario-macereto-37357170'), ('nota', 'È la traccia registrata da chi ha fatto questo giro. Per averla sul Garmin si scarica da Wikiloc, che può chiedere di registrarsi: il file non è nostro, quindi qui trovate il link.')]),
+   "È un anello segnato, in parte nel bosco. Il punto a cui stare attenti è alle Arette, vicino alla strada: un breve pezzo è senza segni. Caricate la traccia sul Garmin prima di partire e guardatela lì e ai bivi. Con la nebbia non andate: cambiate giornata.")),
+ ('tk-belvedere', _sentiero('tk-belvedere', 2, 'Rifugio Belvedere',
+   "La passeggiata più facile: dal valico di Forca di Presta una via larga, quasi in piano e con passerelle di legno, fino al rifugio. Da lì si guardano il Vettore e i Monti della Laga. Si torna per la stessa via.",
+   ('7 km', '2 h', '+100 m', 'Facile'),
+   "È il «Sentiero per tutti» del Parco, sul sentiero 104 del Grande Anello dei Sibillini.",
+   "Nel primo tratto è pensato anche per passeggini e carrozzine: per questo il fondo è così comodo.",
+   ["Quasi in piano, su una via larga", "Molto frequentato, anche da famiglie", "Si torna per la stessa via"],
+   ["Un'ora di moto per due ore di cammino", "In qualche tratto l'erba può coprire i segni", "Nei weekend d'estate il parcheggio si riempie presto"],
+   "Arrivati al rifugio, tornate per la stessa via: l'anello che prosegue è segnato male. In qualche tratto l'erba può coprire i segni, e la mappa del Parco di agosto 2026 riporta due interruzioni vicino all'inizio, senza dire quali. " + CHIAMATE,
+   "Ampio parcheggio a bordo strada sul valico (1.550 m). Nei weekend d'estate si riempie presto.", 'Prima di risalire in moto, la foto con il Vettore dietro.',
+   [OrderedDict([('chi', 'Letizia Dorinzi su FamilyGO, maggio 2026'), ('testo', {'it': 'è davvero per tutti!'})])],
+   [_f('FamilyGO', '15 maggio 2026', 'https://www.familygo.eu/vacanze-con-bambini/viaggi/marche/sentiero-per-tutti-sibillini/'),
+    _f('Arquata Potest', '', 'https://www.arquatapotest.it/forca-di-presta-sentiero-per-tutti/'),
+    _f('Parco dei Sibillini, percorsi ufficiali', '2023', 'https://www.sibillini.net/comunicazione/download/parcorsiUfficiali2023.pdf'), MAPPA_],
+   F_BELV, 'Forca di Presta', ('9:00', '10:00', '12:45'), '{{min:pos-presta}}',
+   OrderedDict([('forma', 'dopo'), ('testo', {'it': "Non ho trovato conferme che il rifugio faccia da mangiare: portate acqua e uno spuntino. Verso le 12:45 siete alla moto e Castelluccio è a {{minuti:pos-presta>pos-cast}}: pranzo lì."}), ('dove_comprare', ['r-ida', 'r-taverna']), ('dopo', {'it': IDA_})]),
+   OrderedDict([('testo', 'GPX per il Garmin'), ('link', 'Cammino_Rifugio_Belvedere.gpx'), ('nota', "Traccia costruita da OpenStreetMap (© contributori OpenStreetMap, ODbL): partenza, arrivo e lunghezza tornano con le fonti qui sotto. Nessuno l'ha registrata sul posto: serve da guida, valgono i segni.")]),
+   "È una via larga e battuta, difficile sbagliarsi. L'errore possibile è uno solo: arrivati al rifugio, proseguire sull'anello, che è segnato male. Con la nebbia fitta rimandate; se arriva mentre camminate, tornate indietro per la stessa via."))])
+VIA_TK = OrderedDict([('tk-1', ('tk-macereto', 'tratti di roccia e di cresta')), ('tk-2', ('tk-ghezzi', 'salita ripida sulla ghiaia')), ('tk-3', ('tk-ghezzi', 'segni scarsi')), ('tk-4', ('tk-macereto', 'tratti di roccia e di cresta')),
+  ('tk-A', ('tk-belvedere', 'segni scarsi nella seconda parte')), ('tk-B', ('tk-belvedere', 'segni scarsi')), ('tk-C', ('tk-ghezzi', 'un passaggio stretto tra le rocce e segni scarsi'))])
+RIT_TK = OrderedDict((c, OrderedDict([('nome', T(S[c]['nome'])), ('perche', w), ('al_suo_posto', a)])) for c, (a, w) in VIA_TK.items())
+VIA_G = OrderedDict([('classico:2', ('tk-2', ['extra:7', 'extra:9', 'extra:8'])), ('cime:2', ('tk-1', ['extra:8', 'extra:7', 'extra:9'])), ('extra:3', ('tk-4', ['extra:8', 'extra:7', 'extra:9'])),
+  ('extra:4', ('tk-A', ['extra:9', 'extra:7', 'extra:8'])), ('lento:2', ('tk-B', ['extra:9', 'extra:7', 'extra:8'])), ('extra:6', ('tk-3', ['extra:7', 'extra:9', 'extra:8'])),
+  ('extra:5', ('tk-C', ['classico:0', 'lento:0'])), ('classico:3', ('tk-C', ['moto:3', 'lento:3'])), ('cime:3', ('tk-3', ['lento:3', 'moto:3']))])
+RIT_G = OrderedDict((c, OrderedDict([('nome', T(G[c]['compositore']['etichetta'])), ('perche', VIA_TK[tk][1]), ('al_suo_posto', al)])) for c, (tk, al) in VIA_G.items())
+S_ = OrderedDict()
+for c, v in S.items():
+    if c == 'tk-1': S_.update(NUOVI)
+    if c not in VIA_TK: S_[c] = v
+assert len(S_) == len(S) - 4; doc['schede'] = S = S_
+P2 = OrderedDict()
+for c, v in doc['posizioni'].items():
+    if c == 'pos-gualdo': c, v = 'pos-macereto', OrderedDict([('scheda', None), ('ruolo', 'punto'), ('nome', {'it': 'Santuario di Macereto'}), ('coordinate', '42.97618,13.11573')])
+    if c == 'pos-tk-1-partenza':
+        for n, u, t_ in (('ghezzi', 'pos-cast', 'Parcheggio di Castelluccio, sulla SP477'), ('macereto', 'pos-macereto', 'Santuario di Macereto'), ('belvedere', 'pos-presta', 'Parcheggio di Forca di Presta')):
+            P2['pos-tk-' + n + '-partenza'] = OrderedDict([('scheda', 'tk-' + n), ('ruolo', 'partenza'), ('nome', {'it': t_}), ('uguale_a', u)])
+    if not re.match(r'pos-tk-[1-4ABC]-', c): P2[c] = v
+doc['posizioni'] = P2
+tr_ = [t for t in doc['tratte'] if 'pos-gualdo' in (t['da'], t['a'])]; assert len(tr_) == 2
+doc['tratte'] = [t for t in doc['tratte'] if t not in tr_] + [OrderedDict([('da', 'pos-casa'), ('a', 'pos-macereto'), ('mezzo', 'moto'), ('km', 26.2), ('minuti', 37),
+  ('verifica', OrderedDict([('fonte', 'google-maps'), ('letto_il', '2026-12-26'), ('stato', 'verificato'), ('letto', {'km': 26.2, 'minuti': 37}), ('nota', 'in auto, partenza «ora»')])), ('dove', 'TG')])]
+def _chiama(nome, altro=''): return _n('Il giorno prima', 'casa', 'Prima di partire: chiamate il Parco', 'Chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto e se lassù il telefono prende.' + altro, [OrderedDict([('link', 'tel:+390737961014'), ('testo', '☎ Parco 0737 961014')])])
+def _ida(o, te): return _n(o, 'tavola', 'Pranzo da Mamma Ida', te + ' Chiuso il {{chiuso:r-ida}}: quel giorno, Taverna Castelluccio.', [{'scheda': 'r-ida'}, {'scheda': 'r-taverna'}], tappa={'opzioni': [OrderedDict([('scheda', 'r-ida'), ('ordine', 1)]), OrderedDict([('scheda', 'r-taverna'), ('ordine', 2)])]})
+def _castoro(): return _n('20:00', 'tavola', 'Cena al Castoro', 'A Preci, {{km0:r-castoro}} da casa. Chiuso il {{chiuso:r-castoro}}: quel giorno, Guaita.', [{'scheda': 'r-castoro'}, {'scheda': 'r-guaita'}], tappa={'opzioni': [OrderedDict([('scheda', 'r-castoro'), ('ordine', 1)]), OrderedDict([('scheda', 'r-guaita'), ('ordine', 2)])]})
+SAUNA_ = 'La sauna si paga a parte: chiedete prezzo e orari.'
+def _domani(n, f, h, x, tel): return OrderedDict([('n', n), ('f', f), ('h', h), ('txt', x), ('x', ['📞 Il giorno prima chiamate il Parco, 0737 961014: chiedete se il sentiero è aperto.', '🧭 Caricate la traccia sul Garmin: la trovate nella scheda del sentiero.'] + tel)])
+NUOVE = OrderedDict([
+ ('extra:7', OrderedDict([('titolo', {'it': 'Capanna Ghezzi e Castelluccio'}), ('sottotitolo', {'it': 'Una camminata tra i pascoli, pranzo a Castelluccio'}), ('momenti', [
+    _chiama('ghezzi'),
+    _n('9:05', 'moto', 'In moto verso Castelluccio', '{{km0:pos-cast}}, {{minuti:pos-cast}} da FonteAntica, fino al parcheggio del paese. Se c\'è nebbia non andate a piedi: cambiate giornata.', [{'posizione': 'pos-cast'}]),
+    _n('10:00', 'sentiero', 'A piedi: Capanna Ghezzi', "Dal parcheggio di Castelluccio, e si torna lì per la stessa via. {{ore:tk-ghezzi}} di cammino, più tre quarti d'ora di soste. Seguite i segni bianchi e rossi del 553 e fermatevi alla capanna. La traccia per il Garmin è nella scheda.", [OrderedDict([('link', '#tk-ghezzi'), ('testo', 'Il trekking')]), OrderedDict([('link', '#pl-castelluccio'), ('testo', 'La storia')])]),
+    _ida('13:30', "Il cammino finisce verso l'una: prenotate per le 13:30."),
+    _n('15:00', 'moto', 'Di nuovo in moto: a casa, sauna e vasca calda', '{{minuti:pos-cast}} di strada: a casa verso le 16. ' + SAUNA_, [{'posizione': 'pos-casa'}]),
+    _castoro()]),
+  ('compositore', OrderedDict([('ordine', 6), ('forma', 'piena'), ('etichetta', {'it': 'Capanna Ghezzi e Castelluccio'}), ('quota', 1), ('campi', ['k', 'slot', 'quota', 'ic', 'l'])])),
+  ('per_domani', _domani('Capanna Ghezzi', 'spunt', 'Acqua e uno spuntino.', 'Il pranzo è dopo, a Castelluccio.', [])), ('dove_comprare', {'it': NORCIA})])),
+ ('extra:8', OrderedDict([('titolo', {'it': 'Macereto, giro lungo'}), ('sottotitolo', {'it': 'Una giornata a piedi tra boschi e pascoli, pranzo al sacco'}), ('momenti', [
+    _chiama('macereto', ' Per il pranzo al sacco i panini si comprano oggi.'),
+    _n('9:20', 'moto', 'In moto verso Macereto', '{{km0:pos-macereto}}, {{minuti:pos-macereto}} da FonteAntica, passando per Visso.', [{'posizione': 'pos-macereto'}]),
+    _n('10:00', 'sentiero', 'A piedi: Macereto, giro lungo', "Dal santuario, e si torna lì. {{ore:tk-macereto}} di cammino, più un'ora e mezza di soste. Prima si scende verso Visso, poi si risale: tenete le forze per la seconda parte. Portate le bacchette, due litri d'acqua a testa e la traccia sul Garmin. Il santuario è in restauro: potreste vederlo solo da fuori.", [OrderedDict([('link', '#tk-macereto'), ('testo', 'Il trekking')])]),
+    _n('13:00', 'sacco', 'Pranzo al sacco, sul sentiero', 'Lungo il giro non ho trovato bar né fontane da poter confermare: panini e acqua li portate voi.', []),
+    _n('15:45', 'moto', 'Fine del cammino, di nuovo in moto', '{{minuti:pos-macereto}} di strada: a casa verso le 16:30, con sauna e vasca calda. ' + SAUNA_, [{'posizione': 'pos-casa'}]),
+    _n('20:00', 'tavola', 'Cena da Guaita', 'A {{km0:r-guaita}} da casa, {{minuti:r-guaita}}: stasera niente strada.', [{'scheda': 'r-guaita'}])]),
+  ('compositore', OrderedDict([('ordine', 7), ('forma', 'piena'), ('etichetta', {'it': 'Macereto, giro lungo'}), ('heavy', 1), ('campi', ['k', 'slot', 'heavy', 'ic', 'l'])])),
+  ('per_domani', _domani('Macereto, giro lungo', 'sacco', 'Pranzo al sacco, obbligatorio.', "Lungo il giro non c'è niente di sicuro: panini, frutta secca e due litri d'acqua a testa.", ['🥾 Mettete da parte le bacchette: ci sono circa 300 metri ripidi.']))])),
+ ('extra:9', OrderedDict([('titolo', {'it': 'Rifugio Belvedere e Castelluccio'}), ('sottotitolo', {'it': 'Una passeggiata facile, la foto col Vettore'}), ('momenti', [
+    _chiama('belvedere'),
+    _n('9:00', 'moto', 'In moto verso Forca di Presta', '{{km0:pos-presta}}, {{minuti:pos-presta}} da FonteAntica. Nei weekend d\'estate il parcheggio si riempie presto.', [{'posizione': 'pos-presta'}]),
+    _n('10:00', 'sentiero', 'A piedi: Rifugio Belvedere', "Dal valico, e si torna lì per la stessa via. {{ore:tk-belvedere}} di cammino, più tre quarti d'ora di soste. Arrivati al rifugio non fate l'anello che prosegue: è segnato male.", [OrderedDict([('link', '#tk-belvedere'), ('testo', 'Il trekking')])]),
+    _n('12:45', 'moto', 'In moto: la foto col Vettore', 'La foto al valico, con la moto e il Vettore dietro. Poi Castelluccio è a {{km0:pos-presta>pos-cast}}, {{minuti:pos-presta>pos-cast}}.', [{'posizione': 'pos-presta'}, OrderedDict([('link', '#pl-presta'), ('testo', 'La storia')])]),
+    _ida('13:30', 'A Castelluccio, sopra il Pian Grande: prenotate per le 13:30.'),
+    _n('15:15', 'moto', 'Di nuovo in moto: a casa, sauna e vasca calda', '{{minuti:pos-cast}} di strada: a casa verso le 16:10. ' + SAUNA_, [{'posizione': 'pos-casa'}]),
+    _castoro()]),
+  ('compositore', OrderedDict([('ordine', 8), ('forma', 'piena'), ('etichetta', {'it': 'Rifugio Belvedere e Castelluccio'}), ('quota', 1), ('campi', ['k', 'slot', 'quota', 'ic', 'l'])])),
+  ('per_domani', _domani('Rifugio Belvedere', 'spunt', 'Acqua e uno spuntino.', 'Il pranzo è dopo, a Castelluccio.', [])), ('dove_comprare', {'it': NORCIA})]))])
+for c in VIA_G: del G[c]
+G.update(NUOVE)
+for i, c in enumerate(['classico:0', 'lento:0', 'classico:1', 'cime:1', 'moto:1', 'moto:2', 'extra:7', 'extra:8', 'extra:9', 'extra:1', 'extra:2', 'extra:0', 'moto:3', 'lento:3']): G[c]['compositore']['ordine'] = i
+assert sum('compositore' in g for g in G.values()) == 14
+PR, pr = doc['proposte'], doc['presentazione']
+PR['classico']['giornate'] = ['classico:0', 'classico:1', 'extra:7', 'moto:3']
+PR['cime']['giornate'] = ['cime:0', 'cime:1', 'extra:8', 'lento:3']
+PR['lento']['giornate'] = ['lento:0', 'lento:1', 'extra:9', 'lento:3']
+sost(PR['classico'], 'testo', 'Moto, fiume, una cima vera e i Piani.', 'Moto, fiume, i Piani a piedi e Santa Rita.')
+PR['cime'].update({'nome_breve': 'Boschi e pascoli', 'titolo': {'it': 'La camminata lunga'}, 'testo': {'it': "Moto, fiume e una giornata intera a piedi: 14 km tra i boschi e i pascoli di Macereto, sopra Visso. L'ultimo giorno Leopardi, in moto."}})
+PR['cime']['presentazione'].update({'colore': '#6b5a1d', 'foto': 'pl_visso.jpg'})
+sost(PR['lento'], 'testo', 'i Piani a piedi, la vasca calda', 'una passeggiata davanti al Vettore, la vasca calda')
+pr['sentieri_gruppi'] = ['Tre camminate su sentieri segnati']
+pr['alias_giornate'].update(OrderedDict([('classico:2', 'extra:7'), ('classico:3', 'moto:3'), ('cime:2', 'extra:8'), ('cime:3', 'lento:3'), ('lento:2', 'extra:9')]))
+pr['per_domani']['ordine_need'] = ['extra:7', 'extra:8', 'extra:9', 'extra:0', 'moto:2', 'classico:1', 'cime:1', 'moto:1']
+pr['per_domani']['ordine_where'] = [c for c in pr['per_domani']['ordine_where'] if c in G]
+sost(pr['per_domani']['norcia'], '@re', 'extra:[124]', 'extra:[12]')
+# il posto di ogni giornata nel codice dei link: solo in coda, mai spostare, mai togliere, mai riusare
+pr['codici_link'] = _prima + ['extra:7', 'extra:8', 'extra:9']
+pr['ritirati'] = OrderedDict([('giornate', RIT_G), ('schede', RIT_TK)])
+def _lk(c, via, dentro): S[c]['collegamenti_scritti'] = [OrderedDict([('a', a), ('testo', {'it': t_})]) for a, t_ in dentro] + [x for x in S[c]['collegamenti_scritti'] if x['a'] not in via]
+_lk('pl-castelluccio', ['#tk-B', '#tk-C'], [('#tk-ghezzi', 'Trekking Capanna Ghezzi')])
+_lk('pl-presta', ['#tk-1', '#tk-2', '#tk-4', '#tk-A'], [('#tk-belvedere', 'Trekking Rifugio Belvedere')])
+_lk('pl-visso', ['#tk-3'], [('#tk-macereto', 'Trekking Macereto, giro lungo')])
+sost(S['pl-presta']['racconto'], 'descrizione', 'Da qui partono i sentieri per il Vettore, il Rifugio Zilioli e il Lago di Pilato.', 'Da qui parte la passeggiata per il Rifugio Belvedere, quasi in piano.')
+sost(S['pl-fiastra']['racconto'], 'descrizione', " Dalla diga parte il sentiero per le Lame Rosse: pinnacoli di roccia rossa scolpiti dall'erosione, circa 6 chilometri andata e ritorno, 3 ore con calma.", '')
+P_R = doc['periodi']
+sost(P_R['primavera'], 'clima', 'i sentieri delle cime non sono sempre percorribili', 'i sentieri in quota non sono sempre percorribili')
+sost(P_R['primavera'], 'cosa_fare', 'per i sentieri alti chiedete', 'per i sentieri di Castelluccio e Forca di Presta chiedete')
+sost(P_R['primavera'], 'contro', 'cime ancora bianche: Vettore e Pilato potrebbero restare un sogno.', 'cime ancora bianche: le camminate in quota potrebbero dover aspettare.')
+P_R['primavera']['meglio_di_no'] = [['#tk-ghezzi', '🥾 Capanna Ghezzi'], ['#tk-belvedere', '🥾 Rifugio Belvedere'], "se in alto c'è ancora neve"]
+sost(P_R['fioritura'], 'cosa_fare', 'rafting, giri in moto, sentieri alti fino al Vettore e ai Laghi di Pilato.', 'rafting, giri in moto e tutte e tre le camminate.')
+sost(P_R['fioritura'], 'contro', 'Castelluccio è affollata e possono esserci limiti al traffico: se potete, andateci in settimana e controllate gli avvisi del Comune di Norcia.',
+     "Castelluccio è affollata. Nel 2026, in quattro fine settimana tra il 20 giugno e il 12 luglio, auto e camper non passavano, ma le moto sì. Per il 2027 le regole non le ho ancora trovate: se potete andateci in settimana, e prima controllate gli avvisi del Comune di Norcia e della Provincia di Perugia.")
+def _ad(p, via, a, t_):
+    l = P_R[p]['adatti']; i = [k for k, x in enumerate(l) if x['a'] in via]; assert len(i) == len(via), (p, via)
+    P_R[p]['adatti'] = [OrderedDict([('a', a), ('testo', t_)])] + [x for x in l if x['a'] not in via]
+_ad('fioritura', ['#tk-B', '#tk-2'], '#tk-ghezzi', '🥾 Capanna Ghezzi, da Castelluccio')
+_ad('agosto', ['#tk-1', '#tk-4'], '#tk-belvedere', '🥾 Rifugio Belvedere, da Forca di Presta')
+sost(P_R['agosto'], 'clima', 'In quota si respira, ed è il mese più sicuro per le cime.', 'In quota si respira.')
+sost(P_R['agosto'], 'pro', 'sentieri alti asciutti', 'sentieri asciutti')
+P_R['agosto']['foto'] = OrderedDict([('file', 'pl_fiastra.jpg'), ('autore_licenza', 'Il Lago di Fiastra · Lorenzo Ferrucci, CC BY-SA 2.5')])
+sost(P_R['inverno'], 'cosa_fare', 'Sentieri alti solo per esperti attrezzati.', 'I sentieri in quota con la neve sono solo per esperti attrezzati.')
+P_R['inverno']['meglio_di_no'] = [[a, '🥾 Camminate in quota'] if a == '#trekking' else [a, *r] for a, *r in [x for x in P_R['inverno']['meglio_di_no'] if isinstance(x, list)]] + [x for x in P_R['inverno']['meglio_di_no'] if isinstance(x, str)]
+for ev in ('fior', 'lent'):
+    e_ = pr['eventi_quando'][ev]; l = e_['collegamenti_scritti']; via = [x for x in l if x['a'] in ('#tk-B', '#tk-C')]; assert via
+    e_['collegamenti_scritti'] = [l[0], OrderedDict([('a', '#tk-ghezzi'), ('testo', '🥾 Capanna Ghezzi, a piedi da Castelluccio')])] + [x for x in l[1:] if x not in via]
+REG.append(OrderedDict([('codice', 'V33'), ('data', '2026-12-26'), ('cosa', "Via i sette sentieri di prima (Lago di Pilato, Vettore, Monte Lieto, Cima del Lago, Macchialta, Pian Grande, Monte Abuzzago) e le loro nove giornate. Al loro posto Capanna Ghezzi, Macereto giro lungo e Rifugio Belvedere, con una giornata ciascuno (extra:7, extra:8, extra:9). Proposta 1: Ghezzi e Cascia; Proposta 2, ora «Boschi e pascoli»: Macereto e Visso; Proposta 3 uguale; Proposta 4: Belvedere. I codici vecchi restano ritirati, con la loro sostituta, e i posti nei link non si riusano."),
+    ('perche', "Claudio, 26/12: «comunque sentieri segnalati, battuti da persone e non all'Indiana Jones»; «per i proposti manterrei 4 se possibile, magari rivedendone uno»."), ('fonte', '/mnt/project-files/controllo_divieti_26dic/VALUTAZIONE_SENTIERI.md e DATI_TRE_CAMMINATE.md ; google-maps')]))
+# ---------- V34 (26/12/2026): lo Scoglio di Roccaporena, gradini e orari per stagione
+sost(S['pl-roccaporena']['racconto'], 'descrizione', 'una scalinata (circa 350 gradini)', 'una scalinata (circa 320 gradini, larghi ma scivolosi se piove)')
+sost(S['pl-roccaporena']['racconto'], 'da_sapere', 'Lo Scoglio è aperto tutti i giorni dalle 6 alle 21;', 'Lo Scoglio è aperto dalle 6 alle 21 da aprile a ottobre, dalle 7 alle 18 da novembre a marzo;')
+sost(G['moto:3']['momenti'][1], 'testo', 'Circa 350 gradini fino alla cappellina, con la valle sotto. Aperto dalle 6 alle 21.', 'Circa 320 gradini fino alla cappellina, con la valle sotto. Da aprile a ottobre è aperto dalle 6 alle 21.')
+l_ = [c for c in S['pl-roccaporena']['collegamenti_scritti'] if c['a'] == '#prg-moto']; assert len(l_) == 1
+S['pl-roccaporena']['collegamenti_scritti'].insert(0, OrderedDict([('a', '#prg-classico'), ('testo', {'it': 'Proposta 1 · Il classico, giorno 4'})]))
+REG.append(OrderedDict([('codice', 'V34'), ('data', '2026-12-26'), ('cosa', "Scoglio di Roccaporena: circa 320 gradini (prima 350) e orari per stagione, 6-21 da aprile a ottobre e 7-18 da novembre a marzo."), ('perche', "Il sito dava 6-21 tutto l'anno: è l'orario della bella stagione."), ('fonte', 'https://roccaporena.com/info-utili-orari-roccaporena/ (riletto il 26/12/2026) ; gradini: Tripadvisor, maggio 2025')]))
 doc['registro_modifiche'] = REG
 with open(sys.argv[2], 'w', encoding='utf-8') as f:
     f.write('# Base dati del viaggio di Walter e Manola nei Sibillini.\n# Formato: Giftrip, il modello logico (31 entità). Ogni dato compare una volta sola.\n# Il sito si genera da qui: tools/dati/genera.py e tools/dati/scrivi.js. Non modificare i dati nell\'HTML.\n# Le correzioni alla versione 1 sono in registro_modifiche, in fondo.\n')

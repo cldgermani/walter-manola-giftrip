@@ -166,12 +166,12 @@ def legacy(doc):
     # ---- TG
     TG = [[g, []] for g in doc['presentazione']['sentieri_gruppi']]
     for c, s in sorted([(c, s) for c, s in S.items() if s['tipo'] == 'sentiero'], key=lambda x: (x[1]['presentazione']['gruppo'], x[1]['presentazione']['ordine'])):
-        n = c[3:]; pc = P[s['posizioni'][0]]; base = P[B.base_pos(s['posizioni'][0])]; tr = B.tratta(c); rc = s['racconto']; pt = s['parte_del_tipo']; gi = s['giudizio']['fonti_lette'][0]; f = s['foto'][0]
+        n = c[3:]; pc = P[s['posizioni'][0]]; base = P[B.base_pos(s['posizioni'][0])]; tr = B.tratta(c); rc = s['racconto']; pt = s['parte_del_tipo']; f = s['foto'][0]; tc = s['traccia']
         full = OrderedDict([('n', int(n) if n.isdigit() else n), ('pk', t(pc['nome'])), ('co', base.get('coordinate')), ('dr', B.f_km(tr['km'], 1) + ' · ' + B.f_min(tr['minuti'], 'min')),
                             ('pd', t(rc['parcheggio'])), ('go', pt['orari']['partenza_da_casa']), ('ar', pt['orari']['arrivo_al_parcheggio']), ('bk', pt['orari']['ritorno_alla_moto']),
                             ('gn', t(rc['giornata'])), ('t', t(s['nome'])), ('p', pt['paese_di_partenza']), ('m', B.risolvi(pt['tempo_in_moto_scritto'])),
                             ('km', s['per_chi']['km']), ('h', s['per_chi']['ore']), ('d', s['per_chi']['dislivello']), ('lv', s['per_chi']['difficolta']),
-                            ('v', gi['voto']), ('nv', gi['voti']), ('esc', gi['escursionisti']), ('ph', gi['foto']), ('u', gi['link']),
+                            ('nb', s['presentazione']['numero']), ('sg', t(s['segnavia'])), ('or', t(s['orientamento'])), ('ft', [[x['nome'], x['data'], x['link']] for x in s['fonti_sentiero']]), ('u', [tc['testo'], tc['link'], tc['nota']]),
                             ('img', f['file']), ('cap', t(f['didascalia'])), ('cr', f['autore_licenza']), ('cu', f['link']), ('s', t(s['sintesi'])), ('cur', t(rc['chicca'])),
                             ('rp', [[x['chi'], t(x['testo'])] for x in rc['recensioni_positive']]), ('rn', [[x['chi'], t(x['testo'])] for x in rc['recensioni_negative']]),
                             ('pro', [t(x) for x in rc['pro']]), ('con', [t(x) for x in rc['contro']]), ('att', t(rc.get('attenzione')))])
@@ -220,7 +220,7 @@ def legacy(doc):
                                 ('days', [[t(G[c]['titolo']), t(G[c]['sottotitolo'])] for c in p['giornate']]), ('dev', [dev(c) for c in p['giornate']]), ('bk', [x[2:] for x in pasti(doc, p['giornate']) if S[x].get('prenotare', True)]), ('dm', [x[2:] for x in pasti(doc, p['giornate'])])]))
     out['PRG'] = PRG
     ex = doc['presentazione']['giornate_in_piu']; exk = sorted([c for c in G if c.startswith('extra:') and 'momenti' in G[c]], key=lambda c: int(c.split(':')[1]))
-    out['EXTRA'] = OrderedDict([('id', ex['id']), ('tag', ex['nome_breve']), ('col', ex['colore']), ('days', [[t(G[c]['titolo']), t(G[c]['sottotitolo'])] for c in exk]), ('dev', [dev(c) for c in exk])])
+    out['EXTRA'] = OrderedDict([('id', ex['id']), ('tag', ex['nome_breve']), ('col', ex['colore']), ('k', exk), ('days', [[t(G[c]['titolo']), t(G[c]['sottotitolo'])] for c in exk]), ('dev', [dev(c) for c in exk])])
     ICN = doc['presentazione']['icone_giornata']; ORD = [x['icona'] for x in ICN['ordine']]; GI = {'natura': '🌿', 'borgo': '🏛️'}
     def icone(c):  # le iconcine di una giornata, dai rimandi dei suoi momenti (regola in presentazione.icone_giornata)
         s = set()
@@ -243,6 +243,13 @@ def legacy(doc):
     out['TL'] = OrderedDict((c[3:], [s['pranzo']['forma'], t(s['pranzo']['testo']), [x[2:] for x in s['pranzo']['dove_comprare']], t(s['pranzo']['dopo'])]) for c, s in S.items() if s.get('pranzo'))
     out['LU'] = OrderedDict((c[5:], [t(s['sosta_pranzo']['testo']), [x[2:] if isinstance(x, str) else [t(x['quando']), [r[2:] for r in x['ristoranti']]] for x in s['sosta_pranzo']['opzioni']], t(s['sosta_pranzo']['nota'])]) for c, s in S.items() if s.get('sosta_pranzo'))
     out['ALIAS'] = doc['presentazione']['alias_giornate']
+    # il posto di ogni giornata nel codice dei link: solo in coda, mai spostato né riusato; le giornate tolte restano con la loro sostituta
+    lk, rt = doc['presentazione']['codici_link'], doc['presentazione']['ritirati']; vive = [o['k'] for o in OPT]
+    assert len(set(lk)) == len(lk) and set(lk) == set(vive) | set(rt['giornate']) and not set(vive) & set(rt['giornate']), 'codici_link: ogni giornata viva o ritirata ha un posto solo'
+    for x in rt['giornate'].values(): assert set(x['al_suo_posto']) <= set(vive), x
+    for x in rt['schede'].values(): assert x['al_suo_posto'] in S, x
+    out['LNK'] = lk
+    out['RITIRATI'] = OrderedDict([('g', OrderedDict((k, [x['nome'], x['perche'], x['al_suo_posto']]) for k, x in rt['giornate'].items())), ('tk', OrderedDict((k, [x['nome'], x['perche'], x['al_suo_posto']]) for k, x in rt['schede'].items()))])
     return out
 
 from urllib.parse import quote as _q

@@ -14,7 +14,7 @@ for(const [w,h,min,max] of [[1366,768,370,400],[1536,864,400,430],[1920,1080,500
  ok(`PC ${w}×${h} · colonna del copilota ${r.sw}px (pagina da ${r.pl}px), copilota a ${r.top}px dall'alto, bussola ${r.aw}px`,r.sw>=min&&r.sw<=max&&Math.abs(r.pl-r.sw)<2&&r.top<h*0.55&&r.aw>=60);
  await c.close()}
 // ── 21/12, domanda di Claudio: il link di un viaggio si apre uguale da un altro PC (browser pulito, senza memoria), anche se creato con la versione precedente
-{const S=['classico:0','moto:1','extra:4','lento:3'];const {c,p}=await nuova('PC',{viewport:{width:1366,height:768}});
+{const S=['classico:0','moto:1','extra:9','lento:3'];/* dal 26/12 i link vecchi con extra:4 (Macchialta) si aprono con extra:9 (Belvedere) */const {c,p}=await nuova('PC',{viewport:{width:1366,height:768}});
  await p.evaluate(s=>localStorage.setItem('wm_viaggio',JSON.stringify({s,d:'2027-06-10'})),S);await p.reload();await p.waitForTimeout(2000);
  await p.evaluate(()=>__shareTrip());await p.waitForTimeout(800);
  const L=await p.evaluate(()=>{const d=document.querySelector('dialog.pdlg[open]');const m=decodeURIComponent((d.querySelector('[data-sp="mail"]')||{}).href||'');return {comp:([...d.querySelectorAll('code')].map(c=>c.textContent).find(x=>/#viaggio-wm/i.test(x))||'').replace(/^[^#]*/,''),vg:(m.match(/#viaggio-[\w-]+/)||[''])[0]}});
@@ -39,18 +39,18 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:768}}],['telefono',{.
  ok(`${dev} · 14:30: si legge che è una sosta in moto partendo da Castelluccio`,/Di nuovo in moto: sosta a Forca di Presta/.test(g.tx)&&/Da Castelluccio al valico sotto il Vettore sono 7 km e 9 minuti di moto/.test(g.tx));
  if(dev==='PC')ok(`PC · la giornata è larga ${g.w}px su 1366 (prima 720)`,g.w>=1000);
  await p.keyboard.press('Escape');await p.waitForTimeout(500);
- for(const k of ['classico:2','extra:3']){await p.evaluate(k=>showDay(1,k),k);await p.waitForTimeout(900);
+ for(const k of ['extra:7','extra:9']){await p.evaluate(k=>showDay(1,k),k);await p.waitForTimeout(900);
   const m=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cdb li>.gt-t')].map(t=>t.textContent.trim()+'='+(t.dataset.mz||'')+'·'+(t.nextElementSibling.querySelector('b')||{}).textContent).join(' | '));
-  ok(`${dev} · ${k}: dopo il pranzo c'è il pomeriggio (15:00, di nuovo in moto, a casa) prima della cena`,/13:45=tavola·Pranzo da Mamma Ida \| 15:00=moto·Di nuovo in moto: a casa, sauna e vasca calda \| 20:00=tavola·Cena/.test(m)&&/=sentiero·A piedi/.test(m));
+  ok(`${dev} · ${k}: dopo il pranzo c'è il pomeriggio (15:00, di nuovo in moto, a casa) prima della cena`,/13:30=tavola·Pranzo da Mamma Ida \| 15:(00|15)=moto·Di nuovo in moto: a casa, sauna e vasca calda \| 20:00=tavola·Cena/.test(m)&&/=sentiero·A piedi/.test(m));
   await p.keyboard.press('Escape');await p.waitForTimeout(500)}
  // le icone in tutte le giornate: rafting, trekking, a piedi
  const all=await p.evaluate(()=>{const C=__CMP,o={};C.OPT.forEach(x=>{const {p,d}=C.src(x.k);(p.dev[d]||[]).forEach(e=>{if(e[4])o[e[4]]=(o[e[4]]||0)+1})});return o});
- ok(`${dev} · il mezzo c'è nelle giornate: ${JSON.stringify(all)}`,all.moto>=20&&all.sentiero>=8&&all.rafting>=3&&all.paese>=4);
+ ok(`${dev} · il mezzo c'è nelle giornate: ${JSON.stringify(all)}`,all.moto>=20&&all.sentiero===3&&all.rafting===3&&all.paese>=3);
  // la scheda di Forca di Presta: prima i giri in moto che ci passano (anche il n. 1), poi i trekking
  const rel=await p.evaluate(()=>{const h=__relHTML('pl-presta');const d=document.createElement('div');d.innerHTML=h;return [...d.querySelectorAll('.gt-relk,.gt-rr')].map(x=>x.classList.contains('gt-relk')?'['+x.textContent+']':(x.getAttribute('href')||'')).join(' ')});
  ok(`${dev} · scheda di Forca di Presta: ${rel}`,/^\[🏍️ I giri in moto che ci passano\] #giro-1 #giro-3 #giro-4 \[🥾 A piedi, qui intorno\] #tk-/.test(rel));
  // Prenotazioni in alto nel programma, il cassetto si apre dentro il riquadro
- await p.evaluate(()=>{localStorage.setItem('wm_viaggio',JSON.stringify({s:['classico:0','classico:1','classico:2','extra:1']}))});await p.reload();await p.waitForTimeout(2000);
+ await p.evaluate(()=>{localStorage.setItem('wm_viaggio',JSON.stringify({s:['classico:0','classico:1','extra:7','extra:1']}))});await p.reload();await p.waitForTimeout(2000);
  await p.evaluate(()=>{const b=document.querySelector('#cpd .cpdBk')||document.getElementById('cmpgo');b.click()});await p.waitForTimeout(1200);
  await p.evaluate(()=>document.querySelector('#pov .bktTop').click());await p.waitForTimeout(800);
  const bk=await p.evaluate(()=>{const o=document.getElementById('pov'),s=o.querySelector('.ovside').getBoundingClientRect(),w=o.querySelector('.ovw').getBoundingClientRect(),t=o.querySelector('.bktTop').getBoundingClientRect();
@@ -76,7 +76,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   const {c,p}=await nuova(dev,opt);try{
   // 1) giornata → scheda → Indietro → giornata → Indietro → pagina, nello stesso punto
   await p.evaluate(()=>{document.getElementById('componi').scrollIntoView();scrollBy(0,300)});await p.waitForTimeout(500);
-  const s0=await S(p);await p.evaluate(()=>document.querySelector('.cdet[data-k="classico:2"]').click());await p.waitForTimeout(900);const s1=await S(p);
+  const s0=await S(p);await p.evaluate(()=>document.querySelector('.cdet[data-k="extra:7"]').click());await p.waitForTimeout(900);const s1=await S(p);
   const h1=await apriScheda(p,['tk-','pl-','r-','giro-']);await p.waitForTimeout(900);const s2=await S(p);
   await indietro(p,m);const s3=await S(p);ok(`${dev} · ${m} · giornata → scheda ${h1} → Indietro: torna alla giornata ${desc(s3)}`,s2.pt&&uguale(s3,s1));
   await indietro(p,m);const s4=await S(p);ok(`${dev} · ${m} · … → Indietro: torna alla pagina, nello stesso punto (y ${s0.y}→${s4.y})`,uguale(s4,s0)&&Math.abs(s4.y-s0.y)<4);
@@ -109,7 +109,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   }catch(e){ok(`${dev} · ${m} · ERRORE: ${e.message.split('\n')[0].slice(0,140)} — stato ${JSON.stringify(await S(p).catch(()=>null))}`,false)}
   await c.close()}
  // ── il copilota segue la giornata mentre la scorrete (Claudio: «queste cose le adoro»)
- {const {c,p}=await nuova(dev,opt);await p.evaluate(()=>document.querySelector('.cdet[data-k="classico:2"]').click());await p.waitForTimeout(900);
+ {const {c,p}=await nuova(dev,opt);await p.evaluate(()=>document.querySelector('.cdet[data-k="extra:7"]').click());await p.waitForTimeout(900);
   const n=await p.evaluate(()=>document.querySelectorAll('#cmpdlg .gt-vt>li').length);const viste=[];
   for(let i=0;i<n;i++){await p.evaluate(i=>document.querySelectorAll('#cmpdlg .gt-vt>li')[i].scrollIntoView({block:'start'}),i);await p.waitForTimeout(700);
    viste.push(await p.evaluate(i=>({t:document.querySelectorAll('#cmpdlg .gt-vt>li')[i].querySelector('.gt-t').textContent.trim(),c:((document.querySelector('#cmpdlg .cpr .cprC')||{}).textContent||'').trim(),m:((document.querySelector('#cmpdlg .cpr .cprB p, #cmpdlg .cpr .cprB li')||{}).textContent||'').trim().slice(0,60)}),i))}
@@ -122,12 +122,12 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   ok(`${dev} · orari con mattina/pomeriggio/sera giusti (${fasce.map(f=>f.join('→')).join(', ')})`,fasce.length>3&&fasce.every(f=>f[1]===atteso(f[0])));
   // ⭐ dell'attività principale nella riga del copilota della giornata
   const st=await p.evaluate(()=>[...document.querySelectorAll('#cmpdlg .cpr .cprMk')].map(b=>b.dataset.a+'|'+!!b.getClientRects().length));
-  ok(`${dev} · giornata del Vettore: ${dev==='PC'?'nel copilota «☆ Segnate: Monte Vettore»':'sul telefono la riga del copilota non si vede (D-36)'} ${JSON.stringify(st)}`,JSON.stringify(st)===(dev==='PC'?'["tk-2|true"]':'["tk-2|false"]'));
+  ok(`${dev} · giornata della Capanna Ghezzi: ${dev==='PC'?'nel copilota «☆ Segnate: Capanna Ghezzi»':'sul telefono la riga del copilota non si vede (D-36)'} ${JSON.stringify(st)}`,JSON.stringify(st)===(dev==='PC'?'["tk-ghezzi|true"]':'["tk-ghezzi|false"]'));
   await p.evaluate(()=>document.querySelector('#cmpdlg .cpr .cprMk').click());await p.waitForTimeout(500);
-  const sg=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));ok(`${dev} · segnato dalla giornata: lo ritrovo tra le segnate ${JSON.stringify(sg)}`,sg.includes('tk-2'));
+  const sg=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));ok(`${dev} · segnato dalla giornata: lo ritrovo tra le segnate ${JSON.stringify(sg)}`,sg.includes('tk-ghezzi'));
   await p.keyboard.press('Escape');await p.waitForTimeout(500);
   const r3=await p.evaluate(()=>[...document.querySelectorAll('#cms-1 .cmstar .cmo,#cms-2 .cmstar .cmo')].map(o=>(o.querySelector('.cdet')||{}).dataset?.k).filter(Boolean));
-  ok(`${dev} · …e il compositore mette la giornata del Vettore nella riga ⭐ ${JSON.stringify(r3)}`,r3.includes('classico:2'));
+  ok(`${dev} · …e il compositore mette la giornata della Capanna Ghezzi nella riga ⭐ ${JSON.stringify(r3)}`,r3.includes('extra:7'));
   // ⭐ nella scheda singola: nella riga del copilota, non nel corpo; segno e tolgo; la pagina lo sa
   await p.evaluate(()=>{const a=document.createElement('a');a.href='#r-guaita';a.textContent='.';document.getElementById('programma').appendChild(a);a.click()});await p.waitForTimeout(900);
   const sc=await p.evaluate(()=>({b:(document.querySelector('#peek .cpr .cprMk')||{}).textContent,corpo:[...document.querySelectorAll('#peek .dlb .mkb')].filter(x=>x.getClientRects().length).length}));
@@ -143,7 +143,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   await c.close()}
  // ── i vostri viaggi (20/12 sera): due viaggi salvati, riaperti, condivisi uno per uno; email e PDF della pagina del viaggio
  {const {c,p}=await nuova(dev,opt);
-  const A=["classico:0","classico:1","classico:2","classico:3"],B=["classico:0","classico:2","classico:1","classico:3"];
+  const A=["classico:0","classico:1","extra:7","moto:3"],B=["classico:0","extra:7","classico:1","moto:3"];
   const dlgOk=async()=>{const h=await p.evaluate(()=>{const d=document.getElementById('hsdlg');if(d&&d.open){(d.querySelector('[data-hq="save"]')||d.querySelector('[data-hq="go"]')).click();return 1}return 0});if(h)await p.waitForTimeout(700)};
   const salva=async()=>{if(!await p.evaluate(()=>!!document.querySelector('.hs-sv'))){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(500);await p.evaluate(()=>document.querySelector('#cpd .pp3o')?.click());await p.waitForTimeout(500)}
    const u=await p.evaluate(()=>{const b=document.querySelector('.hs-sv');if(b){b.click();return 'bottone'}return 'nessun bottone'});ok(`${dev} · «💾 Salva questo viaggio» dal copilota (${u})`,u==='bottone');await p.waitForTimeout(600)};
@@ -162,7 +162,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   ok(`${dev} · «📤 Condividi» su un viaggio salvato: finestra con il suo link, email in bozza e PDF ${sh&&sh.l}`,!!sh&&/#viaggio-wm/i.test(sh.l)&&sh.m.startsWith('mailto:')&&decodeURIComponent(sh.m).includes(sh.l)&&sh.pdf&&sh.open);
   if(sh){const p2=await c.newPage();await p2.goto(U+sh.l.slice(sh.l.indexOf('#')));await p2.waitForTimeout(2000);
    const v=await p2.evaluate(()=>({vm:document.documentElement.classList.contains('gt-vm'),g:[...document.querySelectorAll('#gt-v .gt-vd h2')].map(h=>h.textContent)}));
-   ok(`${dev} · quel link apre la pagina di quel viaggio (giorno 2 Monte Vettore, giorno 3 Rafting) ${JSON.stringify(v.g.map(x=>x.slice(-28)))}`,v.vm&&/Monte Vettore/.test(v.g[1]||'')&&/Rafting e Norcia/.test(v.g[2]||''));await p2.close()}
+   ok(`${dev} · quel link apre la pagina di quel viaggio (giorno 2 Capanna Ghezzi, giorno 3 Rafting) ${JSON.stringify(v.g.map(x=>x.slice(-28)))}`,v.vm&&/Capanna Ghezzi/.test(v.g[1]||'')&&/Rafting e Norcia/.test(v.g[2]||''));await p2.close()}
   await p.evaluate(()=>{window.__pr=0;window.print=()=>{window.__pr=1}});
   await p.evaluate(()=>document.querySelector('dialog.pdlg[open] [data-q="pdf"]').click());await p.waitForTimeout(2600);
   const pr=await p.evaluate(()=>({pr:window.__pr,h:location.hash,vm:document.documentElement.classList.contains('gt-vm'),dl:!!document.querySelector('dialog[open]')}));
@@ -211,7 +211,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
   const t2=await p.evaluate(()=>document.getElementById('cpd').textContent);
   ok(`${dev} · passo 3: «Qui o nel giorno 3 va il rafting» e «Per il giorno 2 vi suggerisco Rafting e Norcia»`,/Qui o nel giorno 3 va il rafting, che è uno dei due regali/.test(t2)&&/Per il giorno 2 vi suggerisco Rafting e Norcia/.test(t2));
   // completo il viaggio, poi prenotazioni e programma dal copilota
-  for(const [i,k] of [[1,'classico:1'],[2,'moto:2'],[3,'classico:3']]){await p.evaluate(([i,k])=>document.querySelector(`#cms-${i} .csel[data-k="${k}"]`).click(),[i,k]);await p.waitForTimeout(600);
+  for(const [i,k] of [[1,'classico:1'],[2,'moto:2'],[3,'moto:3']]){await p.evaluate(([i,k])=>document.querySelector(`#cms-${i} .csel[data-k="${k}"]`).click(),[i,k]);await p.waitForTimeout(600);
    const dl=await p.evaluate(()=>document.getElementById('autodlg')?.open);if(dl){await p.evaluate(()=>document.querySelector('#autodlg [data-si]').click());await p.waitForTimeout(600)}}
   if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
   const vd=await p.evaluate(()=>[...document.querySelectorAll('#cmpls .cmpv')].map(x=>x.dataset.k));ok(`${dev} · copilota: «vedi» su tutti e 4 i giorni ${JSON.stringify(vd)}`,vd.length===4);
@@ -253,28 +253,28 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
  const cp=await p.evaluate(()=>({vedi:document.querySelectorAll('#cmpls .cmpv').length,bk:!!document.querySelector('#cpd .cpdBk'),sh:(document.querySelector('#cpd .cpdSh')||{}).textContent}));
  ok(`${dev} · copilota con la proposta caricata: 4 «vedi», «Prenotazioni» e «Condividete» ${JSON.stringify(cp)}`,cp.vedi===4&&cp.bk&&/Condividete/.test(cp.sh||''));
- // C) la cambio con le ⭐: dalla scheda del Lago di Pilato segno il sentiero nella riga del copilota
- await p.evaluate(()=>{const a=document.createElement('a');a.href='#tk-1';a.textContent='.';document.getElementById('programma').appendChild(a);a.click()});await p.waitForTimeout(900);
+ // C) la cambio con le ⭐: dalla scheda di Macereto segno il sentiero nella riga del copilota
+ await p.evaluate(()=>{const a=document.createElement('a');a.href='#tk-macereto';a.textContent='.';document.getElementById('programma').appendChild(a);a.click()});await p.waitForTimeout(900);
  await p.evaluate(()=>document.querySelector('#peek .cpr .cprMk').click());await p.waitForTimeout(500);await p.keyboard.press('Escape');await p.waitForTimeout(600);
  const st=await p.evaluate(()=>[0,1,2,3].map(i=>[...document.querySelectorAll('#cms-'+i+' .cmstar .cmo')].map(o=>(o.querySelector('.cdet')||{dataset:{}}).dataset.k).filter(Boolean)));
- ok(`${dev} · ho segnato il Lago di Pilato: la riga ⭐ lo propone nei giorni giusti ${JSON.stringify(st)}`,st[1].includes('cime:2')&&st[2].includes('cime:2')&&!st[0].length&&!st[3].length);
+ ok(`${dev} · ho segnato Macereto: la riga ⭐ lo propone nei giorni giusti ${JSON.stringify(st)}`,st[1].includes('extra:8')&&st[2].includes('extra:8')&&!st[0].length&&!st[3].length);
  // lo metto nel giorno 3 al posto di Fiastra (il rafting resta nel giorno 2)
- await p.evaluate(()=>document.querySelector('#cms-2 .cmstar .csel[data-k="cime:2"]').click());await p.waitForTimeout(900);await conf();
- const s2=await sel();ok(`${dev} · lo metto nel giorno 3: il rafting resta nel giorno 2 ${s2}`,s2==='["classico:0","moto:1","cime:2","moto:3"]');
- const off=await p.evaluate(()=>[...document.querySelectorAll('#cms-1 .cmo.off')].some(o=>o.querySelector('.cdet[data-k="cime:2"]')&&/giorno 3/i.test(o.textContent)));
- ok(`${dev} · nel giorno 2 la giornata del Lago di Pilato ora è messa da parte («… giorno 3»)`,off);
+ await p.evaluate(()=>document.querySelector('#cms-2 .cmstar .csel[data-k="extra:8"]').click());await p.waitForTimeout(900);await conf();
+ const s2=await sel();ok(`${dev} · lo metto nel giorno 3: il rafting resta nel giorno 2 ${s2}`,s2==='["classico:0","moto:1","extra:8","moto:3"]');
+ const off=await p.evaluate(()=>[...document.querySelectorAll('#cms-1 .cmo.off')].some(o=>o.querySelector('.cdet[data-k="extra:8"]')&&/giorno 3/i.test(o.textContent)));
+ ok(`${dev} · nel giorno 2 la giornata di Macereto ora è messa da parte («… giorno 3»)`,off);
  // la giornata del giorno 3 si riapre da «vedi» e la ⭐ dice «togli»
  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
  await p.evaluate(()=>document.querySelectorAll('#cmpls .cmpv')[2].click());await p.waitForTimeout(900);
  const g3=await p.evaluate(()=>({t:(document.querySelector('#cmpdlg .cdh [data-k]')||{}).dataset?.k,mk:[...document.querySelectorAll('#cmpdlg .cpr .cprMk')].map(b=>b.textContent)}));
- ok(`${dev} · «vedi» del giorno 3 apre il Lago di Pilato, e il copilota sa che è già segnato ${JSON.stringify(g3)}`,g3.t==='cime:2'&&g3.mk.length===1&&/togli/.test(g3.mk[0]));
+ ok(`${dev} · «vedi» del giorno 3 apre Macereto, e il copilota sa che è già segnato ${JSON.stringify(g3)}`,g3.t==='extra:8'&&g3.mk.length===1&&/togli/.test(g3.mk[0]));
  await p.keyboard.press('Escape');await p.waitForTimeout(600);
  // D) prenotazioni del viaggio misto: ci sono i ristoranti del giorno 3 nuovo (Mamma Ida o Taverna) e quelli dei giorni della proposta
  if(dev==='telefono'){await p.evaluate(()=>document.querySelector('#cpd .cpdOpen')?.click());await p.waitForTimeout(600)}
  await p.evaluate(()=>document.querySelector('#cpd .cpdBk').click());await p.waitForTimeout(1200);
  const bk=await p.evaluate(()=>{const o=document.getElementById('pov');return {aperto:!o.hidden,tab:[...o.querySelectorAll('.ovtabs button')].map(b=>b.textContent.trim()).join(' | '),side:o.querySelector('.ovside').textContent}});
- ok(`${dev} · Prenotazioni del viaggio misto: i 4 giorni giusti (${bk.tab})`,bk.aperto&&/Giorno 3 · Lago di Pilato/.test(bk.tab)&&/Giorno 2 · Rafting/.test(bk.tab));
- ok(`${dev} · …e la cena del giorno del Lago di Pilato (Guaita) è tra le prenotazioni`,/Guaita/.test(bk.side));
+ ok(`${dev} · Prenotazioni del viaggio misto: i 4 giorni giusti (${bk.tab})`,bk.aperto&&/Giorno 3 · Macereto/.test(bk.tab)&&/Giorno 2 · Rafting/.test(bk.tab));
+ ok(`${dev} · …e la cena del giorno di Macereto (Guaita) è tra le prenotazioni`,/Guaita/.test(bk.side));
  // E) dal programma un link a una sezione chiude il programma e porta lì; il tasto indietro non esce dal sito
  const sec=await p.evaluate(()=>{const a=[...document.querySelectorAll('#pov a[href^="#"]')].find(x=>!/^#(tk-|giro-|pl-|r-|fd-|gift-|prg-|ev-)/.test(x.getAttribute('href'))&&x.getClientRects().length);if(!a)return '';a.click();return a.getAttribute('href')});await p.waitForTimeout(1000);
  if(sec){const e1=await p.evaluate(()=>document.getElementById('pov').hidden);await p.goBack();await p.waitForTimeout(1000);
@@ -283,7 +283,7 @@ for(const [dev,opt] of [['PC',{viewport:{width:1366,height:641}}],['telefono',{.
  // F) «Partiamo da questo e lo cambiamo» con un viaggio già fatto: chiede conferma e non perde le ⭐
  await p.evaluate(()=>window.__pUse(0,'edit'));await p.waitForTimeout(900);const ask=await p.evaluate(()=>!![...document.querySelectorAll('dialog[open]')].length);await conf();
  const s3=await sel();const mk=await p.evaluate(()=>JSON.parse(localStorage.getItem('wm_segnati')||'[]'));
- ok(`${dev} · «Partiamo da questo» (Proposta 1) sopra un viaggio già fatto: ${ask?'chiede conferma, ':''}carica la proposta, tiene le ⭐ e salva il viaggio di prima ${s3} ${JSON.stringify(mk)}`,s3==='["classico:0","classico:1","classico:2","classico:3"]'&&mk.includes('tk-1')&&/cime:2/.test(await p.evaluate(()=>localStorage.getItem('wm_storia')||'')));
+ ok(`${dev} · «Partiamo da questo» (Proposta 1) sopra un viaggio già fatto: ${ask?'chiede conferma, ':''}carica la proposta, tiene le ⭐ e salva il viaggio di prima ${s3} ${JSON.stringify(mk)}`,s3==='["classico:0","classico:1","extra:7","moto:3"]'&&mk.includes('tk-macereto')&&/extra:8/.test(await p.evaluate(()=>localStorage.getItem('wm_storia')||'')));
  }catch(e){ok(`${dev} · strade incrociate · ERRORE: ${e.message.split('\n')[0].slice(0,160)}`,false)}
  await c.close()}
 console.log(R.join('\n'));console.log('errori',JSON.stringify(errs));await b.close();process.exit(R.some(r=>r.startsWith('NO'))||errs.length?1:0)})();

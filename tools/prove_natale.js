@@ -28,7 +28,7 @@ await Promise.all([['pc',{viewport:{width:1366,height:768}}],['tel',{...devices[
  {const a=vis('#cibo a[href="#r-ida"], #mangiare a[href="#r-ida"]');await a.scrollIntoViewIfNeeded();await W(500);const y=await p.evaluate(()=>scrollY);await tocca(a);await W(500);const f=await fuoriDa(p.locator('#peek a[target=_blank]:visible').first());await tocca(p.locator('#peek .dlx').first());await W(500);
   ok(6,f&&f.o&&Math.abs(await p.evaluate(()=>scrollY)-y)<3,'ristorante: link a parte, poi «Indietro» riporta nello stesso punto')}
  // 7
- for(const [h,rx] of [['#tk-3',/komoot/],['#giro-1',/google\.com\/maps/]]){await p.evaluate(h=>{[...document.querySelectorAll(`a[href="${h}"]`)].find(a=>!a.closest('dialog')).click()},h);await W(500);
+ for(const [h,rx] of [['#tk-macereto',/wikiloc/],['#giro-1',/google\.com\/maps/]]){await p.evaluate(h=>{[...document.querySelectorAll(`a[href="${h}"]`)].find(a=>!a.closest('dialog')).click()},h);await W(500);
   const l=p.locator('#peek a[target=_blank]');const n2=await l.count();let f=null;for(let i=0;i<n2;i++){if(rx.test(await l.nth(i).getAttribute('href'))&&await l.nth(i).isVisible()){f=await fuoriDa(l.nth(i));break}}ok(7,f&&f.o,`${h}: ${rx.source.replace(/\\/g,'')} a parte, scheda aperta`);
   if(h==='#giro-1'){const [d]=await Promise.all([p.waitForEvent('download'),tocca(p.locator('#peek a[href$=".gpx"]:visible').first())]);ok(7,/\.gpx$/.test(d.suggestedFilename()),'GPX scaricato: '+d.suggestedFilename())}
   await tocca(p.locator('#peek .dlx').first());await W(400)}

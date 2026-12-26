@@ -135,8 +135,12 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · Un componente consolidato si scrive una volta e si riusa ovunque abbia senso; ciò che non è all'altezza si nasconde finché non lo è. · Claudio, istruzioni del progetto
 
 - 18/12/2026 · Consigli sui sentieri solo da fonti certificate (CAI) e solo dove servono: i 4 sentieri lunghi ed esposti. · GIFTRIP\docs\DECISIONI.md sul PC, 18/12
-- 26/12/2026 · Ogni pagina con un cammino (scheda del sentiero e giornata) dice di chiedere sempre in struttura se hanno notizie fresche sullo stato dei sentieri. · Claudio, 26/12 («mettiamo nota sulle pagine dove ci sono trekking di chiedere sempre in struttura»); prova `tools/collaudo_lieto.js`
-- 26/12/2026 · Un percorso tolto si sostituisce tenendo lo stesso codice (`tk-…`, `giornata:n`), e il testo dice che è cambiato: link mandati, viaggi salvati e preferiti devono aprirsi. · D-71
+- 26/12/2026 · Ogni pagina con un cammino (scheda del sentiero e giornata) dice di chiedere sempre in struttura se hanno notizie fresche sullo stato dei sentieri. · Claudio, 26/12 («mettiamo nota sulle pagine dove ci sono trekking di chiedere sempre in struttura»); prova `tools/collaudo_sentieri.js`
+- ~~26/12/2026 · Un percorso tolto si sostituisce tenendo lo stesso codice (`tk-…`, `giornata:n`), e il testo dice che è cambiato: link mandati, viaggi salvati e preferiti devono aprirsi. · D-71~~ Superata dalla riga sotto.
+- 26/12/2026 · Un percorso o una giornata che si toglie **non lascia il codice al sostituto**: il codice va in `ritirati` (nome, perché, sostitute) e quello nuovo in fondo a `codici_link`. Link mandati, viaggi salvati e preferiti si aprono con la sostituta e lo dicono. · D-77; prova `tools/collaudo_sentieri.js`
+- 26/12/2026 · **Sentieri:** solo segnati, battuti e frequentati di recente, senza pareti, creste, ghiaioni o punti dove ci si perde, con una fonte per ogni cosa; un dato non trovato vale «non so». Verde resta, giallo resta con un avviso, arancione lo valuta Claudio, rosso si toglie. · Claudio, 26/12 («sentieri segnalati, battuti da persone e non all'Indiana Jones»); D-77
+- 26/12/2026 · Ogni scheda di sentiero dice i segnavia, dove ci si può sbagliare e cosa fare con la nebbia. La traccia per il Garmin si mette solo se segue il nostro percorso e la licenza lo permette; se no, il link. Mai il voto di un giro più lungo come se fosse del nostro. · Claudio, 26/12; D-77
+- 26/12/2026 · **Una giornata è a piedi o in moto.** A piedi: moto fino alla partenza, cammino, pranzo, rientro. Ogni giornata dice se il pranzo è al sacco o al ristorante; i preparativi della sera seguono la giornata scelta per il giorno dopo, in ogni combinazione. · Claudio, 26/12; D-78; prova `tools/collaudo_sentieri.js`
 
 ## 4. Telefono e PC
 
