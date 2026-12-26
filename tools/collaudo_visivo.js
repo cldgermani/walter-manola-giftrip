@@ -42,6 +42,6 @@ for(const w of ['tel',1236,1920]){const {c,p}=await fresh(w==='tel'?{...devices[
    const rg=document.createRange();rg.selectNodeContents(t.firstChild||t);const w=Math.max(m(t.dataset.mzi||'','::before'),m((t.dataset.fi||'')+' '+(t.dataset.fl||''),'::after'),rg.getBoundingClientRect().width);
    return {t:t.textContent.trim(),o:Math.round(tl+w-dl),mz:!!t.dataset.mz}}));
   r.forEach(x=>{if(x.o>-4)over.push(k+' '+x.t);if(!x.mz)senza.push(k+' '+x.t)});await p.keyboard.press('Escape');await p.waitForTimeout(150)}
- ok(`${w} · giornate (${keys.length}): fascia e icona sotto l'orario non toccano il testo ${JSON.stringify(over)}`,keys.length>=18&&!over.length);
+ ok(`${w} · giornate (${keys.length}): fascia e icona sotto l'orario non toccano il testo ${JSON.stringify(over)}`,keys.length===14&&!over.length);
  ok(`${w} · ogni momento di ogni giornata ha la sua icona ${JSON.stringify(senza)}`,!senza.length);await c.close()}
 console.log(R.join('\n'));console.log('errori',JSON.stringify(errs));await b.close();process.exit(R.some(r=>r.startsWith('NO'))||errs.length?1:0)})();

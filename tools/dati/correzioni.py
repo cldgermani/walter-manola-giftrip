@@ -553,7 +553,7 @@ NUOVI = OrderedDict([
    ('14,4 km', '4 h 15', '+700 m', 'Impegnativa'),
    "Segnato: E7 del Parco, sentieri 306 e 307 e un tratto del Grande Anello dei Sibillini.",
    "Dai pascoli si vede il Monte Bove: chi l'ha fatto scrive che «controlla passo passo».",
-   ["È la camminata lunga: 14 km senza creste e senza rocce", "Boschi e pascoli, su un anello segnato", "Il parcheggio è più vicino a casa: {{minuti:pos-macereto}}"],
+   ["È la camminata lunga: 14 km senza creste e senza rocce", "Pascoli e boschi, su un anello segnato", "Il parcheggio è più vicino a casa: {{minuti:pos-macereto}}"],
    ["Circa 300 metri ripidi, su fondo duro: le bacchette aiutano", "Niente acqua da poter confermare lungo il giro", "Più di 4 ore di cammino"],
    "Circa 300 metri sono ripidi, su fondo duro: portate le bacchette. Vicino alla strada, alle Arette, un breve pezzo è senza segni. L'unica fontana citata, la Fonte dell'Oppio, d'estate può essere secca: portate tutta l'acqua. " + CHIAMATE,
    "Al santuario di Macereto: il parcheggio è lì vicino. Il santuario è in restauro: potreste vederlo solo da fuori.", 'Il pranzo è al sacco.',
