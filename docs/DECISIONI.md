@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-26-versioning (D-71, D-72 e D-73, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-26-versioning (da D-71 a D-75, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -79,7 +79,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, online |
 | D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
-| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Decisa, ok a pubblicare del 26/12 |
+| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Decisa, online |
+| D-75 | 26/12/2026 | Riga di RELEASE.md e registri: si uniscono senza chiedere, a rilascio approvato e verificato | Decisa |
 
 
 ## Il regalo di Walter e Manola
@@ -431,9 +432,18 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Come si torna indietro:** copie di prima in `/mnt/project-files/versioning_26dic/backup_prima/`, oppure `git revert` del commit.
 - **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; 08:09 (unione insieme al rilascio), 08:12 (testo definitivo delle righe major e minor) e 08:24 UTC («si» alla pubblicazione); registro D-20261226-23, -24, -25 e -26.
 
+### D-75 · Riga di RELEASE.md e registri: si uniscono senza chiedere
+- **Data:** 26/12/2026
+- **Stato:** Decisa
+- **Scelta:** dopo ogni rilascio approvato da Claudio e verificato online, la riga di RELEASE.md e i registri si uniscono su main senza un altro ok, se nessun file del sito cambia (REGOLE §0, «Versioning»). Non è un ok a pubblicare il sito.
+- **Perché:** la riga si può scrivere solo dopo aver visto il rilascio online, quindi serve sempre una seconda unione. Unire ripubblica le stesse pagine.
+- **Alternative scartate:** un ok ogni volta; lasciare la riga in attesa del rilascio dopo, con RELEASE.md indietro di un numero.
+- **Come si torna indietro:** si toglie la riga da REGOLE §0 e si torna a chiedere ogni volta.
+- **Fonte:** Claudio, 26/12 09:37 UTC, scelta «Sì, e d'ora in poi senza chiedere» sulla scheda «Unisco la PR 10 (solo documenti): solo stavolta o anche le prossime?».
+
 ### D-74 · Il copilota ha uno spazio suo sotto la scheda, non sopra
 - **Data:** 26/12/2026
-- **Stato:** Decisa. Ok di Claudio a pubblicare dopo prima e dopo, 26/12 09:27 UTC, livello micro (cose rotte che si riparano); registro D-20261226-28.
+- **Stato:** Decisa e online dal 26/12, 10:31 ora italiana (PR 9, commit 7ea0814). Ok di Claudio dopo prima e dopo, 26/12 09:27 UTC, livello micro (cose rotte che si riparano); registro D-20261226-28.
 - **Perché:** sul PC, in tutte le 30 schede (sentieri, giri, luoghi, ristoranti), la riga del copilota stava sopra la fine del testo. Gli ultimi 121-157 px non si leggevano nemmeno scorrendo fino in fondo: nei sentieri erano i consigli di sicurezza.
 - **Scelta tecnica di Claude:** la finestra della scheda è divisa in due parti, testo che scorre sopra e copilota sotto (stile della riga `dialog>.cpr` in `anteprima/index.html`). Il copilota non supera il 40% dell'altezza dello schermo: se si apre «Altro», scorre dentro di sé.
 - **Alternative scartate:** un iframe, idea di Claudio (stesso risultato a vedersi, ma i suoi bottoni e link dovrebbero parlare con la pagina da fuori); aggiungere solo spazio vuoto in fondo al testo (il copilota resterebbe sopra mentre si legge).

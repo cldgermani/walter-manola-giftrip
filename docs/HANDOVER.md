@@ -5,12 +5,13 @@ Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 s
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · DA PUBBLICARE (D-74)
+## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · ONLINE (D-74; numero in RELEASE.md)
 
-- **Pronto sul ramo `claude/project-thread-5tz2cs`, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31); documenti della PR 8. Radice e anteprima già allineate.
+- **Online dal 26/12, 10:31 ora italiana** (PR 9, commit 7ea0814): sul PC il copilota sta sotto la scheda e non copre più le ultime righe; cliccando «Giorno 4» la finestra delle proposte non scivola più di lato; tre telefonate (Parco, Le Casette, La Tavernetta) sono «il giorno prima», non «oggi» (V31).
+- **Verificato sul sito online:** 104 file identici a main, voucher.bin compreso; `collaudo_schede`, `collaudo_copilota_spazio`, `collaudo_lieto`, `prove_natale` e `funzioni` superati, telefono e PC emulati.
 - **Prove fisse:** `tools/collaudo_copilota_spazio.js` (nuova) e una riga in `tools/collaudo_lieto.js`. Backup e prima e dopo: `/mnt/project-files/copilota_26dic/`.
 - **Collaudo del 26/12:** 20 controlli sull'anteprima e 20 sulla radice, tutti passati (telefono e PC emulati).
-- **Ok di Claudio:** 26/12, 09:27 UTC («completa tutto con calma e in modo approfondito e poi pubblica pure»), livello micro. Si pubblica unendo la PR 9; poi verifica online e riga in RELEASE.md, con la prossima unione.
+- **Ok di Claudio:** 26/12, 09:27 UTC («completa tutto con calma e in modo approfondito e poi pubblica pure»), livello micro.
 
 ## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-71; numeri in RELEASE.md)
 
@@ -21,7 +22,7 @@ Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog
 - **Backup, prima e dopo, script del PDF:** `/mnt/project-files/bove_26dic/` (confronti in `lieto/`).
 - **Da rifare quando serve:** la mappa di navigazione in `modello/navigazione/` è una misura del 24/12 e ha ancora il nome del Bove.
 - **Aspetta Claudio:** guardarlo dal telefono vero; riprovare i voucher con la password.
-- **Frase «Chiamate oggi il Parco»:** corretta in «Il giorno prima chiamate il Parco» (V31), pronta con il copilota sotto le schede, da pubblicare.
+- **Frase «Chiamate oggi il Parco»:** corretta in «Il giorno prima chiamate il Parco» (V31), online con il copilota sotto le schede.
 - **Prima della partenza:** richiamare il Parco e rileggere la mappa delle ordinanze.
 
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)
