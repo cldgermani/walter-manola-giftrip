@@ -5,15 +5,16 @@ Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 s
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · DA PUBBLICARE (D-71; numeri in RELEASE.md)
+## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-71; numeri in RELEASE.md)
 
-- **Online oggi:** l'avviso corretto del Bove (D-66, PR 4, commit b529ff9). Il giro del Bove descritto online non si può fare: la traccia passa nel sentiero 272, chiuso per frana.
-- **Pronto sul ramo `claude/project-thread-ps26r1`, non online:** Monte Lieto in scheda `tk-3` e nella giornata `cime:3`, nota per la struttura in 7 sentieri e 8 giornate, riepilogo PDF (pagine 3 e 5), foto `trek_lieto.jpg`, base dati V30, modello delle giornate (27 prove su 27).
+- **Online dal 26/12, 09:31 ora italiana** (PR 7, commit 91563df), con il «si» di Claudio delle 09:24. Verificato sul sito online: file, PDF, foto e voucher.bin identici a main; `collaudo_lieto`, `collaudo_schede`, `prove_natale` e `funzioni` superati, telefono e PC emulati.
+- **Cosa contiene:** Monte Lieto in scheda `tk-3` e nella giornata `cime:3`, nota per la struttura in 7 sentieri e 8 giornate, riepilogo PDF (pagine 3 e 5), foto `trek_lieto.jpg`, base dati V30, modello delle giornate (27 prove su 27).
 - **Collaudo del 26/12:** 19 controlli sull'anteprima e 19 sulla radice, tutti passati. `tools/funzioni.js` al primo giro ha fallito perché contava due cartelli 🚧: ora ne aspetta uno, Sant'Eutizio.
 - **Prova fissa nuova:** `tools/collaudo_lieto.js`, dentro `tools/collaudo.sh`: link, preferiti e viaggi salvati prima del cambio.
 - **Backup, prima e dopo, script del PDF:** `/mnt/project-files/bove_26dic/` (confronti in `lieto/`).
 - **Da rifare quando serve:** la mappa di navigazione in `modello/navigazione/` è una misura del 24/12 e ha ancora il nome del Bove.
-- **Aspetta Claudio:** ok a pubblicare; riprovare i voucher con la password.
+- **Aspetta Claudio:** guardarlo dal telefono vero; riprovare i voucher con la password.
+- **Piccola cosa non pubblicata:** nel copilota del giorno 4 si legge «Chiamate oggi il Parco», ma la chiamata va fatta il giorno prima: meglio «Prima di partire chiamate il Parco». Modifica pronta in `/mnt/project-files/bove_26dic/lieto/frase_parco_non_pubblicata.patch`, da mettere nella prossima pubblicazione.
 - **Prima della partenza:** richiamare il Parco e rileggere la mappa delle ordinanze.
 
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)
