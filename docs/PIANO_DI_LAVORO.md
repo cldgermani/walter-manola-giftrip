@@ -39,7 +39,7 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 
 Il **livello previsto** accanto alle voci aperte è una stima: il numero si assegna solo al rilascio, in [RELEASE.md](../RELEASE.md) (REGOLE §0, «Versioning»).
 
-- Monte Lieto al posto del Monte Bove, con la nota su tutti i sentieri · *livello previsto: Sito, minor*. Se la nota ritarda, si propone a Claudio il sentiero da solo · *Sito, micro*.
+- Monte Lieto al posto del Monte Bove, con la nota su tutti i sentieri · **fatto, online dal 26/12** (riga in [RELEASE.md](../RELEASE.md)).
 - Correzioni dal controllo degli altri sentieri, se servono · *livello previsto: Sito, micro*.
 - Evo al posto del sito di oggi · *livello previsto: Sito, minor con gli avvisi nuovi; nessuno se la coppia vede lo stesso sito*.
 - Primo viaggio reale creato da Claudio con la piattaforma · *livello previsto: Piattaforma, versione*.
