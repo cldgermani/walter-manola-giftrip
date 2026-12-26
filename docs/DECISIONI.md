@@ -1,6 +1,6 @@
 # Registro delle decisioni
 
-Versione: 2026-12-26-versioning (D-72 e D-73, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
+Versione: 2026-12-26-versioning (D-71, D-72 e D-73, 26/12; prima, 2026-12-25e: D-65, 25/12 notte; prima: D-63 e D-64, 25/12 notte; prima: D-62, 25/12 notte; prima: D-60 e D-61, 25/12 notte; prima: D-57…D-59, 25/12 sera; prima: D-54, 24/12 sera; prima: D-15 eseguita, 24/12; prima: D-47…D-49, 24/12; prima: D-46, 24/12; prima: D-45, 21/12 sera; prima: D-42, D-43 e D-44, 21/12 19:50; prima: consolidato il registro delle decisioni in attesa, 21/12 sera). Si legge quando serve al compito, non a ogni avvio.
 Una decisione per voce, numerata D-01, D-02…: data, contesto, scelta, alternative scartate, fonte. I numeri non si riusano. Una decisione superata non si cancella: si scrive «Superata da D-xx» e si aggiunge la nuova in fondo.
 Le decisioni si scrivono **lo stesso giorno** in cui si prendono (REGOLE §2). Le regole di lavoro stanno in [REGOLE.md](REGOLE.md), le idee non ancora decise in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md).
 Le decisioni del 18/12 scritte nel file `docs/DECISIONI.md` della cartella GIFTRIP sul PC di Claudio sono riportate qui solo dove valgono ancora; quel file è un archivio.
@@ -75,7 +75,8 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-63 | 25/12/2026 | I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa | Decisa; automazione e pagamento aperti |
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
-| D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Preparata, da pubblicare |
+| D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Decisa, online |
+| D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, preparata: si pubblica dopo l'ok |
 | D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
 
@@ -564,12 +565,23 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Come si torna indietro:** `trip.yaml` resta la base del sito del regalo; il database è una copia di prova e si può buttare.
 - **Fonte:** Claudio, 25/12 23:20 UTC, «Sì, prova un'altra zona» sulla scheda «Approvi le tabelle e passiamo a un secondo viaggio in un'altra zona?».
 
+### D-71 · Monte Lieto al posto del Monte Bove
+- **Data:** 26/12/2026
+- **Stato:** Decisa da Claudio; preparata sul ramo, si pubblica solo dopo prima e dopo e il suo ok.
+- **Scelta:** il Monte Bove esce dai sentieri. Al suo posto il Monte Lieto, anello da Forca di Gualdo (Komoot e1042683295: 7,5 km, 3 h 08, +410 m, media, 4,6 con 9 voti). Cambia solo la giornata che aveva il Bove, Proposta 2 giorno 4 (`cime:3`): via alle 8:30, cammino 9:15-12:55, pranzo a Visso. Le altre giornate e l'Abuzzago restano come erano. In ogni sentiero e in ogni giornata a piedi: «chiedete sempre a FonteAntica se hanno notizie fresche sullo stato dei sentieri».
+- **Il numero del Parco:** 0737 961014 (dal sito ufficiale sibillini.net) sta nella scheda e nella giornata, da chiamare il giorno prima. È una scelta di Claudio al posto di una telefonata nostra: il sito **non** dice che il percorso è stato verificato aperto.
+- **Link e preferiti:** i codici `tk-3` e `cime:3` restano e ora contengono il Monte Lieto. Così link mandati, viaggi salvati e preferiti si aprono senza conversioni; il testo dice «Qui prima c'era il Monte Bove».
+- **Alternative scartate:** Abuzzago al posto del Bove (D-20261226-18: una giornata doppia con la Proposta 1); Monte delle Rose (segnalazioni di pericolo); un codice nuovo `tk-5` (avrebbe rotto i link già mandati o chiesto una conversione).
+- **Limiti noti:** segnavia scarsi (serve la traccia sul telefono); Komoot segnala vicino alla partenza due tratti di 62 m con accesso limitato per periodi; albi pretori di Norcia e Castelsantangelo non raggiunti; la foto è di Castelluccio dalla strada di Forca di Gualdo, non della cima. Sulla mappa delle ordinanze del Parco del 04/08/2026 il percorso non ha simboli di chiusura.
+- **Come si torna indietro:** `/mnt/project-files/bove_26dic/backup_prima_abuzzago/`, o si annulla il commit.
+- **Fonte:** Claudio, chat 26/12 07:29, 07:30 e 07:39; registro D-20261226-18, -20 e -21.
+
 ### D-66 · Monte Bove: si corregge l'avviso superato
 - **Data:** 26/12/2026
-- **Stato:** Preparata, da pubblicare: manca l'ok di Claudio sul prima e dopo
+- **Stato:** Decisa e pubblicata il 26/12 (PR 4, commit b529ff9), con l'ok di Claudio delle 07:14 UTC («vai»)
 - **Scelta:** la scheda del Monte Bove dice che le regole del cantiere sono prorogate fino al 30 giugno 2027 e che l'anello oggi non è consentito dal piazzale Selvapiana, la partenza scritta nel sito. Restano «chiedete a FonteAntica» e il piano B, il Monte Abuzzago (V29 in `trip.yaml`).
 - **Da dove viene:** l'ordinanza n. 56 del 15/12/2026 è nell'albo pretorio di Ussita (letti numero, data e oggetto, non il testo). La scadenza e la partenza non consentita vengono da [Il Camoscio dei Sibillini](https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/), che si presenta come guida ufficiale del Parco. La pagina del Parco sul sentiero E8 è ferma all'ordinanza di agosto (31/12/2026).
 - **Alternative scartate:** scrivere «31 dicembre 2026», la data di partenza del lavoro, già superata; togliere il Bove dal sito.
-- **Resta aperto:** punto di partenza, bottone «Portami alla partenza», km e orari portano ancora a Selvapiana. Spostarli su Residence Ambassador o Rifugio Saliere richiede strada e percorso rimisurati.
+- **Resta aperto:** punto di partenza, bottone «Portami alla partenza», km e orari portano ancora a Selvapiana. Non basta spostare la partenza: anche la traccia Komoot passa nel tratto franato, vedi HANDOVER.md, «Monte Bove».
 - **Come si torna indietro:** `/mnt/project-files/bove_26dic/backup_prima/`, o si annulla il commit.
 - **Fonte:** Claudio, chat 26/12 06:45 («per ora fai la correzione, se la puoi chiudere in fretta»); registro D-20261226-10.

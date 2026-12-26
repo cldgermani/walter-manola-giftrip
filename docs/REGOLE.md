@@ -134,6 +134,8 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · Un componente consolidato si scrive una volta e si riusa ovunque abbia senso; ciò che non è all'altezza si nasconde finché non lo è. · Claudio, istruzioni del progetto
 
 - 18/12/2026 · Consigli sui sentieri solo da fonti certificate (CAI) e solo dove servono: i 4 sentieri lunghi ed esposti. · GIFTRIP\docs\DECISIONI.md sul PC, 18/12
+- 26/12/2026 · Ogni pagina con un cammino (scheda del sentiero e giornata) dice di chiedere sempre in struttura se hanno notizie fresche sullo stato dei sentieri. · Claudio, 26/12 («mettiamo nota sulle pagine dove ci sono trekking di chiedere sempre in struttura»); prova `tools/collaudo_lieto.js`
+- 26/12/2026 · Un percorso tolto si sostituisce tenendo lo stesso codice (`tk-…`, `giornata:n`), e il testo dice che è cambiato: link mandati, viaggi salvati e preferiti devono aprirsi. · D-71
 
 ## 4. Telefono e PC
 

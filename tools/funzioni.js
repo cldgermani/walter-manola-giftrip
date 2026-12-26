@@ -10,7 +10,7 @@ for(const [nm,opt] of [['tel',{...devices['Pixel 7']}],['pc',{viewport:{width:12
   o['regalo: rincarta']=t(/rincart/i);o['regalo: tre bottoni (regalo, come si usa, voucher)']=q('#regalo .rt button')===3;o['compositore: righe per tipo e riga ⭐ in cima']=q('#cmpg .cmrow')>0&&q('#cmpg .cms > .cmos > .cmrow.cmstar:first-child')===q('#cmpg .cms');o['regalo: PDF riepilogo']=q('a[href*="riepilogo.pdf"]')>0;o['regalo: voucher con password']=q('#voucher-lock #vpw')>0&&q('a[href*="voucher_"]')===0;
   o['giri: GPX (4)']=new Set([...document.querySelectorAll('a[href$=".gpx"]')].map(a=>a.getAttribute('href'))).size>=4;
   o['giornate: «Per domani»']=document.body.innerHTML.includes('Per domani');
-  o['proposte: 4 schede']=q('.card.pg')===4;o['proposte: avvisi 🚧 nell\'elenco']=q('.card.pg .gt-pgr,.card.pg .gt-riskt')>=2;o['proposte: avviso 🚧 una volta sola']=[...document.querySelectorAll('.card.pg .pgdb')].every(b=>b.querySelectorAll('.gt-pgr,.gt-riskt').length<=1);
+  o['proposte: 4 schede']=q('.card.pg')===4;o['proposte: avvisi 🚧 nell\'elenco']=[...document.querySelectorAll('.card.pg .gt-pgr,.card.pg .gt-riskt')].some(x=>/Sant'Eutizio in restauro/.test(x.textContent))/* erano 2 fino al 26/12: il cantiere del Bove non c'è più (D-71) */;o['proposte: avviso 🚧 una volta sola']=[...document.querySelectorAll('.card.pg .pgdb')].every(b=>b.querySelectorAll('.gt-pgr,.gt-riskt').length<=1);
   o['feste: righe con foto']=q('.gt-qeim')>0;o['dove prenotare: miniature']=q('.zbim')>0;
   o['ristoranti: tutte le schede con foto']=q('.rr')>0&&q('.rr:not(.rrp)')===0;
   o['segna: bottoni']=q('.mkb')>=20;
