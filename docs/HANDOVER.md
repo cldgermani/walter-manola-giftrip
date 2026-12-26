@@ -103,9 +103,11 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 ## Criteri delle giornate (thread «Definire i criteri delle giornate», 26/12 notte) · PROPOSTA, ASPETTA CLAUDIO
 
 - **Fatto:** filtri, sei punteggi con i pesi, spareggi, «non lo so», garanzie, disegno della prova con la soglia (D-67). Tutto in `/mnt/project-files/piattaforma/criteri_giornate/` (si parte da `LEGGIMI.md`). Versione breve: [Come Giftrip sceglie le giornate, in breve](https://claude.ai/artifact/GNy7bZyCrn9rv9BVt31WLq).
-- **Riletto da un altro Claude:** 15 contestazioni, 5 gravi; corretto dopo, **non rigiudicato** (§14 del documento).
-- **Trovato facendo i conti:** mancano i minuti di 6 strade, che servono a 8 giornate su 20, fra cui tutte quelle con il rafting; le stagioni di sentieri e giri sono frasi, non dati; il divieto sul Monte Bove non si sa se è finito.
-- **Prima della prova:** V1-V7, V9, V11, V13, la correzione di `aperto()`, le 6 strade, le stagioni come date.
+- **Riletto due volte, da due Claude nuovi:** 15 contestazioni (5 gravi), poi 16 (6 gravi). Corrette nella versione 4 (§14 del documento); le ultime correzioni **non sono rigiudicate**. Con le correzioni il vincitore dell'esempio è cambiato; le quattro scelte no.
+- **Trovato facendo i conti:** con il catalogo di oggi i viaggi validi sono zero: mancano i minuti di 6 strade (8 giornate su 20, fra cui tutte quelle con il rafting), le stagioni sono frasi, «nessun divieto» non è scritto da nessuna parte.
+- **Proposta di dati, non caricata nel catalogo:** `DATI_MANCANTI_PROPOSTA.md` e `.json` nella stessa cartella. Le 6 strade sono stime (Overture; su 13 strade note sbaglia per difetto fino al 27%), da misurare su Google prima di consegnare, Norcia-Castelluccio per prima. Stagioni: 18 voci, 15 poggiano solo su frasi del sito e le conferma Claudio.
+- **Monte Bove:** secondo il sito del Parco il divieto, anche a piedi, è prorogato al 31/12/2026 (ordinanza n. 48 del 25/8/2026, non aperta direttamente). La scheda del sito dice ancora 31 gennaio 2026: **sito non toccato, decide Claudio**.
+- **Prima della prova:** V1-V7, V9, V11, V13, la correzione di `aperto()`, strade e stagioni nel catalogo, la ricerca dei divieti per ogni attività, l'età minima del rafting, le durate delle visite.
 - **Non fatto:** niente codice del prodotto; la prova è preparata (10 richieste), non eseguita.
 - **Aspetta Claudio:** le quattro scelte in fondo al documento (§12).
 
