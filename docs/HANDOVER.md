@@ -110,6 +110,15 @@ Il 24 a mezzogiorno si ricaricano i crediti; ci sono un paio d'ore. In quest'ord
 - **Difetto trovato, non corretto:** `aperto()` in `modello/giornata/giornata.js` tratta la chiusura ignota come «aperto»: G5 e G8 non sono affidabili dove manca il dato. Il sito non usa quel codice.
 - **Prossimo passo, in un thread nuovo:** un secondo viaggio piccolo e vero in un'altra zona, dalla richiesta al sito, usando il database (Rieti, I-43). Poi il repository privato. Prima di vendere, non prima: chi risponde durante il viaggio (I-50) e cosa si recupera (I-51).
 
+## Controlli tra i giorni, V1-V15 (thread «Programmare i controlli tra i giorni», 26/12 notte) · SU UNA COPIA, ASPETTA CLAUDIO
+
+- **Fatto su una copia:** i 15 controlli di [MODELLO_LOGICO.md](MODELLO_LOGICO.md) §8 programmati, in `/mnt/project-files/piattaforma/controlli_tra_giorni_20261226/` (si parte da `LEGGIMI.md`). Database, `modello/` e sito **non toccati**. Resoconto e scelte: [Controlli tra i giorni: cosa trovano e cosa scegliere](https://claude.ai/artifact/F7MMgWGanE76M22wLbUzAX).
+- **Verificato con** `rifai_prove.sh`: 137 prove su 137 (per ogni controllo un caso sbagliato fermato e un dato tolto che dà «non lo so»); 74 guasti messi nel codice, 74 scoperti; 94 su 94 del database; orari delle 22 giornate dei Sibillini identici. Le prove le ha scritte chi ha scritto il codice.
+- **Rieti:** 7 «va bene», 8 «non lo so», 0 «non va». A mano erano 11 e 4: le 4 differenze (V2, V8, V10, V11) sono dati mancanti dati per buoni.
+- **Difetto di `aperto()` in `modello/giornata/giornata.js`:** confermato e corretto **solo sulla copia**. Su main c'è ancora.
+- **Difetto trovato, non corretto:** `Esporta.modello()` in `esporta_trip.py` non distingue le opzioni di riserva da quelle normali.
+- **Aspetta Claudio:** portarli dentro o no; soglia della neve; rientri in moto col buio; durata della sauna di Rieti; domande fisse su età, allergie, limiti fisici e cane; chi compila le schede con la stessa meta.
+
 ## Pulizia della storia git
 
 - **Fatta il 24/12** (D-15, scelta di Claudio alle 12:15: «Repository nuovo, il vecchio privato»). Il repository `walter-manola-giftrip` di oggi è **nuovo**: stessi file, stesso indirizzo del sito, storia riscritta senza i voucher in chiaro e senza il codice del rafting. Il vecchio si chiama `walter-manola-giftrip-archivio` ed è **privato**: è il backup, non si cancella e non si rende pubblico.
