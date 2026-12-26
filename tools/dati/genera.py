@@ -238,6 +238,10 @@ def legacy(doc):
         o = g['compositore']; full = OrderedDict([('k', c), ('slot', {'arrivo': 'a', 'piena': 'm', 'partenza': 'p'}[o['forma']]), ('quota', o.get('quota')), ('ic', icone(c)), ('l', t(o['etichetta'])), ('raft', o.get('raft')), ('heavy', o.get('heavy'))])
         OPT.append(OrderedDict((f, full[f]) for f in o['campi']))
     out['OPT'] = OPT
+    # le schede delle proposte cercano l'icona per posizione («classico:2»): anche le posizioni che rimandano a un'altra giornata hanno la sua (26/12, icone sparite nella 1.0.4)
+    for c, vera in doc['presentazione']['alias_giornate'].items(): out['ICO']['g'].setdefault(c, icone(vera))
+    for p, x in doc['proposte'].items():
+        for i in range(len(x['giornate'])): assert out['ICO']['g'].get(f'{p}:{i}'), f'{p}:{i} senza icona'
     pd = doc['presentazione']['per_domani']
     out['DMN'] = OrderedDict([('need', OrderedDict((k, G[k]['per_domani']) for k in pd['ordine_need'])), ('where', OrderedDict((k, t(G[k]['dove_comprare'])) for k in pd['ordine_where'] + [c for c in G if G[c].get('dove_comprare') and c not in pd['ordine_where']])), ('norcia', pd['norcia'])])
     out['TL'] = OrderedDict((c[3:], [s['pranzo']['forma'], t(s['pranzo']['testo']), [x[2:] for x in s['pranzo']['dove_comprare']], t(s['pranzo']['dopo'])]) for c, s in S.items() if s.get('pranzo'))
