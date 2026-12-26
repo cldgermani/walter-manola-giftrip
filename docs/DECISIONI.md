@@ -428,7 +428,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Voci già decise:** Evo con gli avvisi nuovi è una minor. Il sentiero al posto del Monte Bove e la nota sui sentieri possono uscire insieme, come minor; se la nota ritarda si propone a Claudio di far uscire subito il sentiero da solo, come micro. Riparare i link diretti alle schede, da solo, non cambia il numero (è una micro se qualcuno ha già ricevuto uno di quei link). Il bottone «Manda questa scheda» è una major ed esce con i link già riparati.
 - **Alternative scartate:** un numero solo per sito e piattaforma (sono due prodotti con utenti diversi); contare come versione nuova ogni cambio nella struttura dei dati, anche se chi usa il sito non se ne accorge; contare come major più voci dello stesso tema.
 - **Come si torna indietro:** copie di prima in `/mnt/project-files/versioning_26dic/backup_prima/`, oppure `git revert` del commit.
-- **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; registro D-20261226-23.
+- **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; 08:09 (unione insieme al rilascio), 08:12 (testo definitivo delle righe major e minor) e 08:24 UTC («si» alla pubblicazione); registro D-20261226-23, -24, -25 e -26.
 
 ### D-73 · Controlli fra progetti: sempre un testo da incollare
 - **Data:** 26/12/2026
