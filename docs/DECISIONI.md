@@ -439,7 +439,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Perché:** la riga si può scrivere solo dopo aver visto il rilascio online, quindi serve sempre una seconda unione. Unire ripubblica le stesse pagine.
 - **Alternative scartate:** un ok ogni volta; lasciare la riga in attesa del rilascio dopo, con RELEASE.md indietro di un numero.
 - **Come si torna indietro:** si toglie la riga da REGOLE §0 e si torna a chiedere ogni volta.
-- **Fonte:** Claudio, 26/12 09:37 UTC, scelta «Sì, e d'ora in poi senza chiedere» sulla scheda «Unisco la PR 10 (solo documenti): solo stavolta o anche le prossime?».
+- **Fonte:** Claudio, 26/12 09:37 UTC, scelta «Sì, e d'ora in poi senza chiedere» sulla scheda «Unisco la PR 10 (solo documenti): solo stavolta o anche le prossime?»; registro D-20261226-29.
 
 ### D-74 · Il copilota ha uno spazio suo sotto la scheda, non sopra
 - **Data:** 26/12/2026
