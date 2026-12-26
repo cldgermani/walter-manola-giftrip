@@ -75,7 +75,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-63 | 25/12/2026 | I voucher: Giftrip fa da tramite con le strutture, non prenota e non incassa | Decisa; automazione e pagamento aperti |
 | D-64 | 25/12/2026 | La prima versione è solo Italia, ma si deve poter estendere | Decisa |
 | D-65 | 25/12/2026 | Le tabelle sono approvate; ora un secondo viaggio piccolo in un'altra zona | Decisa |
-| D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Preparata, da pubblicare |
+| D-66 | 26/12/2026 | Monte Bove: si corregge l'avviso superato, pubblicazione dopo il suo ok | Decisa, online |
 
 
 ## Il regalo di Walter e Manola
@@ -547,10 +547,10 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 
 ### D-66 · Monte Bove: si corregge l'avviso superato
 - **Data:** 26/12/2026
-- **Stato:** Preparata, da pubblicare: manca l'ok di Claudio sul prima e dopo
+- **Stato:** Decisa e pubblicata il 26/12 (PR 4, commit b529ff9), con l'ok di Claudio delle 07:14 UTC («vai»)
 - **Scelta:** la scheda del Monte Bove dice che le regole del cantiere sono prorogate fino al 30 giugno 2027 e che l'anello oggi non è consentito dal piazzale Selvapiana, la partenza scritta nel sito. Restano «chiedete a FonteAntica» e il piano B, il Monte Abuzzago (V29 in `trip.yaml`).
 - **Da dove viene:** l'ordinanza n. 56 del 15/12/2026 è nell'albo pretorio di Ussita (letti numero, data e oggetto, non il testo). La scadenza e la partenza non consentita vengono da [Il Camoscio dei Sibillini](https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/), che si presenta come guida ufficiale del Parco. La pagina del Parco sul sentiero E8 è ferma all'ordinanza di agosto (31/12/2026).
 - **Alternative scartate:** scrivere «31 dicembre 2026», la data di partenza del lavoro, già superata; togliere il Bove dal sito.
-- **Resta aperto:** punto di partenza, bottone «Portami alla partenza», km e orari portano ancora a Selvapiana. Spostarli su Residence Ambassador o Rifugio Saliere richiede strada e percorso rimisurati.
+- **Resta aperto:** punto di partenza, bottone «Portami alla partenza», km e orari portano ancora a Selvapiana. Non basta spostare la partenza: anche la traccia Komoot passa nel tratto franato, vedi HANDOVER.md, «Monte Bove».
 - **Come si torna indietro:** `/mnt/project-files/bove_26dic/backup_prima/`, o si annulla il commit.
 - **Fonte:** Claudio, chat 26/12 06:45 («per ora fai la correzione, se la puoi chiudere in fretta»); registro D-20261226-10.

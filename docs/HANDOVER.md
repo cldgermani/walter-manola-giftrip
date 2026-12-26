@@ -5,11 +5,14 @@ Aggiornato: 25/12/2026 sera (thread «Progettare il database di Giftrip»: parag
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
-## Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · PREPARATO, NON PUBBLICATO (D-66)
+## Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · ONLINE (D-66)
 
-- **Preparato in una PR:** avviso della scheda e nota sul parcheggio, con le regole del cantiere fino al 30 giugno 2027 e la partenza da Selvapiana non consentita. Backup, prima e dopo in `/mnt/project-files/bove_26dic/`.
-- **Aspetta Claudio:** l'ok a pubblicare. Unire la PR su main pubblica il sito; poi si rilancia `node tools/collaudo_schede.js` sul sito online.
-- **Resta aperto:** la partenza nuova (Residence Ambassador o Rifugio Saliere), con strada, orari e percorso da misurare. Da rileggere l'avviso prima della partenza e dopo il 30 giugno 2027.
+- **Online dal 26/12** (PR 4, commit b529ff9): avviso della scheda e nota sul parcheggio, con le regole del cantiere fino al 30 giugno 2027 e la partenza da Selvapiana non consentita. Backup, prima e dopo in `/mnt/project-files/bove_26dic/`.
+- **Verificato:** collaudo completo 36 su 36 (18 anteprima, 18 radice); sul sito online file identico a main, `collaudo_schede.js` e `prove_natale.js` superati, scheda letta su telefono e PC emulati.
+- **Aspetta Claudio:** riprovare i voucher con la password.
+- **Trovato dopo la pubblicazione, NON corretto:** non basta spostare la partenza. La traccia Komoot e1290378019 (12,6 km, 5 h 50) parte dal piazzale Selvapiana e sale per il tratto del sentiero 272 fra il bivio per Calcara e la Fonte della Val di Bove, che la [mappa della guida](https://www.camosciosibillini.it/mappa-percorsi-consentiti-frontignano-2026/) segna vietato **sempre**, per frana, non solo fino al 30 giugno 2027. Confronto fatto a occhio fra i punti della traccia e la mappa. L'anello consentito, da Residence Ambassador, è un altro cammino: passa dal Rifugio Saliere e dalla Passaiola del Bicco, con un tratto che la mappa dà per consentito ma pericoloso o difficile da individuare. Km, ore e dislivello non li ho.
+- **Misurato il 26/12 su Google Maps, in auto, partenza «ora», non applicato:** FonteAntica → Residence Ambassador (42.9128067,13.1568689) 31,9 km e 43 minuti; da lì a Visso 15,6 km e 21 minuti.
+- **Aspetta Claudio:** cosa fare del Bove nel sito (scheda del 26/12). L'avviso va riletto prima della partenza e dopo il 30 giugno 2027.
 
 ## PUBBLICATO IL 24/12 PER NATALE (commit c1ea22e e 0c30922, D-47…D-49)
 
