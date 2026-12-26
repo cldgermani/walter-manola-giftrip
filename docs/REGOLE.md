@@ -64,8 +64,8 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - **Il livello si sceglie con una domanda sola, che viene prima di ogni altra regola: che cosa cambia per chi lo usa?** Se chi lo usa non può accorgersene, il numero non cambia. Non contano le ore né i file toccati. In un rilascio vale il livello più alto. Documenti interni, prove e attrezzi di sviluppo da soli non cambiano il numero.
 - **I quattro livelli** (non è il semver classico: «major» è la seconda cifra):
   - **versione** (2.0 → 3.0): cambia molto il modo di lavorare di chi lo usa. La struttura dei dati conta solo se lo obbliga a lavorare in modo diverso o a convertire i dati che ci ha messo;
-  - **major** (2.0 → 2.1): chi lo usa può fare una cosa nuova. Più voci dello stesso tema, da sole, non bastano;
-  - **minor** (2.2 → 2.2.1): una cosa che c'era già funziona meglio;
+  - **major** (2.0 → 2.1): chi lo usa può fare una cosa nuova, oppure sapere un tipo di informazione che prima non c'era in nessuna forma. Più voci dello stesso tema, da sole, non bastano;
+  - **minor** (2.2 → 2.2.1): una cosa che c'era già funziona meglio, oppure c'è una voce in più di un tipo che esiste già, per esempio un'altra nota o un altro avviso;
   - **micro** (2.2.2 → 2.2.2.1): una correzione, niente di nuovo.
 - **Casi dubbi:** se una cosa era falsa, rotta, vietata o ripetuta per sbaglio, correggerla è una micro; se era giusta e adesso è meglio, è una minor. Per una cosa consegnata ad altri, 1.0 è quando è nelle loro mani e funziona; se la data di consegna non è provata, si scrive «dedotta».
 - **Il numero dopo:** si aumenta di 1 la parte di quel livello e si tolgono le parti alla sua destra; una parte che manca vale 0 (da 2.1, una micro è 2.1.0.1). Le parti si confrontano come numeri: 2.9 viene prima di 2.10.
