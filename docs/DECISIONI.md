@@ -598,7 +598,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Alternative scartate:** riusare `cime:3` (parla di bagagli e di ritorno a casa); metterla accanto agli altri sentieri nell'elenco (avrebbe cambiato le giornate nei link già mandati); pranzo a Castelluccio (la strada da Forca di Gualdo non è mai stata misurata).
 - **Limiti noti:** quelli di D-71. In più, il lunedì La Filanda è chiusa e il giorno di chiusura del Laghetto non è fisso: la giornata dice di chiamare prima. I 90 minuti di pranzo sono la soglia del modello, non una misura. Sul telefono il viaggio non si compone (D-36): la giornata si sceglie dal PC e si legge anche dal telefono.
 - **Come si torna indietro:** `/mnt/project-files/lieto_giorni2e3_26dic/backup_prima/`, o si annulla il commit. Tornando indietro, i link che contengono la giornata nuova non si aprirebbero più.
-- **Fonte:** Claudio, chat 26/12 09:39 e 09:50 UTC, scheda delle 10:10 UTC; registro D-20261226-30.
+- **Fonte:** Claudio, chat 26/12 09:39 e 09:50 UTC, scheda delle 10:10 UTC; registro D-20261226-30 e -31.
 
 ### D-71 · Monte Lieto al posto del Monte Bove
 - **Data:** 26/12/2026
