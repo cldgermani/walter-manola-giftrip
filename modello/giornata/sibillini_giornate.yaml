@@ -67,8 +67,9 @@ giornate:
     pasti: 1
     notte: null
     momenti:
-      - {id: cammino, sito: 2, strada_sito: 1, tipo: attività, cosa: tk-3, soste: 60, comprende_pasto: al sacco, quando: {alle: "8:00", perche: si sale presto}}
-      - {id: merenda, strada_sito: 4, tipo: riposo, cosa: r-laghetto}
+      - {id: camera, sito: 1, tipo: riposo, da: pos-casa, quando: {alle: "8:00", perche: partenza}, durata: 30, ricavata: true}
+      - {id: cammino, sito: 3, strada_sito: 2, tipo: attività, cosa: tk-3, soste: 30}   # Monte Lieto al posto del Monte Bove (26/12)
+      - {id: pranzo, sito: 4, tipo: pasto, quale: pranzo, opzioni: [r-laghetto, r-filanda]}
   moto:0: {come: "classico:0"}
   moto:1:
     notte: pos-casa

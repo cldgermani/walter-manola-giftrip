@@ -6,7 +6,7 @@
 
 21/12/2026 · Parole di Claudio, chat 21/12 19:51 (D-45).
 
-Versione: 2026-12-24d (24/12 sera: ogni scelta con alternative, motivo e ritorno, D-50, e via la stima in dollari, D-51, §0; prima, 2026-12-24c, 24/12: mai push da copie vecchie del repository, §2; prima, 2026-12-24b, 24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
+Versione: 2026-12-26-versioning (26/12: versioning e RELEASE.md fra le letture d'avvio, D-72, e controlli fra progetti, D-73, §0; prima, 2026-12-24d, 24/12 sera: ogni scelta con alternative, motivo e ritorno, D-50, e via la stima in dollari, D-51, §0; prima, 2026-12-24c, 24/12: mai push da copie vecchie del repository, §2; prima, 2026-12-24b, 24/12: link esterni applicati al sito, §4; prima, 24/12: «per dubbi chiedi, non prendere decisioni tue» in §0, D-46; 21/12 sera: regola zero in testa, D-45; 21/12 19:50: i sei punti del metodo MANENT in §0, link esterni in §4; 21/12 19:36: le proposte strutturali le fa Claude; 21/12 sera, thread «Mappare la navigazione del sito desktop»: prima la struttura, poi si costruisce; consolidamento del registro, 21/12 sera; 21/12/2026, thread «Sistemare il copilota sul telefono»: regola numero due, coerenza con Claudio; prove dal punto di vista di chi usa il sito). Se questa riga è cambiata dall'ultima volta che l'hai letta, rileggi tutto il file.
 
 Una regola per riga, con la data e la fonte. Le regole non si derogano: se una non si può rispettare, si dice a Claudio.
 Le fonti: «Claudio» sono parole sue nel progetto; i file citati sono in GIFTRIP (CLAUDE.md, docs/RECAP.md, docs/DECISIONI.md, docs/CONTROLLO_FINALE.md).
@@ -26,6 +26,7 @@ Dal 21/12/2026 le decisioni stanno in [DECISIONI.md](DECISIONI.md) di questo rep
 |---|---|---|
 | Stato attuale, un paragrafo per filone | [HANDOVER.md](HANDOVER.md) | sì |
 | Regole di lavoro | REGOLE.md (questo file) | sì |
+| Numeri di versione di Sito e Piattaforma, con lo storico | [RELEASE.md](../RELEASE.md) | sì |
 | Decisioni (D-xx, con stato) | [DECISIONI.md](DECISIONI.md) | solo le parti che servono |
 | Idee e lavoro da fare (I-xx), anche «da ragionare» | [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) | solo le parti che servono |
 | Racconto tecnico, metodo, errori | [RECAP.md](RECAP.md) | solo le parti che servono |
@@ -55,6 +56,23 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 4. **Collaudo corto: 10-15 prove d'uso**, fatte come una persona vera, su telefono e PC. Ogni bug trovato da Claudio diventa una prova fissa.
 5. **Un thread = un solo risultato consegnabile**, poi si chiude; il lavoro dopo riparte in un thread nuovo con un brief di 10 righe. ~~Prima di partire si stimano i costi in dollari; se si superano, ci si ferma e si chiede.~~ Tolta il 24/12 da Claudio (D-51).
 6. **Le proposte di struttura le fa Claude**, con 2-3 varianti e quella consigliata. Claudio decide.
+
+**Versioning** (26/12/2026 · Claudio, 26/12 09:06 ora italiana; D-72)
+
+- **[RELEASE.md](../RELEASE.md) è l'unica fonte delle versioni.** Si legge all'avvio di ogni thread; mai dire una versione a memoria. Gli altri file rimandano lì e non ripetono il numero.
+- **Due prodotti, due numeri**, sempre con il nome davanti: **Sito** (lo usa la coppia) e **Piattaforma** (la usa Claudio, 0.x finché non ci crea il primo viaggio reale).
+- **Il livello si sceglie con una domanda sola, che viene prima di ogni altra regola: che cosa cambia per chi lo usa?** Se chi lo usa non può accorgersene, il numero non cambia. Non contano le ore né i file toccati. In un rilascio vale il livello più alto. Documenti interni, prove e attrezzi di sviluppo da soli non cambiano il numero.
+- **I quattro livelli** (non è il semver classico: «major» è la seconda cifra):
+  - **versione** (2.0 → 3.0): cambia molto il modo di lavorare di chi lo usa. La struttura dei dati conta solo se lo obbliga a lavorare in modo diverso o a convertire i dati che ci ha messo;
+  - **major** (2.0 → 2.1): chi lo usa può fare una cosa nuova, oppure sapere un tipo di informazione che prima non c'era in nessuna forma. Più voci dello stesso tema, da sole, non bastano;
+  - **minor** (2.2 → 2.2.1): una cosa che c'era già funziona meglio, oppure c'è una voce in più di un tipo che esiste già, per esempio un'altra nota o un altro avviso;
+  - **micro** (2.2.2 → 2.2.2.1): una correzione, niente di nuovo.
+- **Casi dubbi:** se una cosa era falsa, rotta, vietata o ripetuta per sbaglio, correggerla è una micro; se era giusta e adesso è meglio, è una minor. Per una cosa consegnata ad altri, 1.0 è quando è nelle loro mani e funziona; se la data di consegna non è provata, si scrive «dedotta».
+- **Il numero dopo:** si aumenta di 1 la parte di quel livello e si tolgono le parti alla sua destra; una parte che manca vale 0 (da 2.1, una micro è 2.1.0.1). Le parti si confrontano come numeri: 2.9 viene prima di 2.10.
+- **Ogni proposta di rilascio dice:** numero attuale, livello e perché, numero dopo, che cosa cambia per chi lo usa. Claudio conferma il livello prima del rilascio; questo non è l'ok a costruire. Il numero cambia solo quando il rilascio è davvero in uso e verificato, mai quando è progettato o solo finito. Lo stesso giorno si aggiunge la riga in RELEASE.md, con data e fonte.
+- **Un numero non si riusa e non si riscrive.** Se si torna indietro, la versione attuale è di nuovo quella di prima, lo storico tiene tutte e due le righe, e la correzione esce con un numero nuovo, più alto di quello ritirato.
+
+**Controlli fra progetti** (26/12/2026 · Claudio, 26/12 09:04 e 09:06 ora italiana; D-73): quando Claudio chiede di criticare o controllare il lavoro di un altro progetto, il risultato è sempre un testo da copiare e incollare lì: un blocco solo, paragrafi semplici, niente tabelle, che si capisce da solo, e che dice se quel progetto può cambiare i file o deve solo leggere e proporre.
 
 
 ## 1. La costituzione
@@ -116,6 +134,8 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · Un componente consolidato si scrive una volta e si riusa ovunque abbia senso; ciò che non è all'altezza si nasconde finché non lo è. · Claudio, istruzioni del progetto
 
 - 18/12/2026 · Consigli sui sentieri solo da fonti certificate (CAI) e solo dove servono: i 4 sentieri lunghi ed esposti. · GIFTRIP\docs\DECISIONI.md sul PC, 18/12
+- 26/12/2026 · Ogni pagina con un cammino (scheda del sentiero e giornata) dice di chiedere sempre in struttura se hanno notizie fresche sullo stato dei sentieri. · Claudio, 26/12 («mettiamo nota sulle pagine dove ci sono trekking di chiedere sempre in struttura»); prova `tools/collaudo_lieto.js`
+- 26/12/2026 · Un percorso tolto si sostituisce tenendo lo stesso codice (`tk-…`, `giornata:n`), e il testo dice che è cambiato: link mandati, viaggi salvati e preferiti devono aprirsi. · D-71
 
 ## 4. Telefono e PC
 

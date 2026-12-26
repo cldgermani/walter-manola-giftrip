@@ -28,12 +28,21 @@ Tutto è in pausa fino al «go» di Claudio, il 24/12 dalle 12:05. I tre thread 
 - Il modello è concettuale e riapplicabile: [MODELLO_NAVIGAZIONE.md](MODELLO_NAVIGAZIONE.md), con D-38, D-39 e D-40.
 - **Ogni regola del modello si riporta anche sul sito di Walter e Manola**, con backup, test, prima e dopo e pubblicazione solo con l'ok di Claudio.
 - I primi casi sono le voci rimandate dal 24:
-  - le schede doppie (Norcia in due finestre, la proposta in tre forme, «Quando andare» anche come finestra);
-  - gli indirizzi delle schede (R7);
+  - le schede doppie (Norcia in due finestre, la proposta in tre forme, «Quando andare» anche come finestra) · *livello previsto: Sito, micro; minor solo se unendole il contenuto migliora*;
+  - gli indirizzi delle schede (R7) · *livello previsto: Sito, nessuno per la sola riparazione dei link; major per un bottone «Manda questa scheda», che esce con i link già riparati*;
   - la pulizia della storia del repository (D-15, con il «vai»);
   - ~~la PR 1~~ (riportata in IDEE_SVILUPPO.md il 24/12);
   - ~~RECAP.md~~ (allineato il 24/12);
-  - il modello per la piattaforma.
+  - il modello per la piattaforma · *livello previsto: nessuno, è progetto*.
+
+### Livello previsto delle altre voci in corso (26/12/2026)
+
+Il **livello previsto** accanto alle voci aperte è una stima: il numero si assegna solo al rilascio, in [RELEASE.md](../RELEASE.md) (REGOLE §0, «Versioning»).
+
+- Monte Lieto al posto del Monte Bove, con la nota su tutti i sentieri · *livello previsto: Sito, minor*. Se la nota ritarda, si propone a Claudio il sentiero da solo · *Sito, micro*.
+- Correzioni dal controllo degli altri sentieri, se servono · *livello previsto: Sito, micro*.
+- Evo al posto del sito di oggi · *livello previsto: Sito, minor con gli avvisi nuovi; nessuno se la coppia vede lo stesso sito*.
+- Primo viaggio reale creato da Claudio con la piattaforma · *livello previsto: Piattaforma, versione*.
 
 ## Fase 3 · man mano: persistenza, consistenza, struttura dati
 
