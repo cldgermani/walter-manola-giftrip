@@ -5,6 +5,14 @@ Aggiornato: 26/12/2026 (Monte Lieto al posto del Monte Bove); prima 25/12/2026 s
 Si legge all'avvio, insieme a [REGOLE.md](REGOLE.md). Ogni thread aggiorna il suo paragrafo **prima di chiudere**: data, dove è arrivato, cosa resta, cosa aspetta da Claudio.
 Le decisioni stanno in [DECISIONI.md](DECISIONI.md) (D-xx), le idee e il backlog in [IDEE_SVILUPPO.md](IDEE_SVILUPPO.md) (I-xx), il racconto tecnico in [RECAP.md](RECAP.md).
 
+## Copilota sotto le schede (thread «Togliere il copilota da sopra le schede», 26/12) · DA PUBBLICARE (D-74)
+
+- **Pronto sul ramo `claude/project-thread-5tz2cs`, solo in anteprima, non online:** sul PC il copilota sta sotto la scheda e non copre più le ultime righe. Il telefono non cambia.
+- **Prova fissa nuova:** `tools/collaudo_copilota_spazio.js`. Backup e prima e dopo: `/mnt/project-files/copilota_26dic/`.
+- **Collaudo:** @@
+- **Aspetta Claudio:** ok a pubblicare e conferma del livello (proposto: micro).
+- **Dopo l'ok:** `bash tools/pubblica.sh` (copia nella radice e collaudo della radice), push su main, verifica online, riga in RELEASE.md. Può uscire insieme alla correzione del testo del giorno 4.
+
 ## Monte Lieto al posto del Monte Bove (thread «Correggere il divieto sul Monte Bove», 26/12) · DA PUBBLICARE (D-71; numeri in RELEASE.md)
 
 - **Online oggi:** l'avviso corretto del Bove (D-66, PR 4, commit b529ff9). Il giro del Bove descritto online non si può fare: la traccia passa nel sentiero 272, chiuso per frana.

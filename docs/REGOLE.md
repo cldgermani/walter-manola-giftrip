@@ -161,6 +161,7 @@ Il test: **una sessione nuova, su qualunque account, capisce tutto senza leggere
 - 19/12/2026 · La stampa (e il PDF) della pagina del viaggio sta in 5 pagine, da PC e da telefono, per tutte e quattro le proposte. · Claudio, 19/12 («mi dà ancora 15 pagine»)
 
 - 21/12/2026 · **Sul telefono il copilota non c'è** (D-36): il telefono è la versione ridotta del PC, per scartare il regalo, leggere le proposte, mappe e prenotazioni; per comporre si rimanda al PC con «Lo fate meglio dal PC» (email e indirizzo). Le righe sopra sul copilota e le funzioni del copilota in §5 valgono solo sul PC. · Claudio, 21/12 17:00–17:53
+- 26/12/2026 · **Il copilota non sta mai sopra il testo di una scheda** (PC): ha uno spazio suo, sotto; il testo scorre nella parte sopra e si legge fino all'ultima riga. Prova: `tools/collaudo_copilota_spazio.js`. · Claudio, 26/12 («copilota continua a coprire schede»); D-74
 - 21/12/2026 · **I link esterni si aprono in una scheda nuova del browser; il sito resta aperto dov'era**, con la scheda che si stava leggendo. Vale per ogni link esterno, in ogni scheda. Applicata al sito il 24/12 (D-42): la fa rispettare lo script `link-esterni-js` in fondo a index.html, anche per i link scritti dopo, e la controlla `tools/prove_natale.js`. · Claudio, 21/12 19:11 e 19:43 («Il sito rimane in focus, cioè rimane aperto»)
 
 ## 5. Funzioni da conservare (si verificano una per una prima di ogni pubblicazione)

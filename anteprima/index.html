@@ -3642,7 +3642,10 @@ html.pp4 .mkb:not(.on),.mkb:not(.on){background:#fff!important;color:#5a2f80!imp
 .cprGo{all:unset;cursor:pointer;flex:none;align-self:center;padding:8px 12px;border-radius:99px;background:#7a4b9e;color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
 .cprGo:focus-visible,.cprMore:focus-visible{outline:3px solid #e25c00;outline-offset:2px}
 .cpr a{color:#5a2f80}
-dialog>.cpr{position:sticky;bottom:0;margin:0 12px 12px;box-shadow:0 -6px 14px rgba(0,0,0,.08);z-index:2}
+/* 26/12 (Claudio): nelle schede il copilota ha uno spazio suo, sotto; il testo scorre solo nella parte sopra e non gli passa mai dietro */
+#peek[open],#pldlg[open]{display:flex;flex-direction:column}
+#peek>.dlb,#pldlg>.dlb{flex:1 1 auto;min-height:0}
+dialog>.cpr{margin:10px 12px 12px;max-height:40dvh;overflow-y:auto}
 #cmpdlg>.cpr{margin:10px 16px 14px}
 .ovw>.cpr{margin:8px 16px}
 details.gt-vd>.cpr{margin:10px 14px 4px}

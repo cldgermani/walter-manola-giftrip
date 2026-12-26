@@ -79,6 +79,7 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 | D-71 | 26/12/2026 | Monte Lieto al posto del Monte Bove; nota «chiedete in struttura» in ogni pagina con un cammino | Decisa, preparata: si pubblica dopo l'ok |
 | D-72 | 26/12/2026 | Versioning: Sito e Piattaforma, un numero ciascuno, in RELEASE.md | Decisa |
 | D-73 | 26/12/2026 | Controlli fra progetti: sempre un testo da incollare | Decisa |
+| D-74 | 26/12/2026 | Il copilota ha uno spazio suo sotto la scheda, non sopra (PC) | Chiesta da Claudio, preparata: si pubblica dopo l'ok |
 
 
 ## Il regalo di Walter e Manola
@@ -429,6 +430,17 @@ Ogni decisione ha uno **stato**: «Decisa» oppure «Superata da D-xx». Non si 
 - **Alternative scartate:** un numero solo per sito e piattaforma (sono due prodotti con utenti diversi); contare come versione nuova ogni cambio nella struttura dei dati, anche se chi usa il sito non se ne accorge; contare come major più voci dello stesso tema.
 - **Come si torna indietro:** copie di prima in `/mnt/project-files/versioning_26dic/backup_prima/`, oppure `git revert` del commit.
 - **Fonte:** Claudio, chat 26/12 07:53, 07:56, 08:00 e 08:06 UTC, con due controlli di MANENT Dev; registro D-20261226-23.
+
+### D-74 · Il copilota ha uno spazio suo sotto la scheda, non sopra
+- **Data:** 26/12/2026
+- **Stato:** Chiesta da Claudio; preparata in anteprima, si pubblica solo dopo prima e dopo e il suo ok. Livello proposto: micro (una cosa rotta che si ripara).
+- **Perché:** sul PC, in tutte le 30 schede (sentieri, giri, luoghi, ristoranti), la riga del copilota stava sopra la fine del testo. Gli ultimi 121-157 px non si leggevano nemmeno scorrendo fino in fondo: nei sentieri erano i consigli di sicurezza.
+- **Scelta tecnica di Claude:** la finestra della scheda è divisa in due parti, testo che scorre sopra e copilota sotto (stile della riga `dialog>.cpr` in `anteprima/index.html`). Il copilota non supera il 40% dell'altezza dello schermo: se si apre «Altro», scorre dentro di sé.
+- **Alternative scartate:** un iframe, idea di Claudio (stesso risultato a vedersi, ma i suoi bottoni e link dovrebbero parlare con la pagina da fuori); aggiungere solo spazio vuoto in fondo al testo (il copilota resterebbe sopra mentre si legge).
+- **Il telefono non cambia:** lì il copilota non c'è (D-36).
+- **Prova fissa:** `tools/collaudo_copilota_spazio.js`, dentro `tools/collaudo.sh`. Sulla versione di prima fallisce su 30 schede su 30.
+- **Come si torna indietro:** `/mnt/project-files/copilota_26dic/backup_prima/`, o si annulla il commit.
+- **Fonte:** Claudio, chat 26/12 08:41 UTC, con schermata; registro D-20261226-27.
 
 ### D-73 · Controlli fra progetti: sempre un testo da incollare
 - **Data:** 26/12/2026
